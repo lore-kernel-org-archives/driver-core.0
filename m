@@ -1,113 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908330;
-	b=SothJSWhDxRJAQX59rbqZQdUs2tgto+EJEu6N5fZ2/DOtBIV5sVGLY7wtQeQzhBc5WMC
-	 XrQmcWtmqrMxZaql3PYV+APMSUtU7x8nNWrYWMBfh1Mw2OPklGypwzDO2zNtcPMbEpG9I
-	 xBbH7Og7R43F0vCicH4utbeP8qLpslpQNsYCuAJu5BjWwaufu2xCrS68g3F+ZfPtlRaWg
-	 Nvl3Xhu0tN4Mp+NQdQG6XMJfWWl5iae7uh9+IWHYENXQP9jfEOs3J5UAMTdjtfSQl3op7
-	 zWyKwGZl8nHLHEdEhaomArslAZkGwX+lZwOGhDo66tfld7P5c9sqr9jtkDdN3UMosCw==
+	t=1795910346;
+	b=ggSIe0dO9TTx1hMfJkd6bGj7ZtOwTUm7iqUzR/RxV9OHf6aFAW2bEi01n4v+8vKS27bJ
+	 3fo5xMYJOl9dgQxbUeOPDA2q1UrPrYoilndGKZiEpOFM2PLd8YlSoWtS1QNpRaG3UWRo4
+	 5/22sWTMamb325Bo1pPippmgKlLSJn7/gtBrbbyPbFzCaoJMVq8N/LxeqytsKhd8Uvbeq
+	 Dwa2LzRbWlEHig3AQNSnzo2I5hfE3ACcTRq7clvMQDyelojUKwV0xqMhQRBdV74xGJzR/
+	 iCdxIIM/9lkyIWkH1vckxXbi7TmpC/ib7yA02DTxm2KfSY0EJsLeze1LPWCQPcIDqJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OaHiVX5GbX80MznGFoAM1EQ7Tj1gEPGMH1RCsSNRz0o=;
-	b=xir6wOz34YYfnkDYtjY48wVH/zZ6bd4mnOvBKhh+tg6t6lRXwHmIyRWhSrBsgqy/Pvbl
-	 pCayUNoFapSXUvPJzq48X+RPn0dysx0bqchLCsG/9IYwPDrh2nc7DCJDAM7uUTLgBGuXf
-	 osUeuwPCI/X/8pFuJ7uVh+7YzguexU6hFP1DIQ9/rXwMjA9+2pL1At3omTQS+fB++UMCi
-	 BGlTRrsGqJ5ZifuoO3F6F0RZZBfDzcZK5FnlGK5d3rOfRSXxOgHifTW3IMJP4ozIY+AG8
-	 vhtobovUlT/8S6Zr/mKPwFtbW9QbojheU6YTl/aKsbxc/fyhBdVrFfrVPOvPeQbIQ2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910346;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FuHdFH4rF4sBrXt6gxWMai+9/9X1x3N6EMNeTXgXstM=;
+	b=U1fxAfHVUL5m8dj1H3M3mfzRqR35eLkR+zwryxQKVaaFP3XGEBsK5Pr+cgG63muxvh5O
+	 NK2PvNATnxu/5eU/+v6Bv8wnzn/V3Si6gNCKujWMqiCDOidT9CElZCewwI6QYhiUxuKgD
+	 tmgfM9XpSUWqIbV9r2iqtt16EZkBy4M+CWqSQpzeqchZivXg1D5BRIMTFGuRe5XFV4pC7
+	 UflTLz4ZlwOpTQ1JG6MvDwrEGtprJ/wIMhn9NNY+Y8+z/sZ3nY5NFU0KV1GOD7yEJAabx
+	 uc5WCLqhmX9ukdPEJIaq6euneMtVb1lb2gKT1qmfyOy3Z6LyKXc8sd29xDRm3FuMTjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zy0lEsZd;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUug8PXG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D6606A326
-	for <driver-core@lists.linux.dev>; Sat, 28 Nov 2026 23:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606D6606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6223606A68F;
+	Sat, 28 Nov 2026 23:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zy0lEsZd
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-14394530ec6so3591182c88.1
-        for <driver-core@lists.linux.dev>; Sat, 28 Nov 2026 15:25:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795908329; x=1796513129; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OaHiVX5GbX80MznGFoAM1EQ7Tj1gEPGMH1RCsSNRz0o=;
-        b=Zy0lEsZdLDZudCGi5B4ztk0fIqlR+wsMnFtxZQ//kuFQB8FO/C0xOuPvGY9MvQnKAV
-         KGBzJ5XutaRzo3N7PvZDHgli+IofMHrEuN1QKBXdPqweesI7vet5ivdLWWn2Nql4n36k
-         bYkW0fuD7W/j/HY3kHzKzz+CSUUQjukzP5cGkLOd266SnhyZ89z7z/U1WrpR7NZoSDIy
-         1Trl/Dbkb3n7KVEOokD5+z8niOIFAOHGSTDlGQEv2if941jLi8xtpFGaSfqbWj8Hr4tX
-         4i/DZ/H6zpIxPurkZ6kCoMIdKvOcgpEtQbJloP9wdRobGBVp65l8WmJ9h119q/TpjDYp
-         wBpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795908329; x=1796513129;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OaHiVX5GbX80MznGFoAM1EQ7Tj1gEPGMH1RCsSNRz0o=;
-        b=bKFtMoGs35UHFSr4xZpjeG74LEBCxvyAFxxntXJ75h8yF0sNwMBRgjMV7DVYIhFGt0
-         aA8NT+zmMJ3Jl1QnMui/MAgYoZCf6pgoTn31wU033YxLjVIYuX0tncpUOuJVb+mIepjU
-         qiqNdVJ4/y8kixPFOyhn7lz/e+Y3pnRW6gimw5UV4zyJ/hgNCs7IJN6usbTtTWOD1H+x
-         0ugkzxDXKOTX5pvrpkkK+QfonaJ2lx5z6pHs9VdxXLG7wHc0NpYdPs/EgrAfVNmHmaN3
-         k1xG+NL/Ad27hFAr1lVPFn/gkSlzr9HXMln+1OFLeHFjL8+ivZkCyQ4dMcuPtAlK/FQl
-         z5SQ==
-X-Forwarded-Encrypted: i=1; AL+hErGHYUZl2htU1XlJU8Ci9dBChBylmkxTrNVBfuXleuqZVodNu6z0MjFXSxksY1NVuh2uGVCTk2NkpVwJBA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z82ORfe3ptIxRgZv5ONkV9vx+zjQPSJrBXuEH52OqbN2K6G4ULB
-	c7pQ9x/9H4tRvxTyxhvuG6jWXjhc1rp+wnVQHf+qyJq1/9PdKmBOOC79
-X-Gm-Gg: AZFdTZf2sLtgE8BGo2SwlZhRTKyYovN0f/rrKYh7PeJHYdVbMXrcwiQSgzINTh3Jz//
-	47gcA6c0ib5J4i6rjzY6507XxzGX1r9GhQWMpHYodAezdNAGduAWURWAkqQNmAoCd+zCNR9jUKj
-	MWVt+N0IxoST1FZqhsKU2Tlzbw4zqlWuG6/Pnj818xcZeQrIFr0/vZ/DO82mFmFplc/iYezlLYs
-	TQqVN28F5vOaAoJpL8Uviu15JIk9O4nizsaMa+V9FHoQ3+PhW16dGKT/07Rq9w3NvwsxOJ6kAYN
-	qs2EQuj6yDP44NwwFed2CD9nEyk37ZJOtf5MNtVVyAyNzFWVAa/oK6ivm7T1Au0lBgrO3rPCmqa
-	Sb6h+w4ZEz8jBKZJRg+4lIPoeTHj8McSKUfARQjTtGbP5prvBZgnLs+tcwhL27Ox9P4jD/vV5o+
-	PU+L7j9ECf9UZWZZa+CfXaZsRz+VDdssDjmXoOY1SXy7UGC21iDRD7ZvrNPBiovTCLlVLuY89gU
-	HlI1dVPpUiQRczRZM16nloa/3NYv1qwN9+F97mxc6WdcdJPMvxENFp/t5ehqyi8tAlXa5GgbsoZ
-	dCATtw3jxZmQ2RFN/9eFEUnf6N1orNeAy9aW/Dhxt3YDM/bKFUhS4+eSCGWSC7v6
-X-Received: by 2002:a05:7023:b18:b0:168:3243:c937 with SMTP id a92af1059eb24-1b5568bcb9amr34237563c88.16.1795908329304;
-        Sat, 28 Nov 2026 15:25:29 -0800 (PST)
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm77413157c88.6.2026.11.28.15.25.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:25:28 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Frank Li <Frank.Li@nxp.com>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Prasanth R <ragaprasanth@gmail.com>
-Subject: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
-Date: Sun, 29 Nov 2026 08:25:09 +0900
-Message-Id: <20261128232509.3175087-1-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <8497d7101dc7524be91edbaa5a9face5@gmail.com>
-References: <8497d7101dc7524be91edbaa5a9face5@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUug8PXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2111F00929;
+	Sat, 28 Nov 2026 23:59:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795910345;
+	bh=FuHdFH4rF4sBrXt6gxWMai+9/9X1x3N6EMNeTXgXstM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mUug8PXG235Hd0kLapMbHxf7WNBAkz++IJKvSb1RcziRuGwU0xVSZ9rbrvhznngIk
+	 BIDxWIy5o+9Lqpz6r0Go+chWIZDgV8blMpSNcyqwN7s1jFBwnu7FXd0NUpvCHfJ9xP
+	 fGiD/+xzk8ZJAVYbHZTJooVSqmp4/ABP1dYE33No0X/WvV0x4wTjZetcGngbRmst6A
+	 eUWoDV1Ufkh9b92nsnW1rAwAcwMgpl1+PAHtICEoJWybT3CfInHp3fmLYOthAifSGN
+	 5J9GlKCRdm7BVq4Mlc8RBiGt27OVZ976z2IOJjojLqw6/bcxth41Q2lVclgjVHby28
+	 ydVmIV2he3KEQ==
+Date: Sat, 28 Nov 2026 23:58:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>,
+ Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Alice Ryhl <aliceryhl@google.com>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Mark Brown <broonie@kernel.org>, Andi Shyti
+ <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>,
+ linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
+ AS5600
+Message-ID: <20261128235858.39e8e5f6@jic23-hlaptop>
+In-Reply-To: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -117,142 +66,120 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
-dev_pm_set_dedicated_wake_irq() stays attached to the device after the
-driver is unbound, unless the driver or its bus clears it. Many drivers
-don't, and unlike the I2C core, the platform and SPI buses don't either.
-When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
-already initialized" and returns -EEXIST. The same happens when probe
-fails after setting the wake IRQ, for example with -EPROBE_DEFER.
+On Mon,  9 Nov 2026 22:57:39 +0700
+Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com> wrote:
 
-Mark a wake IRQ that is set while a driver is bound, and clear it in
-device_unbind_cleanup(), which runs on unbind and after a failed probe.
-Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
-device is registered, stay in place.
+> This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
+> position sensor. It also adds fallible I/O, SMBus access, and the IIO
+> abstractions needed by the driver. The driver exposes raw angle and scale
+> through IIO sysfs.
+> 
+> Feedback on the I2C and IIO lifetimes, locking, and device teardown would
+> be appreciated.
+> 
+> The Region-based view models byte-addressed registers and is not a
+> general model for command-indexed 16-bit registers. The standalone
+> word-read helpers accept any SMBus command byte.
+> 
+> The current interface is intentionally limited while a Rust regmap
+> abstraction is unavailable. Feedback on whether this is an appropriate
+> interim approach, or whether the work should wait for regmap, would be
+> appreciated.
 
-Drivers and buses that already clear the wake IRQ, directly or with
-devm_pm_set_wake_irq(), are not affected: it is gone by then.
+Do we have any like timescale on regmap support?
 
-Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
-unbound and bound again through sysfs without changes to the drivers.
+Long term I think things should go that way simply to avoid duplication.
+Given the rust bindings we have here are very strongly assuming a register
+interface regmap should in most cases probably replaces these.
 
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.co.jp
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
----
-Dmitry suggested doing this in the driver core instead of in each
-driver [1].
+The irony is that I'd be much happier seeing an i2c only binding if it
+was for the many i2c devices that don't present a simple register interface.
 
-- It fixes rebinding of the platform and SPI drivers in [1], for
-  example rtc-snvs and snvs_pwrkey, which I tested.
-- Only wake IRQs set while a driver is bound are cleared. The PCI
-  WAKE# IRQ, set in pci_device_add(), is kept.
-- I checked all 64 callers of the wake IRQ setters. None sets a wake
-  IRQ on another device that has its own driver.
-- Wakeup sources from device_init_wakeup() are not changed. Drivers
-  that check its return value, like rtc-atcrtc100, still need
-  devm_device_init_wakeup() to bind again.
+Note though that this stuff is effectively internal to the kernel so
+I wouldn't mind going forward with I2C register interface now and
+then flipping over to regmap and deprecating the I2C register interface
+later.
 
-I'm holding v2 of [1] until this is decided.
+Jonathan
 
-[1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.co.jp
-
-I used an AI assistant (Claude) to find this and write the change.
-
- drivers/base/dd.c            |  1 +
- drivers/base/power/power.h   |  3 +++
- drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
- 3 files changed, 25 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 521232519..06ebe7ee8 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
- 	if (dev->driver->p_cb.post_unbind_rust)
- 		dev->driver->p_cb.post_unbind_rust(dev);
- 	devres_release_all(dev);
-+	dev_pm_clear_driver_wake_irq(dev);
- 	arch_teardown_dma_ops(dev);
- 	kfree(dev->dma_range_map);
- 	dev->dma_range_map = NULL;
-diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
-index 8823aceea..e8b7611ec 100644
---- a/drivers/base/power/power.h
-+++ b/drivers/base/power/power.h
-@@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
- 					 WAKE_IRQ_DEDICATED_MANAGED | \
- 					 WAKE_IRQ_DEDICATED_REVERSE)
- #define WAKE_IRQ_DEDICATED_ENABLED	BIT(3)
-+#define WAKE_IRQ_DRIVER_BOUND		BIT(4)
- 
- struct wake_irq {
- 	struct device *dev;
-@@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device *dev,
- 					 bool can_change_status);
- extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_disable);
- extern void dev_pm_enable_wake_irq_complete(struct device *dev);
-+void dev_pm_clear_driver_wake_irq(struct device *dev);
- 
- #ifdef CONFIG_PM_SLEEP
- 
-@@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device *dev)
- static inline void pm_runtime_init(struct device *dev) {}
- static inline void pm_runtime_reinit(struct device *dev) {}
- static inline void pm_runtime_remove(struct device *dev) {}
-+static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
- 
- static inline int dpm_sysfs_add(struct device *dev) { return 0; }
- static inline void dpm_sysfs_remove(struct device *dev) {}
-diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
-index ad23f0fa5..6280c007c 100644
---- a/drivers/base/power/wakeirq.c
-+++ b/drivers/base/power/wakeirq.c
-@@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, struct wake_irq *wirq)
- 		return -EEXIST;
- 	}
- 
-+	/* The driver core clears this wake IRQ when the driver goes away */
-+	if (dev->driver)
-+		wirq->status |= WAKE_IRQ_DRIVER_BOUND;
-+
- 	dev->power.wakeirq = wirq;
- 	device_wakeup_attach_irq(dev, wirq);
- 
-@@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
- }
- EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
- 
-+/**
-+ * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver was bound
-+ * @dev: Device entry
-+ *
-+ * Called by the driver core after a driver is unbound or fails to probe.
-+ * Wake IRQs set up without a driver, for example by the bus when the device
-+ * is registered, stay in place.
-+ */
-+void dev_pm_clear_driver_wake_irq(struct device *dev)
-+{
-+	struct wake_irq *wirq = dev->power.wakeirq;
-+
-+	if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
-+		dev_pm_clear_wake_irq(dev);
-+}
-+
- static void devm_pm_clear_wake_irq(void *dev)
- {
- 	dev_pm_clear_wake_irq(dev);
-@@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct device *dev, int irq, unsigned
- 	if (err)
- 		goto err_free_irq;
- 
--	wirq->status = WAKE_IRQ_DEDICATED_ALLOCATED | flag;
-+	wirq->status |= WAKE_IRQ_DEDICATED_ALLOCATED | flag;
- 
- 	return err;
- 
--- 
-2.43.0
+> 
+> Based on Linux v7.3.
+> 
+> Thanks to Igor Korotin for the device ownership and bound-client lifetime
+> rework used in patches 3 and 4:
+> https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
+> 
+> Thanks to Shuai Liu for reviewing v6. This version addresses the Clippy
+> warnings, replaces the ignored SMBus doctest, and moves repeated unsafe
+> SMBus calls into safe helpers:
+> https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
+> 
+> ---
+> 
+> Previous versions:
+> 
+>   v6: https://lore.kernel.org/linux-iio/20261004130303.65432-1-muchamadcoirulanwar@gmail.com/
+> 
+> Changes since RFC v6:
+> 
+> - Rebase on top of Linux 7.3.0.
+> - Make register() return Device<T, Registered>, stored in the driver
+>   data, so the IIO device is unregistered before its private data is freed.
+> - Remove the bound parent parameter from IioDriver::read_raw(); the driver
+>   now stores its bound I2C client reference directly.
+> - Drop the parent lifetime parameter from UnregisteredDevice.
+> - Use pin_init::raw_try_init() in Device::build_device().
+> - Document sign conventions for IioVal::IntPlusMicro and
+>   IioVal::IntPlusNano.
+> - Add IIO=y and I2C=y dependencies to CONFIG_AS5600.
+> - Use typed pointer casts and lossless integer conversion to fix Clippy
+>   diagnostics reported by Shuai Liu.
+> - Replace the ignored AS5600 doctest with a generic no_run example.
+> - Move raw SMBus FFI calls and errno conversion into safe bound-client
+>   methods, as suggested by Shuai Liu.
+> 
+> Testing:
+> 
+> Clippy and debug builds completed for ARM with Rust enabled, I2C built
+> in, and AS5600 built as a module.
+> 
+> Runtime testing was performed on a BeagleBone Black with an AS5600 on
+> i2c-2 at 0x36. Raw angle and scale reads worked with the magnet detected,
+> and reads returned ENODATA when the magnet-detected bit was clear.
+> 
+> I2C errors were propagated when the bus was disconnected, and reads
+> recovered after reconnection. Concurrent reads were tested with 10
+> readers, including during 20 unbind/rebind cycles.
+> 
+> Lifecycle testing covered 50 unbind/rebind cycles, 50 module load/unload
+> cycles, module removal during active reads, module removal with an open
+> sysfs file descriptor, and module removal while the I2C bus was in an
+> error state.
+> 
+> KFENCE, UBSAN, lockdep, and kmemleak reported no issues. KASAN was not
+> enabled because 32-bit ARM selects HAVE_RUST only when KASAN is disabled.
+> 
+> Muchamad Coirul Anwar (4):
+>   rust: io: add FallibleIoCapable
+>   i2c: rust: implement SMBus access via IoBackend
+>   rust: add minimal IIO subsystem abstractions
+>   iio: position: add Rust driver for ams AS5600
+> 
+>  drivers/iio/position/Kconfig    |  11 +
+>  drivers/iio/position/Makefile   |   1 +
+>  drivers/iio/position/as5600.rs  | 186 +++++++++++++
+>  include/linux/iio/iio.h         |   6 +-
+>  rust/bindings/bindings_helper.h |   2 +
+>  rust/kernel/bits.rs             |  29 ++
+>  rust/kernel/i2c.rs              | 235 ++++++++++++++++
+>  rust/kernel/iio.rs              | 463 ++++++++++++++++++++++++++++++++
+>  rust/kernel/io.rs               |  62 +++--
+>  rust/kernel/lib.rs              |   2 +
+>  10 files changed, 978 insertions(+), 19 deletions(-)
+>  create mode 100644 drivers/iio/position/as5600.rs
+>  create mode 100644 rust/kernel/iio.rs
+> 
 
