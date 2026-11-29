@@ -1,117 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795930713;
-	b=0ZRT1Xhwc/U/QIN5BkCKqWAFmLPSys2XLnxayhwTRxYzjAxzONmCyhZepHSWQf2o+fbg
-	 F6okDXvXOTfcjZDfPH9QAYPRo8TvgeKVR/oHKrPImkbL+GrPO+YqAazmMNDaVDrzRb2kM
-	 Mq9m37qmwVEmrZ55hHuWp5s/X7V/BWEDYTESvMJxwqBH9fJMBRI7OuptnZBzbds6RVks5
-	 vhNHm23lz8KTvwJVyeJbxGrk9bxnOz/urst57Gut52VqmyHLcxbf4MHXpx1GhB2fLOeqk
-	 FQTgxFFG3/jmWd1v5/J41tYgenmbkugrAG7PX3SkIljfSloCs49Z5BPl8Ke5fgmJkAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930713;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795935067;
+	b=OIHPiVLU0L62awmBmBm0ENMuOTcDA6umfCVOGxHmwyjbfXsCaUtqqDvVO0TOvuir17Za
+	 QvKLVHDpfiOnW7+W8XxeUtbM5YmNfvwIo+7s/va0F7PL8YxTbLbmK2gfghMJgAqN0ezIL
+	 Vso0HbG01TRpoppKa7uhtKclR6Cw+k1nkYvpo7r+bBYV+brtsccoZP69AVvXz2LzSDzpP
+	 PTG9Pyrm2Zqu2e2qgV+VRa8ma+KI+bxyyofHzjAP9KeJZuNGvOrkaAwkfYCakVC7tcIK3
+	 9qi26OSkhIYdrfvqd3wlKxBHvBgay62123bNgNWNA2XV7s/PIR/DPMS4+dJAOONpUng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795935067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=zcwTnVts/X5PyCCR2Vmw6pDhMedjGP0JI/o/WZVuxp0=;
-	b=bdz3Alz87hOlFMqCII0jJUw/eFBrGo6PX23UAwg9/Bo5zGlnVUhawG82v2sFe36B1FFt
-	 IsQ9np3oiPISgSaX8BOXQhR01xkOivoH1Uhb7WeXE2fN4N3vwclRtCLae+Ux9B5daDWcd
-	 AU3+GcV6FBRwOVvKssaSCBHZXW1nJmoLD+gt2Hf/nrvUwixP0nLPnqIdLHxmozIPoeuDm
-	 Ah7K55B1RLLW5xNNbDg/lrTXbynU8low5mjzyDpfT/LqN9KTDRBAlyEUDVAkAdPMYfT4g
-	 fI4L04Vtn+yJXA3I8QVdHeLCd1MznNGZGwFEgtP6/8THRQdm5/piFdFCTfN0yKfmxJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=D+3xfXZx;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+	b=AeKmxncJy8etjsjC5ge/ZmttuYrghQgzk7Z0UJuOIgX31RQFaNaXlNCOx6z0V2j1e8ko
+	 G7bfsooFK0/dlI3S9nC5bEXDXUZPl7pEl8uuTKlVG5xh7okoC9Y2LQ4iOdX5uAllzTdih
+	 Zg2CDsJsxAetW86G/UH9RuD0i5j7IyK9dAqB7XTQ3NvJzGHhXtQec0vsuJlQWC3w5OoZh
+	 4YlvTghTop0j4aO3ukHyi9j5A6c7xet6WxKLW+eCEKPRq5LUgR2hAQWy+gnfa0NMV8PZE
+	 VS2qxJkqHufceEe3v9BZeWa0Ht1PK1k0E1cb1H7L52rUX1IGtxDyTSLeSq1zwFQZZhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA16E606A327
-	for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 05:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA16E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D861606A324
+	for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 06:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D861606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=D+3xfXZx
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db6d4054eso10106863d50.1
-        for <driver-core@lists.linux.dev>; Sat, 28 Nov 2026 21:38:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so13656736eec.1
+        for <driver-core@lists.linux.dev>; Sat, 28 Nov 2026 22:51:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795935066; cv=none;
+        d=google.com; s=arc-20260327;
+        b=grxCC2CXVCAhj721hq94Ce4h0GD5kTLVKY2R0FyYSY+c4Gl7mtjGEA0AqhHYmOJVfz
+         InyC0NDnhuiMNiOHfZ4p8LlO99bIDNFAuUJF8V9CKUKLxvTkyRdje8qPRW3irMqWoDWL
+         p+/qc05I0sxV6yR6X6SZIQH4U6OMZ9Fzpbro5NK745MZFotBZ81UcYdtdEj9t3J6C0z1
+         8aBsG+6JJ15Zkm0FUo4dSVPUjPOLlGN1lrEO/FwZLCzw2lrvUKEgW3RPPH7e5DHAVS+G
+         cm/hF2sfm4SJxQU2QHmvpNi1xyeM7O2Jcf4vcRRnD1btm0XetDucxTbIJi66lFUIj2f/
+         VIdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        fh=vCzTiJ2gcrbbn/Yr9aObWD4YKXktUpnGJuBMgNCPC8E=;
+        b=eHTuKB3zPQrMz+ipEQV0x3fcobL0wNueazxTDny4aQNlbB//RD6Mnhm5X20Lb3j6qe
+         ve90ZbAs0Z88XjV7h4X1FggpXGJVeplmRrTplzvgLkc0TE1o6P58Wm8ZvnUvwyOuapNw
+         cBE2zIrPn9uhGYUSyHzXVacfm7WlEPxZu+Qh01GwDZMfPv5P1YyhcqZUjyTbPfqXJIs9
+         2q4CKKbP5c9C9gcPpDdRT8n8Pl0FyVN3942Az9YS84AnmXjEdL+oj6FrmTFOt9MDryO6
+         hB6lNT9DGSO9e/owg9J+iE4feheIlccOPuwyDv0d6B3m00DxMeD2HLtG9uhAININV/f6
+         9A9g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795930712; x=1796535512; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zcwTnVts/X5PyCCR2Vmw6pDhMedjGP0JI/o/WZVuxp0=;
-        b=D+3xfXZxmyK9VEDxU+oA8ksFmLeyy+ZomG3TAmgoRutIIfAXWgacxbY5ifjZ88TBFI
-         YmEOI/ZbnUZA1Vz2Ep88QJqFsE6m1cwMfFRladZMQ/phk8g3lfvqUPaifiQzv/fpuLTY
-         7W3lwQul9Y5umtSTiIRgBYjPoHc+pKuCWYguA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930712; x=1796535512;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795935066; x=1796539866; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zcwTnVts/X5PyCCR2Vmw6pDhMedjGP0JI/o/WZVuxp0=;
-        b=AAkuQx4qzGYXaTT9f/bvCkQ65hWCMtVxYs9q3oePRKv+iurZwM8G5fvJ605gtyOdmi
-         dnHiK9zOpT4M19uTbuNBePK6uSXvs4IvDqEdRIGymvEWnu7QAuqc9tqG9eh9g5RLS8Rc
-         1PXVlWcwAcvlACpbLWuv3fgI25crCK0CzramYT7qHZEWvnHNkttgjegs9oOiqT8kOnYD
-         pfj5zEdVVIHZz8hU54iIfawC9Q9GT5x6vVzMPlAikrLoZLXK6hQ4w/FrB8f7/xNWRtSr
-         WfJoHZ6UTdhe3MPb+bmvVRQeB+4Y3e78PX1v66dEYS7Z/dIzqpgPAamvC3boRkh+Vbts
-         1PPw==
-X-Forwarded-Encrypted: i=1; AL+hErEVTWproYuNRaJKHcMs0WfyuXzD8i+LQKq4SKTMF3yv6gHBzp3W2oOrjUM716v7Ms/tMZKAt2CYfy7ecw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+MKBHfgTHFPAebPlMDhegWiN29PnHCTeNyhOIQyLy/LaGaJK/r
-	6MWu2FWkbgFlL1Am61bu9BUqdvruc8vG6C0Hd1cNaih800oS+erXVQhRfpHmTrv1RA0=
-X-Gm-Gg: AZFdTZeDtZT32Xxl9PSWjHH74qL0jbLNiimDUaewmEYfftwShGjgAz3VXLUkKu+2r1b
-	7j211DBqNQcw/tQrWyXawOz7hPG9lodV7EQOYmKlTSXHAU6TvqjeONJtlRprE5osXzhPQakycds
-	NGZ00pId3Q2c/3vRf24GhpLBn+MPHu8HM+ZWRS92Mce5+48zH+B9jRvTQjNpD/Lz14WcYGIqqzO
-	shrIryldIMGSVRlKhnTCgObqJRWYP8K9veEOgxOW1ms4lFgj3qMDJU/scS9XjIwJhKnJtEGMcpy
-	xiLEI++V67wEntzrXQy26WyKX2MiQh8qVGLytuYvLuE5rahOxy+qgIGPDslKk2MQAq+oJfLFId2
-	xcU+TE/mfv+bvO5vCydPg+ytSQ5rS9gRHuIY8s+FhBMDJzU10hGmYgPxoxGztmBoAp6SxzLdN2o
-	yYSm8iZNPpgSXX/mhafHjMfa3lpm4CF/5XmzE7rNtmv2zRk/9ED3ktXrstz4putMU2fWpxSU1Jz
-	k0l58j1UoEuHpLsbKQ/0fpbrcimbAqG1WeuSg+w2d7W4RfjSt3Lvdg0mkor9r/ZqfCCSW9pKueK
-	ua8beItCbucHQJUsPAUROF6ClfAxsyGiLcuhPRhg/8POxfT7/yf1B0ja6Z2zSb4eni5MHzszutB
-	mmrOqtVlRmDGkdEr15r54oWbfGdDO/wpSPDq0wwdz69Sb9kpskxAFBu6oAd3zMTVqpa764E6NP5
-	cV2CDmoa/Ci2SjB0CH83qd53vg+AqqqaVwc/Q7Mj+9HmKeOUkpwE8jAhrDVcps3T9T3kc9GduCr
-	tNh2tGufRCIET7lEXCjBts=
-X-Received: by 2002:a05:690c:620b:b0:8b4:c2c4:c5f4 with SMTP id 00721157ae682-8b5205537camr111111547b3.67.1795930711815;
-        Sat, 28 Nov 2026 21:38:31 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52030ff10sm111104947b3.33.2026.11.28.21.38.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:38:30 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:38:27 -0800
-Message-ID: <6058cc3be190392debbc8402ea8479528eb75599.1795930577.git.chris@chrisdown.name>
-In-Reply-To: <cover.1795930577.git.chris@chrisdown.name>
-References: <cover.1795930577.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 3/3] bpf: Describe cgroup_iter's fdinfo path for paths
- which don't fit
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-    Serge Hallyn <serge.hallyn@ubuntu.com>,
-    Ingo Molnar <mingo@redhat.com>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Juri Lelli <juri.lelli@redhat.com>,
-    Vincent Guittot <vincent.guittot@linaro.org>,
-    Dietmar Eggemann <dietmar.eggemann@arm.com>,
-    Steven Rostedt <rostedt@goodmis.org>,
-    Ben Segall <bsegall@google.com>,
-    Mel Gorman <mgorman@suse.de>,
-    Valentin Schneider <vschneid@redhat.com>,
-    K Prateek Nayak <kprateek.nayak@amd.com>,
-    Yonghong Song <yonghong.song@linux.dev>,
-    Alexei Starovoitov <ast@kernel.org>,
-    Daniel Borkmann <daniel@iogearbox.net>,
-    Andrii Nakryiko <andrii@kernel.org>,
-    Eduard Zingerman <eddyz87@gmail.com>,
-    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-    driver-core@lists.linux.dev,
-    cgroups@vger.kernel.org,
-    bpf@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        b=iSFHxr2+sO3/D58szIf5C+c8qDUeH0VPAOx9ssxvGlvyytQ7d/2ecZwQvY1T9yPhu2
+         XNZdfPTbZWEPojkC+WA0bBuu7oZcTeuilxl8QgnZegloiZGqeWCOpdwJL/JGqml+4wZJ
+         O0kyOI3+X1dqzPTiJ9NuqP9CDKz6d7YxqhJB1jF1263AO9FbQThWCJxKMQg7W05wL4yG
+         PeJ6hDEot98tqa7a4T1VWxPXYlF18nppeSFGJHb94eEagyWilcp8PDkamX1X71RDtyah
+         VDeOZeA2ff1BKgpHB5W/dO5EUe6cfylLmKxTdhKpryXZFMRoMCj1syN8OoTrHNChqP5H
+         GGUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795935066; x=1796539866;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        b=g9gSfG7irtkoKHs4g0JlbFeaJ6YTzxUrWB+2e4EIi8c0+DoNgkE4x2B4ZgBtlkw7kr
+         xcGiYlxk+6pxNE2UQE2rl2d/N5IoXtewupH8SvYflQAnDseXJmCWaKusU/34l9px4cfc
+         3rWCrpKblAkfJefh1HKLOKA2Hr6YY3VRIOnz4UyXpVwpg7yvaZKRpOAFbaIwHCoH799W
+         iM3vvx7HgiJGHnpjc1Ye3caxSDQTZmf5lTXq8xfg2K4zI6nO2GZhR3GECO/PAugDe6NV
+         IL22J5QaC1DkZShyhjxEZzmMSeGAZFYrGUaLBypxk937sTerbnsri5d/bYABRHN3ffuU
+         MQCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWNZznqbOIIKeL5hXQ0zy7HEg4AuPvo+pS0Q7Uk3Bhu9Gy4MglZbBlGf5gZaPBlF+YOylLElU6fEFpXQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+cEe+vYCaYl1ivFnH6mZWNOtSIjGpzgJllvUaUl7EBuSZwxb4b
+	SzBxthTTYt+eOJEeioJtcpl/sBJXxu1CXVMMs2m7djxsMJAS0bVlOQoKoQZdLauK7JfQ4hMMz8y
+	Vv5n5C63+26C7aTc1+Ud55WxVt4P95cSHpd6C5PI=
+X-Gm-Gg: AZFdTZfL023w6Z93G/MttC7MU4nozDSrajQu2XD97p17oCLrePoPRZzXfSN9Ai+iqbn
+	aSIrhNdDFhZnu8dGDqlpZlrIi3ZkSx5/ioniwyWOzcIs5EhAy9mqB7nucngC5NOYe89qLIkfepU
+	RrpOo8ztEF8xIZEhEenHYlQETKwfF7s4kM7pK6D0hAHbZtMpXZk2SoIKFQqscwwiJG5OQnOYmWa
+	uz42Z3RVo+EIBDpGxP79xI3n2uwGj5H6CeenR0a33+ujojHxzsAKnAZowT4gU7qLEN+g7t/UNvB
+	dk98Wlx82j7sCq0pEnPdXrKvaW/+i8hCQot/3F4mkQd25MWEd81QbnYBaC0/mpQxQ0wSG9zrTjP
+	CgRvqVzLClTiWNJl3N7It0QyU+JowLaDfZjiZ
+X-Received: by 2002:a05:693c:20c6:10b0:36a:15ee:c20e with SMTP id
+ 5a478bee46e88-3869a150409mr26456734eec.33.1795935066509; Sat, 28 Nov 2026
+ 22:51:06 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -121,37 +103,31 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+References: <20261125072124.2997511-1-prasanth.r@lineo.co.jp> <8497d7101dc7524be91edbaa5a9face5@gmail.com>
+In-Reply-To: <8497d7101dc7524be91edbaa5a9face5@gmail.com>
+From: Prasanth Ramesh <ragaprasanth@gmail.com>
+Date: Sun, 29 Nov 2026 15:50:34 +0900
+X-Gm-Features: Aa3M54q2FQJNN3q_psb_b3Q0MQlfvUpxHd3osF-qzEHeIEqR2QLsibhmNAFeyVY
+Message-ID: <CAG7eodFoS8bihNBXPLJZKsbNiDNiho8OjWV2hciwVAB5UTOdZw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Input: clear the wake IRQ on unbind
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Support Opensource <support.opensource@diasemi.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	linux-pm@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-bpf_iter_cgroup_show_fdinfo() says that if cgroup_path_ns() fails, buf
-is an empty string and nothing is printed. That isn't the case for a
-path which doesn't fit in PATH_MAX: cgroup_path_ns() now returns -E2BIG
-with the end of the path in buf, and fdinfo prints that.
+Hi Dmitry,
 
-The end of the path is still useful to show, so let's update the comment
-to say so rather than change what is printed.
+Thanks for the suggestion.
+Patch https://lore.kernel.org/all/20261128232509.3175087-1-ragaprasanth@gmail.com/
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- kernel/bpf/cgroup_iter.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+It checks dev->driver when the wake IRQ is attached, as you suggested,
+so the PCI WAKE# IRQ is kept. With it, snvs_pwrkey and rtc-snvs rebind
+on my Sabre-SD without driver changes.
 
-diff --git a/kernel/bpf/cgroup_iter.c b/kernel/bpf/cgroup_iter.c
-index fd51fe3d92cc..12e702e421aa 100644
---- a/kernel/bpf/cgroup_iter.c
-+++ b/kernel/bpf/cgroup_iter.c
-@@ -251,7 +251,8 @@ static void bpf_iter_cgroup_show_fdinfo(const struct bpf_iter_aux_info *aux,
- 	}
- 
- 	/* If cgroup_path_ns() fails, buf will be an empty string, cgroup_path
--	 * will print nothing.
-+	 * will print nothing. The exception is a path which doesn't fit, where
-+	 * buf holds as much of the end of the path as fits.
- 	 *
- 	 * Path is in the calling process's cgroup namespace.
- 	 */
--- 
-2.56.1
-
+Thanks,
+Prasanth
