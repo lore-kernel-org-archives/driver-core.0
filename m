@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795954701;
-	b=ZwJ8hU9G2Wr6iyBA2Qe5WEf5PGvyv6MJzazVRUyLZwTlLcR/geLZ8lcDO6OCYEBucJpY
-	 QRIkLJFxpvP1KLq4XGCQIvUHiAbfW+6lj5lwTyxdjLpbFqi3Ujm9CAH2CrwJEzBzuaGCs
-	 1dkc6mg2UGOFQ+DG0Eq+yzSgYv5hDjAZSvUAYIS1kKdQruLyEhZmFwH9z7NTLNRLkhQji
-	 zdz/GfBNSqsf6mpXcPkWlBATqizaazgcSewQq0lF2XM6FW1VsVo6Aob5PIcpPRPP6coRZ
-	 eA2qRNcAC0XmR5eaM/rgWlsmAdqHFTmc54GtpxwLIlnU5vJXyJygtlQtcMnuw6tQdww==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1795966814;
+	b=oOBwmRJNxTyo0esW6Oek/MaXLqWXjaB9X1T1e7Go30XgdRIsbFORukfFopEH6e4E8liN
+	 7H0BeUyOrWXvJyj+fb6XcwkBoClW4geV+t7c8qJKKrUtDKp/VvzYNrE0Hv5JzY2ThBBVm
+	 UWSEkCjJPPoVNGgmAYMH43CI/E9yWwPHq39IYrRCAk4T28HMMMl6naZgdG9tF49FcJC/e
+	 ITxmIwIiiwBqs8laDqz7g12rzBKFu57WmPbXQe2Ayc5o1hMaoMftW0fMtOAV2MXd6gG0j
+	 mz9PINQ2ABHFR2sLiW9g5IJbjPsvflWry+MQ8nWRe0yLbVP6Wthw2ehGCyHtqZrruUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954701;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
-	b=hYmbuP5QJJiTp4CZxEiTUm10PBO/bjZ09Fmv0ubAF8kk5sGXLAAst7BymUjq64fDN8/4
-	 nElBXT6aOkNVWi/2LcdVBNNfsxyp2PfIoiRPleQg3U+17bt0NCNG9fBaJsra4zBNBpcJI
-	 MNMvDbJAKKBgNgAwV6kwUdT+N7NXLm1RkwcKqMykk1X/AkC03KVLvcfXNJKJXWDATaqna
-	 MZzhYTC4bHXKti5ASwWQqSNBwDntFwEiQkpp4kkdMPvYsJ8oX6hpws2g3sZXcaom92pUd
-	 F3N3q1bDWElLVaXTBfMZoeuNmmKgmCGv+2jFVcoNg4BqyRxLE9bG7GHaeoOU7J+yyuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
+	b=Q3wjl+fBdai6x4YmlIa1vM4z+zdFB8rYhgBg82EaK4lYAPcv4IOtqX1o6MUbL9T+EGLt
+	 ZEOtmFRMnTmDTVwgrRzXKrCXzLY7kuAPk6KtxFOMEM7KPhLLlx2zOSaUSgtMVwqCz4Ohk
+	 5vTc1XYKaMbMTYmsGmd3o93jJupIrznMcGL9VG0gFtD1Skmc9Y7/XQM5IKS5U3WGIXECM
+	 HXvbCnHFKrlgObhEKSEAhUw0lAU7ndK6giMyDyye+ewlCyaj7mr5yAu3tz0IyFc+HitQJ
+	 a5CM6otrSjJvY1E+LuSvsuZTcZogGenjOf+i/xdl7wsoY0TgkPRnMyOqaDoNYr+U/jQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5QrN3Z8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16198606A32E;
-	Sun, 29 Nov 2026 12:18:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5QrN3Z8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795954700;
-	b=h6C0p3BkOUc75DDdHOCtJc5l7Tq1RITX0+12WgJCxUX+VXA8ntq4biNqfuSV3Uw1k5+q
-	 mTG3fTQI2/mRtuG/kmCO8vVdaiRJP1JR755HgbNN+9UrSKGWjJfP3lHJg5RSvc7KZ6N9j
-	 msGdpT3BYQSOeWGpLloRHjqX8U+gsS0aVzerKNccICdt+YgraQl8bcpII9X0bwMgVz+JU
-	 Myj7v9CIbroI1qQF1jCvMH2FRhW1pCD42wQy5N2dZ4gE5HmnZ8/ESOL/s0yW+8QEXbXmI
-	 8icuvrJl1s6tiJtDJPI3yMe0uVc8ndWXjoFxy35ahwdLteS4jjulYEk/B9pcAiw25yg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795954700;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
-	b=Iiubq055n6bQWhcXsc5ckKQ8UxVPKnz9fMWYBFOrcMXpk8ZSQZciu/HKTL559DvO+DQy
-	 Ccl1Ve32IYhc/Dp5qeT/f4DCbMKKWLjkWPpf8P/J1HeAIWFMxFy17WJFjsFBgICtJUMlP
-	 yn/QMcAojU7ep8i3MDM+POuDCtMzkyW++uczlcVUVfXEUJt3Xe7MDnvXLEp2YFZFceHn9
-	 y72PVTV417rn5fJcdhrmG3pi+fYF+H9k+eTbsJk2QvRUviplHrsbiN6W5RwfNm5M4ezcM
-	 34yOjjhfLA81UTHvKP/ccU+NklH4NNEG9dK+KO4wBeAPMYJtst5DYsOUWlFIdH7ejBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YnLpOIi/";
+	arc=fail smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A86B31F0089A;
-	Sun, 29 Nov 2026 12:18:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795954700;
-	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g5QrN3Z8d4Z2c3IxtfetYDwANpRuPP+xpcVW27JDSc+V+HYxJxa76GOKaxuRraOev
-	 iMnTgw0dkAiuChfkwhlvUVwR10CiA3Eozjpb63nQ3rcHTMPsUpWgrNsZuCN0+gPr+u
-	 UYWSzkO/Rs/1W3GpjoQFqJGJLoOdD3ALH4BmNQ3GrvNHXhmpwI0a1N+jdEt/eWocq+
-	 KwwQrKszsu0CEA4jj7hXcJ57/9EK6rbIRkJhtFejDRnhv+zLJ2n9jyXpFNfA/QWjsR
-	 i3S04jCQypMgzDjKSx7nwS8NaHve8+CvCwPHRNAKS4BXoFC1BHjs4jZdrbnzK3+8Rq
-	 fy0WsWkNI9KnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 332954E47C;
-	Sun, 29 Nov 2026 12:18:08 +0000 (UTC)
-From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 12:18:07 +0000
-Subject: [PATCH v3 3/3] regmap: kunit: add tests for values wider than
- val_bits
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A243606A323
+	for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 15:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A243606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnLpOIi/
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c10dc41270so9977980e87.2
+        for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 07:40:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795966812; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G77n2O3yx0VjmqrypKykZzEt7dTHCPAd8qaxlhwOrXQ7Y4FaUQa+P4bqBCf21ZzuLP
+         NO86Aa2VwWQsm5raRcxud71KiJkJprYJHkZ+WB3FRnG9pS1pdCnPGYRDXRPkE0nV1to2
+         Pe9jL8kuP01mosHWC3GhfvMaBgzFNDVTZE8cGdkHS/v3sulV7iYXMbJkR51tDsLtwFCC
+         bg1vFrdFPHORvunDRtF+HkaoAODRSGs3eEpliS1y9z0yQwbQPSY3dkLVhCrTznxjWFBs
+         MaZZrZDg1143cIUGPH4qtdaKqo0hAsZZfQrRqlEddM5uv+SfPWtPN/P6yFSoXY9EFHwN
+         HoeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
+        fh=kTQtrawx4JWC1G8K4jv+Ej1GZnEe01Tj7Nh8NtVuykA=;
+        b=OZLEkfhJpmGn+RyFfm6M4QlU1gU6GuIPKYbTJN1DZCzCwCQQZ7hJD0ZOlrdTV2pvZ6
+         5siYVNt8vCMiP3pZPBjVf5V8qjGOl3E0pAL257MB19IQv2u5J/NZNaw4sLtVeradHyVF
+         yw9Ce3EDlF9ciOH7n/liU9TOyV2YFiX3o3YZTaOHDlbyKMVAU+HjMuay+YPi5LuBJdb0
+         yGb4ftE2E5wYCnGr0s4k1TYRc3oosobwsblsp5TNSpoma2DGKgxdeiZ12rD7YCuoIUkX
+         SS+OduKMrZ0nsnHNdhMSpe52TVIs21C1mAQbj7WkWKJbAWHsqEiAXspmSyrVk7Ko3zLC
+         92Jw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795966812; x=1796571612; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
+        b=YnLpOIi/PNJvVR8rIlrSDCUsMS/25kZBVqV7o6YvorrR92btia5blWGMpMqnzqpcWE
+         U8aWz8ua8xubzm9/tBJ1s+O+Yl03TfGAT4QjVtupIZY7O8jDrHVcRC1FUaTo6xSYCOtp
+         ViCPrZ8BetwDe7DOMn09khUpyloDog8KdYxFJpQT8bEUGkPqlud248cGE/RTUYyvnzg2
+         ekcO3FmXmOtUGi41a9eQYK70HCfx5XrNQlR2IBev4Q6g3ar3+zrPKbMLY2UPulSL3YbA
+         Tk8S0ueQ2TtUN/gipfhqACFP/24/jXvM9EMtj+WcnNYxxZAO+8AaWVZHBBGrjUnYOIA1
+         Xy+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795966812; x=1796571612;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
+        b=1oGbvua0ftMaa7sfeV09do/ierA6La0eluWEVIa9qTqD4rl2RsvzLTkraX9n3v7OY8
+         pgTtRfFyZ2+cq9mqZ3BUvkIC4LgsPvQJc++KAGQGrSEQAkLnQBHg/LIL5UGGdNf77XN1
+         vF7V94eRkd2hhZoTg4B75B2FUjqgo26ePDVu2eHR++9ptBwTaZ5vg7+jvAk8Y2fHgoqG
+         +RalVr5kKEVxM8iugdk5xAx/xskornyoN2NKtj+RhQlbmDHh/kjAcUSEtJj6a1Ki/bQa
+         GWm2Kc8y4G/k92s2Xj5woJ+TrajiRs6UJ6RTRw0AzowZIqdo+rGmTkiVsTT2ihwICEwI
+         f+8A==
+X-Forwarded-Encrypted: i=1; AL+hErHHXoHiL6dapvjw1eliS8t4GKcRzOixgr8R5z9k85mRIGUaIvxttyylW22gVQWv/7mzSIFzCN+4Es5Clg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+od9geasQiyyjLomVQ7N2ERkbxtVE2GtoES1WH2AcvJvKvzyXR
+	lQB1tnsTEyzebRP/mWzeSFDF532LZKOFhMvD5j1j2VynjW1tjYhm8nDmwPdt2RCpvvUHJsmHZsr
+	Su6Ni0UjdAzTGRs4z72AOLYOU0C479xs=
+X-Gm-Gg: AZFdTZc88MVT4Ox+B2TFeL9JfYfhAaF05wt7h5RNcu/ANk2A8V6f0LteacYAkKe9xAg
+	i3jiW0/vX0ed7eVKKmNokh7OlqmuHAsFW8tEgSWHhKqL7hOIWIU+7Gyxc+F7JSOqAvLpytWnIHs
+	Z+DQsZBzTums6GaGXKK5YY7gQPy9OND5crRemy6aUG1Krs08tGNhlzsAysPKk6jx/MxHxNab30D
+	o8x5JZHQSPsEJnR99tFAygv+7nl1ocGUPp3EXG5RH/Njcb1S2V1Ed7ZC3jg/m/zeqbaN2n8THhp
+	WrpeLhuRaNiH6SZChdjXfB1FAlX+XELsDxVDTrtjcpJhWgGRGYjDSFicGP7SGPp/XhjOZKdzwsb
+	dKidGJ/V/sg6XrAt2/VAC/1Miw74IgDYa7yPGzxg=
+X-Received: by 2002:a05:6512:3da5:b0:5ba:3fbc:272d with SMTP id
+ 2adb3069b0e04-5c1bc7d651fmr8765916e87.33.1795966811993; Sun, 29 Nov 2026
+ 07:40:11 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,145 +103,65 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-regmap-kunit-val-bits-v3-3-499917221d04@gmail.com>
-References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
-In-Reply-To: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
-To: Mark Brown <broonie@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795954687; l=4027;
- i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=NIF0WBQgVOEH4Nd9846ijhI8IujhlgZqQqo/O2PifoY=;
- b=kDyc62/bSrA/mne6iWLhxwjBSRwI0uUSM/CT875IYALstaGHxZWMC637jA3+X+GJgEnq1o93A
- a201x4/SSfQBk46OKKP+ln2qxgnNMxtnXyUnzpouiuT6aui865s9tdh
-X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
- pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
-X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
- with auth_id=1160
-X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Reply-To: raffaele.tranfaglia@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com> <20261128235858.39e8e5f6@jic23-hlaptop>
+In-Reply-To: <20261128235858.39e8e5f6@jic23-hlaptop>
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Date: Sun, 29 Nov 2026 22:40:00 +0700
+X-Gm-Features: Aa3M54pzSeN5nM5KeBLPKa-AMsmJPMHC_gN7W7JI7OUfQLL7k80ZVyN7LKllOYw
+Message-ID: <CAO26r3T-2uY8QoxucKTPaFz75-Un1968+QR66zGZCXsOcfYDxg@mail.gmail.com>
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
+	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	Alice Ryhl <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>, 
+	linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+On Sun, 29 Nov 2026 at 06:59, Jonathan Cameron <jic23@kernel.org> wrote:
+>
+> > This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
+> > position sensor. It also adds fallible I/O, SMBus access, and the IIO
+> > abstractions needed by the driver. The driver exposes raw angle and scale
+> > through IIO sysfs.
+> >
+> > Feedback on the I2C and IIO lifetimes, locking, and device teardown would
+> > be appreciated.
+> >
+> > The Region-based view models byte-addressed registers and is not a
+> > general model for command-indexed 16-bit registers. The standalone
+> > word-read helpers accept any SMBus command byte.
+> >
+> > The current interface is intentionally limited while a Rust regmap
+> > abstraction is unavailable. Feedback on whether this is an appropriate
+> > interim approach, or whether the work should wait for regmap, would be
+> > appreciated.
+>
+> Do we have any like timescale on regmap support?
+>
+> Long term I think things should go that way simply to avoid duplication.
+> Given the rust bindings we have here are very strongly assuming a register
+> interface regmap should in most cases probably replaces these.
+>
+> The irony is that I'd be much happier seeing an i2c only binding if it
+> was for the many i2c devices that don't present a simple register interface.
+>
+> Note though that this stuff is effectively internal to the kernel so
+> I wouldn't mind going forward with I2C register interface now and
+> then flipping over to regmap and deprecating the I2C register interface
+> later.
+>
 
-Add two test cases writing 0xffffff0f with regmap_write() to a regmap
-with val_bits = 16, and check that only the low 16 bits reach the bus
-and can be read back:
+Hi Jonathan,
 
-- write_wider_than_val_bits uses the RAM regmap, a bus that only
-  provides reg_write()/reg_read();
-- raw_write_wider_than_val_bits uses the raw RAM regmap, which goes
-  through the value formatters.
+Thanks for allowing the interim I2C register interface for now. I agree
+that regmap is the right direction long term, and I'm happy to migrate
+AS5600 once Rust regmap support is available. I'll link this discussion
+in the v8 cover letter as well.
 
-Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
----
- drivers/base/regmap/regmap-kunit.c | 60 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
+Thanks,
+Coirul
 
-diff --git a/drivers/base/regmap/regmap-kunit.c b/drivers/base/regmap/regmap-kunit.c
-index 75c251132c89..03fce20730a6 100644
---- a/drivers/base/regmap/regmap-kunit.c
-+++ b/drivers/base/regmap/regmap-kunit.c
-@@ -319,6 +319,33 @@ static void basic_read_write(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, config.cache_type == REGCACHE_NONE, data->read[0]);
- }
- 
-+static void write_wider_than_val_bits(struct kunit *test)
-+{
-+	const struct regmap_test_param *param = test->param_value;
-+	struct regmap *map;
-+	struct regmap_config config;
-+	struct regmap_ram_data *data;
-+	unsigned int rval;
-+
-+	config = test_regmap_config;
-+	config.val_bits = 16;
-+
-+	map = gen_regmap(test, &config, &data);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
-+	if (IS_ERR(map))
-+		return;
-+
-+	/* Write a value with bits set above val_bits */
-+	KUNIT_EXPECT_EQ(test, 0, regmap_write(map, param->from_reg, 0xffffff0f));
-+
-+	/* The bus should only have seen the low val_bits bits */
-+	KUNIT_EXPECT_EQ(test, 0xff0f, data->vals[param->from_reg]);
-+
-+	/* And that is what we should read back */
-+	KUNIT_EXPECT_EQ(test, 0, regmap_read(map, param->from_reg, &rval));
-+	KUNIT_EXPECT_EQ(test, 0xff0f, rval);
-+}
-+
- static void bulk_write(struct kunit *test)
- {
- 	struct regmap *map;
-@@ -2004,6 +2031,37 @@ static void raw_write_read_single(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, val, rval);
- }
- 
-+static void raw_write_wider_than_val_bits(struct kunit *test)
-+{
-+	struct regmap *map;
-+	struct regmap_config config;
-+	struct regmap_ram_data *data;
-+	void *hw_val;
-+	unsigned int rval;
-+
-+	config = raw_regmap_config;
-+
-+	map = gen_raw_regmap(test, &config, &data);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
-+	if (IS_ERR(map))
-+		return;
-+
-+	hw_val = data->vals;
-+
-+	/* Write a value with bits set above val_bits */
-+	KUNIT_EXPECT_EQ(test, 0, regmap_write(map, 0, 0xffffff0f));
-+
-+	/* The "hardware" should only have seen the low val_bits bits */
-+	if (config.val_format_endian == REGMAP_ENDIAN_BIG)
-+		KUNIT_EXPECT_EQ(test, 0xff0f, be16_to_cpup(hw_val));
-+	else
-+		KUNIT_EXPECT_EQ(test, 0xff0f, le16_to_cpup(hw_val));
-+
-+	/* And that is what we should read back */
-+	KUNIT_EXPECT_EQ(test, 0, regmap_read(map, 0, &rval));
-+	KUNIT_EXPECT_EQ(test, 0xff0f, rval);
-+}
-+
- static void raw_write(struct kunit *test)
- {
- 	struct regmap *map;
-@@ -2339,6 +2397,7 @@ static void test_init_limits(struct kunit *test)
- 
- static struct kunit_case regmap_test_cases[] = {
- 	KUNIT_CASE_PARAM(basic_read_write, regcache_types_gen_params),
-+	KUNIT_CASE_PARAM(write_wider_than_val_bits, regcache_types_gen_params),
- 	KUNIT_CASE_PARAM(read_bypassed, real_cache_types_gen_params),
- 	KUNIT_CASE_PARAM(read_bypassed_volatile, real_cache_types_gen_params),
- 	KUNIT_CASE_PARAM(bulk_write, regcache_types_gen_params),
-@@ -2376,6 +2435,7 @@ static struct kunit_case regmap_test_cases[] = {
- 	KUNIT_CASE_PARAM(raw_read_defaults_single, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_read_defaults, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_write_read_single, raw_test_types_gen_params),
-+	KUNIT_CASE_PARAM(raw_write_wider_than_val_bits, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_write, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_noinc_write, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_sync, raw_test_cache_types_gen_params),
-
--- 
-2.56.0
-
-
+> Jonathan
