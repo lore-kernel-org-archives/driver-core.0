@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991104;
-	b=TbUnRgZEcaX1oAtPIqSvVbh3m+6nRfLaniner2BP2+ErIBdDS0zl7fhW6LKlDd7ChkEN
-	 CNHMOO2dcmsLCvkfW1Jm0EwXUpLRryk1oqsCe6i6ZPSEPNw7J84S0MVkznA1kh0SG4BRL
-	 sRTAoXisdNcI8qyUlbpTBgD6iYTJVZNsvB3CCMHBOYcnpz5t7IOiTyBwECt1v7kXePa8S
-	 yZTHC+l5d5L8enNA4/9kCudLKTFNAww5PaFHMk/VGE2Qy2ZLuYt7aGXfYVFuI0wKwvcre
-	 HREH5j3CSd0GI+ZBHJusvpSwGp8TYXLqZ8fubiJw8wpOBSLP8NkM1/qVdX2RSH/DMMg==
+	t=1795991106;
+	b=ZGPT8WvzlqnoKbDvuJPIrvFGPlxTlcC8NTjcD7BwqP6oAvB38GBKGdi+FM+r/54ffcqJ
+	 kAYEpmgHHNz/FzdMSxcDHWfM7UlEmeNqSaPpQkRUYYLIkjANITXt7ILrijxQJbt+OoLoG
+	 ri55joUuTNR5lc+snz3dpQS80sSkGZE5JSmLJUro4inJBCE3jIRt5r6cuTaQHBRCzqCQ3
+	 gI5GyGAMlRarnhcto8etCkBNn/GlU/1DNtSts8tqSxvrTlQ8yZMOJhipOwaSIXbSIXr8L
+	 /panIQJfd65i7XMkVhIZ2V9dqvOhQ+wpq3Zfi/NjpQs8M30UD4MPiDsODgTFV4pYuGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991104;
-	h=DMARC-Filter:From:X-Lima-ML-UUID:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6KyG1cY6UGpy+eoeS5Sws6Tc3bzyggtskUbP+seZREc=;
-	b=v1+80n3WmwZfbAA9ZYBjfCOdAz8iwPKEMHN6OyxruQwVe1+PpawtPPi1S+NjxvvDl5Yp
-	 vNwzNS3ERPm/hj/w8s4e3ffBIi3w12NGrH0Yiyc1Xmdlv03v6nsAakd474KTYvkRV/4aw
-	 /jgKNWOEaVavdo1N38eIlbwq5hHOYXv8vw9aNxzon26HUT71871LoN9DymJNSRD5Yd9C5
-	 01qhJ5zYdKgiOb8kVpSI1rW8LST5enekOebNgHMHQOi9uW3TPLVFZC1R8vXIA2a8yuLze
-	 uQDWoz9Hvwx9fYUU1JgpIncDwiDwhZ7pPJQpy0DIsUYr2mUola6jQy/3t+QpTbdqIAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991106;
+	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yDczlajYia02m4hKyaGTGtNwbOXz7oom5x4XXitnWCk=;
+	b=jwOB/kt1g0mPatYIBYQgmPZGoBcl2+NXKbxA+v6Rt1Zf2i9k564/no46UY20AksonF5L
+	 9bUBJROff3my4dvU4d/KCSpfT0MY2QEDWoIm08omT97m4nr5TVWouL5BfmT/9woWGk1MR
+	 GnrYqv9A15tRDAZyK2/Kg8alOKLEmkejvipiKIkJHCrzdYie8LVZBkkxRd0+pHYqS2Mym
+	 a8yTpOpSzv2BiEkdAeX+K5iPaMY/kfDFTD6QY84PHem4vn6u35lGptyDwPONXQwX4FaLH
+	 wGdE/pjV4s1IfkWFVPWu5j9jzkb6DsjzYQLTuAi7lbcVZx3bDCCDLAOvQsLdMmgApug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matt3o12.de;
 	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=CKfaap2o;
+	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK;
 	arc=none smtp.remote-ip=91.216.248.203
 Received: from mx1.mail-out.lima-city.de (mx1.mail-out.lima-city.de [91.216.248.203])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A24606A325;
-	Sun, 29 Nov 2026 22:25:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A24606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA14C606A330;
+	Sun, 29 Nov 2026 22:25:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA14C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=CKfaap2o
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK
 From: Matteo Kloiber <kernel@matt3o12.de>
-X-Lima-ML-UUID: 0d682c02-6dbc-47e4-aa1d-cd2645a91481
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991094;
-	bh=4lwUY77SIhUB/5eOfAJMivJu4csiS9RFX9MDuttntes=;
-	h=From:To:Cc:Subject:Date:From;
-	b=CKfaap2oUuVV37SiOHVexHTcmPB5a87HVwjksp1IJipMAvmMIJ3QdUNMuSutMQiy4
-	 4E6vuMgVOnrx+uM1KCMtDcwtDxUhvtD8rjkqss9CB68LXXBVTtCMzGMMawGby0n6LE
-	 khHjlulKRq6+fIQ8p3n+af1DRiOPGbBsFoj1O+pMvBMhMX4k287ZcTP7eAc5GO0T2S
-	 VOa3yaJD21sFW7g2SFahyhVwiV66uJSzHQef9065DmtVhdTKlfRIeB41ATEC4NE4ly
-	 JQo2DJI3XGpjjPTrV+ftnBJt20JuNL5r2KLRvzW4Ckb9Uef9u3a5jJ4WCig6zwtIvk
-	 rbUpVJYr/WVzg==
+	s=securedbylima-20230709; t=1795991096;
+	bh=wkwq0cIggqoL68hPsKnOf84ct1xnnoIyDAWNQrP6pP4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=T5EtLDLKL3zzFZ7fljjOEuJS+st2Tcbjp38wKo7rbKVW5RllvbTUMhBNyls1wvBV/
+	 vu36vvl2ctiMxFzEyQU1rsE0RAO+PzIAvZzov6H6HxxiHos4dxRLmeXSEiunq1bht4
+	 pkJgW9eEXjd3DINJDxvxFMnfih3gb3mM3t3rAsxjP5KlBYR8JqBkMe8oGX1/0V9UTK
+	 3mJOgr5gCXoKVTKYro8gv7p8bam66tT82EQLRJW4U+9zSOHoPsh9Zb0IVi/wWr4cco
+	 vl/7k/b4Q1BSItEbbaN6emr5zS3b/aP4O/b2eYG1elz/Vd9+f58P20IDApiARSJEW8
+	 494P7oD8OEIuA==
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -64,10 +64,12 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
 	nova-gpu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 00/10] rust: dma: require device configuration before DMA
-Date: Sun, 29 Nov 2026 23:24:19 +0100
-Message-ID: <20261129222429.2380652-1-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 02/10] rust: dma: add Setup, Params and Handle
+Date: Sun, 29 Nov 2026 23:24:21 +0100
+Message-ID: <20261129222429.2380652-3-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
+In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
+References: <20261129222429.2380652-1-kernel@matt3o12.de>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -79,170 +81,258 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is the RFC that came out of the max_seg_size discussion [1]. It
-implements the DMA setup token Alexandre proposed there, passed to
-probe() through the InitTokens struct that he and Danilo suggested in
-[2].
+Rust drivers can allocate or map DMA memory without first setting the
+DMA parameters. A missing setter leaves the existing value in use,
+which is the bus default or whatever a previously bound driver left
+behind. This happened with Nova's maximum segment size, fixed in
+commit 6bd5eaeb9827 ("gpu: nova-core: declare unlimited DMA max
+segment size").
 
-A driver now has to configure DMA before it can allocate or map
-anything:
+Add a dma::Setup token to the PCI and platform InitTokens passed to
+probe(). Drivers can read device registers before they configure DMA.
+Drivers that do not use DMA can discard the token.
 
-    let pci::InitTokens { dma: setup, .. } = tokens;
+Add dma::Params for the streaming mask, coherent mask and maximum
+segment size. Some(value) sets a parameter; None keeps its current
+value. Do not implement Default, so drivers must specify every field,
+including new fields.
 
-    let dma = setup.configure(dma::Params {
-        streaming_mask: Some(mask),
-        coherent_mask: Some(mask),
-        max_seg_size: Some(NonZeroU32::MAX),
-    })?;
+Setup::configure() consumes the token and returns a copyable
+dma::Handle on success. The handle cannot change the DMA parameters.
 
-    let buf = Coherent::<u64>::zeroed(dma, GFP_KERNEL)?;
+Nothing requires the handle yet. The DMA APIs still take a device and
+the dma::Device setters still exist, so the ordering is not enforced
+before the end of this series: the following patches convert the
+drivers, make the DMA APIs take a handle and remove the setters.
 
-configure() consumes the token and returns a copyable dma::Handle.
-Coherent allocations, SGTable::new(), IoPageTable::new() and the shmem
-sg_table() take that handle instead of a device, so they cannot be
-called before configuration and the parameters cannot change
-afterwards. The unsafe dma::Device setters are gone. Drivers that do no
-DMA ignore the token.
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Link: https://lore.kernel.org/DLHH0K25NLX5.616R4D860TXU@nvidia.com
+Link: https://lore.kernel.org/DLR1JCUWS824.35QJU45D2W9ZE@nvidia.com
+Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
+---
+ rust/kernel/dma.rs      | 112 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/pci.rs      |  12 ++++-
+ rust/kernel/platform.rs |  12 ++++-
+ 3 files changed, 132 insertions(+), 4 deletions(-)
 
-- Patch 1 adds InitTokens to the PCI and platform probe() signature.
-  It is mechanical and the only patch that touches drivers without DMA.
-- Patch 2 adds dma::Setup, dma::Params and dma::Handle, and hands out
-  the token through InitTokens. Nothing has to use them yet.
-- Patches 3-5 convert nova-core, Tyr and the DMA sample to configure()
-  and pass the handle to the code that allocates or maps. The DMA APIs
-  still take a device at this point, so the drivers hand them
-  dma.device().
-- Patches 6-9 make the DMA APIs take the handle, one API per patch:
-  coherent allocations, SGTable::new(), IoPageTable::new() and the
-  shmem sg_table().
-- Patch 10 removes the dma::Device trait and its setters. The ordering
-  is only enforced from here on, because until then the old setters
-  still exist next to the new token.
-
-Changes in v2:
-
-- Split the main patch into the steps above (Danilo).
-- Drop "gpu: nova-core: build Gpu inside pin_init_scope". Gpu now
-  stores the dma::Handle in a field, where the fields initialized
-  after it can use it (Danilo). GspResources keeps a copy rather than
-  a reference, since the handle is Copy. The DMA parameters are again
-  set at the same point in Gpu::new() as before the series.
-- Add the missing INVARIANT comments to Setup::new() and
-  Handle::new_for_test(), and mark the small Setup and Handle methods
-  #[inline] (Sashiko).
-- Drop the DMA paragraph from the drm::Registration::new()
-  documentation. It read like a requirement on an unsafe function, but
-  it is not a safety requirement.
-- Rename the dma::Handle parameters of the coherent allocation
-  constructors from dev to dma.
-- Rebase onto current drm-rust-next and pass InitTokens to the new
-  SR-IOV sample drivers.
-
-v1: https://lore.kernel.org/20261123203926.1787169-1-kernel@matt3o12.de
-
-Design decisions (feedback welcome):
-
-- Params has no Default, so adding a field later requires updating
-  every in-tree DMA driver. Because the kernel is a mono repo, I think
-  this is the right tradeoff. It forces a deliberate choice between
-  None and an explicit value for each driver rather than silently
-  preserving existing behaviour. InitTokens is #[non_exhaustive]
-  because most drivers will not care about unrelated tokens.
-
-- configure() consumes the token even on error, so a driver cannot retry
-  with a different mask. dma-api-howto.rst states that drivers should
-  fail probe if setting the mask fails, and consuming the token enforces
-  that. If a driver ever needs to probe supported masks first, a
-  separate query method fits better than returning the token on error.
-
-- Only PCI and platform probe() hand out a token. An auxiliary driver
-  that performs DMA on behalf of its parent should receive the parent's
-  dma::Handle rather than configuring DMA itself. No in-tree auxiliary
-  driver needs this yet.
-
-- Tyr keeps its current segment size (max_seg_size: None, with a TODO).
-  Panthor sets UINT_MAX for the same hardware, so Tyr probably should
-  too, but I left that out to avoid behaviour changes in this series. I
-  can either send this as a separate patch or include it in the non-RFC
-  series.
-
-- pci::Driver::DRIVER_MANAGED_DMA was merged in the meantime as an
-  unsafe marker "until the DMA setup tokens exist". Such a driver still
-  receives a dma::Setup, which it has promised not to use. Withholding
-  the token would let the marker become safe. I left that out of this
-  RFC and can add it once the token design is settled.
-
-One limitation: DRM C callbacks that map memory on the driver's behalf
-do not go through the handle. For those the ordering is not enforced.
-
-Every patch builds with CLIPPY=1, and the Rust KUnit suites and
-doctests pass on each of them (x86_64, QEMU). nova-core and Tyr are
-compile-tested only.
-
-An LLM assisted with the design and implementation, including writing
-all comments and text. I have reviewed all of it.
-
-Based on drm-rust-next.
-
-[1] https://lore.kernel.org/DLHH0K25NLX5.616R4D860TXU@nvidia.com
-[2] https://lore.kernel.org/DLR1JCUWS824.35QJU45D2W9ZE@nvidia.com
-
-Matteo Kloiber (10):
-  rust: pci, platform: pass InitTokens to probe()
-  rust: dma: add Setup, Params and Handle
-  gpu: nova-core: configure DMA through dma::Setup
-  drm/tyr: configure DMA through dma::Setup
-  samples: rust: dma: configure DMA through dma::Setup
-  rust: dma: require a Handle for coherent allocations
-  rust: scatterlist: require a dma::Handle for SGTable::new()
-  rust: iommu: require a dma::Handle for IoPageTable::new()
-  rust: drm: require a dma::Handle for shmem sg_table()
-  rust: dma: remove the Device trait and its setters
-
- drivers/cpufreq/rcpufreq_dt.rs                |   1 +
- drivers/gpu/drm/tyr/driver.rs                 |  18 +-
- drivers/gpu/drm/tyr/fw.rs                     |  11 +-
- drivers/gpu/drm/tyr/mmu/address_space.rs      |   7 +-
- drivers/gpu/drm/tyr/vm.rs                     |  28 +-
- drivers/gpu/nova-core/driver.rs               |   4 +-
- drivers/gpu/nova-core/falcon.rs               |  13 +-
- drivers/gpu/nova-core/fb.rs                   |  11 +-
- .../nova-core/firmware/fwsec/bootloader.rs    |  13 +-
- drivers/gpu/nova-core/firmware/gsp.rs         |  18 +-
- drivers/gpu/nova-core/firmware/gsp_fmc.rs     |  10 +-
- drivers/gpu/nova-core/firmware/radix3.rs      |  17 +-
- drivers/gpu/nova-core/firmware/riscv.rs       |  11 +-
- drivers/gpu/nova-core/fsp.rs                  |  20 +-
- drivers/gpu/nova-core/gpu.rs                  |  47 ++-
- drivers/gpu/nova-core/gsp.rs                  |  19 +-
- drivers/gpu/nova-core/gsp/boot.rs             |   2 +-
- drivers/gpu/nova-core/gsp/cmdq.rs             |  14 +-
- drivers/gpu/nova-core/gsp/hal/gh100.rs        |   9 +-
- drivers/gpu/nova-core/gsp/hal/tu102.rs        |  24 +-
- drivers/gpu/nova-core/gsp/logbuffer.rs        |  23 +-
- drivers/pwm/pwm_th1520.rs                     |   1 +
- rust/helpers/dma.c                            |   6 -
- rust/kernel/cpufreq.rs                        |   1 +
- rust/kernel/dma.rs                            | 334 ++++++++++--------
- rust/kernel/drm/gem/shmem.rs                  |  23 +-
- rust/kernel/io/mem.rs                         |   2 +
- rust/kernel/iommu/pgtable.rs                  |  24 +-
- rust/kernel/pci.rs                            |  21 +-
- rust/kernel/platform.rs                       |  21 +-
- rust/kernel/scatterlist.rs                    |  22 +-
- samples/rust/rust_debugfs.rs                  |   1 +
- samples/rust/rust_dma.rs                      |  18 +-
- samples/rust/rust_driver_auxiliary.rs         |   1 +
- samples/rust/rust_driver_pci.rs               |   1 +
- samples/rust/rust_driver_platform.rs          |   1 +
- samples/rust/rust_driver_sriov/pf.rs          |   1 +
- samples/rust/rust_driver_sriov/vf.rs          |   1 +
- samples/rust/rust_i2c_client.rs               |   1 +
- samples/rust/rust_soc.rs                      |   1 +
- 40 files changed, 458 insertions(+), 343 deletions(-)
-
-
-base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
+diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+index 580e1c3427bc..9c3cbce77ce9 100644
+--- a/rust/kernel/dma.rs
++++ b/rust/kernel/dma.rs
+@@ -31,6 +31,7 @@
+     uaccess::UserSliceWriter, //
+ };
+ use core::{
++    num::NonZeroU32,
+     ops::{
+         Deref,
+         DerefMut, //
+@@ -48,6 +49,117 @@
+ /// Note that this may be `u64` even on 32-bit architectures.
+ pub type DmaAddress = bindings::dma_addr_t;
+ 
++/// DMA parameters passed to [`Setup::configure`].
++///
++/// `Some(value)` sets a parameter and `None` keeps its current value. The current value is whatever
++/// the bus set up or a previously bound driver left behind, so it is not necessarily the bus
++/// default. There is intentionally no `Default` implementation, so drivers have to decide on every
++/// parameter, including ones added later.
++///
++/// # Examples
++///
++/// ```
++/// # use core::num::NonZeroU32;
++/// use kernel::dma::{self, Coherent, DmaMask};
++///
++/// # fn test(setup: dma::Setup<'_>) -> Result {
++/// let dma = setup.configure(dma::Params {
++///     streaming_mask: Some(DmaMask::new::<64>()),
++///     coherent_mask: Some(DmaMask::new::<64>()),
++///     max_seg_size: Some(NonZeroU32::MAX),
++/// })?;
++///
++/// let _buf = Coherent::<u64>::zeroed(dma.device(), GFP_KERNEL)?;
++/// # Ok::<(), Error>(()) }
++/// ```
++pub struct Params {
++    /// Address mask for streaming DMA mappings.
++    pub streaming_mask: Option<DmaMask>,
++    /// Address mask for coherent DMA allocations.
++    pub coherent_mask: Option<DmaMask>,
++    /// Maximum length in bytes of a DMA segment supported by the device.
++    ///
++    /// Use `Some(NonZeroU32::MAX)` if the device has no segment size limit.
++    pub max_seg_size: Option<NonZeroU32>,
++}
++
++/// Token for configuring a device's DMA parameters.
++///
++/// The bus passes it to the driver's `probe()` callback. The driver can access the device, e.g. to
++/// read its capabilities, before calling [`Setup::configure`], which consumes the token. Drivers
++/// that don't use DMA can drop it.
++///
++/// # Invariants
++///
++/// - The bus has initialized the device's DMA parameters.
++/// - There is only one `Setup` per driver binding, and no [`Handle`] has been created for it yet.
++/// - No DMA allocation or mapping for this device can run concurrently with
++///   [`Setup::configure`], and nothing else changes the DMA parameters while the device is bound.
++pub struct Setup<'bound> {
++    dev: &'bound device::Device<Bound>,
++}
++
++impl<'bound> Setup<'bound> {
++    /// Creates the setup token passed to a driver's probe callback.
++    ///
++    /// # Safety
++    ///
++    /// The caller must ensure the invariants of [`Self`], including uniqueness of the token.
++    #[inline]
++    pub(crate) unsafe fn new(dev: &'bound device::Device<Bound>) -> Self {
++        // INVARIANT: The safety requirements of this function guarantee the invariants of `Setup`.
++        Self { dev }
++    }
++
++    /// Applies `params` and returns a [`Handle`] for DMA allocations and mappings.
++    ///
++    /// If a setter fails, its error is returned and parameters applied before it are not restored.
++    pub fn configure(self, params: Params) -> Result<Handle<'bound>> {
++        let dev = self.dev.as_raw();
++
++        if let Some(mask) = params.streaming_mask {
++            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
++            // and other parameter setters, and consuming the token prevents reconfiguration.
++            to_result(unsafe { bindings::dma_set_mask(dev, mask.value()) })?;
++        }
++        if let Some(mask) = params.coherent_mask {
++            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
++            // and other parameter setters, and consuming the token prevents reconfiguration.
++            to_result(unsafe { bindings::dma_set_coherent_mask(dev, mask.value()) })?;
++        }
++        if let Some(size) = params.max_seg_size {
++            // SAFETY: `dev` is valid and its DMA parameters are initialized. The `Setup`
++            // invariants exclude concurrent DMA operations and other parameter setters,
++            // and consuming the token prevents reconfiguration.
++            unsafe { bindings::dma_set_max_seg_size(dev, size.get()) };
++        }
++
++        // INVARIANT: All requested setters succeeded. The `Setup` invariants prevent further
++        // changes while the device is bound to the driver.
++        Ok(Handle { dev: self.dev })
++    }
++}
++
++/// Handle for DMA allocations and mappings on a configured device.
++///
++/// Returned by [`Setup::configure`]. It can be copied freely, but cannot change the DMA parameters.
++///
++/// # Invariants
++///
++/// The requested DMA parameters have been applied and do not change during `'bound`.
++#[derive(Clone, Copy)]
++pub struct Handle<'bound> {
++    dev: &'bound device::Device<Bound>,
++}
++
++impl<'bound> Handle<'bound> {
++    /// Returns the device associated with this DMA handle.
++    #[inline]
++    pub fn device(self) -> &'bound device::Device<Bound> {
++        self.dev
++    }
++}
++
+ /// Trait to be implemented by DMA capable bus devices.
+ ///
+ /// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 1d61fcb64b03..10b00b641dea 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -12,6 +12,7 @@
+         RawDeviceId,
+         RawDeviceIdIndex, //
+     },
++    dma,
+     driver,
+     error::{
+         from_result,
+@@ -147,7 +148,11 @@ extern "C" fn probe_callback(
+         let info = unsafe { id.info_unchecked_opt::<T::IdInfo>() };
+ 
+         from_result(|| {
+-            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
++            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
++            // setup token issued for this binding, and no driver code has run for the binding
++            // yet.
++            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
++            let data = T::probe(pdev, InitTokens { dma }, info);
+ 
+             pdev.as_ref().set_drvdata(data)?;
+             Ok(0)
+@@ -454,7 +459,8 @@ macro_rules! pci_device_table {
+ /// Initialization tokens passed to a PCI driver's [`Driver::probe`] callback.
+ #[non_exhaustive]
+ pub struct InitTokens<'bound> {
+-    _p: PhantomData<&'bound ()>,
++    /// Token for configuring DMA, see [`dma::Setup`].
++    pub dma: dma::Setup<'bound>,
+ }
+ 
+ /// The PCI driver trait.
+@@ -518,6 +524,8 @@ pub trait Driver {
+     ///
+     /// Called when a new pci device is added or discovered. Implementers should
+     /// attempt to initialize the device here.
++    ///
++    /// Drivers that use DMA must configure it through `tokens.dma` first.
+     fn probe<'bound>(
+         dev: &'bound Device<device::Core<'_>>,
+         tokens: InitTokens<'bound>,
+diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
+index a7b33e229a30..bdb2c5c09b21 100644
+--- a/rust/kernel/platform.rs
++++ b/rust/kernel/platform.rs
+@@ -12,6 +12,7 @@
+         self,
+         Bound, //
+     },
++    dma,
+     driver,
+     error::{
+         from_result,
+@@ -104,7 +105,11 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
+         let info = unsafe { <Self as driver::Adapter>::id_info(pdev.as_ref()) };
+ 
+         from_result(|| {
+-            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
++            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
++            // setup token issued for this binding, and no driver code has run for the binding
++            // yet.
++            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
++            let data = T::probe(pdev, InitTokens { dma }, info);
+ 
+             pdev.as_ref().set_drvdata(data)?;
+             Ok(0)
+@@ -162,7 +167,8 @@ macro_rules! module_platform_driver {
+ /// Initialization tokens passed to a platform driver's [`Driver::probe`] callback.
+ #[non_exhaustive]
+ pub struct InitTokens<'bound> {
+-    _p: PhantomData<&'bound ()>,
++    /// Token for configuring DMA, see [`dma::Setup`].
++    pub dma: dma::Setup<'bound>,
+ }
+ 
+ /// The platform driver trait.
+@@ -234,6 +240,8 @@ pub trait Driver {
+     ///
+     /// Called when a new platform device is added or discovered.
+     /// Implementers should attempt to initialize the device here.
++    ///
++    /// Drivers that use DMA must configure it through `tokens.dma` first.
+     fn probe<'bound>(
+         dev: &'bound Device<device::Core<'_>>,
+         tokens: InitTokens<'bound>,
 -- 
 2.51.2
 
