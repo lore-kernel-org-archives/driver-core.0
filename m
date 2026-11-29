@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795991111;
-	b=q56J+g69aUalPFGhQ3YDQ5QgUFxjl+b8wqF4kpC2PjWh1AMQvcTowz22bH4Vi+9zvStn
-	 PbLG6Dk6vQmWDAqmaE4ebTXc/XI9qjPv8CX6VC/1tWfaip2NRqS5JKdC10HKIamdX5Fqx
-	 afvL5yzJncyGKI3P9x67hVcB+cvoftah63vchD7g+Fr68vcYzs8j/1R3Su4yc1N9si3yW
-	 V8RFel1dppSAz48e0nq1LfcLAAncpT7NbwDXCXUApSpbhmDeFCf0Zi6P17Qf4/0LW3YVV
-	 9UQ6nDO0UaIc6lUVRHK5SZwPpI2D54PL5OlQ7hefrvwwmjsujBK5yeSF89QN6zrgVdA==
+	b=COVzLE5VlHQOc7LrfNaulSQH8kcmO7iVADXhV7lxLK6eqBnfeuVyfGsfB/Mmprxh9QRG
+	 UB76MjmMOoBNUTSakIS+z7/Qow8vBDdBgN4Pw+C4VMWPmb6w/jQnGhpZXm7a/TOUF57n6
+	 oQW2aZ4TAASTG99IkH1L7mKJMp/5rjVijfB6kHASydRvHPe4NzoHa/MlK9rUeEVtYZ6A5
+	 WR5VwhlNC+WGNji2awUWUx7Sl1hCfZeHwa0sqWmjbXJwxq8P6ZBPb0JWAz78bmRhdUi3L
+	 2NMxMU9QW3cvNER3eGL2dcrspoLNmFoTsCNUoRuFRjsL/wch8cpzb30g2PjQKDNyiQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795991111;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q7ychZJ4y8+JzBajZa1a46Y9VWvJVU4nKv58AEj50M4=;
-	b=SX9QJTNOmrTDhL9vPmuf+Ktd+iP/T+aBjKGyOhYv7/ZDTNYIyh4n2IOMCGR+gDBVcprO
-	 7IxvKNPzIc/OdEmOLzdOwiSeWQfLZBRTrcY0iwy9OQyWxX4THE5dyfb/ALlOklVYxwge3
-	 r0fNQtN7a84fZRP3wZGNyTkmlpY1KNqINt2dX+a5zOx2cfsgZffxpV8lkI2zyFLN/CDsF
-	 L6u9CdyC/1hjH+ldiYyQUzPy06k4+nvE1CEsFKcrEhjdGW62qcELxyH99mJIBGsKMbbzh
-	 TtoWHU5sAsYFVLXWZPNleJ4ShQcTAMpQ+qH/3uNERq2LofzQFSLDl3i1ge8D9MP+yRQ==
+	bh=QmIP49CJDuON2ATVuaT2AYWUbisi8B5sPicbraaGNDI=;
+	b=K562wR9i2CjBISN1sj4v+4kj8mj0T+PoZfhF1g0nyocvq5BJDas65upW8q35onvDH+rt
+	 qDm2KTZL3dlB8g4jbqPN/HX3cU4h9sDDLnSXRHfEIGrLF1n5ImZjUlk7KSsZ5H25bnti3
+	 dn8Z9wUcOl4BaX4uCrzmh/IdFoh5TU0CpVv+BlQNMZJi74RGbn1y9eo7Ip14sYYpUwUxv
+	 aGWOPpqv1+ymtM+8TyTTZY2qFib0Ml/HZqRKULwoKQMB6SiWNvwj5IxyRhDyT0AVqp20J
+	 80eU0z0RQCxnjPeWXnQgkgGJHK8pTOKo0wOuVrvC/tl+u3CSb+8qgunRV03iXCBlo0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matt3o12.de;
 	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=M9ctF1Pz;
+	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=MEwg1ABd;
 	arc=none smtp.remote-ip=91.216.248.212
 Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB39606A6BB;
-	Sun, 29 Nov 2026 22:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB39606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20067606A6A8;
+	Sun, 29 Nov 2026 22:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20067606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=M9ctF1Pz
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=MEwg1ABd
 From: Matteo Kloiber <kernel@matt3o12.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991103;
-	bh=gt+PLLpDWiFy/1+S4MNIBNuEIE/gZ0e7eQS2OWQR+/E=;
+	s=securedbylima-20230709; t=1795991104;
+	bh=79RdmsKs2OAl1NaTb6H3t5upEvjq1LRdTgYS3P9xb5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=M9ctF1PzIR4LgeAfbqsmwNKFz7tQLLgkmzu2LLjvUSYa80gJ0ym6rlkc2vbtcUM0w
-	 EwPBDOCjFGGab9Cdw32z05+PkFKW84ENDT99Tz+JkpO4ZW434UNaSw5JVDDK+b/3hF
-	 t3m67NTr6sLecKmFB+WhVwyC4XjwemFV6KL9RreZnK17KJFEE6yt2WH9+5DatcEC68
-	 rabLUXB13yA2RDg3YalRYVkSZaENJVLErHCR1DcaSIgHzauiIhsxnTYyvDrsG32jwU
-	 DN5dTz5MiqNuAPjhv4NCZARixYKd5EjIv3u4aDdoOtb44qf0ktI55pmFOlWiGLxnSA
-	 9131Ko+N8Tgfg==
+	b=MEwg1ABdn421S/xdTO8Hdlcldw1JT59tjgY9RUjVFm8ZIQHfxfCJwGk+9TXTOXjz2
+	 p7YdoUqY6cOlk8/omvJJYvK+lswHkE3NikiwsQE0kh0Qedrc1bzYd+z7nfjJLWTzvv
+	 0cwwywDljP53zCnTX6+FAiNEORs6v7EeESPFNN9VxcllHBBUhug5VKPSSR8undTfia
+	 Ow4AjPb2IsVrR0OuxTorIwZMoMbYIlqS3w4fcR5XDcbNmzyc0KC63XBD3zWbuTu+Bx
+	 FwEg/Xib3CTCtcVGKzuKW4namxOQ1X8aHOtH54zTZnoG5pZoTU3fpJeQ7Kj+Chz38q
+	 7msH6dT813Gsg==
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -64,9 +64,9 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
 	nova-gpu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 07/10] rust: scatterlist: require a dma::Handle for SGTable::new()
-Date: Sun, 29 Nov 2026 23:24:26 +0100
-Message-ID: <20261129222429.2380652-8-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 08/10] rust: iommu: require a dma::Handle for IoPageTable::new()
+Date: Sun, 29 Nov 2026 23:24:27 +0100
+Message-ID: <20261129222429.2380652-9-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
 References: <20261129222429.2380652-1-kernel@matt3o12.de>
@@ -81,130 +81,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-SGTable::new() maps pages for a plain bound device. The mapping depends
-on the device's DMA mask and maximum segment size, so it must not be
-created before they are set.
+The io-pgtable code DMA-maps its table pages for the device when the
+tables are not walked coherently, which depends on the device's DMA
+parameters.
 
-Take a dma::Handle instead of the device. Convert nova-core and the DMA
-sample, which already hold one.
+Take a dma::Handle instead of the device in IoPageTable::new(), and
+record in the type invariant that the device has been configured.
+Convert Tyr, the only user.
 
 Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
 ---
- drivers/gpu/nova-core/firmware/radix3.rs |  7 +++----
- rust/kernel/scatterlist.rs               | 22 +++++++++++-----------
- samples/rust/rust_dma.rs                 |  2 +-
- 3 files changed, 15 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  2 +-
+ rust/kernel/iommu/pgtable.rs             | 24 +++++++++++++-----------
+ 2 files changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/firmware/radix3.rs b/drivers/gpu/nova-core/firmware/radix3.rs
-index a00a583f7351..1dfe6b96ab45 100644
---- a/drivers/gpu/nova-core/firmware/radix3.rs
-+++ b/drivers/gpu/nova-core/firmware/radix3.rs
-@@ -52,19 +52,18 @@ pub(crate) struct Radix3<'a> {
- impl<'a> Radix3<'a> {
-     /// Builds a radix3 page table over `data`, mapped for the device to read. May sleep.
-     pub(crate) fn new(dma: dma::Handle<'a>, data: VVec<u8>) -> impl PinInit<Self, Error> + 'a {
--        let dev = dma.device();
-         let size = data.len();
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index de7dce8e9ee6..ed131b8a6b57 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -102,7 +102,7 @@ pub(crate) fn new<'a>(
+             coherent_walk: false,
+         };
  
-         pin_init::pin_init_scope(move || {
-             Ok(try_pin_init!(Self {
--                data <- SGTable::new(dev, data, DataDirection::ToDevice, GFP_KERNEL),
-+                data <- SGTable::new(dma, data, DataDirection::ToDevice, GFP_KERNEL),
-                 level2 <- {
-                     build_lvl(&data)
--                        .map(|l2| SGTable::new(dev, l2, DataDirection::ToDevice, GFP_KERNEL))?
-+                        .map(|l2| SGTable::new(dma, l2, DataDirection::ToDevice, GFP_KERNEL))?
-                 },
-                 level1 <- {
-                     build_lvl(&level2)
--                        .map(|l1| SGTable::new(dev, l1, DataDirection::ToDevice, GFP_KERNEL))?
-+                        .map(|l1| SGTable::new(dma, l1, DataDirection::ToDevice, GFP_KERNEL))?
-                 },
-                 level0: {
-                     // Allocate the level 0 page table as a device-visible DMA object, and map the
-diff --git a/rust/kernel/scatterlist.rs b/rust/kernel/scatterlist.rs
-index 3a5250f85000..9a9deb7ace2e 100644
---- a/rust/kernel/scatterlist.rs
-+++ b/rust/kernel/scatterlist.rs
-@@ -333,12 +333,13 @@ impl<P> Owned<P>
- where
-     for<'a> P: page::AsPageIter<Iter<'a> = VmallocPageIter<'a>> + 'static,
- {
--    fn new(
--        dev: &Device<Bound>,
-+    fn new<'a>(
-+        dma: dma::Handle<'a>,
-         mut pages: P,
-         dir: dma::DataDirection,
-         flags: alloc::Flags,
--    ) -> Result<impl PinInit<Self, Error> + '_> {
-+    ) -> Result<impl PinInit<Self, Error> + 'a> {
-+        let dev = dma.device();
-         let page_iter = pages.page_iter();
-         let size = page_iter.size();
+-        let page_table_init = IoPageTable::new(dma.device(), pt_config);
++        let page_table_init = IoPageTable::new(dma, pt_config);
  
-@@ -406,7 +407,7 @@ impl<P> SGTable<Owned<P>>
-     ///
-     /// # Parameters
-     ///
--    /// * `dev`: The [`Device`] that will be performing the DMA.
-+    /// * `dma`: A handle for the device whose DMA parameters have been configured.
-     /// * `pages`: The entity providing the backing pages. It must implement [`page::AsPageIter`].
-     ///   The ownership of this entity is moved into the new [`SGTable<Owned>`].
-     /// * `dir`: The [`dma::DataDirection`] of the DMA transfer.
-@@ -416,18 +417,17 @@ impl<P> SGTable<Owned<P>>
-     ///
-     /// ```
-     /// use kernel::{
--    ///     device::{Bound, Device},
-     ///     dma, page,
-     ///     prelude::*,
-     ///     scatterlist::{SGTable, Owned},
-     /// };
-     ///
--    /// fn test(dev: &Device<Bound>) -> Result {
-+    /// fn test(dma: dma::Handle<'_>) -> Result {
-     ///     let size = 4 * page::PAGE_SIZE;
-     ///     let pages = VVec::<u8>::with_capacity(size, GFP_KERNEL)?;
-     ///
-     ///     let sgt = KBox::pin_init(SGTable::new(
--    ///         dev,
-+    ///         dma,
-     ///         pages,
-     ///         dma::DataDirection::ToDevice,
-     ///         GFP_KERNEL,
-@@ -436,14 +436,14 @@ impl<P> SGTable<Owned<P>>
-     ///     Ok(())
-     /// }
-     /// ```
--    pub fn new(
--        dev: &Device<Bound>,
-+    pub fn new<'a>(
-+        dma: dma::Handle<'a>,
-         pages: P,
-         dir: dma::DataDirection,
-         flags: alloc::Flags,
--    ) -> impl PinInit<Self, Error> + '_ {
-+    ) -> impl PinInit<Self, Error> + 'a {
          try_pin_init!(Self {
--            inner <- Owned::new(dev, pages, dir, flags)?
-+            inner <- Owned::new(dma, pages, dir, flags)?
+             as_seat: LockedBy::new(&mmu.as_manager, Seat::NoSeat),
+diff --git a/rust/kernel/iommu/pgtable.rs b/rust/kernel/iommu/pgtable.rs
+index 5f9b42ca92c2..78acef800011 100644
+--- a/rust/kernel/iommu/pgtable.rs
++++ b/rust/kernel/iommu/pgtable.rs
+@@ -12,10 +12,7 @@
+ use crate::{
+     alloc,
+     bindings,
+-    device::{
+-        Bound,
+-        Device, //
+-    },
++    dma,
+     error::to_result,
+     io::PhysAddr,
+     prelude::*, //
+@@ -57,10 +54,11 @@ pub struct Config {
+ ///
+ /// # Invariants
+ ///
+-/// The pointer references a valid io page table.
++/// The pointer references a valid io page table whose device's DMA parameters have been
++/// configured and remain unchanged for the lifetime of the page table.
+ pub struct IoPageTable<'a, F: IoPageTableFmt> {
+     ptr: NonNull<bindings::io_pgtable_ops>,
+-    _dev: PhantomData<&'a Device<Bound>>,
++    _dma: PhantomData<dma::Handle<'a>>,
+     _marker: PhantomData<F>,
+ }
+ 
+@@ -77,8 +75,10 @@ pub trait IoPageTableFmt: 'static {
+ 
+ impl<'a, F: IoPageTableFmt> IoPageTable<'a, F> {
+     /// Create a new `IoPageTable`.
++    ///
++    /// Requires a configured DMA handle because non-coherent page tables may use DMA mappings.
+     #[inline]
+-    pub fn new(dev: &'a Device<Bound>, config: Config) -> Result<IoPageTable<'a, F>> {
++    pub fn new(dma: dma::Handle<'a>, config: Config) -> Result<IoPageTable<'a, F>> {
+         let mut raw_cfg = bindings::io_pgtable_cfg {
+             quirks: config.quirks,
+             pgsize_bitmap: config.pgsize_bitmap,
+@@ -86,7 +86,7 @@ pub fn new(dev: &'a Device<Bound>, config: Config) -> Result<IoPageTable<'a, F>>
+             oas: config.oas,
+             coherent_walk: config.coherent_walk,
+             tlb: &raw const NOOP_FLUSH_OPS,
+-            iommu_dev: dev.as_raw(),
++            iommu_dev: dma.as_raw(),
+             ..Zeroable::zeroed()
+         };
+ 
+@@ -94,15 +94,17 @@ pub fn new(dev: &'a Device<Bound>, config: Config) -> Result<IoPageTable<'a, F>>
+         // * The raw_cfg pointer is valid for the duration of this call.
+         // * The provided `FLUSH_OPS` contains valid function pointers that accept a null pointer
+         //   as cookie.
+-        // * The caller ensures that the io pgtable does not outlive the device.
++        // * The DMA handle ensures that the device is configured and remains bound for `'a`.
++        //   The returned page table cannot outlive this lifetime.
+         let ops = unsafe {
+             bindings::alloc_io_pgtable_ops(F::FORMAT, &mut raw_cfg, core::ptr::null_mut())
+         };
+ 
+-        // INVARIANT: We successfully created a valid page table.
++        // INVARIANT: We successfully created a valid page table. The DMA handle guarantees
++        // that its device's parameters are configured and remain unchanged for `'a`.
+         Ok(IoPageTable {
+             ptr: NonNull::new(ops).ok_or(ENOMEM)?,
+-            _dev: PhantomData,
++            _dma: PhantomData,
+             _marker: PhantomData,
          })
      }
- }
-diff --git a/samples/rust/rust_dma.rs b/samples/rust/rust_dma.rs
-index 1233aac8fe23..8fb5b90d7aaa 100644
---- a/samples/rust/rust_dma.rs
-+++ b/samples/rust/rust_dma.rs
-@@ -105,7 +105,7 @@ fn probe<'bound>(
-             let size = 4 * page::PAGE_SIZE;
-             let pages = VVec::with_capacity(size, GFP_KERNEL)?;
- 
--            let sgt = SGTable::new(dma.device(), pages, DataDirection::ToDevice, GFP_KERNEL);
-+            let sgt = SGTable::new(dma, pages, DataDirection::ToDevice, GFP_KERNEL);
- 
-             Ok(try_pin_init!(Self::Data {
-                 pdev,
 -- 
 2.51.2
 
