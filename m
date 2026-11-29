@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795935067;
-	b=OIHPiVLU0L62awmBmBm0ENMuOTcDA6umfCVOGxHmwyjbfXsCaUtqqDvVO0TOvuir17Za
-	 QvKLVHDpfiOnW7+W8XxeUtbM5YmNfvwIo+7s/va0F7PL8YxTbLbmK2gfghMJgAqN0ezIL
-	 Vso0HbG01TRpoppKa7uhtKclR6Cw+k1nkYvpo7r+bBYV+brtsccoZP69AVvXz2LzSDzpP
-	 PTG9Pyrm2Zqu2e2qgV+VRa8ma+KI+bxyyofHzjAP9KeJZuNGvOrkaAwkfYCakVC7tcIK3
-	 9qi26OSkhIYdrfvqd3wlKxBHvBgay62123bNgNWNA2XV7s/PIR/DPMS4+dJAOONpUng==
+	t=1795953592;
+	b=SsRDU/jB5hUm8vbl21L0dFSE5BDvV4WQmDmkznITiX0Ma/4+Zc8szsB6c2QQPv9ljDiJ
+	 cqJO2L9yzODB/0cqe52QrFRnHzTH+bB7k2YEmkCiyZa0/WDoT+G/JHnvCC1gOulPxPzoP
+	 Vk9gUt4v7rRUXVKWvpEGA0N5CuXMuHWBHukdi2J6V0eR5c0vjVYZs18/ioWzWmDkk7KW7
+	 K9fW7uPhQ22SrD87XEVpFzANpWrpJhvkVnWjKZ4pJIIkLs5Hcc/wCs6/hVUcLm6r0mZ4F
+	 kHj1lJ+J8N8lc+5Y0r1mvK/J6CP9pplCmk3y83i0bpcdzAISyuE0mstns8LQbHNyeJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
-	b=AeKmxncJy8etjsjC5ge/ZmttuYrghQgzk7Z0UJuOIgX31RQFaNaXlNCOx6z0V2j1e8ko
-	 G7bfsooFK0/dlI3S9nC5bEXDXUZPl7pEl8uuTKlVG5xh7okoC9Y2LQ4iOdX5uAllzTdih
-	 Zg2CDsJsxAetW86G/UH9RuD0i5j7IyK9dAqB7XTQ3NvJzGHhXtQec0vsuJlQWC3w5OoZh
-	 4YlvTghTop0j4aO3ukHyi9j5A6c7xet6WxKLW+eCEKPRq5LUgR2hAQWy+gnfa0NMV8PZE
-	 VS2qxJkqHufceEe3v9BZeWa0Ht1PK1k0E1cb1H7L52rUX1IGtxDyTSLeSq1zwFQZZhA==
+	bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+	b=TeJ5TlA9kR9j23T3HinmNs4mdCfr3oDx2WeoateeK4VBh39OevmRe/biE8sTfU1AeOeR
+	 SFc+2kzjeLMObQJmn+O6L1c20oUmktnh+qatBTHLTDPtpi2VZjG3PSFMnVGh22h7nQXF5
+	 98aPLckKeyCj0irWj4hPkXL8M/hi4WSZ1Eo4Dp8M4O2nKYq6+fyZDO57Ff7d36iRjPPmd
+	 uEy6hwibdtLXXBtXtya53ifIXkoONHG/PpTmP0+62TMDzfwpxyBuFIOi5tjMbRWuLuiRg
+	 4DQFyH/2T89xd9XQkjb/C/nkP/gOmcvW/6YqsW2YFMrmVVbOl9xyu1HDsudtLNAIrnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BImJ0lMz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D861606A324
-	for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 06:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D861606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52800606A32D
+	for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 11:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52800606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so13656736eec.1
-        for <driver-core@lists.linux.dev>; Sat, 28 Nov 2026 22:51:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795935066; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BImJ0lMz
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c10dc41270so9892101e87.2
+        for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 03:59:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795953590; cv=none;
         d=google.com; s=arc-20260327;
-        b=grxCC2CXVCAhj721hq94Ce4h0GD5kTLVKY2R0FyYSY+c4Gl7mtjGEA0AqhHYmOJVfz
-         InyC0NDnhuiMNiOHfZ4p8LlO99bIDNFAuUJF8V9CKUKLxvTkyRdje8qPRW3irMqWoDWL
-         p+/qc05I0sxV6yR6X6SZIQH4U6OMZ9Fzpbro5NK745MZFotBZ81UcYdtdEj9t3J6C0z1
-         8aBsG+6JJ15Zkm0FUo4dSVPUjPOLlGN1lrEO/FwZLCzw2lrvUKEgW3RPPH7e5DHAVS+G
-         cm/hF2sfm4SJxQU2QHmvpNi1xyeM7O2Jcf4vcRRnD1btm0XetDucxTbIJi66lFUIj2f/
-         VIdQ==
+        b=BW5dUQ2XEvAjF8e295YQQnXMrllheXadXsD6WVG0lhGcSaWUgU8cK/eNosduGNEOZ6
+         guUK+djIBv2kchAbbF1bAI0pYaSKwRjBw5fnYdqgrZYizJ2I5AhLOXlGj0tCihAgBsFW
+         tU1Dj7icB/vyFjTDCACaoKJn2f7lRpVVqdODoTDzjimJsdCEkfMRfl44ymfwZCTvkkWt
+         EAm+AFO3gYW/iBQh5ByKKP32FcIcJfgEL1EI2LF8sgO084rLlt1vXqm1CzWO7Jg3U/vr
+         s7HHJ9iYryXR+boAcAwm1OCEsO+69hjoP5Hor67H3Nhc+TBkGzYhZr0xSmBSG8qfsBFN
+         hVnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
-        fh=vCzTiJ2gcrbbn/Yr9aObWD4YKXktUpnGJuBMgNCPC8E=;
-        b=eHTuKB3zPQrMz+ipEQV0x3fcobL0wNueazxTDny4aQNlbB//RD6Mnhm5X20Lb3j6qe
-         ve90ZbAs0Z88XjV7h4X1FggpXGJVeplmRrTplzvgLkc0TE1o6P58Wm8ZvnUvwyOuapNw
-         cBE2zIrPn9uhGYUSyHzXVacfm7WlEPxZu+Qh01GwDZMfPv5P1YyhcqZUjyTbPfqXJIs9
-         2q4CKKbP5c9C9gcPpDdRT8n8Pl0FyVN3942Az9YS84AnmXjEdL+oj6FrmTFOt9MDryO6
-         hB6lNT9DGSO9e/owg9J+iE4feheIlccOPuwyDv0d6B3m00DxMeD2HLtG9uhAININV/f6
-         9A9g==;
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        fh=pqxJ6MufPAWAoWFjvb3B1IutgbXc4LX6BWKGb1KV4Jc=;
+        b=hxJyg2dYDf3vZTJ4PetpovtwWZaakMj66l8rM8TyIMgJ2AsV9/uckT1P5NQiM41jXs
+         aIBSwa6Yj3+Alw8mFoRAa8t3yoTpldtMR3vsRJdXC1Jgz/eh8o3m6enSWsvJGjO2i+XZ
+         XiCU/RuM4XuTLcmxz8pO/gHFAjGX0t3pm1oZOeXpLydZ0NuGTnFjBUmuJjsNsm/2i9Y3
+         OKWDqu6reJ2iLFJ5DB2PGv6qKl7Jha5upaWLIy4y4ZKNALGDXDCW01XTf7aX3/AQk2PH
+         qW2aKR/4M97kSEfO3aekJ08cKUVYgW1FqM8qj6kzHCuy9/2PVSN+cqnb+Q5nmddkfGVe
+         mpQQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795935066; x=1796539866; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1795953590; x=1796558390; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
-        b=iSFHxr2+sO3/D58szIf5C+c8qDUeH0VPAOx9ssxvGlvyytQ7d/2ecZwQvY1T9yPhu2
-         XNZdfPTbZWEPojkC+WA0bBuu7oZcTeuilxl8QgnZegloiZGqeWCOpdwJL/JGqml+4wZJ
-         O0kyOI3+X1dqzPTiJ9NuqP9CDKz6d7YxqhJB1jF1263AO9FbQThWCJxKMQg7W05wL4yG
-         PeJ6hDEot98tqa7a4T1VWxPXYlF18nppeSFGJHb94eEagyWilcp8PDkamX1X71RDtyah
-         VDeOZeA2ff1BKgpHB5W/dO5EUe6cfylLmKxTdhKpryXZFMRoMCj1syN8OoTrHNChqP5H
-         GGUg==
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        b=BImJ0lMzqBexttijDJIYnZ8hnP/klE0ihEuYAOMCKkEK29WjKA2IQJdkR5j2EpKN/w
+         KWubd/l0+1oLfAa+KYC66Q5bdEKaXLzf/iu3niQs3h4mMRyLsO6JljgxlAeTPWO8yTt/
+         cPCRI/Jq6uK39jrAs/StTCiOsTsNCv13Vpvid+W9SXEPBYY45kVEJS5a6eZr0TpZrsws
+         +vICIZhmaClEQDi+BgSDgs6tl9WWXr8OpANJ6JdhMDkG2kkk5lHJYn8o48BkL4UxCV8L
+         zaW88rmMySRfNTbtgskhHMjonWShr+drlRV84NTle+7rkTTVvnRlf8V8Wt3KLam0DAsm
+         IUow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795935066; x=1796539866;
+        d=1e100.net; s=20260707; t=1795953590; x=1796558390;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
-        b=g9gSfG7irtkoKHs4g0JlbFeaJ6YTzxUrWB+2e4EIi8c0+DoNgkE4x2B4ZgBtlkw7kr
-         xcGiYlxk+6pxNE2UQE2rl2d/N5IoXtewupH8SvYflQAnDseXJmCWaKusU/34l9px4cfc
-         3rWCrpKblAkfJefh1HKLOKA2Hr6YY3VRIOnz4UyXpVwpg7yvaZKRpOAFbaIwHCoH799W
-         iM3vvx7HgiJGHnpjc1Ye3caxSDQTZmf5lTXq8xfg2K4zI6nO2GZhR3GECO/PAugDe6NV
-         IL22J5QaC1DkZShyhjxEZzmMSeGAZFYrGUaLBypxk937sTerbnsri5d/bYABRHN3ffuU
-         MQCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWNZznqbOIIKeL5hXQ0zy7HEg4AuPvo+pS0Q7Uk3Bhu9Gy4MglZbBlGf5gZaPBlF+YOylLElU6fEFpXQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+cEe+vYCaYl1ivFnH6mZWNOtSIjGpzgJllvUaUl7EBuSZwxb4b
-	SzBxthTTYt+eOJEeioJtcpl/sBJXxu1CXVMMs2m7djxsMJAS0bVlOQoKoQZdLauK7JfQ4hMMz8y
-	Vv5n5C63+26C7aTc1+Ud55WxVt4P95cSHpd6C5PI=
-X-Gm-Gg: AZFdTZfL023w6Z93G/MttC7MU4nozDSrajQu2XD97p17oCLrePoPRZzXfSN9Ai+iqbn
-	aSIrhNdDFhZnu8dGDqlpZlrIi3ZkSx5/ioniwyWOzcIs5EhAy9mqB7nucngC5NOYe89qLIkfepU
-	RrpOo8ztEF8xIZEhEenHYlQETKwfF7s4kM7pK6D0hAHbZtMpXZk2SoIKFQqscwwiJG5OQnOYmWa
-	uz42Z3RVo+EIBDpGxP79xI3n2uwGj5H6CeenR0a33+ujojHxzsAKnAZowT4gU7qLEN+g7t/UNvB
-	dk98Wlx82j7sCq0pEnPdXrKvaW/+i8hCQot/3F4mkQd25MWEd81QbnYBaC0/mpQxQ0wSG9zrTjP
-	CgRvqVzLClTiWNJl3N7It0QyU+JowLaDfZjiZ
-X-Received: by 2002:a05:693c:20c6:10b0:36a:15ee:c20e with SMTP id
- 5a478bee46e88-3869a150409mr26456734eec.33.1795935066509; Sat, 28 Nov 2026
- 22:51:06 -0800 (PST)
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        b=MSQCQbRvFVgsM0Q14ULSjvseM3Si5Lsv6viU7pN7oradKVPx9YFvK++rLv7utuZJy3
+         8Em+hM2qfDm1z/bGKNK4OqORb41LVC8A92iTpJ+JOqARVFz6eUVX1pe9XFptZqhMAsHj
+         6ttohYKgm/l6DkeoMtikkMyq0BBHfySrMMSSDFgKm5P7lrQvJOMByg2AWagMYQ15QB20
+         QyH66iViipCtdJVTue3hNhXTVRDDWZDG1MF6vqcaA4BDJh5NKU4SDsG+kY1pRkAt1QxM
+         Msn11agQgpZ3KRVqNl9m33G0qGZLowdyMtT71WKVZGwsJllhHHaXltpCkS812zyvqD1p
+         yamw==
+X-Forwarded-Encrypted: i=1; AL+hErG4wQY8mYDv2jLxtlZnpVdTScAKswPMxkV7CS1a6+eq60bM7cHU1l0+ctrdeD/sjWzMzMUZod7wjC6Wxw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8K4cy+3VlwjGmaIsuD7T69GlYCMNtN58yAMBUlb9TWHx8BDA5C
+	gnDklWC5yD5l6YqcvwOOmLOau490E9dWflQ2Flhr+ME464XfCLwDvwr4tIw+wy3AvVS3xrc8Cel
+	YLXYD1e5h49gpGa95FjIEAf1pJ4jpWkc=
+X-Gm-Gg: AZFdTZcXpO3acb/bwZQVII4zDz5cCmY3NquTg9EZEqGiJcjM8D8ZHQ0s5moZYaLuRMc
+	T35rUUGPhyDw1I4fd8VQ1/L+RaR5i9r5tkjCLdFKkymLeNr+XJOInEzdTUYDsbZU/tdTYkNrez6
+	YWnHj62/PlymOJ7tiXXVC46vmSG8Hx1ItXaT952cZwalCDRwQvyoqbIgsiX+1gD4EbcAhyA7Ogk
+	EqwhapKpVd+nimyDvNiCSTOqQXBKS+8NYLLQAvjqRDmObWfhTDAEkTf+qS3zIe1U+PyMQwF61aj
+	qJVhT17W0aBUGFaUH3/HrpQf+pfGrD2E/eGwGRzytCDipAdpkHwqWoutl7Ue4zC1sMzbSni5E2V
+	W3iEJD8sc9lQZMtvP8Fhj2+XsfxakLLRZwyI=
+X-Received: by 2002:a05:6512:400c:b0:5c3:3a8b:9e8 with SMTP id
+ 2adb3069b0e04-5c33a8b0b9dmr2673718e87.63.1795953590261; Sun, 29 Nov 2026
+ 03:59:50 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -103,31 +103,43 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125072124.2997511-1-prasanth.r@lineo.co.jp> <8497d7101dc7524be91edbaa5a9face5@gmail.com>
-In-Reply-To: <8497d7101dc7524be91edbaa5a9face5@gmail.com>
-From: Prasanth Ramesh <ragaprasanth@gmail.com>
-Date: Sun, 29 Nov 2026 15:50:34 +0900
-X-Gm-Features: Aa3M54q2FQJNN3q_psb_b3Q0MQlfvUpxHd3osF-qzEHeIEqR2QLsibhmNAFeyVY
-Message-ID: <CAG7eodFoS8bihNBXPLJZKsbNiDNiho8OjWV2hciwVAB5UTOdZw@mail.gmail.com>
-Subject: Re: [PATCH 0/3] Input: clear the wake IRQ on unbind
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Support Opensource <support.opensource@diasemi.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	linux-pm@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev
+References: <20261125-regmap-kunit-val-bits-v2-0-81db3b79cd3f@gmail.com>
+ <20261125-regmap-kunit-val-bits-v2-2-81db3b79cd3f@gmail.com>
+ <awbk6Ah554O_Nxg5@ashevche-desk.local> <awbncgC-qNTtr_ID@ashevche-desk.local>
+In-Reply-To: <awbncgC-qNTtr_ID@ashevche-desk.local>
+From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Date: Sun, 29 Nov 2026 11:59:38 +0000
+X-Gm-Features: Aa3M54pJNmGL7GNHYqoU5uZCBv49Zyhh3_DEdTI7G-WK454LKrd__T2-LMUzvRY
+Message-ID: <CAJsKa+5dvApyOapLg0BU2mBiyoOpNUcK1kSJift4ofiu0j+Mew@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] regmap: mask values to val_bits on write
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Mark Brown <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
+	Neo Chang <YLCHANG2@nuvoton.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Dmitry,
+On Wed, 25 Nov 2026 at 13:49, Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+> > no? In other words, do we have cases IRL when val_bits > 32?
+>
+> But this question stays for this check
+>
+>             config->val_bits < BITS_PER_TYPE(map->format.val_mask)
 
-Thanks for the suggestion.
-Patch https://lore.kernel.org/all/20261128232509.3175087-1-ragaprasanth@gmail.com/
+No, I could not find any. Values are passed as unsigned int, the core
+formatters and regmap-mmio only support up to 32 bits, and regmap-sdw-mbq
+rejects anything wider. GENMASK(31, 0) is also fine, so the check is not
+needed and only val_bits == 0 has to be handled:
 
-It checks dev->driver when the wake IRQ is attached, as you suggested,
-so the PCI WAKE# IRQ is kept. With it, snvs_pwrkey and rtc-snvs rebind
-on my Sabre-SD without driver changes.
+if (config->val_bits)
+    map->format.val_mask = GENMASK(config->val_bits - 1, 0);
+else
+    map->format.val_mask = UINT_MAX;
 
-Thanks,
-Prasanth
+I will change it in v3.
+
+Best regards,
+Raffaele
