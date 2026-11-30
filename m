@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038417;
-	b=AyxznrMuHT7ZJnHwmJIFf3ndNzy8mpHMmTfHNKoJU9ZFxNCbYD2tfu6f/orBm41HwIii
-	 dvN4LFwUIjsViZwTFohW1NmK7o+NJX4FBdjbMy0sVrKvmN3Bsc/fq/8F3tjmq9w4HE+qc
-	 Zjq92QjWt/NccvlHPqzLgg/w93nsdNVmWCX8846HzKeTKDwB52NKRRUXcxLrEqPd1YAmb
-	 Jr7G5SoY2ZIjOmvZgL/mC2juVHwYdXQC2QplpaTp66g1BTeGo1pxWCeikZ1C6/WLu75r7
-	 zmdJf+jDUw+RKflDYXy/0crBJS0h2irEZbbhbNFBcVAPl+RLeOWIiuq8uAMRr0bdYhg==
+	t=1796038762;
+	b=jzP/0/MyHidhJ24xYFDKgye8dYJ5dr5XmRGSAAD6MOhY4mp3PfXVsvP21Peki9ueZu9I
+	 CLxX2ieO27Mi31hw2RbnVkQbVC66iYwhgKTEIfw9dOELSuBJxlQzZNYgxhLjYq4y/8p2e
+	 /x32j3jkSBvpECz2smR/FQO5A9auSNEe8W0UvRTn5gtnIvR+Lz1f8knU0Ii5CCp3gHby0
+	 X2mEGGBxogVd7hH2v7wvPKRLhg1mx6bOvpJD5hB/GYz3tDpScy7CgbvAuCZhGkz4OGbUC
+	 WbSUBhDLC8OYBsy0X6XmfGzUEX1mgNectnkydM9BBnywUhtUBQ+oNCWYM0Kt5o31iYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038762;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
-	b=A0dZ4n49t/36sCiuQUvvDhugV4PcEkSCVuq/uzIWHwy7XfoQC0LqC9ipiCtjZvkMu91Z
-	 3DfRk7PsqpwIpVRZqkxVM7FDR+Oec4DHLBKSYbKq48LAckLhoYJpgWWGSMvZJjeGNOtvg
-	 fl9eG1jSBIpLLKu1fe9VJANU1HG/zwPWPuqkj6DXLZS8KBWvAZjt/OZQaz3JqVENQMrK8
-	 a7cJqVNrdlVSyx0PJyIXbh7xHJ9eQxaMHg8xFng74LvJ1+SFPyIIEJ8PyeBu5WyEFZsxY
-	 rZxL76IlCUsGGWcwxvpb92mQnI71245V66B+Tn1kXVvrEU+2iVuykjHd+S3KUkgdgjQ==
+	bh=CABivmu3soFV3TsqjYea9rPMlHF79xU1pfiOb9lnQvQ=;
+	b=W6TJ0YMyW4SsR9gnE4o7CWVTbhHwbp2oUwa6wC+Yu4ypgE3WGoW8GkkgehqEK+xTT7jo
+	 1JYQBor1C80/ZEfqFLWsYeLZHdQnPAOeiuPuNxfFyLaQoatpfg+uxeCZxRePXGv4WIpXR
+	 09a/ds5mtyVLtKHE/ngj95mwbJ93ezksxtV0X/SNv+jo3lvyxRXd3+Lh4NUcYxfmWDCmo
+	 R6D55bDp68QjQe5DKFYzN1kfrDwNAPfm5E5nT6WYGkGxIesUXXmuyn3Zz659M8B0FOk42
+	 SUbSRXHsmnqOPpHMbIooxGUd1BGdUiS0vAxlFJ/bOl1hW+PfOllvB8rE5t4iYks0gvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPjxnfjy;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA8A606A320
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 11:33:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA8A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDFA606A320
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 11:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDFA606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OPjxnfjy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796038417; x=1827574417;
+  t=1796038763; x=1827574763;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
-  b=ncqsOm3b/UjsiSAZiJv4Cev/1A6Y5hxaCp1rb/x+upUoaylnHf+BiPU3
-   G/xk77jm3KK1usGXh1McqYbpIJMoe0oN3y7fTtgasmpAIKVYmpm1mwAp1
-   J5tB+WEViK8tf5E9DHzVq39bajjeF57AcOMBLG0dzs3Rmlch/NT87/Abn
-   mJ12jc/3XV9lq4LGTiF6p7+Y6YA4kZAlT+kwCwQHbf8Lyyd3Yn8iknTc/
-   Q/8ycKC1wY6NzzHwwT8tdHFAO3Z5E6wV0QJnrCW2gBUnKh1BgnxKXTaM0
-   mNqmGCZzdLe1sFUgG6kW7lCQGbKDdHwM4T79bT4XvumIfN1bk8XpzmNcu
-   w==;
-X-CSE-ConnectionGUID: wIVvLLxfSVWByIvPg/9Mkg==
-X-CSE-MsgGUID: c+H+22h1Rh63hU+cNvS5pQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4960935"
+  bh=CABivmu3soFV3TsqjYea9rPMlHF79xU1pfiOb9lnQvQ=;
+  b=OPjxnfjy/mlWSjX1/SOewxK/MlQLFfyRKUtGjO3JhumxRWkkJt8pJHBy
+   7C/u8lizHazEDiUawsG7vhI41frOd8Tz/OQKHkjJj6keg+zU/e4hoFIz+
+   abZALEGmy2dMiyg5TWE+renJkFpRlJAadq9ZHx3tvliCOhFeCPpuS1now
+   5qp5Tgsi579iXtmISEiUmOyEpfkPpZr8UYQCyAGML+lyzyikV5jnbOKmK
+   CTLlV9dLfcixXnLJ/JeSjJXt8WqtqdIpFYxwPfEwDpw4AVSlMXQvz2dYp
+   JZoZYkf2cjrsJpZPYnMh9H7UipjJ+scjHyPx9TP10PqnoDiFbexh73ZDV
+   A==;
+X-CSE-ConnectionGUID: 7Hs0/02TSiCv8nK5YvnyTw==
+X-CSE-MsgGUID: HT+DzZxbRXaW00RKGqfuJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4797140"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4960935"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:36 -0800
-X-CSE-ConnectionGUID: boyD4rL/TK+HKfgLZtpjfg==
-X-CSE-MsgGUID: mQUk0YrGTwu3w7r4mQSceA==
+   d="scan'208";a="4797140"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:39:13 -0800
+X-CSE-ConnectionGUID: s9vf+PlhQvKX3hfWbTL3aw==
+X-CSE-MsgGUID: J6o2piwRQJe9sw29P/d2LA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13287534"
+   d="scan'208";a="12907609"
 Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:34 -0800
-Date: Mon, 30 Nov 2026 13:33:31 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:39:09 -0800
+Date: Mon, 30 Nov 2026 13:39:06 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: development@redaril.me
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+To: Fabio Forni <development@redaril.me>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
 	Peter Rosin <peda@lysator.liu.se>,
-	Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
 	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <aw1fC8hOnCISCeLX@ashevche-desk.local>
+Subject: Re: [PATCH v2 2/2] iio: afe: iio-rescale: Add platform IDs
+Message-ID: <aw1gWga7AlYesNXa@ashevche-desk.local>
 References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
- <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
+ <20261128-iio_rescale_platform_ids-v2-2-4c35f16c4f77@redaril.me>
+ <20261128003010.6b36fa7b@jic23-hlaptop>
+ <bad51b29-1bf5-4603-ab63-bdcacc7ffd06@redaril.me>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -89,60 +91,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
+In-Reply-To: <bad51b29-1bf5-4603-ab63-bdcacc7ffd06@redaril.me>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Nov 28, 2026 at 12:22:09AM +0100, Fabio Forni via B4 Relay wrote:
+On Sat, Nov 28, 2026 at 10:21:25AM +0100, Fabio Forni wrote:
+> On 28/11/26 01:30, Jonathan Cameron wrote:
+> > On Sat, 28 Nov 2026 00:22:10 +0100
+> > Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org> wrote:
+
+...
+
+> > I don't mind on that bit, but use a few more lines to make it easier
+> > to add additional fields in future and generally make it easier to read.
 > 
-> device_get_match_data() retrieves driver data through the device's
-> fwnode. However, software nodes don't implement
-> fwnode->device_get_match_data(), so for a platform device that is
-> dynamically instantiated, device_get_match_data() is of no use.
-> platform_get_device_id() can be used instead, but this doesn't make the
-> driver code abstract enough.
-> 
-> Add the platform_get_match_data() helper, so that driver data can be
-> retrieved from platform_device's fwnode *or* device_id as a fallback.
+> Will do, but to be honest I always have a hard time syncing with
+> maintainers' own style.
 
-> +/**
-> + * platform_get_match_data - get match data from fwnode or device ID
-> + * @pdev: platform device to get data of
-> + *
-> + * Get match data from fwnode if available, otherwise get match data
-> + * from pdev's platform_device_id->driver_data. driver_data is
-> + * cast into a void* pointer.
-> + *
-> + * Return: -ENODATA if no match data is available.
+As a maintainer and contributor I fell your pain as  I have the same issue.
 
-And otherwise?
+> Why isn't clang-format style simply agreed upon and enforced?
 
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct platform_device_id *id;
+Because it doesn't fit all? At least I do not like some of the clang-format
+style decisions.
 
-	struct device *dev = &pdev->dev;
+> Automatic formatting would reduce cognitive effort, and chances to argue :)
 
-> +	const void *ret;
-> +
-> +	ret = device_get_match_data(&pdev->dev);
+Much more for bikeshedding.
 
-	ret = device_get_match_data(dev);
+> I think Go and the Black formatter for Python did the right job on that matter: one
+> style, no questions.
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (id && id->driver_data)
-> +		return (const void *)id->driver_data;
-> +
-> +	return ERR_PTR(dev_err_probe(&pdev->dev, -ENODATA,
-> +				     "no match data available"));
+Propose the change to the documentation, and see what will happen.
+I will be one of the first to against this.
 
-	return ERR_PTR(dev_err_probe(dev, -ENODATA, "no match data available"));
-
-> +}
+Also note:
+Documentation/dev-tools/clang-format.rst
+Documentation/process/4.Coding.rst:61:Note that you can also use the ``clang-format`` tool to help you with
+Documentation/process/coding-style.rst:721: ...seems like the same Note as above...
+Documentation/process/generated-content.rst:30
 
 -- 
 With Best Regards,
