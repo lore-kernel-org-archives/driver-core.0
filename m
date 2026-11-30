@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079592;
-	b=YB8HCBmHvIK8c/LgxLgR6obarVMpTkmL6LKdhfs1Y7RD0Lj3hNC1mzlr6X5auQiDRiFC
-	 MJCf6ZA4vMkFaA1u2pHEofWFnL7qfRgf3kxp/ezRcWPnB1A8agDYaj+i9K+LkbC581bgF
-	 cMht77sDKePU64PlZbaVlvRfn4NOcBLO2AB5cD4wR05p+4YCiBERZmnomnAdf9h9YaCTQ
-	 jljqSoIZYan6XuulzaJ/wXMJIUEAFWZlf8oXNBXh+TW+AA4WfNIYoF2cjBOykXRb8MaU9
-	 Y+Xp+XJqtA7EyA1MS6CUW44g+oNnoOp4gX2fiG4/7GSfkDEBtv9WiPPTEznCSLBi+GA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N96rrnw7t7Oxp9rq48Up9XD188RYEI5rvjkYqINqxBk=;
-	b=b/zB1Fr0j70GS0r5fm/fv18zKIjupWzM+UAMJa6b9U6d6G763suiM6RkmZHMLs+UDUCJ
-	 4Eyq0ZWuzQy+kYYZX47BgQlFpLuvCZg2CRNslP9VLPJLXnkmlpRR9LKieDipggEt40mDj
-	 7csh6eNeuPldGyzvBzI0e/QVudnWbV2L7lnr41eP+mSiQPKR29ZHC78LlTMl16cIx9NNf
-	 PjNKpU9GDkd+cqE30rW8UDKcZWH3kNNq3Yd9wwopJhDstmpXhYM49dpLnGkXnn2/X+WY/
-	 XvRT3ml5RBm5HY7v4Eq7ZukVLSCO4AD5cws9BxDqDiDxLIA+5z81tLAYoabLHzSqfHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="e/886MTp";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796080317;
+	b=RYIPPNnEZ3I7sqy1Z8RAFoIaPcdN3kuRMc2Ryf1YzmA60vOSWFAHVSI3CHKLb8DoynZ0
+	 YQ+kLVDIU+y+TtWh0zF8M+9hlx9b80pQcvFqfqWzrf1Qi0vJ8DcasLD8ccEegDYhtDC2u
+	 3uIpU9NphcsOU5dqqWLvZ9TovKZaeK1e8BT7MIajITOxiD3+XbwI3SZ2Tg+uElUzO0nLm
+	 QLA7bWxbKNg5n+m92oAQn/pJ4q7HzZH7bcd3r2vJ6qh43cS4WDNB7TnAw/jOrm0MZVP4P
+	 /eb7rMuUupjAPJnj69OKE0UaQZciUMQgMzfi7UwDlWDq16uwXDwnnH+4bubeXRAjULg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080317;
+	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-ZohoMailClient;
+	bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=;
+	b=bOLr/akKnCY3o9nPzfCrjLie7SEWh+8TznjcNJKG/CXLspYdydL33cC8Y4otYOrgYBnv
+	 PeNrJKUNMsAdvfpcNI/oIOs6CfZ4OJvAFBcv06dkiq2/xBnX4JNnj8bqq3EzD/xKgDj9a
+	 35jSWGoL4bW2XARB0g3xFuQJRJrwEcJ9agbEteMKcXvnUXnqhlGJVurlraodGE/SZKAwD
+	 q24479Ke1fI7qGoE5BDET3lif9GOct3YZlsy4HE57wJ0IrMDkyKvrmFz1stqZdeUPiDVv
+	 /IIGiVNb2F3kqZ4KVLry8rGBkXUW2gkctXCP5Q/o+C3RKY/Fi/TNNvtqt/wTLshTuCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cn4ZP8j7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CC606A325
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 22:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26CC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8012D606A31A
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 23:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8012D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=e/886MTp
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so4335604eec.1
-        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 14:59:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796079591; x=1796684391; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N96rrnw7t7Oxp9rq48Up9XD188RYEI5rvjkYqINqxBk=;
-        b=e/886MTpr2MwOLleVi/I7EROKWH0qX2ApuDBvMSCSpiBw9V/krzeo0kmM9qpy6xCMz
-         bLZRFEwonTCYKSHVSJoemP1WN2GCs6WZx2lBbDD4k7PYcSkIMp77kfK4fkx37DqFEvcC
-         Eurw+pWF7sDBWOf1pPi4R6ejZWt/jpU3a69jI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079591; x=1796684391;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N96rrnw7t7Oxp9rq48Up9XD188RYEI5rvjkYqINqxBk=;
-        b=iSZLB5e+EUXa/txg2Zu9JgJp3X34RyabxQmsOc5iCLRswhok6vE8GA4OXjxiSYi9oq
-         JKsY050mpmV1r4qLEku12P3EC1so2vEAeTMY3MmXd4T5Y5QQ5w5yqBvq6pAT4rW46dHE
-         Ur5+hkTNH7X/4OuJhU0+tqa2qRuNFJ8Pl7zeR31zG9+3AfO7ecoZ+thUcS8BRhcFzhfF
-         G2hY5EUeCTP7cG+W2PnkrBVyA8vY9MQ1w7nHGTEw88IyZ7zxA93vGOkgq1uPakFy+Ioz
-         oLiw+oC7OGipDuJqDD4agbUVVDd2s5URbPn5UVgoP7GWwg6QkUjY1OHa5K+NxMsEI28K
-         Bh2A==
-X-Forwarded-Encrypted: i=1; AL+hErEIIOOX36Y/OXexqWSMlWmuiZbLPUggrkhSAPc+Ag3MQXkJcTaaQvAfGa7CtVcgWSX/mw5YUGb5/clzcg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/cCp1bRUcNUiOE1UYBU4COJQAiR1uwRFedJh+Z6+apw6EpiKwF
-	e4s48uvQRZGIRoGFFo80cfZx+Afd5CERSMuPHUJKt1HmLB44vN4rhesMxuQmcM5dtQ==
-X-Gm-Gg: AZFdTZfI6muwQkAOJnAFVj62fqV7rNn6/bb++DsQe46fejWcFaPC6AFU2NQG2V/UXo7
-	+ObrLx5qJ1iGgGeHiX+Y85jS/j9cG9sBy3ExNzkabX+Dsq1wlDoSoVvcpN+Dz3lBWijL8Bpa5bN
-	igdkxPGRbJTbN420pT0X6sA2e0adZf5AFqdxiujSPp8BekkkFTiE10tM2EYFblJtclI571x830T
-	90mV6ZQXXbI4WOQCgpln9i6ZsrktcJj6ekUbPYUA2Xoe7fGJO+mutuOORfavY9Yke6M/FzIPxwM
-	cZtZLKQI8ZnJ0NgUl/vZLlrRsiZOEuBhBH5nOym6CcG8DnUb6cFcoSrZFY+cUgt9w1clL9/qpcN
-	HPEo2sEE6PgZuPwy8UB2tSNFkS6d2AJ5vRtm4fKjAop8WzqfP+M5Ltb0b0xydRLKwVkeK9jPiuM
-	h1H3FxdQ09bS1Rg5MzRlMJaXVNlU8Xj65OByrrOvgT3Zld4sxtTLnay6ZYFjDTpxYkk66qFSYjf
-	9KeC37YBD52ec4QtkJFhzB2UBV3XJF1R3CqjvwLqhNmMvXB2ptrNQGoviQn02EITR87WM20D6Y1
-	wvmaAlNPmHWlJgLwP4gMd2e2Rucc+G9skdN3bZwHX4rb1kYobElOE4fkPxS84JX042il
-X-Received: by 2002:a05:7301:550e:b0:386:e952:3455 with SMTP id 5a478bee46e88-386e952358cmr13278018eec.34.1796079590823;
-        Mon, 30 Nov 2026 14:59:50 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-386f6651e2asm29146147eec.27.2026.11.30.14.59.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:59:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:59:48 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Subject: Re: [PATCH v2 2/4] PM: runtime: Avoid suspends without respecting
- autosuspend delay
-Message-ID: <aw3_5A9wlL9-Z5gO@google.com>
-References: <4779892.LvFx2qVVIh@rafael.j.wysocki>
- <3450859.44csPzL39Z@rafael.j.wysocki>
- <aw3635h4xXhLGlWF@google.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cn4ZP8j7
+ARC-Seal: i=1; a=rsa-sha256; t=1796080293; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dck5sFxxkkaNsdW6dovcix37dnRWFLajbpOX1pOHOp4ljWESGpJY4Cr2Zh/lK28kNtNSb5aJ3Wy+qc6EiqPmDxxM1zRVRZbg9xTrEl4lZgzBA99gEwFiTgTiMwyONQ+ogJ+QQi1MeKmZZP5VG/+eZiR8r8HasJoMUCJRHa39fC8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796080293; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=; 
+	b=ngVeNgNUuaIsa/yy7SJAER978X7kwhaHqzD9+N6ZvSD1ar+nPQaCOTE/eVhYIHp8DSf6o6gHYW0AxBznLIqtEOvFYu1L2ZQ8pPIlbDFBgnH6yccsPaIHIijfOwjuiGZOA4VkaDmeM2hSFs8cPXtK7uQ7NoElVu2ZiXC3X6Bodqo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Cn4ZP8j76XPW2amnb1/nH7/KvtjCfpkzJVMVkoNtPa///3ffHNuYAoc1C1s+alSY6uT30V0xs3xmOc9LPB3hoz4PIIcYvMkGmLzBGL1blsW8g40cgyfSlZocCmvuKrr+Q40WeT9IkvTThHm1xiqquKaoPKaYcIz1cW53816ctBk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796080290433613.8283999760099;
+	Mon, 30 Nov 2026 15:11:30 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -98,39 +57,133 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw3635h4xXhLGlWF@google.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v7 09/10] drm/tyr: support write-combine BO mappings
+From: Daniel Almeida <daniel.almeida@collabora.com>
+In-Reply-To: <aw3YDYBT9lqkbRNj@um790>
+Date: Mon, 30 Nov 2026 20:11:11 -0300
+Cc: Alvin Sun <alvin.sun@linux.dev>,
+ Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Lyude Paul <lyude@redhat.com>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Johan Hovold <johan@kernel.org>,
+ Sami Tolvanen <samitolvanen@google.com>,
+ rust-for-linux@vger.kernel.org,
+ dri-devel@lists.freedesktop.org,
+ driver-core@lists.linux.dev,
+ Ke Sun <sunke@kylinos.cn>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <676AD4ED-AE96-4DE3-9479-BE6F714BAACB@collabora.com>
+References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
+ <20261122-tyr-ioctls-v7-9-3a2af624b992@linux.dev>
+ <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com> <aw3YDYBT9lqkbRNj@um790>
+To: Deborah Brouwer <deborah.brouwer@collabora.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-ZohoMailClient: External
 
-On Mon, Nov 30, 2026 at 02:38:23PM -0800, Brian Norris wrote:
-> On Tue, Nov 24, 2026 at 04:35:08PM +0100, Rafael J. Wysocki wrote:
-> > @@ -333,6 +336,16 @@ void pm_runtime_release_supplier(struct device_link *link)
-> >  {
-> >  	struct device *supplier = link->supplier;
-> >  
-> > +	/*
-> > +	 * Since rpm_suspend() may run as a whole right after the loop below,
-> > +	 * prevent it from suspending the supplier without respecting its
-> > +	 * autosuspend delay.  The last_busy update cannot be reordered with
-> > +	 * the usage counter update in pm_runtime_put_noidle(), which is fully
-> > +	 * ordered and pairs with the read memory barrier in
-> > +	 * pm_runtime_autosuspend_expiration().
-> > +	 */
-> > +	pm_runtime_mark_last_busy(supplier);
 
-[...]
 
-> Perhaps this this last_busy update should go inside the 'if'? Or
-> otherwise refactor this function to be less subtle.
+> On 30 Nov 2026, at 17:09, Deborah Brouwer =
+<deborah.brouwer@collabora.com> wrote:
+>=20
+> On Wed, Nov 25, 2026 at 04:59:08PM -0300, Daniel Almeida wrote:
+>> Hi Alvin,
+>>=20
+>> This patch does quite a few things at once and I'd rather split this.
+>>=20
+>> The change we _really_ need in your series is the stale cache =
+eviction
+>> problem. It is unfortunate that this is a problem in general, and not
+>> only in Tyr. For that, using the DMA API as soon as the BO is created =
+is
+>> enough. You can do that in patch 6 by calling sg_table() before the =
+CPU
+>> is allowed to touch the buffer, like you already do in this one.
+>=20
+> I agree you could add this to Patch 6 (the helpers patch) and I think =
+a
+> comment would be very helpful. IIUC something like this might work:
+>=20
+> +    // Ensure that the CPU cache is flushed before userspace writes =
+to the buffer.
+> +    // This prevents a subsequent CPU cache eviction from overwriting =
+user data with
+> +    // stale zero data remaining from the initial allocation.
+> +    // This mismatch can occur when userspace is using the =
+write-combine
+> +    // caching strategy.
 
-Sorry, there's no 'if' in pm_runtime_release_supplier() -- it's a
-'while' loop.
+This is not about userspace. If you vmap() and then write a BO created =
+with
+map_wc=3D=3Dtrue before you call sg_table(), you'll run into the same =
+problem.
 
-We could move it into the 'while', although that'd probably induce
-redundant mark_last_busy updates. So perhaps the "otherwise refactor"
-option would be more attractive?
+The problem is that the pages are also mapped by other parts of the =
+kernel
+itself with WB caching. The initial values of the cache lines need to be
+flushed before you read or write that memory from the CPU side, or they =
+will be
+clobbered, regardless of who does it.
 
-Brian
+>=20
+> Then if we remove coherency from your series (which I agree with =
+Daniel
+> is the cleanest approach) then Patch 6 could also
+> take a very pared-down version of should_map_wc(), something like:
+>=20
+> +/// Returns whether a BO should be mapped write-combine.
+> +/// Write-combine and write-back are mutually exclusive.
+> +pub(crate) fn should_map_wc(flags: u32) -> bool {
+> +    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP =3D=3D =
+0
+> +}
+> +
 
-P.S. My redundant "this this" is a bit ironic :)
+I=E2=80=99d prefer if honoring writeback mappings was its own small =
+patch.
+
+>=20
+> Then the only place you would need should_map_wc() would be in
+> new_object() since the dummy object and kernel bo can just keep using
+> write-combine.
+>=20
+> Finally, Patch 6 could also have your getter function for BoData flags
+> which we will still need for your bo_mmap_offset() callback.
+>=20
+>>=20
+>> Two other things are done by this patch:
+>>=20
+>> - Honor writeback mappings -> this should be its own patch.
+>> - Add a "coherent" flag, and thread it through the driver.
+>>=20
+>> What it does not do is "support write combine mappings". In fact, =
+write
+>> combine mappings is the only thing properly supported and tested so =
+far
+>> :)
+>>=20
+>> The problem with the second bullet point is that a) everything else
+>> needed to support coherent=3D=3Dtrue is missing and b) I don't have a =
+system
+>> where coherent=3D=3Dtrue to test this. If others do, great, but even =
+still,
+>> lets do this as a separate series. So I'd prefer if the coherent flag
+>> was dropped, along with patch 8.
+>>=20
+>> =E2=80=94 Daniel
+>=20
+
