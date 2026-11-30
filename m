@@ -1,72 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020399;
-	b=PtY8c9TDsil0yLTv0Br3T6xxXtomLhxeOBkALWsi8mvGy+WrP0am3vlfjYkY+Lc4P0lO
-	 vSbWRPcgX9noBjDkIJgU4BrIAON3X6vc7YlySDxq8epXvHevf/QFrMVsaof/I8FOUgZgw
-	 yBmRzGA1eq03kRbjUPSPt+84yKhloaaQBM0kySIRQjBebVzoPaL6zq7PAj8nxM37Kx8g+
-	 JQPI+Ru4MJaleIxOWE8o/KQO4dAjaugLbNupMunNNhM+/BxI2vcgtBD8UjJq/z23ElXR0
-	 awcXWw8lKM/lc6NUeKlDnjnUWohIIZ+GX8GflVvPHDZuKDA995Haw/MzdpjTsi2jsJw==
+	t=1796025539;
+	b=HH2ksTH0qhd7tgxagAR8V+QC5kyu71Pxmi7HKAnIYy56+LG7YCxQhkikQPuH6b1Q/0mY
+	 qsPWZBKh8kVqjqxA+0yM8GHczjlSEPhlFAWvb+RT1fpPqjeh2DDRuKoy8BVZ4LK+Gc7XI
+	 EHb83MRh/E1yobjX9coitsO8ca/p5JZxgGH4hCiOvddQWnq7bFI1mIqlS5as0EgicHk8L
+	 W37nicVr4KaztBcmhvq6czmtdhIarbAHiImHcHBha9nbV5Q9vJRb1g51yH66P3OUsG4lD
+	 EwmOQU1/AQvsBMriOM2IZRxN12dOswRclwCBjGTdHv6ZGanuMHgMJjxmdD2Vg6pOYrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020399;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Fwp7/v6+7as7t5rD4pYoRoSmflrNLP5CtNlDjvZrk9A=;
-	b=peagl0zW9rWxuZISPKQn4cB37Lln4xlJnepRmDGEMh6En5x7gjadV3+rU2UxRBnFLOyP
-	 +wxNCzKb9A0TXuWFAhtRwMz/+cb/S+vlaqZ3h5/ydYALVo4up6ZSr18DSeD+YPcSEVDYD
-	 LOkKB6qHtOJKUWP9sduuaEHZtLSigDguNWDqAwn7OpPSJlcG+GhewBwuKA5dyGAXnsoHK
-	 +0rdASo8VNHK08tEjWuh5O50Ur04DnpzVoPO7Fhhehhqau1LWVUT5+0C/eEvq8RE3sP4j
-	 X9KNaIQ86XyKAcfeDq1osQNtBJ7y2wpz275ixJJIxj6MM989+ucqUbhQIWELtRCYxxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025539;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3vvdRBONTrbSjuEcC1RXcHZkHfPgjqiCOrbfbobesCU=;
+	b=F6SaphXopRXwrdrjvYpeP5gcr1JKR2GVIj77z8M+HyLb77qD/RGnicvVIt7eyOMBOTJg
+	 Tyq5EZ434Ws/89E/0b5D77RdfpSJrLdVqRLGYZzabkW3sKanWCtRxI6wDYJJJQW2o1Z93
+	 Avoimerc7YeibQjeNdzl0QDWERGSG6pL1dH1vRUqbgIsJF4Tpgr6Q+uwH4R3mpow/JZSc
+	 ZGOu0c9oyMQ99A1R5pugjBT48Fe/9x22zeLSTOG4IUuUlhVGLM3dqbykPskM3ByO6OvMH
+	 IaLNwg6ggV303KRBnWN4B4y+33R7UBj71jS9z+c1UAPDQon0qe8b6RLgz44sXetffJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxVD4BSH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d9T0uKWZ;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF3B606A31C;
-	Mon, 30 Nov 2026 06:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADCA606A338;
+	Mon, 30 Nov 2026 07:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DADCA606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxVD4BSH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86791F00898;
-	Mon, 30 Nov 2026 06:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796020399;
-	bh=Fwp7/v6+7as7t5rD4pYoRoSmflrNLP5CtNlDjvZrk9A=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=SxVD4BSHCof8UW+2SOjDDaw4upmGHyw8xMerl8mOqQ6iy18m3SefYZbXxs9lMCHO/
-	 SPCf0QYIyw0iK0zW/nOql+WnR0dISTJMFnBXleiVln2UbgCWh8XDwy2aJ3aqvaOWP7
-	 7pjzHXMbsTkG1F4G8DrK0Su/LXGsRRbnyKo3SfrKng3AxtYmInrKKv6n3YYnBMK33U
-	 xKBmktdZqzJ/c78nDA+stRyXzS4JRmc0bSuQ1rc6cVZgB2+2q/DUKRR5OeoaL8xx06
-	 gpzpBey8vr5E0+q+X7cy6cAZMsS2jTinnRRyZmJLCmysK6Y2U8N07k6hKYgmve76Ed
-	 rRlTogsiZlB5w==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca> , Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-In-Reply-To: <yq5ay0aaesnd.fsf@kernel.org>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
- <20261125143021.GE246011@ziepe.ca> <yq5ay0aaesnd.fsf@kernel.org>
-Date: Mon, 30 Nov 2026 12:03:11 +0530
-Message-ID: <yq5av75eesm0.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=d9T0uKWZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=3vvdRBONTrbSjuEcC1RXcHZkHfPgjqiCOrbfbobesCU=; b=d9T0uKWZ5JytocPkeWtAfnO809
+	t2lB9eypzxNcsR1w1nKSDvaEoMGwzUEsXB2pzwJz/Kg0KSvYwjR3hCFMflVuLyEeRMi3eRbV6blB5
+	EAZMN4zDRuCpOUmfQv4kf8Y+0jzfrC+/oTVXVubcn95yf/5K06m1Dl1SdQGTgKv7CFKAbVh3P6bB5
+	JKDmGuAu54wcyA4JNtC3sPclHUnlEfFSbVIl+U7wRw7MgB9TzQQiiHcfxpRJScU+C/19dl4PGgUhU
+	dHCqUg4RAJdU45vXXSueZAzlUSppug0jc8KShXQeLmToGyNolKkUcvNZxfxDz30yX4+n8bMsPNisC
+	zd3wsdhQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXwHc-00000009e6d-2JP4;
+	Mon, 30 Nov 2026 07:58:44 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6A041303045; Mon, 30 Nov 2026 08:58:42 +0100 (CET)
+Date: Mon, 30 Nov 2026 08:58:42 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Serge Hallyn <serge.hallyn@ubuntu.com>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	driver-core@lists.linux.dev, cgroups@vger.kernel.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] sched/debug: Drop the "..." suffix from truncated
+ group paths
+Message-ID: <20261130075842.GI2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796009856.git.chris@chrisdown.name>
+ <e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -76,126 +86,57 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e862fbf44f8775897fde00c76fcf111f4ab87857.1796009856.git.chris@chrisdown.name>
 
+On Sun, Nov 29, 2026 at 07:48:20PM -0800, Chris Down wrote:
+> When another reader holds sched_debug_lock,
+> SEQ_printf_task_group_path() builds the group path in a 128 byte buffer
+> on the stack, and writes "..." over the end of it in case the path
+> filled it. Since the previous commit, cgroup_path() keeps the end of a
+> path which doesn't fit and puts "..." at its start, so a long path now
+> prints with "..." at both ends, which suggests the end was cut off when
+> it wasn't.
+> 
+> Let's drop the suffix and leave marking the truncation to cgroup_path().
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-+Jiri
+So truncated paths now look like: "...oo/bar", rather than "/foo/b..." ?
 
-Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 
-> Jason Gunthorpe <jgg@ziepe.ca> writes:
->
->> On Wed, Nov 25, 2026 at 02:33:26PM +0530, Aneesh Kumar K.V wrote:
->>> Jason Gunthorpe <jgg@ziepe.ca> writes:
->>> 
->
->  [ ... 96 lines skipped ... ] 
->
->>> https://git.gitlab.arm.com/linux-arm/linux-cca/-/blob/cca/topics/7.4/cca-da-integration-v2/Documentation/userspace-api/attestation-spdm.rst?ref_type=heads
->>
->> I don't think the scheme will be 'spdm-get' using a bunch of 'cached'
->> object IDs. It should be much more specific.
->>
->> The transcript should be its own top level API, with its own sequence
->> numbered list of discrete blobs.
->>
->
-> Could you clarify what you mean by a sequence-numbered list of discrete
-> blobs?
->
-> The transcript format could accommodate additional SPDM requests and
-> responses as firmware starts exporting them. Each transcript-get would
-> return all messages captured so far, in capture order.
->
-> For current RMM firmware, the available VCA messages are:
->
->     M0 = GET_VERSION
->     M1 = VERSION
->     M2 = GET_CAPABILITIES
->     M3 = CAPABILITIES
->     M4 = NEGOTIATE_ALGORITHMS
->     M5 = ALGORITHMS
->
-> Each Mn contains the original SPDM header and message payload. RMM
-> provides these through successive communication calls, identifying the
-> offset and length of each request or response buffer.
->
-> We would need additional metadata, such as the length of each message,
-> whether it is a request or response, and, for future extensions, whether
-> it was transmitted within a secure session. Linux could add this
-> metadata as a header:
->
->     RMM cache notifications:
->         [M0], [M1], [M2], [M3], [M4], [M5]
->
->     Host transcript-get output:
->         [H0][M0][H1][M1][H2][M2]...[H5][M5]
->
-> Since this representation preserves capture order and message
-> boundaries, I am wondering why we would need sequence-number in
-> transcript-get ? Or do you want explicit sequence numbers so that
-> userspace can request individual records or only messages appended since
-> an earlier read? Or by sequence number do you mean the SPDM session ID
-> to be included?
->
-> For the guest, we would preserve the existing raw VCA representation
-> over RHI. The VMM would remove the Linux headers before returning it:
->
->     RHI VCA object returned to the guest:
->         [M0][M1][M2][M3][M4][M5]
->
->     Guest transcript-get output:
->         [H0][M0][H1][M1][H2][M2]...[H5][M5]
->
-> The guest would verify the raw VCA against the digest provided through
-> RSI.
->
-> There is also a question about subsequent evidence collection. Should
-> transcript-get include the GET_MEASUREMENTS exchanges initiated by
-> evidence-get?
->
-> Current RMM exports the complete GET_MEASUREMENTS request and its
-> MEASUREMENTS response, including the signature. We could represent
-> those as transcript entries without changing RMM. However, doing so
-> would require transcript-get to cache those exchanges, while we also
-> discussed not caching any of them.
->
-> Finally, what should evidence-get return on the host? Current CCA host
-> firmware provides the certificate chain and VCA during authentication,
-> but offers no additional fresh evidence collection. If certificate-get
-> and transcript-get return those captures, does that mean evidence-get is
-> not required on the host? Without evidence-get, how do we identify the
-> evidence instance being accepted by evidence-accept?
->
-> My patches implemented evidence-get as returning a bundle containing all
-> available verification inputs, including the certificate chain and
-> transcript, together with freshly collected evidence where supported.
->
-> The patch set returned the device generation and a receipt with the
-> bundle:
->
-> # evidence-get, 1 fragment, generation 0
->   evidence-get details
->     evidence-details.device-generation 2
->     evidence-details.receipt hex:27be43bc8c299eca3205e59c3f36ffdc54e2b3e5563320daaabe423ab11bbf09
->   evidence-get results
->     evidence-get results.vendor-format spdm-bundle
->     evidence-get results.length 872
->
-> Userspace supplied both values to evidence-accept. The generation
-> identified the attempt (spdm-start of the session), while the receipt
-> identified the delivered evidence set. A later evidence-get would
-> invalidate the previous receipt. This allows the kernel to check which
-> delivered evidence set userspace is accepting.
->
-> Could we retain that flow on the host even when nothing can be
-> refreshed? The guest would use the same flow, with evidence-get also
-> requesting fresh measurements using the supplied nonce and fetching the
-> interface report.
->
-> Under that model, transcript-get would be optional inspection API.
-> evidence-get would return the available verification inputs together,
-> and evidence-accept would identify that result using the generation and
-> receipt. Is that consistent with the split you have in mind?
->
-> -aneesh
+> ---
+>  kernel/sched/debug.c | 8 ++------
+>  1 file changed, 2 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+> index e6a3b516c703..328db4809780 100644
+> --- a/kernel/sched/debug.c
+> +++ b/kernel/sched/debug.c
+> @@ -941,9 +941,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
+>  /*
+>   * Only 1 SEQ_printf_task_group_path() caller can use the full length
+>   * group_path[] for cgroup path. Other simultaneous callers will have
+> - * to use a shorter stack buffer. A "..." suffix is appended at the end
+> - * of the stack buffer so that it will show up in case the output length
+> - * matches the given buffer size to indicate possible path name truncation.
+> + * to use a shorter stack buffer.
+>   */
+>  #define SEQ_printf_task_group_path(m, tg, fmt...)			\
+>  {									\
+> @@ -953,9 +951,7 @@ static void task_group_path(struct task_group *tg, char *path, int plen)
+>  		spin_unlock(&sched_debug_lock);				\
+>  	} else {							\
+>  		char buf[128];						\
+> -		char *bufend = buf + sizeof(buf) - 3;			\
+> -		task_group_path(tg, buf, bufend - buf);			\
+> -		strcpy(bufend - 1, "...");				\
+> +		task_group_path(tg, buf, sizeof(buf));			\
+>  		SEQ_printf(m, fmt, buf);				\
+>  	}								\
+>  }
+> -- 
+> 2.56.1
+> 
