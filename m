@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796034911;
-	b=ETSMeSZDTKjNFkd2El9ZxibvNIrasxfYQNyb6MEoZSwqb8gMPES9awM+i3YOwOaAIH2G
-	 fleWYpKqQSJwfGyvZcUOEhyKgTYb+kejcYDHVd2bQkFqK3qE5LqJDdV3yDiyUieY7ZHF9
-	 b9fFhTAp4KRpqPStkgsveVzp5LEcGh1+0/WbHbb/veCD2TBQnuTuAva3jRu8J4BLO+5Ex
-	 v/miJxvWsl1tvWjUnzx5n6NUnzmcujuBO1S6seaww529CG8b/H0caRQgFsswZfFI29d7z
-	 4ird+O7bXDHDA5ahoDSdeWpGnBVhMFvJSNIAbeSYZ7xQaABAQm7pwqC6CcpuaSLtJQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=f7HpeDHMkoJdb2g00flPWE26Q07DzObdfm4OY5G7nbc=;
-	b=ckjAtYlhCKRHpKrQ5SzYg50EP8XqPawcnD1WIe8of/K/Frya9TKrv0hHIaQEa4cxcqkU
-	 ctBMXQBMuczAAak+MWe2DybYr6DNqmx8rzgWeeAquFcnurorc0vbI6kU26ltzmLy9ympm
-	 pPoseoGrUUQLikpwqF/nLAFX6gQSLKEqkx2pbLCX7Gtg6ki/D0WcvThdYNJh5mIuaAaSr
-	 EjFeNhXTSmMPHWlVJDI6fz+TbczbQ5N3TXkjzf6tTAwV/DvrNGPP4lLMLan8CISk+6Awf
-	 aUBFFz53RJhDpM/yQVA1iow6ob48g7ivz5rz/V6wsAFeVc2CnJxM91NEqC7hT6yYNpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKNQYuKg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796036261;
+	b=un+OUzg4znFim4GTwbODnwYER3UWj3YT5pKJvOhMPrKOjjI44+yjU6tgSFabIkctV66m
+	 tchRRv7j6TJ/IJAuTr0SihaI5eb1PoOOOLTP9MzEBJIPRk5aDw9+kdyvwBK8Jg5rnUY48
+	 aVglPamqaarKAiEhfVKiDSfxzk/yFyi35URjGXkbpOYeUV+3iVRiCFw7Mnji+TqVbWZX+
+	 aJoGlfWLawH1uQjPcRsAm34yAOgEgVMLkpjBZ/a818/xQAXnDsNGEUaF8XIBwZGHDXLpm
+	 S8/7lEpD/sZP+M1j1i5nUJd6s03unWZUALn3t/X3wYcBZrDs2mL2nv68PGt3Pi3C7xQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036261;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
+	b=YXXvG8D3uvh5+tthnVfC6eCmFgJLsPCKjUkuug5i/QRRp848gNKs5TpJXTLplyve6jwT
+	 JdBi8pnkuSONEhYwQqFJDpuLNpGQlQyUtoY5nAv+DuI2dx5OEvD1oXrnGJPsydpEspEb4
+	 xf54a1IdBoQII72up0BSTjsULYRzEr+Z4q+A6XIc0I5e+ngIPVC3W8Ksct4ZKks+gOjhs
+	 7GHvYSt8Lq7cFM/BMoHpkx6LvYNlvcEgbgaquBOFnvspxd31qAj80y/3/aPi9u4GlNuJF
+	 9gpEVvkIVhwLFCFSEYK0uynYRUhlvwpTumWzPwYhoN65UIhDNLPuWYfqi5t9QI3bFZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43EE606A327
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 10:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43EE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5581606A31C;
+	Mon, 30 Nov 2026 10:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKNQYuKg
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c14b6ac47eso1116162e87.0
-        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 02:35:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796034909; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U3FpQfp2Ccz6uNMe/2ar5h7+pnAivu3cXOhc1plqesu7Y9dzqMZxaNIudAYhuSVn69
-         Lr+vIJjBDw23kqpHKaj59CBxr4C8MSyw+WUA9PYgkHmMrQGb6mRGpQRrRovGaMD/dorV
-         WaENDVHcuXUHN2amlx9QMuhgOnRI+pLqZsw7J2gXTeQFjeiL51KwAz/v/9Yp1pvIP45O
-         K+gLWN8LDFXWVTeckEk3CpXLjVEYz2q2FuMGz6QXSeL5JRC4xavP1Watzm0ZTlwPfqct
-         5AZ9EE7VzHzfJZiavqcoh5xWvQtiEdtLjTUWNvzkDFOkqAzVCdv0jtkZIBP9sAz5NVC8
-         0vag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=f7HpeDHMkoJdb2g00flPWE26Q07DzObdfm4OY5G7nbc=;
-        fh=iEAwmncujFfvN6ydOnln+v4W/Uvulrn0Qb29rAPWuHw=;
-        b=oVlO9dSh4GOU8Hp/P8EaEnk6IzBkKzQTUzlAZ0oGS4SqfBKn8Se9HYpgMN52939G9s
-         Ty+GjnkFhddE+XsimUcxUNIuclebIwFPbz5M/zYhb04s12swi9AvNBAv9KTPXB3q+I47
-         VrUQHVP5kBOt2PXAT4jBqO+WvKYXavXauh8bl2+vbxml1U5GyilrdOj1qlTQGZ8WGo9f
-         QvBrOG/v7htoqlS8SD9+4raioOfoAEHoDZ7e7mMEV6/biD+JklET3/T2ecrZuJyEeMq1
-         eHOGenWURzWjCJ+9pCtSXzofrWetBhoLFZOFitySSEFKy9LZIAznOQoJA2sGcq8TNrOI
-         r7pA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796034909; x=1796639709; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f7HpeDHMkoJdb2g00flPWE26Q07DzObdfm4OY5G7nbc=;
-        b=zKNQYuKg36d5OOZrOZt3Z+wEN5gY7UWj87RyUCIjuLFk082zqsE+TtglAptcflgGfg
-         fp35NqwjCQ0/es+ztNT4HRN1Y6WUuE+HujG02k6Fmytp59of5N2evvCIACu3bKTQuH6p
-         YX8Iu0jL5dbmHc5qSmkqtG3ISmsl37kxrVNrh6uEI5aCRinIE1x3BD+heARezAgDmCvF
-         YoWbf6HhsTh2iro36snOLu2amXQKuI2pp9umvwCxKnK/AuSRB5YBQ1llhE12ZfJD+ed3
-         sIXFJdzIVbB5Y8LfP39iwqRPd49vXEBiECZ9IVvnQMIdMqLMU8Qu3wtYdTEXtgKeNBuu
-         wXlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796034909; x=1796639709;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f7HpeDHMkoJdb2g00flPWE26Q07DzObdfm4OY5G7nbc=;
-        b=V0hWvT1+kj3AqTEjQ5XgNipd71TppDOp8SQUE0yYbCDZwYOrXd52uKUZdnTgSeRqJ+
-         tACciND7So6ilLsocZiV6c+blkS/4PQKqsRPSrp0QMfIrfEyPv2Z8nWC/sMEqFxyXq7R
-         sBEE2hSO5+Rqj/7LH7fZCrllNWXCopy8STxJjpLnH/O4990VWEUJijpMO4sIlhAFkj+R
-         7yXV9VuSdvN693S/mPwsCuqBghC7RT86pYHvshO6hLD4DrOM5g1wIePf9oHG59T7oNfn
-         WOZJ6GiprAavdznPI1DINjn8ammqITT/5hoIZwLczxbc99XnlP9e0zVZHthFcjhrGOM7
-         nNIA==
-X-Forwarded-Encrypted: i=1; AL+hErHV6msiRP5bFodv+zj7qINNHI0yHqWjW8+NGk3ZDffodywuWjMtcSrMAUcTEHyeuE6RGMfMTfMpARcJgQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+rtTn+EIqEBvHrpWm9zS8MOfyFrwTjPpMZzhAQk+9ASUCkryV9
-	7uWKiYiG6Z47UB7Rrk/hyVT5h/x+2q9vpF8TWAiMXZ6fFek0sI6N01cH9ra/tq96XE7Znhx3Tyy
-	oLqTepJZaASdZ0+J1Kv5vf5hLy2fRHfo=
-X-Gm-Gg: AZFdTZfg/JGATvrUuvIK42+DuhLoDOKCEGXkf4j8d9itQLyCG716dUCsEraxY/zMC3O
-	EkJwZZVo/sa34Wqgul/JdM/6Io1b86QSOZ5FQ5ZNW7TslEuFsaiOu6ftQNux2bx6D9pk6On6bpQ
-	HU2qeZn/VUm3do7hUiuuIMiRKhMue9eqTR5/+lk/vkQ5pH4HjNqlq06tIw0ydysjp9eupPzqLGB
-	d6IvwgxdNFIvm4m843OyXrTqY0wkBFVlH19xqizfXi7e1ctFXNO4LwrTGo57g59c79LVUetRUOk
-	rtBPB+3oAf6nIqMqNogBSuTYuSNFjX29MU/Be9+ArRMKmJGvAJ1c6Vq2yS1b2texiQqU9hZ1bO0
-	NFcL2DEWw+puh3QkqBQOEUgPTxTAvhUL2nXpT/89Lt222r1z+1s6XKYfI9kjhe2i+DHcgtDN+ng
-	HC+ihReRzvX5onUhQvOOUG6Ofi4SoN2Zdw61/ekL/hEy5K9KFXk00iyP2ulVCVWg/a8WQpEgg4F
-	uqjmjmfk200ZkMlS9r+leBxsDCCHHqmq+HoLtKI7qH3U9QmEhJgSEPIAtY1U6CY/CqO0h/M
-X-Received: by 2002:a05:6512:4481:b0:5c0:ca1:46d3 with SMTP id
- 2adb3069b0e04-5c1bc7c5ee5mr9572518e87.5.1796034908601; Mon, 30 Nov 2026
- 02:35:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9FE1F0089A;
+	Mon, 30 Nov 2026 10:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036261;
+	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
+	h=From:Subject:Date:To:Cc;
+	b=SCIdMrySC2vAh2krYoK+F4MpwKYjmlMdVscCTacXFgKu90EgQk94/WG7kJNdorhen
+	 5V2vYQsk4SXTiMADYSdLXT9UGg/vrrCroebNC8ILlXAXRLbsCc9zE5VeBGZtevFBA4
+	 nfP+HsVsOL2DGFmuc0zW5lB8hyGFL3NJ52zbM/Nb6yMYits+5bKyHKnQN1A8hFx3Cr
+	 xGPnxbAY3PZdPUsd8x9fi6TybCQluXvlypZ+0/L5/89P+3l/EghBcqQZDZVgqaHIiC
+	 yWmEtwF4BYim9Y3ongiccXMMNuwoP2YIRvdu/cx8+73aMouPsw0kAYQnPzizYq7skp
+	 eWzeAfQi2Hb5A==
+From: Joshua Crofts <crofts@kernel.org>
+Subject: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
+Date: Mon, 30 Nov 2026 11:57:36 +0100
+Message-Id: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -106,57 +53,118 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130081359.158313-1-michaelkongboming@gmail.com>
-In-Reply-To: <20261130081359.158313-1-michaelkongboming@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 30 Nov 2026 11:34:56 +0100
-X-Gm-Features: Aa3M54oo_-VzlRCoNL6Rq_OVjYmAy-TJZsDckXOMUQn7dNVCkTpt3vsQLXz_lI8
-Message-ID: <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
- bitfield! and register!
-To: Boming Kong <michaelkongboming@gmail.com>
-Cc: rust-for-linux@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>, 
-	Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	driver-core@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKBWDWsC/33NQQ6CMBCF4auQrq1hWqjFlfcwLgodoFEKaYFIC
+ He3sMJIXP4vmW9m4tEZ9OQazcThaLxpbYjkFJGiVrZCanRowmImACCmXUPdYHvTIPVD0yg3Uak
+ 1yxRwyfOChMPOYWneG3p/hK6N71s3bT9GWNe/3Ag0psAwL5nkOr/I2xOdxde5dRVZvZHtDXFos
+ GAorqVIk1yVsvwx+M5g/NDgwZCgMiGylCsJX8ayLB9AJ5tXPQEAAA==
+X-Change-ID: 20261110-pm-runtime-summary-8dd29a1383bc
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Samuel Wu <wusamuel@google.com>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=4394;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=FCYz4szPOD/ziHIMyfD7Kj0BrPY3pX6BUlfav6ropIA=;
+ b=3umLv34uSJKytmMyT9JUJN6RqmsLZIt0tnyc15pkqfXo6n6135evL3Xt0HsZOeWaCLb9RmitZ
+ a2KQ9mmcpglBChm6/m21Fo4RIuIoOY2+z0VZ/fXVb54SnkBudjk48FH
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-On Mon, Nov 30, 2026 at 9:14=E2=80=AFAM Boming Kong <michaelkongboming@gmai=
-l.com> wrote:
->
-> I propose adding optional overlap checking to bitfield! and enabling
-> it by default in register!, while keeping it disabled by default in
-> bitfield!
+Add a new set additional PM runtime metrics to improve power management
+debugging and reporting (these metrics may be useful to userspace utilities
+such as Powertop).
 
-Hmm... Why would we keep it disabled by default for `bitfield!`?
+MOTIVATION:
+The current implementation only measures the duration a device spends in
+suspended or active mode, which is very limiting. We can't find out how many
+times a device changed state or what its shortest suspend cycle was.
 
-The commit says it is because it is the current behavior, but if the
-check makes sense to have by default to avoid mistakes, then it can be
-changed at the same time.
+This overview would be useful for detecting power "thrashing" and tuning
+autosuspend delays. Currently, sysfs only shows the total time a device spent
+in active and suspended mode; from an energy standpoint, a continuous 50
+second suspension is different from a device cycling 1000 times for 50ms each
+(these transitions can be pretty power-hungry). This could help userspace
+utilities like PowerTOP to more effectively determine what is causing an
+increased power consumption.
 
-Alexandre said it is a feature, but how common is overlapping expected
-to be? That is what should drive the decision, I would say.
+NEW FEATURES:
+This series introduces the following new metrics:
+- resume_count : number of successful transitions to active
+- suspend_count: number of successful transitions to suspended
+- last_suspended_time: duration of the most recent sleep cycle (ns)
+- min_suspended_time / max_suspended_time: shortest and longest sleep
+  cycle durations to help detect power thrashing (ns)
 
-> Overlapping fields were previously discussed and confirmed to be an
-> intentional feature [1]. This proposal preserves that functionality
-> while allowing accidental overlaps to be detected if user request for
-> overlapping check.
->
-> [1] https://lkml.iu.edu/hypermail/linux/kernel/2510.0/05029.html
+By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
+the following table describing the power stats of each device with
+runtime PM enabled:
 
-Please use lore.kernel.org for mailing list archive links, and add
-some context of this context to the commit(s) implementing it, ideally
-including Link, e.g.
+Device                           Status        Resumes Suspends   Active(ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
+--------------------------------------------------------------------------------------------------------------------------
+0000:00:02.0                     active              1        0        45688            0          0          0          0
+0000:00:1f.0                     active              1        0        45687            0          0          0          0
+0000:00:1f.2                     active              1        0        45686            0          0          0          0
+0000:00:1f.3                     suspended           1        1         1658        44028          0          0          0
+00:03:0                          active             15       14        19627        25899         42          5      14811
+00:03:0.0                        active             14       13        19626        25900         42          5      14811
 
-Link: https://lore.kernel.org/rust-for-linux/DDBW1JYMK8Y7.37R0EJR5VFEO4@nvi=
-dia.com/
+TESTING:
+Tested with an x86_64 defconfig kernel and QEMU.
 
-Thanks!
+AI ASSISTANCE:
+Gemini was used to prepare this series.
 
-Cheers,
-Miguel
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+Changes in v4:
+- Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
+  add their stubs if debugfs isn't enabled (Rafael)
+- Fix timestamp calculations as pointed out by Sashiko
+- Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-81a966953a81@kernel.org
+
+Changes in v3:
+- Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
+  non-debugfs enabled systems (Rafael)
+- Fix runtime status transition fixes flagged by Sashiko
+- Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-a3d8654baf8f@kernel.org
+
+Changes in v2:
+- Drop sysfs patch as it would have a non-negligible impact on boot times and
+  the debugfs summary is enough (Samuel Wu)
+- Expand cover letter
+- Fix Sashiko findings - typo in commit message, race condition, duplicate
+  function call
+- Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-12ebf283db78@kernel.org
+
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Pavel Machek <pavel@kernel.org>
+To: Len Brown <lenb@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: linux-pm@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+
+---
+Joshua Crofts (2):
+      PM: runtime: add additional suspend/resume metrics
+      PM: runtime: add debugfs entry for pm_runtime_summary
+
+ drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++++++++
+ include/linux/pm.h           |  18 +++++-
+ 2 files changed, 168 insertions(+), 1 deletion(-)
+---
+base-commit: d40cb8a12ed25789f39404c5f7968a65e98d89c3
+change-id: 20261110-pm-runtime-summary-8dd29a1383bc
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
+
