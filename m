@@ -1,53 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013909;
-	b=F+ris8wozQF4YPhQClToI5kv7jaOc6yhZc2SQ7Z0UYMH9Jo9FRJYfvPB5T3LTUK3nMYd
-	 0fW+fBvLxzo1p5/j7nGePKdW0ZH02KYyQ7Ism0ku2WK22rwIFMSazzwOq92wJ2iElBOMK
-	 BhLyXCaSO353gDdz+zhe/QA1s10ZzOpLr+FC5/sFU3ollwshgT63MxkooRdIII5mrs9s6
-	 U5Yo4xQI5XClwLK1xF9xmHptGRTBc2PikvP+la33bf4a7VSHcNEqHSc00AFUmJ1clRvl8
-	 GDKW0vAU8ksLYT5N+l30zwGg8X6xwMKPQdby5k55QtFcSrGOEesEx4gvmsaXuQ5b5OA==
+	t=1796020353;
+	b=gX81kuCBqW53298PmrStBdl0/JFmwAqstuFzQFVtOUCpsXAOCt/hoBMo/PzVg+9eJltz
+	 hazqoCcK+aQ1+SeMmkzdgnW8o+wVHYqoFVXkrkOlF28aroCm4XYSqhLzpgGBEf8FSRgGa
+	 jVi8mpAraUA3gHxFg21eUHOeJMqfvzXkxFJZI+DYP9JkaBEvauP9BjrBvizvcL8RhCEd0
+	 O0s6a8uiGUJImE58U8yiRsdyOSWFeHHszMmp0q4VwbOrEIKuqnj6o3QrxuJ6otl/Ss6pc
+	 9uWkuVNypOZR/1TaRxhQVILL3L13rj9Qavpe9sQkdS4mXRw0Kczz5/Crzkm/eTwBo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013909;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eWv1VO6uMDOIeR7fm3uf/X3L01eaZyI3wMqP9IROMjQ=;
-	b=dV/m+2Ehjup/EZFUxDdKqFYhahhntnkPSMPjILR/pU4UdQIuUGLr/M9wLz/YXPB51OvG
-	 OviD1iXl1mk07UyHWQ1b1/WRYbXeiLJHLMY3kPZ0IXq8REyVaZxE/o6sv7poqbL5wJLDe
-	 RoI1QeM/PEeGCYDoW0U3djs7hFAS2YHDbAnQZ3rQv2/lRStL5rgbswLcQzufa/QJ0lYj2
-	 QS7sMM9E0pOzOjVt/tU9v5ueWkcjX0COw0ch9670LjOulV6j2q3ElWddp6UNKyzltsVWS
-	 JqQQDwqvUpBeMAJN6nocbffVpKU3p8CLZ0tybKwP8FNL2U6ckF+zmSSR/nKn9vgfmRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020353;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=r9Wvyc+7OOPiSWpTcIRs1yMwQ6J4mSCqmQHwianhI74=;
+	b=Ug4M3z7WneAR6MRAMQ2Oc8wBc4o0W9M0HyIoN6PbgpaANgv5AiXQ6groo27Xl4TpSyIk
+	 0QwCGijNVlNzMv8LL82C7inbnijTLGuD3yEi7ElDKDPzWVnzVaTmWvOiM4+Jss99rbq07
+	 bMi2iaAvr9iO3VpYd9/oFhGLy2t61+rOeDZnmfDT765aD0EgRMHCle/Lzt5qVvi+E6KHt
+	 /S53mYEd/232QFeQ9l4SYG1KrsZLeshgCGelN6dqw48tg4ZVQzS0kQRBa1v0rI5/Mx8un
+	 ITsZEP5x+lGSPow+7qAbqcjtVnOoh9XQ4nC7NkSwEaXSnX+qo5QCIbDKUz6I7Wg9dkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CIMXRi//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSjSf4lf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C73606A31C;
-	Mon, 30 Nov 2026 04:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14968606B1F7;
+	Mon, 30 Nov 2026 06:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIMXRi//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5001F00896;
-	Mon, 30 Nov 2026 04:45:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSjSf4lf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4761F0092C;
+	Mon, 30 Nov 2026 06:32:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796013909;
-	bh=eWv1VO6uMDOIeR7fm3uf/X3L01eaZyI3wMqP9IROMjQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CIMXRi//2B8JFfqAzunxZezu3shseHU+o5CaUQ9kXzSivigWNUwvf6T3IuU+7j5Lv
-	 cUlcTjqEJXKa8ketI5WtvV8jxUXx5hInf8NPZFZa5/WAtQw/h68XoNdz1fMWmGSAwn
-	 rRF0xRzX+M8UcKCpPLOx1ZlL3fRuYWmXZ08Z5dHBT4zUX+/RrOcM/tqr9jed8VLi/J
-	 korNAa18u6Oe+LfhUboK+efAtiFnZj32ai1pfdkzPnpIp4Mb3Ih8QdprA9NAuPuPHC
-	 fqI35TDHpm2+IXnDAiF5HAygiWvVUylaiq1JHDHIBTmaIY8Ii1KLndrZcny25ABgt/
-	 uoj8/JOzP1XGw==
-Date: Sun, 29 Nov 2026 18:45:08 -1000
-Message-ID: <2a97178dae3775b8058e1a06f67e51f5@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Serge Hallyn <serge.hallyn@ubuntu.com>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, driver-core@lists.linux.dev, cgroups@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/3] kernfs: Build paths in linear time with respect to depth
-In-Reply-To: <cover.1796009856.git.chris@chrisdown.name>
-References: <cover.1796009856.git.chris@chrisdown.name>
+	s=k20260515; t=1796020352;
+	bh=r9Wvyc+7OOPiSWpTcIRs1yMwQ6J4mSCqmQHwianhI74=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=YSjSf4lfm+woTMSQNt44Ksn3Yuq/TowsOv6+829qy4Z3Q8kAMjGSV2HzzyC0Qb5kd
+	 BMUw9APAe38+BlO3ztsv82sVdiwDhDX25Cxr7++DqxX9LFPlmW5Agz+4ZC5E+ldpfP
+	 liOxXA8ir1PpMAknX++CEOWb/74Aj07ob6ck7oVnHGQylkbsOnuWZlTkjqZ/2x+lc7
+	 Y+WiNOCzOwH9/esakwJp2znx9ulIlCku5hboJif5NNyfciW/qLb5goQkumlU7neN8y
+	 KbKSEHSgXcDHMo7KqUKfBIhDKDt7IxFpwlDErQRaOdGCal+AwRKIvakgrJNGlvjWPd
+	 Co6saKzu0stqg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+In-Reply-To: <20261125143021.GE246011@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <20261125143021.GE246011@ziepe.ca>
+Date: Mon, 30 Nov 2026 12:02:22 +0530
+Message-ID: <yq5ay0aaesnd.fsf@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -57,27 +76,121 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On Sun, Nov 29, 2026 at 07:48:15PM -0800, Chris Down wrote:
-> kernfs_path_from_node() walks back up from the leaf for each name in the
-> path, so the work grows with the square of the depth, and reading
-> /proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
-> Patch 1 builds the path in a single walk instead. As Tejun suggested on
-> v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
-> than its start, with "..." in front of it. Reads of /proc/<pid>/cgroup,
-> and of /proc/<pid>/mountinfo with a cgroup mount rooted at such a path,
-> fail again as they did before v6.8, when the name loop stopped reporting
-> truncation. Patches 2 and 3 update sched/debug, which added its own
-> "..." at the end, and cgroup_iter, which assumed that nothing would be
-> left in the buffer.
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-For the series,
+> On Wed, Nov 25, 2026 at 02:33:26PM +0530, Aneesh Kumar K.V wrote:
+>> Jason Gunthorpe <jgg@ziepe.ca> writes:
+>> 
 
-Acked-by: Tejun Heo <tj@kernel.org>
+ [ ... 96 lines skipped ... ] 
 
-Thanks.
+>> https://git.gitlab.arm.com/linux-arm/linux-cca/-/blob/cca/topics/7.4/cca-da-integration-v2/Documentation/userspace-api/attestation-spdm.rst?ref_type=heads
+>
+> I don't think the scheme will be 'spdm-get' using a bunch of 'cached'
+> object IDs. It should be much more specific.
+>
+> The transcript should be its own top level API, with its own sequence
+> numbered list of discrete blobs.
+>
 
---
-tejun
+Could you clarify what you mean by a sequence-numbered list of discrete
+blobs?
+
+The transcript format could accommodate additional SPDM requests and
+responses as firmware starts exporting them. Each transcript-get would
+return all messages captured so far, in capture order.
+
+For current RMM firmware, the available VCA messages are:
+
+    M0 = GET_VERSION
+    M1 = VERSION
+    M2 = GET_CAPABILITIES
+    M3 = CAPABILITIES
+    M4 = NEGOTIATE_ALGORITHMS
+    M5 = ALGORITHMS
+
+Each Mn contains the original SPDM header and message payload. RMM
+provides these through successive communication calls, identifying the
+offset and length of each request or response buffer.
+
+We would need additional metadata, such as the length of each message,
+whether it is a request or response, and, for future extensions, whether
+it was transmitted within a secure session. Linux could add this
+metadata as a header:
+
+    RMM cache notifications:
+        [M0], [M1], [M2], [M3], [M4], [M5]
+
+    Host transcript-get output:
+        [H0][M0][H1][M1][H2][M2]...[H5][M5]
+
+Since this representation preserves capture order and message
+boundaries, I am wondering why we would need sequence-number in
+transcript-get ? Or do you want explicit sequence numbers so that
+userspace can request individual records or only messages appended since
+an earlier read? Or by sequence number do you mean the SPDM session ID
+to be included?
+
+For the guest, we would preserve the existing raw VCA representation
+over RHI. The VMM would remove the Linux headers before returning it:
+
+    RHI VCA object returned to the guest:
+        [M0][M1][M2][M3][M4][M5]
+
+    Guest transcript-get output:
+        [H0][M0][H1][M1][H2][M2]...[H5][M5]
+
+The guest would verify the raw VCA against the digest provided through
+RSI.
+
+There is also a question about subsequent evidence collection. Should
+transcript-get include the GET_MEASUREMENTS exchanges initiated by
+evidence-get?
+
+Current RMM exports the complete GET_MEASUREMENTS request and its
+MEASUREMENTS response, including the signature. We could represent
+those as transcript entries without changing RMM. However, doing so
+would require transcript-get to cache those exchanges, while we also
+discussed not caching any of them.
+
+Finally, what should evidence-get return on the host? Current CCA host
+firmware provides the certificate chain and VCA during authentication,
+but offers no additional fresh evidence collection. If certificate-get
+and transcript-get return those captures, does that mean evidence-get is
+not required on the host? Without evidence-get, how do we identify the
+evidence instance being accepted by evidence-accept?
+
+My patches implemented evidence-get as returning a bundle containing all
+available verification inputs, including the certificate chain and
+transcript, together with freshly collected evidence where supported.
+
+The patch set returned the device generation and a receipt with the
+bundle:
+
+# evidence-get, 1 fragment, generation 0
+  evidence-get details
+    evidence-details.device-generation 2
+    evidence-details.receipt hex:27be43bc8c299eca3205e59c3f36ffdc54e2b3e5563320daaabe423ab11bbf09
+  evidence-get results
+    evidence-get results.vendor-format spdm-bundle
+    evidence-get results.length 872
+
+Userspace supplied both values to evidence-accept. The generation
+identified the attempt (spdm-start of the session), while the receipt
+identified the delivered evidence set. A later evidence-get would
+invalidate the previous receipt. This allows the kernel to check which
+delivered evidence set userspace is accepting.
+
+Could we retain that flow on the host even when nothing can be
+refreshed? The guest would use the same flow, with evidence-get also
+requesting fresh measurements using the supplied nonce and fetching the
+interface report.
+
+Under that model, transcript-get would be optional inspection API.
+evidence-get would return the available verification inputs together,
+and evidence-accept would identify that result using the generation and
+receipt. Is that consistent with the split you have in mind?
+
+-aneesh
