@@ -1,49 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036267;
-	b=uySv6pPNnnaAMRW53XvLidGDy0hjvKXd2uJmiw+Fff2y6KBfcPav1rtrD9i1VoXvVHZa
-	 5j3I6tnRFuFnsl5bpw7hVqs1JG6qtkVVILwQ68bnLPygHvagnP0HyAthZTSyNToG1YiKh
-	 8omhMJ5ByL3aT+lWu8pNJBulDI5rMQ9bw67W/SkV1TNuBgVV/gOQj3RMTdyZZQ+NyHkm8
-	 +d111r+QCSfB+oZGpyHTODNgTcxsf23nQ3/tnbHMwPlrvSuHxrjT1dVZnWYKprextYtt7
-	 sPiZvulWIgNq8NgoODlwJ0s0OQ+YfDUiEjj2iq4h5rZgN9pefdloY2ZrEAyGOO61oVw==
+	t=1796038417;
+	b=AyxznrMuHT7ZJnHwmJIFf3ndNzy8mpHMmTfHNKoJU9ZFxNCbYD2tfu6f/orBm41HwIii
+	 dvN4LFwUIjsViZwTFohW1NmK7o+NJX4FBdjbMy0sVrKvmN3Bsc/fq/8F3tjmq9w4HE+qc
+	 Zjq92QjWt/NccvlHPqzLgg/w93nsdNVmWCX8846HzKeTKDwB52NKRRUXcxLrEqPd1YAmb
+	 Jr7G5SoY2ZIjOmvZgL/mC2juVHwYdXQC2QplpaTp66g1BTeGo1pxWCeikZ1C6/WLu75r7
+	 zmdJf+jDUw+RKflDYXy/0crBJS0h2irEZbbhbNFBcVAPl+RLeOWIiuq8uAMRr0bdYhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036267;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
-	b=vhtbG8OFSq4+i2hXNAHxNw4rb3l98OiuEUQJPs/w5bIy0yUjDajGe0r0DoboxC+dopGp
-	 DP51XUVIpkKuXTu4iOs50L43OaNKyvOnhKawgIMS3vkXd5ysBHl3BNiKLiWbkjXWBDsQH
-	 vVcHnYHU93dMZLY84P0efo3h5zU+mHwuNMJhklziqLbAP1fEMAGUZhlWlaPcUmpovzwVC
-	 79FShrH6ugVyoTOAvIQfFPHnirn5g5TWtMjVR2ZmRo6JDwK+mJ89d8Ng+QAG9PmqLKz7G
-	 VYAkX3LqoIJ8Fju6oP8FnMcqzO3Qf24iqSAeg75AafxMpxVEU+rk6No2sr5D7dGn4ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038417;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
+	b=A0dZ4n49t/36sCiuQUvvDhugV4PcEkSCVuq/uzIWHwy7XfoQC0LqC9ipiCtjZvkMu91Z
+	 3DfRk7PsqpwIpVRZqkxVM7FDR+Oec4DHLBKSYbKq48LAckLhoYJpgWWGSMvZJjeGNOtvg
+	 fl9eG1jSBIpLLKu1fe9VJANU1HG/zwPWPuqkj6DXLZS8KBWvAZjt/OZQaz3JqVENQMrK8
+	 a7cJqVNrdlVSyx0PJyIXbh7xHJ9eQxaMHg8xFng74LvJ1+SFPyIIEJ8PyeBu5WyEFZsxY
+	 rZxL76IlCUsGGWcwxvpb92mQnI71245V66B+Tn1kXVvrEU+2iVuykjHd+S3KUkgdgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9916C606A331;
-	Mon, 30 Nov 2026 10:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA8A606A320
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 11:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA8A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2AB31F00A29;
-	Mon, 30 Nov 2026 10:57:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036266;
-	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AcKsI9mBikpVaO3AlvKNKtYxHzcWG9Edd1DGPe/9Zw4nFW1ijpqPQ70/ANbO083bn
-	 uMtkKyJLGcceUbOrQ58DizttfnFos97U3ddhbMUJAnqHNOocTN12ZjLXbsr+nqlr1c
-	 aTFhwv/JnEsC3p08dHaaDEJ9a43pM9y9eC4k29q/zBe5jhQouD5xt4SY8qZsipnPra
-	 jpdCDW9IFvu+IcoztKX8ZcNHuAbtophw38gu/v70uZvg4hH+sU6eBe5pQcq66ewDux
-	 GrPy4mLrSVU9nexN2ybEyuyuCiT0eqi2c7pHahzNgbRnqdn1ozw4cgP9PYiS2ybkRB
-	 YN4x+LG0JvYgg==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Mon, 30 Nov 2026 11:57:38 +0100
-Subject: [PATCH v4 2/2] PM: runtime: add debugfs entry for
- pm_runtime_summary
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ncqsOm3b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796038417; x=1827574417;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IX9iQho3ljQbWTJqvbApfm3ODrObt7DSyvUznZJjc5Y=;
+  b=ncqsOm3b/UjsiSAZiJv4Cev/1A6Y5hxaCp1rb/x+upUoaylnHf+BiPU3
+   G/xk77jm3KK1usGXh1McqYbpIJMoe0oN3y7fTtgasmpAIKVYmpm1mwAp1
+   J5tB+WEViK8tf5E9DHzVq39bajjeF57AcOMBLG0dzs3Rmlch/NT87/Abn
+   mJ12jc/3XV9lq4LGTiF6p7+Y6YA4kZAlT+kwCwQHbf8Lyyd3Yn8iknTc/
+   Q/8ycKC1wY6NzzHwwT8tdHFAO3Z5E6wV0QJnrCW2gBUnKh1BgnxKXTaM0
+   mNqmGCZzdLe1sFUgG6kW7lCQGbKDdHwM4T79bT4XvumIfN1bk8XpzmNcu
+   w==;
+X-CSE-ConnectionGUID: wIVvLLxfSVWByIvPg/9Mkg==
+X-CSE-MsgGUID: c+H+22h1Rh63hU+cNvS5pQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4960935"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4960935"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:36 -0800
+X-CSE-ConnectionGUID: boyD4rL/TK+HKfgLZtpjfg==
+X-CSE-MsgGUID: mQUk0YrGTwu3w7r4mQSceA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13287534"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:33:34 -0800
+Date: Mon, 30 Nov 2026 13:33:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: development@redaril.me
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] drivers: core: platform: Add
+ platform_get_match_data() helper
+Message-ID: <aw1fC8hOnCISCeLX@ashevche-desk.local>
+References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
+ <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -53,137 +87,65 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-pm-runtime-summary-v4-2-154a4c079ea7@kernel.org>
-References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Samuel Wu <wusamuel@google.com>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=3387;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=T84dSMHu6qChOVgVNukZ2I3By8UNsT6vNc+zEF1Xw5E=;
- b=YISc660vhK3EHV6cZM+nHV0aYRfU9hSD2kmMlHRkpzUb5kwG61B/ForzNveaVDCl3TCz/yTqa
- /DLR6MO00WFDznqdNGPfmV7zgfZB9UckSidHX24GygT8SImZv/4f7Ny
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add a debugfs entry for showing the runtime statistics for devices with
-PM runtime enabled.
+On Sat, Nov 28, 2026 at 12:22:09AM +0100, Fabio Forni via B4 Relay wrote:
+> 
+> device_get_match_data() retrieves driver data through the device's
+> fwnode. However, software nodes don't implement
+> fwnode->device_get_match_data(), so for a platform device that is
+> dynamically instantiated, device_get_match_data() is of no use.
+> platform_get_device_id() can be used instead, but this doesn't make the
+> driver code abstract enough.
+> 
+> Add the platform_get_match_data() helper, so that driver data can be
+> retrieved from platform_device's fwnode *or* device_id as a fallback.
 
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
----
- drivers/base/power/runtime.c | 86 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
+> +/**
+> + * platform_get_match_data - get match data from fwnode or device ID
+> + * @pdev: platform device to get data of
+> + *
+> + * Get match data from fwnode if available, otherwise get match data
+> + * from pdev's platform_device_id->driver_data. driver_data is
+> + * cast into a void* pointer.
+> + *
+> + * Return: -ENODATA if no match data is available.
 
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index 5b010abede5d..ae475da01e03 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -12,6 +12,8 @@
- #include <linux/pm_runtime.h>
- #include <linux/pm_wakeirq.h>
- #include <linux/rculist.h>
-+#include <linux/debugfs.h>
-+#include <linux/seq_file.h>
- #include <trace/events/rpm.h>
- 
- #include "../base.h"
-@@ -2205,3 +2207,87 @@ bool pm_runtime_need_not_resume(struct device *dev)
- }
- 
- #endif /* CONFIG_PM_SLEEP */
-+
-+#if defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP)
-+static void rpm_summary_show_dev(struct device *dev, void *data)
-+{
-+	struct seq_file *s = data;
-+	unsigned long flags;
-+	u64 active_time, suspended_time;
-+	u64 last_sleep, min_sleep, max_sleep;
-+	u64 resumes, suspends;
-+	const char *status_str;
-+	bool enabled;
-+
-+	spin_lock_irqsave(&dev->power.lock, flags);
-+
-+	enabled = pm_runtime_enabled(dev);
-+	if (!enabled && !dev->power.resume_count && !dev->power.suspend_count) {
-+		spin_unlock_irqrestore(&dev->power.lock, flags);
-+		return;
-+	}
-+
-+	update_pm_runtime_accounting(dev);
-+
-+	switch (dev->power.runtime_status) {
-+	case RPM_ACTIVE:
-+		status_str = "active";
-+		break;
-+	case RPM_SUSPENDED:
-+		status_str = "suspended";
-+		break;
-+	case RPM_SUSPENDING:
-+		status_str = "suspending";
-+		break;
-+	case RPM_RESUMING:
-+		status_str = "resuming";
-+		break;
-+	default:
-+		status_str = "unknown";
-+		break;
-+	}
-+
-+	active_time = dev->power.active_time;
-+	suspended_time = dev->power.suspended_time;
-+	resumes = dev->power.resume_count;
-+	suspends = dev->power.suspend_count;
-+	last_sleep = dev->power.last_suspended_time;
-+	min_sleep = dev->power.min_suspended_time;
-+	max_sleep = dev->power.max_suspended_time;
-+
-+	spin_unlock_irqrestore(&dev->power.lock, flags);
-+
-+	do_div(active_time, NSEC_PER_MSEC);
-+	do_div(suspended_time, NSEC_PER_MSEC);
-+	do_div(last_sleep, NSEC_PER_MSEC);
-+	do_div(min_sleep, NSEC_PER_MSEC);
-+	do_div(max_sleep, NSEC_PER_MSEC);
-+
-+	seq_printf(s, "%-32s %-12s %8llu %8llu %12llu %12llu %10llu %10llu %10llu\n",
-+		   dev_name(dev), enabled ? status_str : "disabled",
-+		   resumes, suspends, active_time, suspended_time,
-+		   last_sleep, min_sleep, max_sleep);
-+}
-+
-+static int pm_runtime_summary_show(struct seq_file *s, void *unused)
-+{
-+	seq_printf(s, "%-32s %-12s %8s %8s %12s %12s %10s %10s %10s\n",
-+		   "Device", "Status", "Resumes", "Suspends",
-+		   "Active(ms)", "Suspend(ms)", "Last(ms)", "Min(ms)", "Max(ms)");
-+	seq_puts(s, "--------------------------------------------------------------------------------------------------------------------------\n");
-+
-+	dpm_for_each_dev(s, rpm_summary_show_dev);
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(pm_runtime_summary);
-+
-+static int __init pm_runtime_debugfs_init(void)
-+{
-+	debugfs_create_file("pm_runtime_summary", 0444, NULL, NULL,
-+			    &pm_runtime_summary_fops);
-+
-+	return 0;
-+}
-+late_initcall(pm_runtime_debugfs_init);
-+#endif /* defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP) */
+And otherwise?
+
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id;
+
+	struct device *dev = &pdev->dev;
+
+> +	const void *ret;
+> +
+> +	ret = device_get_match_data(&pdev->dev);
+
+	ret = device_get_match_data(dev);
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (id && id->driver_data)
+> +		return (const void *)id->driver_data;
+> +
+> +	return ERR_PTR(dev_err_probe(&pdev->dev, -ENODATA,
+> +				     "no match data available"));
+
+	return ERR_PTR(dev_err_probe(dev, -ENODATA, "no match data available"));
+
+> +}
 
 -- 
-2.47.3
+With Best Regards,
+Andy Shevchenko
+
 
