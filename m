@@ -1,101 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796058305;
-	b=PpsBbq85aqlooCMquyf2ZkTsTijq6x+fGeP+NX7rqC4Tgpc3z+1SHTgMgJbugX4iYzkD
-	 yPNT2uFXSWBBPRw7fiUkpCRvPH5bB+NZ7JmaFftCNpVEkYGYpML8Kz5i8COueZXKqY482
-	 aGcalb6d4tnJd4esgCFa32yUEVj5CHhXYrtXnstQh5QYZ9dEwKzLQu0um/cDUPpM7AjZW
-	 dhNlcC57bXU1vc07xmcpI92+YjQ2gVzD+HlSxk1jADn7+79SdcHtd+2waBf7dkc3ydjLq
-	 0Cws5WCAPAAWCEjbLTV51hBagr+5N2B7qTK98jPFigv1jaPKq7J+WmbUShJt6J8bjDw==
+	t=1796058505;
+	b=O81cUgoiAmvsQuPP6/WK4mhQWedrFA+WWSYbqKZpxNWiz0RDlWEBqME5Q9c8UQnik1Jx
+	 Lv4fOfTodncfQtIsgwDXZVt88Pm66fG3f0X7QEo4Uu4KMpxHW0p1BTHmjhkfwG5jaH+WX
+	 H8SW87o67CcucofuxSVzh0Spb5pxS/UIIBOx4KS8pTAN+k2UEVLuiLNbS9qJ7D0cLdO0b
+	 ZLcVa0eTg66CMHXYRu5oOsp9HeLU7AjC2RrOe5HHB3uv/1B4WHXS2N0TYDWQIZaHSVNgE
+	 aRO0T4/re3EWMEDjGL7s+LdC1MBCdZBJI4/WSCdtJJbem4UUrzyrOBBUnCvEzMi36tw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058305;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
-	b=wYdeN6NnLyBGKwffIGwFTYcrMvCnF3ytB7Os04gILW24gIT9I7c+QhHm/N1j2fwqNyBQ
-	 AaozmNa6Zj3/Zme5BH/RruUYpktmhYCC3vj0L2rek5qB3qDEw32X6OITc/kSJQfpEkKV+
-	 DJIOmIPUbhmEBJknlRFYAbMFWBEbgz2SdffJJFwIp75H6y0EkrB124kcI3WPG5dvx8x7Z
-	 ZdGxxAangZ4PyMzeV/YgRmXy/l1qnpuN/vfZYO1rx8BhfjGH1HhQOCEZ4lA8v8WQaFNJw
-	 eoiIvd455A9vCRpNB8EoPCxhk4FFTrGQQY+v6VNZTFc7nyi5qdKbfr1Cc663oCqb+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058505;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lqjqwd0qU64YVibbFpwfMsTxmFSqjWI2dy2pmij/kWw=;
+	b=nBldS6ERl8QQ9SnQPtsrnzp+Mf6oots7Ul2a1L8Zq5bKL8gRmQmEijzI3pv76rZYLBWu
+	 sg6SpsTCHhcHcgf67gv7OKyaLAr9m6U7OTwFw4acONCHkbx5sKktLMCNp67bOSvKhiUaz
+	 pbGAk2MvQ+z2Iaxj+ELO9dBi+ZMm3cmm+50+DLKNuoKtjXSZ+ZpqVHcWvQDMpDuHejjCv
+	 r6d8DUZtWkqNDClOWRKP9qcNmdtbITTQ4lpNtdSVCNssbXpX+QWXatVWxDbC/LgYxepXY
+	 +oZ2PohJJcn/iH0z6eh4M9AaAB/zeoXpU6JFJqrQ/k1A4Qj0qpSfU7DNFV2u0S9Hgfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCcQ97tG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Ho/P+q5U";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=akNoAApW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77B3606A33C
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77B3606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF26606A684
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF26606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCcQ97tG
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so87957235e9.3
-        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 09:05:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796058303; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ho/P+q5U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=akNoAApW
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjvcW1406659
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:08:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lqjqwd0qU64YVibbFpwfMsTxmFSqjWI2dy2pmij/kWw=; b=Ho/P+q5U5AXcS1sW
+	yacZ2x16psgxu2PR5aldjhK91QzUcsAmfZVcI9nl7iDBpvJb7Tp1g+hbL4nNyIUh
+	m5gtq/4ZYlqKTB83DQ60nSGPAYNBFicj9hfZmT6liiiKnJRDBeope4/Ds2QxL8GU
+	U34qkXQVrSjUPLDZrBT95eDauSh5bl9lKladog/w3iAI5vuGwOeyi4m7tN/nE/tM
+	fORWvKClz/Lq21j8JHa+iw6+cjzydXxkZJyLRahhhkTRGYKhN4FCrX7sQlQtAOkd
+	k9Tq35xQonMwSpTZuozCh6PmJbNdO8lwfrANQFcfKXFxSJ3w31MVZzSGnwbABvE3
+	RPvl+A==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrjcrw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:08:22 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99e13604fb3so6219469241.1
+        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 09:08:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058501; cv=none;
         d=google.com; s=arc-20260327;
-        b=jVKsSKw1wh/9m8tDrWb0FtUKU6TDrRC27Y9i+ExXyWirJ97jpZqeqrXvALFiTH7R0x
-         Ac0CgqtwwtgYsgJMfjzdSx2DasbHrkGxWoP4BBZx+n27X/EDU0hD1qldpwfbfLXcufCT
-         92ma9sJXeJBQvb1iskACuy06oPeXs7d37KbobG6g6hMcGedKgNgPLFFmvQGp7LjPFNp8
-         1wXh/sBDuA1vb+gsjbehp5KdO9vR+oYnDF0mxAycgOXKZ2kTS61C0aeXTJ5qpDm/btil
-         qty2uH0BFi+Q/TbmgcShoocx/Z4qxC+44lgWUvtUbBadA7VPMT3f30ERfO7HDnQ7CAet
-         jxVQ==
+        b=QBMiw2P/HHzYuTkyLByqU8z2bCfJNDhWt2PYz6hyWC6gH4ceaDo2kIcgaadykzxNkX
+         Cima2m4eDl86zQ2uid6y+zQQXLOUE4g6k3sARR0JLgsJeDNLJcGS0Pt3kZ9cxggeQNBs
+         0nnETuEr59qVUqnv9R++Y9E1uuOWSlpLXLUWxjZwlVkQ9YinP1OSAktVUc5r3wCQpEoR
+         brb5H6FTgJOGhupMmuYaBOpTSmCCzO7IqLblIP1kwp/JkoWbcK8VUK+y0pHUI9xXMk9S
+         ItK0SqIZq0pdks7OoT+BibnUdbtqn+PaTwB+OUFsPe3bWK3te9PKIOMj2Jv487DhBEj7
+         ky2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
-        fh=hibK1hRrcVokJh/uBCQQfKgokiICKIAYQqdVKDnPjR0=;
-        b=QTz28tqLJP8QSq7DPf5t58M4luv5GBdwu4Vy8JpoMwknnNgzMCOSKDfmfUnMbKdRtB
-         Qk8pj3tvYgxZq+HqwrlS1Suob2j6LvhLLpGM95DZn3Pz0ghJ1sZ91iQKkL7Mw/F3oEah
-         1TTxpv1vgggMz8OKMc+eApjq24hVz1m9AiE8OG1exY4ySgXaUAeLIDdTQaIec+HySxa9
-         S5e7Gn+BkNqBeXGE5FUjtzvNRFFI3GrwLIUSLhDJeOcXCmaU1JoWrb1lnUKSwktWfRGh
-         iMQY9eKs0GGP8WuFwhejr1e4kCQjR+2IW7Dy8lX8JAEAKEkgqDuI+kN73fcn0UyElLNf
-         OXYw==;
+        bh=lqjqwd0qU64YVibbFpwfMsTxmFSqjWI2dy2pmij/kWw=;
+        fh=rUKq8zeUf/vXKhRrrDYgRlGPhwY2n4w6SdlNcNni0b8=;
+        b=V1fJ/GnV9V1ngKJNwNPI1YzMZPuesP+TIcMbF3AQJq75nkrMUtibQMOhBdqGyudW7i
+         SlWXLMCHeKTwlJUBiTDxlNipkj7ZOc7HxfZk3tS1KYq70E3c0nDBH+QGHnuScyQzuqmQ
+         N66UcPxH/njiDM00jwVYOxVNyJKzmpBJXbWmddJzwXEhuIi32efOjZumfGiZLjmuocBm
+         Uy6e19w4rPum1DxYNg5V/IKnm+x6/XCdvJTvRtWKYkGsy+2SzuEwuQG/6CFTZskhKF3M
+         wDkBA0aZAYHuErVfn/LSRKyUfJZE9NmAfh/N8x4lePPtUnS0a9t2MxZZZx2XoUhn8UiI
+         0X8Q==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796058303; x=1796663103; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1796058501; x=1796663301; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
-        b=ZCcQ97tGD1uEJqSBPSX2MYZOe2KZOCYIaUITFPYETkhs17w1fONSO8AzWEWVxXu5Np
-         JatROeX/xVqinixyVTiW2TXxXzg8qiQ3jMyU07y91VRRplCASOQKcN27r5cIBGrOG1kx
-         3ccDWvy0GxJZsxPfj1+Le4USCjduQ3SW5JyAz4Shs7KJQb/or3SDhGw98XiHvGPa6FNN
-         dIW5X98PTFvqDZWfp4SHZDQ5b9f2SfKNaYGKdB3pEkjqn/LbS2ZFNFJZjhCsXUdgS9Gp
-         QIGwSBLCzeG9y6m+0taFtOrNLxPkGf3kRVyKhxJzsR6rtVeRZZRxJYHgJ1Dz6NlqVQCU
-         nUrA==
+        bh=lqjqwd0qU64YVibbFpwfMsTxmFSqjWI2dy2pmij/kWw=;
+        b=akNoAApWASNnTlZBWNpuoR45r25oDfn/4NiDRhAlAOYcPQySstDlEM3wSba409W05y
+         dqNYhWbcqPq+79/JQXJ8DprWgzppDGW4sCcfpjw9UCrJOCEuB0FmiptpS4WkkIEQGfwa
+         +yp8GB3fWj/OPbDOeBQdedtirzvyABBd6ns2gY5V3DV3+G3SlrpKKh3IVaz+EJqNgTKw
+         B9vibo6W5CQigq2HQvOu9hLmM0UHyung1kNRjnWl83zqVIN1800xWdm9Mt5Sqd8+U07z
+         dsaswiWGeKzAzC10x4bRrfszEZ8dC8oLFiSR66qQAS8AfwE2Yd9M6Mnh4HtyH5OyiZJf
+         VXzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058303; x=1796663103;
+        d=1e100.net; s=20260707; t=1796058501; x=1796663301;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
-        b=vFouIi0Xd+mAXwizQn8TiAMZj83l+i0B5fBG8O/70m5Pb+QSexYC8L2+bWwgkhsXGc
-         iQqcQ31WIlM5i+mr4SYQ/OGxYlmX+aBpivnWUzPrrOSkO5S3M8rIfvtoRaVGHza68LJq
-         mJLtPx0S23keMI4A8MRQmLlhBdi3gMmYbUMI3BHjkqLPj/jR4cbtWKuUQlazTrlY/4Pv
-         mvf9d3QCRe34JFyDAkqycnJIP7GhQFdmhtgG96g/m9qf9HTbIa8TdSAnaF5nU8gFI2u3
-         qfpjI3tbbantKmB//xjuTBS/ceYGYgNLuZ/T5i2trr5RpZ8unLI7ZtHzhhrTr029pgG5
-         2trA==
-X-Forwarded-Encrypted: i=1; AL+hErFKljlkYURs2tDXS8QP7CCZWZbSpO/kF+Qtq31hNWaXTVN4FZ22NIX6gwSLUp3xJUrQENXaFBCq3YBBLg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+CtF0k+B6QCpb/XE9PKzTnAkCYZ+SAQVfz+UrjB26NeWFHc4LN
-	JMrKHcmuVnjY7bbAar2YeZTTGuWSYbJ0204MkZI8KxqoL4/fDWinXDpiOIJoxZ5lanrwdCN0N9B
-	j/TvLNuY5ORSfD3Omx/qhYFvUvj2XYdOgQeOhF6fR
-X-Gm-Gg: AZFdTZdrecimBe0H0BS4PgexLKXyUIREiME7gyGPpoPFXLwbXoLCo3I3n46J2Oxp+gO
-	kVCggae58winhQiy0EnK1KZgjS5chQ3qrIPbMFNBMcoVh9SqUTV1sqT4hyazz8xkqV+5IPQ1VWz
-	sGIPGdRZtXSPc3C36lAJ7kN/eXhX9KZsya15RjvIiWZUtXVJJPvr97lF4nUAwDMq7Fwv8iZgqQe
-	qC0NZmEkQxFN9eHEAGX8neyHZ+rbtvagH02gMJ7t4HsLtncNHnRRHTbjkcLVtioQfgPRtWNGP0U
-	mTaLTvaELYjwOcnKTvx29i10shZNa9fZC+qTPcUdBZ/Q1IAcF4LESy0ghASdg/lXJQsnN/l/7/K
-	ZyKDINjJUCubspuevlAKgK3OZnkqoQrcMc55sgCBwLeXWb76vjHCkCZgMFmnF0eG+pceG6kXfcQ
-	==
-X-Received: by 2002:a05:600c:6708:b0:4ba:7e6:53d6 with SMTP id
- 5b1f17b1804b1-4bb88940848mr611335765e9.33.1796058302382; Mon, 30 Nov 2026
- 09:05:02 -0800 (PST)
+        bh=lqjqwd0qU64YVibbFpwfMsTxmFSqjWI2dy2pmij/kWw=;
+        b=XTiEYnRNTfnmvS7b6u5SOcuBbzo4tw0k1kP1/U5FjpxzAwIqgVQQ7lp8nHFkHzbVkD
+         nYd7/ISAP10AEX2akHp34tTLuWUaBlHQMFbOKQMPLobxjXlMrzFne7DDfmmQaE4rZ706
+         lRHMvljnP6SqJhBXcwUPOnV0E+fgyHe8Ue70+fz3vWAzRonPIjfwOYC37ZRR/+SL98Hf
+         /NN/IiXaaTEZmWN+yoLsJoKRrZ/m0vgdjWK2rVj97lAGig0KMT0YNjH9DKem5hcM/428
+         rLuU2lpt9aM/wQ5/EtLfPiUbIEXLBNIRCSToZ2TvYwE/ZZHBRw5QrQxaXPinxqr16qVM
+         2Evg==
+X-Forwarded-Encrypted: i=1; AL+hErFx1+yzh5GMPFjFAwxq2qY6OR3dOUyzR55P41CEGqfpK/UigGS2Uv1MrN7ucpvtPNqmZ8lBaqDbg3ToOQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/GAVY3MKo5rQsJA0xYdl0lk1xwMa1l9m5h9wEMwLLACVSEGdDh
+	YNKK9unnAcIqrdRLKyz/2hrTNkZv/l57THFOqn7VCUhRgh/F4JVe+y0dbLUhhTlVeRSnZgAnOp5
+	LZ+L1AKF9lV6qaE3NpLPDrMpARKkgsACB+HU2fpZXmFzi0pae5r01NaHrWcxwQA7/mQ27LDs4s9
+	wgijMIgBiEpHhXRy8e5LkVHSHeg45JbF/XtB6uosMz
+X-Gm-Gg: AZFdTZca4J02ZsnqTpgeZYjZKNzfgt/H9ZB72i9FqGmpwVmPOzouoXX6YUyUtFK2CbE
+	7TEatMtyQgrjRdZLDN3yD28Zc1iqL38nzfyEosLKdss80g/SMtW8RmrKXbabaqjyAv96tEFG0E7
+	E0TqfEHOVg/TLjBJuU/CRbZZ6K2a9UBH0wvoxudwNyerutw3/8Ow8Qj0gC+A==
+X-Received: by 2002:a05:6102:508a:b0:7cc:1967:5e3a with SMTP id ada2fe7eead31-7d7395d0df6mr21101797137.32.1796058500955;
+        Mon, 30 Nov 2026 09:08:20 -0800 (PST)
+X-Received: by 2002:a05:6102:508a:b0:7cc:1967:5e3a with SMTP id
+ ada2fe7eead31-7d7395d0df6mr21101739137.32.1796058500395; Mon, 30 Nov 2026
+ 09:08:20 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -105,75 +127,149 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119-rust-workqueue-v4-0-707c68994940@google.com>
- <20261119-rust-workqueue-v4-5-707c68994940@google.com> <5eec17370f67438e43bb1c82b1d6a16b@kernel.org>
- <20261125181752.2027207-1-aliceryhl@google.com> <f9d8ff6a6c4a4d098e0d461da4e40474@kernel.org>
- <CAH5fLgjvFXX6oZRkH9OFCun4eNGWKkmoeCfVK3_16Yc75dfRkw@mail.gmail.com> <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
-In-Reply-To: <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Mon, 30 Nov 2026 18:04:50 +0100
-X-Gm-Features: Aa3M54qUEsfFkpWdNjjBVrk-wSFwz2p7NQzGyv5ncBHPGPKLktqQxQ7qxZcXVGQ
-Message-ID: <CAH5fLgiHrwhyMRwTewySJM4yHyVer_bw2fjzu2RTG5o3jeuiMA@mail.gmail.com>
-Subject: Re: [PATCH v4 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-To: Tejun Heo <tj@kernel.org>
-Cc: Lai Jiangshan <jiangshanlai@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
+In-Reply-To: <3453261.aeNJFYEL58@rafael.j.wysocki>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 18:08:07 +0100
+X-Gm-Features: Aa3M54rB4CNs4YgI9XN4zLuxDnUPi0PrVpS0JjFHO1N2Z3lBLwv-AHT-qWJFjlQ
+Message-ID: <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+        Brian Norris <briannorris@chromium.org>,
+        Alan Stern <stern@rowland.harvard.edu>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>,
+        Linux Driver Core Development <driver-core@lists.linux.dev>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2OCBTYWx0ZWRfX/eDxAt15y89n
+ Hfb/NArA6ZcnOQwOkG5525uNs5c+q672ON6NJYcEPqtU2Wh+RRuNEuajn20sjKMJCZ2u4FK/S+T
+ lf/Q9dVrs1B5BGkeN0xazt96jJ4vZUdoozPoIABrT5NFQUExphHmIunJD/l4gu8iPyXiSaaMFyJ
+ 3BIFVEHXAQO7QkjHZvS/auVvx08KDOyDOkVEAl82QBQN9sH5v5CNAk3wtkvkTJ5hT372rSn+240
+ sbMJ2iZRMlif4ol8d+E7sFxezKtQEiQyd2uL2Ltcl3+imjqUpYmPtffZcglGJVCncK34DvCSYhX
+ n0RIYLhH1beTnPC6Z1w76XbKoSPeMml4mmQdD9KRXIH13uTUbBcEPuBNvm+JV707cWI+9PhJLRs
+ Co6VjdV5gra+nw7rsbsOcxmpTu2WebH7ZJNW3xCiR0soH2BCXybrHSB6OVtnkbeUpuujpltTSdO
+ HI0n2XOOHm6+puYeJUg==
+X-Proofpoint-ORIG-GUID: 6WGtj7N03slk6d5bglfLZn4OFGVDrDvl
+X-Proofpoint-GUID: 6WGtj7N03slk6d5bglfLZn4OFGVDrDvl
+X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0dad86 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8
+ a=FB5QsY2Ptri3iVVQjBYA:9 a=QEXdDO2ut3YA:10 a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2OCBTYWx0ZWRfXw2qMc2bPREri
+ j/Y37x/JjR75fr7YKApaPzwpMp6MG33HQOnRa8HrttAAdrVEjuxxZfsqY6mKX57z0119iatofpu
+ aj9FCt3fGaH4qxMp9QQkIR/wCkaLEz4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300068
 
-On Fri, Nov 27, 2026 at 5:12=E2=80=AFPM Tejun Heo <tj@kernel.org> wrote:
+On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kernel.or=
+g> wrote:
 >
-> Hello, Alice.
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 >
-> On Thu, Nov 26, 2026 at 12:43:07PM +0000, Alice Ryhl wrote:
-> > Of course, there may be other ways to enforce the non-reentrance
-> > conditions hold, which could let me get rid of the lifetime. But the
-> > lifetime is there to handle the cleanup before destroy_workqueue() is
-> > called case, so a percpu refcount does not come into play.
+> If rpm_resume() actually resumes the device successfully (that is, the
+> device's runtime resume callback is invoked and does not fail), it calls
+> rpm_idle() to check whether or not the device really is in use and
+> possibly start an autosuspend timer for it or advance its last_busy
+> timestamp.  However, rpm_idle() is not called by rpm_resume() if the
+> runtime PM status of the device is RPM_ACTIVE to start with, which is
+> inconsistent and may be confusing.
 >
-> I didn't explain myself well. I'm not saying that the current scheme
-> doesn't work. My concern is how easy the interface is to use, and I wonde=
-r
-> whether taking workqueue lifetime out of the compiler-managed lifetime
-> rules could make it simpler. Something like the following:
+> Most importantly, if no runtime PM references to the given device are
+> held when rpm_resume() is about to return, skipping the rpm_idle()
+> invocation means missing an opportunity to suspend the device that is
+> not otherwise prevented from suspending.  If autosuspend is used by the
+> device, an autosuspend timer can be expected to be started for it when
+> rpm_resume() is about to return, but that will not happen if the
+> device's runtime PM status is RPM_ACTIVE to start with.  The next
+> opportunity to start an autosuspend timer for the device may not
+> appear at any time soon.
 >
-> - Every Rust work item and delayed work item is bound to one workqueue.
->
-> - A Rust workqueue has a percpu refcnt and each work item bound to it
->   holds a reference.
->
-> - Destroying the workqueue waits for the refcnt to reach zero. A leaked
->   work item then stalls workqueue destruction, which seems like an okay
->   failure mode.
->
-> Work items bound this way never move between workqueues, and neither
-> delayed work items nor ScopedWork would need the workqueue to be 'static
-> or carry its lifetime. This doesn't solve data or device lifetimes but it
-> decouples them from the workqueue's, and device accesses can use workqueu=
-e
-> destruction as the draining point.
->
-> We can add whatever is needed on the workqueue side to make draining work
-> well, e.g. an operation which expires a workqueue so that work items
-> queued on it afterwards are dropped without running, self-freeing ones
-> included.
->
-> Workqueue looks the way it does because it's C and leaves all lifetime
-> management to its users. Carrying the same model over to Rust and then
-> wrapping it for each use case seems like a missed opportunity. I don't
-> know Rust well, so I could just be blowing hot air.
+> Address this by rearranging rpm_resume() to call rpm_idle() also if the
+> device was already active and drop the direct last_busy update carried
+> out in that case as it is not necessary any more because rpm_idle()
+> updates last_busy.  Also make the rpm_resume() kerneldoc comment match
+> the new code flow.
 
-I guess we could always just store the address of the workqueue it's
-tied to, and require a reference to it on enqueue(), with an equality
-check. That way, it's not a problem if the workqueue gets freed before
-the work item, but we still enforce no workqueue migration.
+While I in principle agree with the change, I am slightly worried
+about users that call pm_runtime_resume() and who call pm_runtime_get*
+quite soon after. I can tell if this is a common behaviour, but I am
+sure I have seen something like that. Did you check?
 
-Alice
+Anyway, for these cases we may end up doing an unnecessary round of
+suspend/resume of the device. Maybe not a big deal, but something that
+could have a negative impact on probing/boot.
+
+>
+> Note that if the device is prevented from suspending when rpm_idle() is
+> called, the overhead of calling rpm_idle() boils down to checking that
+> the device in fact cannot be suspended, so it should not be significant.
+>
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+
+Kind regards
+Uffe
+
+> ---
+>  drivers/base/power/runtime.c |   18 ++++++++----------
+>  1 file changed, 8 insertions(+), 10 deletions(-)
+>
+> --- a/drivers/base/power/runtime.c
+> +++ b/drivers/base/power/runtime.c
+> @@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
+>   * suspending (deferred_resume) or wait for it to finish.  If the RPM_AS=
+YNC
+>   * flag is set then queue a resume request; otherwise run the
+>   * ->runtime_resume() callback directly.  Queue an idle notification for=
+ the
+> - * device if the resume succeeded.
+> + * device if the resume succeeded or the device's runtime PM status was
+> + * RPM_ACTIVE to start with.
+>   *
+>   * This function must be called under dev->power.lock with interrupts di=
+sabled.
+>   */
+> @@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
+>                 pm_runtime_deactivate_timer(dev);
+>
+>         if (dev->power.runtime_status =3D=3D RPM_ACTIVE) {
+> -               /*
+> -                * The attempt to resume the device means that it is need=
+ed for
+> -                * something, so update its last_busy timestamp as in the=
+ case
+> -                * in which it actually resumes below.
+> -                */
+> -               pm_runtime_mark_last_busy(dev);
+>                 retval =3D 1;
+> -               goto out;
+> +               goto success;
+>         }
+>
+>         if (dev->power.runtime_status =3D=3D RPM_RESUMING ||
+> @@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
+>         }
+>         wake_up_all(&dev->power.wait_queue);
+>
+> -       if (retval >=3D 0)
+> -               rpm_idle(dev, RPM_ASYNC);
+> +       if (retval < 0)
+> +               goto out;
+> +
+> + success:
+> +       rpm_idle(dev, RPM_ASYNC);
+>
+>   out:
+>         if (parent && !dev->power.irq_safe) {
+>
+>
+>
