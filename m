@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001614;
-	b=w8egzP9+vl7W/H0usFHEjTxoH2vrDe9EaySy3zSQsHJU1m2lY4wIy/FcsCK+1cA+ZmXa
-	 jQYRJmHB2EvUICGMC3OrrJBRm/FMxMyl60sDBTA66rEu9scaY/oyjrKLMzelfua4mg3ev
-	 r1XtveE9Kcgf8qQYCbPBE31odZOpZHjchxrdxcBYJMrR7kbmsH/bcFiuQKyFjtSgSJq33
-	 V5uyL5EBL8i2gz1pCfSNoQJhOE/xN+HruLolWHACKNI57RzdGCRQapDOlbFtAypkaV3Xh
-	 OVqEmsZ+1z+3rzF3W6QNCNxCKgzowh/rOXCIW54MBunaI/p8YeI0b2TqRvdaD+PAtbA==
+	t=1796005736;
+	b=HCAnxrrvLTgSnWRl9hw11qRUzYD5WkM1RgD8f6WlfrRqr5MCgDBEwr3o+xp9jew73H/v
+	 E+Bn84DhmGErjBgkAefT6DwqQVsk8OxtRCTDQADb8xmRANX93wT772AIqlztUXj3VrnDH
+	 IQFZiuWEoaa0OLQxp53AAh6o/NRVaSAuTH2yHr29sDk2fpCgY8fC+wCzOYMVyQulH57pz
+	 bxRS7/88Ul8O3Qo4SDMqi5y0VhyyZR3gr9rRePHxvUdcTsmpH9nhuXU0bGScLC6JQVYPY
+	 +kSJ8eUGqtoplNV0BG9y2mvC8mqIeD/MWvM6mz5LiDPPs35jxKUzBcGj3fuMkzo5T2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001614;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=13KTkoIMHaLvC94OZIk41TNExl3JFY7suboZWUCVrSg=;
-	b=cZW0fde2uYZDDJMjZKiJTpXok2Q/8/W7+CubWnDsU6lCr3EDSsbDK6MuGQAkPuvYnB6n
-	 QQvz5tUODgMRrUY24CpElGmNH57Skq4OyjBdtCfZRqjYW/z8Hw1RbVb1wuiGWLFYWbKIj
-	 wrpkKPAJgDNR+NvJpIkuDD5Y9mOWGNfxKg2o9SSoKddzrd33X/uBNC7dqV4pEuzandDWi
-	 AWqOCytSr5AdUu2iNAMsNkxm0Y1knWl2PjEjLNi89Oiwr5xCwq+1JDjHeuyyZGCseVDhx
-	 +Uopqq97h+Yg9oUCiOQ908ceKhEB/U5B0NMOf3hKrWMtHZBmOdw6ehpNHrwAJ2JTLhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005736;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hOGJafJYtVZQE9oHTFWYh4Ua2tEPpp68Z/oRIecqAx0=;
+	b=jhT6I/A/9EV6H7kyoFlb0xPmJ6s3H2aJnzswcP04U2V4a77RTvYXPSFxKuiN0E9i8oPk
+	 PS4u0uoO0VZrHHUJjwfRpK8HYq4k2ai4s+cim6dChPJK9rU1WbWMd1beGpQeI1BC97OgF
+	 k/4iyMaS6GheP5DK3mgBdSuEXLOWVypKgpDdjDOtRFDizo3ba7YbCYKxHDJ5yWi/cDcnB
+	 Sq18NVAdX6uQ9oo5v16qFBuVsOC3d0ZvCkJQKCD4WSBDEK3n4ruUEpN2WNa642Hux64NC
+	 EzBJ4thF2uVysmfzDGvbVgfiIpv5DrT73FHW1iCBgkvN0TObwoSw9+CocrvBTMtRr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CY6W7WOw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A9A606A31C;
-	Mon, 30 Nov 2026 01:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5A1606A325;
+	Mon, 30 Nov 2026 02:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5A1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CY6W7WOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051D91F00898;
-	Mon, 30 Nov 2026 01:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796001613;
-	bh=13KTkoIMHaLvC94OZIk41TNExl3JFY7suboZWUCVrSg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CY6W7WOwEP97BQAZ2TcT3HaSULbWRLz4/KF7P2i7bvWtfVlIT2gEgjdPdORIK5utC
-	 n88yeGyCwPRL3W8Xc15vWCBXQ64q4iEqYdFOpllyYWH3NlvkSOE7zAii3foQEYLPRa
-	 HjNDv8PeK9kYjJ2pZNoouY/YrZgWHhMDjrXbTMiU=
-Date: Sun, 29 Nov 2026 17:20:12 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Fan Wu <fanwu01@zju.edu.cn>
-Cc: gregkh@linuxfoundation.org, tj@kernel.org, chenridong@huawei.com,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, Christian
- Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v3] kernfs: recheck of->released after acquiring the
- active reference
-Message-Id: <20261129172012.97bd9e0688ff4cc256c54c90@linux-foundation.org>
-In-Reply-To: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-References: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796005734; x=1827541734;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3ps5lJxL8+mzju3DskaGXB03PBNLojiA07DtrjF4QN4=;
+  b=J3xipbou0lNOUHNNQt2UwyGEVkP3tBWSB6FG3xuPJb+ZQwKh+4PTnlV8
+   0IJ0qPuRu6ZzXwYXtW3ilkXnkdROCJp486w+sHHGx80WfaCoEIJ83jHEp
+   KJ7v5tnuPfIWPLerOUoWHz9hTA9RR96oRdMmkDBvLwLizMopsBLMj3rld
+   xmEFhdSOVSRu9bbGo7vPF7KtM3S1gWWQDDSYeo4PTek2gZr43cqZOlK2u
+   Bnol6aWP/xNt/zJRVE+1+6YU2Va9jNW/Onw1sR9sIuc8BLn6CQE8TVgx3
+   S6bL2X7KuEwGkQHt6t7fJB3JZhVT8Rc7fC6lACP1qb2rKQqKIeBsP1/JY
+   A==;
+X-CSE-ConnectionGUID: 52ccoNyWT2Wmkm6jRiTIeQ==
+X-CSE-MsgGUID: YeC6m5cJT4mktsVZAt+Y5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4811890"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4811890"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:53 -0800
+X-CSE-ConnectionGUID: iDQHFH7VSumKrF8UdTUZhw==
+X-CSE-MsgGUID: ZCRqYLY2SHOIQInv9sSDjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12688795"
+Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:45 -0800
+Date: Mon, 30 Nov 2026 10:28:38 +0800
+From: Zhenzhong Duan <zhenzhong.duan@intel.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 16/17] driver core: Document trust admission and initrd
+ authorization
+Message-ID: <awzfVpjr0UWk5PJD@gnr-sp-2s-612>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -58,171 +109,355 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
 
-On Fri, 28 Aug 2026 04:03:48 +0000 Fan Wu <fanwu01@zju.edu.cn> wrote:
-
-> kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-> in polling when open file is released"), tests @of->released before
-> acquiring the active reference on @of->kn. A hide/drain/show cycle can
-> run between the two steps: the drain path releases the open file, and
-> the reactivation lets kernfs_get_active() succeed again, so a file
-> operation can run on an already released open file. On the cgroup
-> pressure files, the poll callback dereferences of->priv while forming
-> &ctx->psi.trigger and can hit either stale, freed memory or NULL.
+On Thu, Nov 05, 2026 at 01:42:29PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Re-check @of->released after the successful acquisition and drop the
-> active reference again if it has been set. No lock is needed:
-> @of->released is only ever set to true, the drain which sets it
-> precedes the reactivation under kernfs_rwsem, and the fully-ordered
-> RMW on @kn->active in kernfs_get_active() then orders the read after
-> that reactivation.
+> Policy agents and bus drivers need a shared definition of authorization,
+> commitment and active trust across boot and device lifetime.
 > 
-> To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-> from @released and store it with WRITE_ONCE() to match.
+> Document the admission state machine and disabled-to-authorized initrd
+> sequence, including built-in probes and pending work. Explain DMA domain
+> preparation, binding restrictions, device replacement and current userspace
+> integration requirements. Distinguish attestation and containment from the
+> permission to bind a functional driver.
 > 
-> This issue was found by an in-house static analysis tool.
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> ---
+>  .../driver-api/driver-model/device-trust.rst       | 294 +++++++++++++++++++++
+>  Documentation/driver-api/driver-model/index.rst    |   1 +
+>  2 files changed, 295 insertions(+)
+> 
+> diff --git a/Documentation/driver-api/driver-model/device-trust.rst b/Documentation/driver-api/driver-model/device-trust.rst
+> new file mode 100644
+> index 0000000000000..1013784daeaca
+> --- /dev/null
+> +++ b/Documentation/driver-api/driver-model/device-trust.rst
+> @@ -0,0 +1,294 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +============
+> +Device trust
+> +============
+> +
+> +Device trust controls how the kernel uses a device. It does not verify the
+> +device's identity or firmware. Driver core tracks the requested policy,
+> +permission to bind, and active trust level separately.
+> +
+> +Policy and active trust
+> +=======================
+> +
+> +The writable ``trust_policy`` attribute accepts ``default``, ``disabled``,
+> +``adversary``, or ``full``. The bus may set the initial policy; otherwise it
+> +starts as ``default``. Boot options can override it for all devices, a
+> +named driver, or an individual device. See `Boot policy`_ for precedence.
+> +
+> +The read-only ``trust`` attribute reports the active trust level:
+> +
+> +``DEVICE_TRUST_DISABLED`` (``disabled``)
+> +  There is no active driver setup or binding. The requested policy decides
+> +  whether a later bind is allowed.
+> +
+> +``DEVICE_TRUST_ADVERSARY`` (``adversary``)
+> +  The kernel treats the device as potentially malicious. The bus and DMA
+> +  layers must enforce the restrictions needed to operate it.
+> +
+> +``DEVICE_TRUST_FULL`` (``full``)
+> +  The device uses the normal privileges allowed by the bus and DMA policy.
+> +
+> +Policy resolution
+> +=================
+> +
+> +A bus can implement ``bus_type::trust_resolve`` to choose the active level
+> +from the device, candidate driver, and requested policy. For ``default``,
+> +it may use topology or firmware information. Other policies must resolve
+> +to the matching level or fail.
+> +
+> +The callback must not enable the device or grant DMA access. Those steps
+> +belong in setup callbacks, after resolution and before probe.
+> +
+> +Without this callback, ``default`` and ``full`` resolve to
+> +``DEVICE_TRUST_FULL``, and ``adversary`` to ``DEVICE_TRUST_ADVERSARY``.
+> +Explicit ``disabled`` blocks binding. The bus remains responsible for
+> +enforcing the chosen level's restrictions.
+> +
+> +Admission and policy writes
+> +===========================
+> +
+> +Authorization is userspace's choice of adversary or full for a disabled
+> +device. Commitment happens when the kernel accepts a policy and operating
+> +level, before starting driver setup. Both limit later policy changes.
+> +
+> +The states below are internal; they are not additional sysfs values.
+> +``P`` is the requested policy and ``L`` is the committed operating level.
+> +
+> +.. list-table:: Admission states
+> +   :header-rows: 1
+> +   :widths: 25 40 35
+> +
+> +   * - State
+> +     - Meaning
+> +     - Policy writes
+> +   * - SELECTABLE
+> +     - The device has not been authorized or committed.
+> +     - Any policy is allowed. Selecting disabled enters WAITING.
+> +   * - WAITING
+> +     - Policy is disabled - no operating level is committed.
+> +     - Choose adversary or full to enter AUTHORIZED(P).
+> +   * - AUTHORIZED(P)
+> +     - Userspace has chosen adversary or full from WAITING.
+> +     - The policy cannot change, even before setup begins.
+> +   * - COMMITTED(P, L)
+> +     - The kernel has accepted P and L for setup.
+> +     - Neither the policy nor the operating level can change.
+> +
+> +Bus defaults and boot options set the initial state: disabled starts in
+> +WAITING; other policies start in SELECTABLE. Driver boot rules apply later,
+> +when a matching driver attempts to bind. They may still replace this
+> +initial state, including WAITING, unless a per-device boot entry or a
+> +successful policy write takes precedence.
+> +
+> +Userspace cannot move WAITING back to SELECTABLE by writing ``default``.
+> +Choosing adversary or full from WAITING locks that policy immediately.
+> +
+> +After boot initialization, the state transitions are::
+> +
+> +  SELECTABLE ----select disabled----> WAITING
+> +      |                                 |
+> +      |                             authorize
+> +      |                           adversary/full
+> +      |                                 |
+> +      |                                 v
+> +      |                            AUTHORIZED(P)
+> +      |                                 |
+> +      +------ permitted resolution -----+
+> +                       |
+> +                       v
+> +                 COMMITTED(P, L)
+> +
+> +Binding and device lifetime
+> +============================
+> +
+> +A manual bind that reaches WAITING returns ``-EPERM`` before driver or DMA
+> +setup. Automatic matching skips the rejected driver and tries the next
+> +candidate. Repeated rejected attempts leave the policy writable for later
+> +authorization.
+> +
+> +Active trust stays at L through DMA setup, probe, operation, removal, and
+> +``bus_type::dma_cleanup``. It returns to disabled only after cleanup ends.
+> +
+> +The state lasts for the device object's lifetime, including the switch
+> +from initrd to the root filesystem. Unbinding and rebinding a registered
+> +device does not reset it. A removed device cannot be registered again; a
+> +new object starts with bus and boot policy.
+> +
+> +A driver can claim a USB interface before it is registered. The claim fails
+> +if the interface's own policy is disabled. A driver rule and other claims
+> +are admitted when the interface is registered, and a refusal then releases
+> +the claim. The policy of a claimed interface cannot be changed, and
+> +registration does not admit it while ``drivers_autoprobe`` is disabled.
+> +
+> +Boot policy
+> +===========
+> +
+> +Built-in drivers can probe before userspace starts. Use boot options to
+> +set their initial policy. All three options accept default, disabled,
+> +adversary, and full.
+> +
+> +``device_trust.default=`` sets policy for all devices. If omitted or set
+> +to default, it preserves bus policy. Other values replace bus policy,
+> +including topology and removability defaults. The last valid value wins;
+> +invalid values are reported and ignored.
+> +
+> +``device_trust=`` sets policy for individual devices::
+> +
+> +  device_trust=pci:0000:01:00.0=adversary,pci:0000:02:00.0=disabled
+> +
+> +Each entry is ``<bus>:<device>=<policy>``. Names must match
+> +``/sys/bus/<bus>/devices/<device>`` exactly. The first colon separates the
+> +bus name; later colons are part of the device name. Names cannot contain
+> +whitespace, control characters, commas, equals signs, or double quotes.
+> +Wildcards are not supported.
+> +
+> +A device entry overrides driver rules, the global setting, and bus policy,
+> +regardless of option order. Explicit default asks the bus or generic
+> +resolver to choose a level, even if the global setting is disabled. The
+> +last entry for a device wins. If the option is repeated, the last valid
+> +list replaces all earlier lists. A malformed list is ignored in full,
+> +with a warning.
+> +
+> +``device_trust.driver=`` sets policy by driver name::
+> +
+> +  device_trust.driver=pci:e1000=disabled,pci:nvme=full
+> +
+> +Each entry is ``<bus>:<driver>=<policy>``. Use exact names from
+> +``/sys/bus/<bus>/drivers/<driver>``, not module names or aliases. The name
+> +restrictions and list handling are the same as for device entries. The
+> +two lists are independent. Driver rules cover built-in drivers, modules,
+> +and hotplug.
+> +
+> +The first bind attempt with a matching driver rule applies it before
+> +resolution and setup. It overrides bus and global defaults, including
+> +global disabled. It cannot override a per-device entry, any successful
+> +sysfs policy write, or an existing authorization or commitment. It applies
+> +only once per device object, even if resolution or setup fails.
 
-Thanks.  I hit this at runtime, stress-testing kernfs on 64-vCPU QEMU.
+In a corner case, if two drivers matching a device, first failed probe and
+next driver inherits a policy that was chosen for a different driver.
+E.g., device_trust.driver=pci:drvA=full,pci:drvB=adversary
 
-I repackaged your patch as below and shall send it on to some folks.
+drvB's policy is ignored, and drvB runs at FULL instead of the ADVERSARY level
+it was configured for.
 
+Do we allow driver policy outlive beyong that driver's binding lifetime.
 
-From: Fan Wu <fanwu01@zju.edu.cn>
-Subject: kernfs: recheck of->released after acquiring the active reference
-Date: Fri, 28 Aug 2026 04:03:48 +0000
+Thanks
+Zhenzhong
 
-kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF in
-polling when open file is released"), tests @of->released before acquiring
-the active reference on @of->kn.  A hide/drain/show cycle can run between
-the two steps: the drain path releases the open file, and the reactivation
-lets kernfs_get_active() succeed again, so a file operation can run on an
-already released open file.  On the cgroup pressure files, the poll
-callback dereferences of->priv while forming &ctx->psi.trigger and can hit
-either stale, freed memory or NULL.
-
-Re-check @of->released after the successful acquisition and drop the
-active reference again if it has been set.  No lock is needed:
-@of->released is only ever set to true, the drain which sets it precedes
-the reactivation under kernfs_rwsem, and the fully-ordered RMW on
-@kn->active in kernfs_get_active() then orders the read after that
-reactivation.
-
-To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-from @released and store it with WRITE_ONCE() to match.
-
-This issue was found by an in-house static analysis tool.
-
-akpm:
-
-Reproduced and tested on 64 vCPU qemu.
-
-Eight processes polled cgroup.pressure while another repeatedly wrote 0
-and 1 to cgroup.pressure.
-
-Unfixed kernel hit an oops and hung during a 90-second run.  With the
-fix it completed 122,291 0/1 cycles and 6,275,416 polls in 180 seconds.
-
-[   23.550063] BUG: kernel NULL pointer dereference, address: 0000000000000008
-[   23.552369] #PF: supervisor read access in kernel mode
-[   23.554094] #PF: error_code(0x0000) - not-present page
-[   23.555794] PGD 207206067 P4D 207206067 PUD 20720e067 PMD 0 
-[   23.557712] Oops: Oops: 0000 [#1] SMP NOPTI
-[   23.559118] CPU: 3 UID: 0 PID: 349 Comm: ktpoll Not tainted 7.4.0-rc4-g53c2ad822f79 #1 PREEMPT(full) 
-[   23.562126] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   23.565135] RIP: 0010:psi_trigger_poll+0x16/0x90
-[   23.566689] Code: f0 fd ff ff 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 0f 1f 44 00 00 eb 0a b8 4f 01 00 00 e9 5b da 44 01 53 <48> 8b 1f 48 85 db 74 36 48 8b 7b 78 48 85 ff 74 38 48 89 d6 e8 a1
-[   23.572790] RSP: 0018:ffffc900020f3aa0 EFLAGS: 00010202
-[   23.574530] RAX: ffffffff814b7190 RBX: ffff8882067da000 RCX: 000000003732965b
-[   23.576787] RDX: ffffc900020f3c20 RSI: ffff88820731f240 RDI: 0000000000000008
-[   23.579038] RBP: ffff8882062b9878 R08: 0000000000000582 R09: 0000000000000000
-[   23.581299] R10: 0000000000000000 R11: 0000000000008000 R12: ffffc900020f3c20
-[   23.583588] R13: ffffc900020f3b2c R14: ffff88820731f240 R15: 0000000000000000
-[   23.585857] FS:  00007f6b6d9456c0(0000) GS:ffff8883f5973000(0000) knlGS:0000000000000000
-[   23.588446] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   23.590218] CR2: 0000000000000008 CR3: 000000017d813000 CR4: 0000000000350ef0
-[   23.592172] Call Trace:
-[   23.592873]  <TASK>
-[   23.593490]  kernfs_fop_poll+0x65/0xe0
-[   23.594552]  do_sys_poll+0x247/0x540
-[   23.595583]  __x64_sys_poll+0xc2/0x150
-[   23.596651]  do_syscall_64+0x10b/0x650
-[   23.597707]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[   23.599085] RIP: 0033:0x7f6b6df6d72e
-[   23.600107] Code: 08 0f 85 d5 4b ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 80 00 00 00 00 48 83 ec 08
-[   23.605142] RSP: 002b:00007f6b6d944b58 EFLAGS: 00000246 ORIG_RAX: 0000000000000007
-[   23.607203] RAX: ffffffffffffffda RBX: 00007f6b6d9456c0 RCX: 00007f6b6df6d72e
-[   23.609225] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 00007f6b6ddf07a0
-[   23.611030] RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-[   23.612815] R10: 0000000000000000 R11: 0000000000000246 R12: 00007f6b6dba87c0
-[   23.614602] R13: 000000001295a100 R14: 00007f6b6dc237e0 R15: 00007f6b6d945640
-[   23.616335]  </TASK>
-[   23.616905] Modules linked in:
-[   23.617680] CR2: 0000000000000008
-[   23.618485] ---[ end trace 0000000000000000 ]---
-[   23.619642] RIP: 0010:psi_trigger_poll+0x16/0x90
-[   23.619653] Code: f0 fd ff ff 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 0f 1f 44 00 00 eb 0a b8 4f 01 00 00 e9 5b da 44 01 53 <48> 8b 1f 48 85 db 74 36 48 8b 7b 78 48 85 ff 74 38 48 89 d6 e8 a1
-
-Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
-Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Tejun Heo <tj@kernel.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ridong Chen <ridong.chen@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- fs/kernfs/file.c       |   10 ++++++++--
- include/linux/kernfs.h |    2 +-
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
---- a/fs/kernfs/file.c~kernfs-recheck-of-released-after-acquiring-the-active-reference
-+++ a/fs/kernfs/file.c
-@@ -67,12 +67,18 @@ static struct kernfs_open_node *of_on(st
- static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
- {
- 	/* Skip if file was already released */
--	if (unlikely(of->released))
-+	if (unlikely(READ_ONCE(of->released)))
- 		return NULL;
- 
- 	if (!kernfs_get_active(of->kn))
- 		return NULL;
- 
-+	/* @of may have been drained in between: recheck. */
-+	if (unlikely(READ_ONCE(of->released))) {
-+		kernfs_put_active(of->kn);
-+		return NULL;
-+	}
-+
- 	return of;
- }
- 
-@@ -769,7 +775,7 @@ static void kernfs_release_file(struct k
- 		 * and being drained.  Don't use kernfs_ops().
- 		 */
- 		kn->attr.ops->release(of);
--		of->released = true;
-+		WRITE_ONCE(of->released, true);
- 		of_on(of)->nr_to_release--;
- 	}
- }
---- a/include/linux/kernfs.h~kernfs-recheck-of-released-after-acquiring-the-active-reference
-+++ a/include/linux/kernfs.h
-@@ -273,7 +273,7 @@ struct kernfs_open_file {
- 
- 	size_t			atomic_write_len;
- 	bool			mmapped:1;
--	bool			released:1;
-+	bool			released;
- 	const struct vm_operations_struct *vm_ops;
- };
- 
-_
-
+> +
+> +After a disabled driver rule applies, rejected probes and driver changes
+> +leave the device in WAITING until userspace authorizes it. Before any rule
+> +applies, a driver with no matching rule may still bind. Use global or
+> +per-device disabled to block every driver.
+> +
+> +For example, an initrd can hold all devices except one needed at boot::
+> +
+> +  device_trust.default=disabled device_trust=pci:0000:00:01.0=full
+> +
+> +Include exceptions for every device and supplier needed to reach the
+> +initrd and perform attestation. These exceptions allow operation before
+> +fresh initrd attestation. Unlisted devices stay disabled even if their
+> +bus would normally choose adversary or full.
+> +
+> +Global and per-device rules apply before device registration. Buses that
+> +need policy earlier call ``device_trust_init()`` after setting the bus,
+> +name, and initial policy. PCI does this during discovery, before header
+> +fixups, ACS setup, and IOMMU configuration. PCI applies topology and
+> +removability defaults only to default policy. A child's explicit boot
+> +entry overrides inherited policy. Driver rules wait until a candidate
+> +driver is known and cannot change these earlier discovery choices.
+> +
+> +All boot rules remain available for newly discovered devices. Reapplying
+> +initialization to an already registered device does not reset its state.
+> +These options are not runtime controls or proof of hardware identity.
+> +Disabled blocks early binding and allows later authorization. Adversary
+> +and full permit early binding without fresh initrd attestation.
+> +
+> +DMA containment
+> +===============
+> +
+> +Disabled blocks driver binding, not DMA that hardware starts on its own.
+> +The bus and IOMMU must provide containment while a device waits for
+> +authorization.
+> +
+> +For PCI devices whose policy is disabled or adversary at discovery, the
+> +IOMMU core selects a strict translated default domain for the whole group.
+> +AMD domain selection and Intel bypass checks apply the same restriction.
+> +This prepares a disabled device for later adversary authorization without
+> +granting permission to bind. Later full authorization may keep these
+> +restrictions. PCI does not record the ATS capability of such a device, even
+> +after a later full authorization, and sets ACS Translation Blocking for it
+> +where the path supports it.
+> +
+> +Adversary does not require an IOMMU. Without an IOMMU group, or with IOMMU
+> +support compiled out, binding uses the platform's normal DMA configuration.
+> +Adversary policy alone does not provide DMA isolation.
+> +
+> +Binding does not check the IOMMU domain. Neither a driver rule nor a sysfs
+> +policy write reconfigures it, so a policy selected after discovery may
+> +bind with an identity or deferred-invalidation domain. Select the policy
+> +with ``device_trust=`` or ``device_trust.default=`` for it to apply at
+> +discovery. Outside PCI, discovery does not select a domain. Changing a
+> +group's domain type through sysfs is not checked against trust. A setup
+> +failure after commitment leaves the chosen mode fixed; it cannot fall back
+> +to full.
+> +
+> +Adversarial IOMMU mappings that are not aligned to IOMMU pages need an
+> +active SWIOTLB bounce-buffer pool. Low-memory x86 systems may need
+> +``swiotlb=force`` to keep this pool available. Without it, mappings can fail
+> +even after the driver binds.
+> +
+> +Drivers marked ``driver_managed_dma`` bypass the kernel DMA API's default
+> +domain handling and must provide their own DMA containment. Drivers that
+> +do not use DMA need no domain.
+> +
+> +Initrd attestation sequence
+> +===========================
+> +
+> +For a device that uses normal driver attachment, such as a PCI function:
+> +
+> +1. Boot with ``device_trust.default=disabled`` to hold all devices, or
+> +   ``device_trust=pci:0000:01:00.0=disabled`` to hold one. Add exceptions
+> +   needed to reach the initrd and provide DMA containment while waiting.
+> +   ``device_trust.driver=pci:e1000=disabled`` can instead hold a known
+> +   driver; global disabled also covers other drivers. Disabled attempts
+> +   remain in WAITING, including attempts by built-in drivers.
+> +2. In the initrd, control probing and attest the current device through a
+> +   transport that works without its functional driver. Keep policy disabled
+> +   during verification and preparation. Leave it disabled if verification
+> +   fails or is unavailable. Removal or replacement invalidates the result;
+> +   a reused bus address is not proof of identity. Repeat attestation if a
+> +   reset or preparation step invalidates the evidence.
+> +3. Once all checks and preparation are complete, write adversary or full
+> +   to ``trust_policy``. This locks the choice and allows binding.
+> +4. Request binding through ``drivers_probe`` or another attach path. The
+> +   kernel commits the operating level before setup. Retries keep the same
+> +   policy and level. An attachment deferred before the driver's probe
+> +   callback returns ``-EAGAIN``; retry later. A successful write does not
+> +   guarantee that a driver bound, so check the device's ``driver`` link.
+> +
+> +Queued or concurrent probes may start as soon as step 3 completes, before
+> +step 4. Evidence must still be valid when authorizing the device.
+> +Boot exceptions that permit adversary or full allow early operation
+> +without fresh initrd attestation.
+> +
+> +The kernel interface provides neither an attestation transport nor a verifier.
+> +
+> +Driver use and independent properties
+> +=====================================
+> +
+> +Drivers read active trust with ``device_get_trust_level()`` or
+> +``device_is_adversarial()``. They may cache it while bound, but must not
+> +change requested policy or treat trust as proof of other security
+> +properties. Use the adversary check for features such as peer-to-peer DMA,
+> +device memory, PASID/SVA, or paths that bypass the DMA API. General DMA
+> +containment belongs in bus and IOMMU code.
+> +
+> +Discovery code uses ``device_policy_is_adversarial()`` to check requested
+> +policy before binding or after unbind. This helper does not resolve
+> +default policy or report active trust.
+> +
+> +Code that needs the level fixed for the device's lifetime can use
+> +``device_get_committed_trust_level()``. It returns disabled before
+> +commitment and the fixed level afterwards, including after failed setup
+> +or unbind. It does not permit operation while unbound.
+> +
+> +Trust does not describe transport protection, TDISP T=1/RUN, link
+> +encryption, private MMIO, verified evidence, or access to private versus
+> +shared memory. T=1 can use either adversary or full. In particular,
+> +``force_dma_unencrypted()`` describes DMA addressability and must not be
+> +derived from trust.
+> +
+> +Policy writes cannot revoke authorization or switch an operating device
+> +between adversary and full. Stopping it requires a separate procedure to
+> +quiesce the driver, tear down DMA, and contain the device on its bus.
+> diff --git a/Documentation/driver-api/driver-model/index.rst b/Documentation/driver-api/driver-model/index.rst
+> index abeb4b36636b6..af547cd13b2c4 100644
+> --- a/Documentation/driver-api/driver-model/index.rst
+> +++ b/Documentation/driver-api/driver-model/index.rst
+> @@ -9,6 +9,7 @@ Driver Model
+>     bus
+>     design-patterns
+>     device
+> +   device-trust
+>     devres
+>     driver
+>     overview
+> 
+> -- 
+> 2.56.0
+> 
