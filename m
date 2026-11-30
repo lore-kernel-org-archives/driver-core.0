@@ -1,86 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006437;
-	b=IkpP1u6i66smxx+ZPgNia3PZd4FH6tzLqdcl8XPCpckXYjGlyo147BoGP0Cl3jMg/Cur
-	 EJTEfsE06ENt/mKHNJTK0EoK2hXW4YGhSn6WEbSHVctscSMTIs78g6a+ORbubUUySgdrq
-	 BeLbJo2lR8/ltCCvMvTSYB5rJrKmlgPPniLR69XG0sN3kK2crD1vevrLaj+uCG+Gf0UZv
-	 JCy6A+Sq2dEZg/afUQTPNbLzdW/29QOOFKnWCdFluc/3q9hWC3XEiRClVswnTzgbLH+qk
-	 30nTApWp53W7Zv4o7dDXEqrRK+VtDWRKoMKf2rvZP6kRK0dWi1tdOI53mu+7+sp+rNg==
+	t=1796010500;
+	b=TrrtTRPrdfpZSa3eHv6OtxBkoLqvrOAvYkFM/XxxI8BLMgLxqakf/knc8Ruv3vAPVTBM
+	 HLA3U7WMIfoLZrA1v22CU5zsUwT6JfexDPjSezqXXKVcRwYnZkuCW5DydAEs+BesitlD3
+	 fvwmoHzPxMiCLHbSBWvrBAelC4yrUA96fEFL1bDM4zTmxw7FfGkVompbmgJ3lQhlSdB2I
+	 WcWyLCskQzpORRLzd0brqEeSIV3RSt/+RZRkKkDdU8z9vZ/iOuNS8S/JXS8MeyFjfD2xg
+	 a/SRxms59W8VA4o3lzqkou+RRtnoJ/wsO2/ZbINMeDktU+IR2pYmlV8kPbGiH4itO5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006437;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=jyLbjYLS+HapePZGwduEkpp6ccN3gTMuOyi1QOsnPUw=;
-	b=3CFE53DKdtXNi7p0P5XZVEOjttQFiqeQFb4gipYG/AmE24C/nQcu7Iyf/Ma1oqU+duan
-	 0LuNE9awOF+nkRfRsVe0txBo22rvpoNqoIJHmxzWFUV5iQa0o24UoVwd41NZeqn4jD29m
-	 c0PgN3P53WC5d8rD9GQvQFfpvrFv9wUMIj9yizsCnIMumw3G1bR1sF9bGFKdg123R6CeM
-	 X2wGIhUABRw8GOPgASrBmOhRxQbCHn+aka7VOTT+JZR1EPaAIQE7xtXAaWxdl1e8tUObr
-	 Z8im7yecFlMlg5fg4bS1u3GCkwJV0lh48lAgnWagL3HNSB2Pgdnxwcv7A4elQxIAJsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010500;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+	b=JHOklnWQ+IUEVHFzFqw9M1r/CR2xJva4R+WacuASBtHDlJIpKwv6OUN2dHjAJJ52PayO
+	 VxlS4qY9G4Gn2NHCrez2zMRqzSLjlPx2WLlJREC8ZCVz/TqOkdtD4m+jHMpazcHvvXN/T
+	 oujOicTdNvebsAPincysJjWCO8IFl9DRPl4BA5NvaSg0/yq+vBUJ5hD7b4CDF2BBfAdA0
+	 sWKPkc54HoOx7esN2rHqhUzdUhIfI9WK1z4pDEZ6cT3Go4Wjb18ysgmnpRRfrY1XGmsLk
+	 Mz/802rdBdN8mhRevFzvBQBojqZFboKyBQXsCzZT8AS7GQs4KLm1SNpVQsxtfFP8ncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1jvoG68;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JuRC3QSA;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230DD606A333;
-	Mon, 30 Nov 2026 02:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230DD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AA1606A325
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 03:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AA1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1jvoG68
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796006435; x=1827542435;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hY2NoTPP78LcTwbwzcY5e6dj4Qcc7unayiJ1wUkYj8E=;
-  b=A1jvoG68CxFIEwRrTtN8DBpCt/In4qaR7Q9MZS0PIL8bk6QYogBX1tO0
-   1xsTRmmWZMq2qkI44qCRtlWPunFAJKEAU8bIyHwyTRndz+Gw0H+N1WDKh
-   lTDKDxSMk7RCsZQMKkYHv9vSegHZHZU0bi0QroY/Qfcz7k3riYK5Uw49S
-   Y+3U5a/Ql/G7TFXb+c/mEN+oXeUVkJIoEeUKMMSudkphejVStxn28cH3X
-   W7epTjcS7nUEY5vOBQ8TCMVWHGMql77AoBWVJOsFMyktB4vddcKLYtsN0
-   xuDUVzPexjrYObZ9OMt7vymuL0vXPNwStuKMfp9h8E13W5xeXiw7gYP0y
-   Q==;
-X-CSE-ConnectionGUID: L2yxQW8HRvCzwsgXGpZMwg==
-X-CSE-MsgGUID: Mbyp0VoxQzmierhgSHAR9Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4726477"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4726477"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:40:34 -0800
-X-CSE-ConnectionGUID: JkxYNMgFRqKLjumnwta6Mg==
-X-CSE-MsgGUID: cwI+HGvoSHOsRiZF4lIXSA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12812459"
-Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:40:30 -0800
-Date: Mon, 30 Nov 2026 10:40:23 +0800
-From: Zhenzhong Duan <zhenzhong.duan@intel.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev, driver-core@lists.linux.dev,
-	Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v3 0/7] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Message-ID: <awziF_D2giEfokE-@gnr-sp-2s-612>
-References: <cover.1794343501.git.nicolinc@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JuRC3QSA
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b51871c5c4so66946087b3.1
+        for <driver-core@lists.linux.dev>; Sun, 29 Nov 2026 19:48:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796010499; x=1796615299; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+        b=JuRC3QSAG9Onf7STMyd4gG2spkyI1bcASu3UMBXIwpVaQMCjUi4N/DaPjnSj3p97XM
+         qKcYlyt3Z8epebMe6oplJId0QV0lPAQKnpyyqDwNRpFrnRsGLHf7eLJRRzfisXMuZ5Li
+         v0iSAw73ErRCrMqurh5aTjMfFWJPAG7wQOsnM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796010499; x=1796615299;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+        b=WB6KtfFqEJ4QIAGLk1TjbMYcDJOOGiijvyaekAXSFbTdtMSpMLT5dmQqLFE2pt51Vb
+         bhuTGMFxglakpkd8AVbtoeNfLs0/NJ8+vCO6VpqpOMJdfUzVTZgIXApLpZjXp6VleiIh
+         TiOPQAgOOz01KDsv6S0TRK4KvkbN8ecphKh3Kl6sjJVFeU8bxXRAu6C8VeUgqGOFqjuR
+         BzNRBXLTMnvQ/8uwzjuf0rGqME+c1Rn2taK7/YnBuN0Wj1zAJhH3F0Jv81NNXSVoWzfE
+         0QLnxXZt5FsCuzrkM6rvod+CQqSbmdoByf8DMylRsy7AxaAMtgwL0tXTYksZYn4aqeOH
+         wvNg==
+X-Forwarded-Encrypted: i=1; AL+hErGQdswrRxYHfLqzB2DGZVE7nPw9W8HB+MuruE4YgoaRa4wQViV5yJYUqC/fuKwIJejPEN2qdmzg0itgSQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z80biOkEJLY7j+Jk84D9pqaseCTUbCylBcKmw+R4fW+rFI4zayV
+	gwcrGoWYJwKAJJbD4kdwd2lfem/LDpIDfmeYBe9RF+ewZSLq9rdJEFHjaYlff/ncPNo=
+X-Gm-Gg: AZFdTZeCx6/3p3WLVW8epmvagzXhcgsvP7AqAUt65ppijsnXGakDFSqJUlGZi7ZaMJH
+	TmQtecllIaZ5o4LHcXD92SLL5XdvIUkDiAtEoiMe4mogTw1Pnhx/o4ObJmvVXn35EPA4bfzLw2L
+	t54uWOpnrXBDo+LICZeFDrOi8ObZqYyZh9mj0/65mtlC4wtP/Qo94siIh+3XCunmycrRE0JQGPw
+	wMu0D3JxalKRbNs1cIKfSI/OhelyF9/PVjoLx6wQeFf8a+pGFcrOkATPwaCo5VIfKTrLUd/GUyR
+	YxVoCE5DgdkPfttP+AOilZ67boRwznkp/jJX7eFiFoV70KxlFaMwO81BbIbfK/n9A07GPGmuILW
+	ePHfRuplJCcJCFc9GUAx9YO6u+/M6ZA3Q/ruL2Y0hFq3UnD3P+xPOMHaWK71Eh9B9pWnFk2MOz3
+	7qJ1thX1zES+F3IyRnbMqmPP6Lak81mwOAbiVC3Ti6KAftegg9ymmVI5EVdqLyleLLvYtHtVHFZ
+	rqG21qaRJBNqRj7OgZoeUKSd5/xmW3hCbSjSmlmt2wngeCsaeV7bkLNrUFy49LYoW3gtBK9lbLp
+	HMB2TT4RDfe9RfP4l/OlBRY3bk+y2DQzhkkO4bNvck3coD7gK4QlyFdtHCswEntevO+1g0ktR1x
+	UWIeh7Zl6Io40pgJ5Z/LC+eOB0QU5hFwdHDkN4BGpM+3WHwdlWVmbLhbnQth0rI2wjbQJlazksv
+	I86Llr1WDKqRxpBZ9u/+SmmpxbpCd/M5ooQFgVVcIZHglqbHxk6J1rOs3O/71YS2tCGRSFWyL7u
+	0Q/Tg1Sw+703c0ypJWyGew=
+X-Received: by 2002:a05:690c:3603:b0:8b4:dd8c:8549 with SMTP id 00721157ae682-8b5204ebdccmr100138607b3.28.1796010499402;
+        Sun, 29 Nov 2026 19:48:19 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52030df7bsm126908427b3.31.2026.11.29.19.48.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:48:17 -0800 (PST)
+Date: Sun, 29 Nov 2026 19:48:15 -0800
+Message-ID: <cover.1796009856.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v3 0/3] kernfs: Build paths in linear time with respect to
+	depth
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+    Serge Hallyn <serge.hallyn@ubuntu.com>,
+    Ingo Molnar <mingo@redhat.com>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Juri Lelli <juri.lelli@redhat.com>,
+    Vincent Guittot <vincent.guittot@linaro.org>,
+    Dietmar Eggemann <dietmar.eggemann@arm.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Ben Segall <bsegall@google.com>,
+    Mel Gorman <mgorman@suse.de>,
+    Valentin Schneider <vschneid@redhat.com>,
+    K Prateek Nayak <kprateek.nayak@amd.com>,
+    Yonghong Song <yonghong.song@linux.dev>,
+    Alexei Starovoitov <ast@kernel.org>,
+    Daniel Borkmann <daniel@iogearbox.net>,
+    Andrii Nakryiko <andrii@kernel.org>,
+    Eduard Zingerman <eddyz87@gmail.com>,
+    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+    driver-core@lists.linux.dev,
+    cgroups@vger.kernel.org,
+    bpf@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com,
+    sashiko-bot@kernel.org
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -92,132 +121,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1794343501.git.nicolinc@nvidia.com>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Tue, Nov 10, 2026 at 12:50:05PM -0800, Nicolin Chen wrote:
-> This series prepares Realm guest IOMMU and DMA subsystems for devices that
-> are present but not yet inside the Realm trust boundary.
-> 
-> Inside a confidential guest, we expect that all the iommus are going to be
-> T=1 aware; there seems to be no interest in supporting IOMMUs that handle
-> T=0 only. This means they only work on devices that have been put into the
-> run state and issue T=1 transactions.
-> 
-> Today an iommu driver assumes it translates for every device behind it: it
-> probes the device, takes a translating default domain, and puts the DMA API
-> on its page tables. That assumption is wrong for T=0 devices, whose DMA the
-> hypervisor translates instead, so the mappings made by the guest are never
-> consulted and the device silently stops working.
-> 
-> To solve this problem, make TDISP T=0 the default for devices associated
-> with a confidential IOMMU. The tdisp_t1 flag records the future T=1 state.
-> 
-> While T=0, the device remains outside the Realm trust boundary. Its DMA is
-> translated by the host or hypervisor:
-> 
->     [device: T=0] ===> [hypervisor] ===> [memory]
->         |
->         +-- (guest association) --> [confidential IOMMU: blocking DMA]
-> 
->          Legend: ===> DMA path; --> guest topology and control
-> 
-> After reaching T=1, the device is inside the Realm trust boundary. Its DMA
-> may use the guest VSMMU after RMM binds the device to its virtual stream:
-> 
->     [device] ===> [VSMMU: S1] ===> [RMM/PSMMU: S2 + DPT] ===> [memory]
+kernfs_path_from_node() walks back up from the leaf for each name in the
+path, so the work grows with the square of the depth, and reading
+/proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
+Patch 1 builds the path in a single walk instead. As Tejun suggested on
+v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
+than its start, with "..." in front of it. Reads of /proc/<pid>/cgroup,
+and of /proc/<pid>/mountinfo with a cgroup mount rooted at such a path,
+fail again as they did before v6.8, when the name loop stopped reporting
+truncation. Patches 2 and 3 update sched/debug, which added its own
+"..." at the end, and cgroup_iter, which assumed that nothing would be
+left in the buffer.
 
-Just curious, do we support other domains for a T=1 device, e.g., bypassing
-S1, I mean attaching it to an identity domain in guest, or VSMMU is forecly
-enabled for this device if T=1?
+Patches 2 and 3 depend on patch 1. Patch 2 will conflict with tip's
+sched/core, where acf8d1424c1a ("sched/fair: Use
+list_for_each_entry_rcu() in print_cfs_stats()") moves
+SEQ_printf_task_group_path() to kernel/sched/sched.h. The resolution is
+to make the same change to the macro there, since otherwise the path
+gets "..." at both ends.
 
-Thanks
-Zhenzhong
+v3:
 
-> 
-> As part 1 of Realm VSMMU support, implement enough core infrastructure to
-> manage a confidential vIOMMU:
->  - Detect and mark it as confidential in the core iommu structures
->  - Support devices in T=0 mode by keeping the DMA API in direct mode. The
->    iommu is up and running, but parks such a device in its blocking domain
->    and translates for nothing, as the core takes over what the device still
->    needs, which today is ATS
->  - Keep it parked: refuse a translating domain by every route in, whether
->    through the default domain, sysfs, group attach or replace, or PASID
-> 
-> Part 1 only adds the helpers required for T=0 setup and teardown. It does
-> not add iommu_tdisp_enter_t1() until part 2 has a transition to perform.
-> 
-> Then implement SMMUv3 support:
->  - Let a CPU-integrated IOMMU declare that its DMA can reach private
->    memory, so coherent allocations and streaming mappings avoid the SWIOTLB
->    shared pool
->  - Identify a T=1 VSMMU using trusted RSI because firmware does not
->    distinguish it from a normal T=0 SMMU
->  - Validate the firmware MMIO range against RSI before activating the VSMMU
->    and allocating its queues and tables from private memory
-> 
-> The series is on github:
-> https://github.com/nicolinc/iommufd/commits/smmuv3_realm_guest_p1-v3
-> 
-> Changelog
-> v3:
->  * Add Acked-by from Marek
->  * Disable and enable ATS for T=0 devices across a PCI reset
->  * Rename dma_require_decrypted() to dma_require_unencrypted()
->  * Explain the minimum STU used to enable ATS while TDISP is T=0
-> v2:
->  https://lore.kernel.org/all/cover.1793676742.git.nicolinc@nvidia.com/
->  * Rebase on v7.4-rc1
->  * Drop Assisted-by tags
->  * Drop Aneesh's firmware patch that was merged
->  * Skip Tegra CMDQV implementation in the realm world
->  * Use arm_smccc_1_2_smc() to zero inputs as RMM spec demands
->  * Add missing iommu_using_t0_stream() check in iommu_dma_prepare_msi()
-> v1:
->  https://lore.kernel.org/all/cover.1789010941.git.nicolinc@nvidia.com/
-> 
-> Future work
-> ===========
-> 
-> Part 2 will add the T=1 transition after validation through:
-> 
->   - TSM, whose guest-side interface remains under discussion
->   - RMM, using the Arm-specific RSI VDEV command
-> 
-> For a multi-device IOMMU group, the first device accepted into T=1 claims
-> the group. Part 2 will reject T=1 for every other member.
-> 
-> The current RSI binding validation returns one VSID, so part 2 must reject
-> a firmware specification containing multiple SIDs upon the T=1 transition.
-> 
-> Nicolin Chen (7):
->   firmware: arm_rmm: Add VSMMU commands and fields
->   dma-mapping: Let a device declare that it reaches private memory
->   dma-mapping: Keep DMA memory private for capable devices
->   iommu: Let a driver mark an IOMMU as confidential
->   iommu: Introduce TDISP T=0 state for confidential IOMMUs
->   iommu: Park TDISP T=0 devices in the blocking domain
->   iommu/arm-smmu-v3: Probe a guest-level Realm VSMMU via RSI commands
-> 
->  drivers/iommu/Makefile                      |   3 +
->  drivers/iommu/iommu-priv.h                  |  19 ++++
->  include/linux/arm-rsi-cmds.h                |  29 ++++++
->  include/linux/arm-smccc-rsi.h               |  20 ++++
->  include/linux/device.h                      |   4 +
->  include/linux/dma-direct.h                  |   7 +-
->  include/linux/dma-mapping.h                 |   4 +
->  include/linux/iommu.h                       |  14 +++
->  drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c |  64 +++++++++++-
->  drivers/iommu/iommu-cc.c                    |  63 ++++++++++++
->  drivers/iommu/iommu.c                       | 104 +++++++++++++++++++-
->  kernel/dma/direct.c                         |  21 ++--
->  kernel/dma/mapping.c                        |  23 ++++-
->  kernel/dma/swiotlb.c                        |   2 +-
->  14 files changed, 357 insertions(+), 20 deletions(-)
->  create mode 100644 drivers/iommu/iommu-cc.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> -- 
-> 2.43.0
-> 
+- Put "..." at the start of a path which doesn't fit in
+  kernfs_path_from_node() itself, so sched/debug only drops its suffix
+  (Tejun)
+- Have pr_cont_kernfs_path() print what's in the buffer when the path
+  doesn't fit, instead of "(name too long)" (Tejun)
+- Put the opening /* of the comment in cgroup_iter on a line of its own
+  (Sashiko)
+
+v2:
+
+- Keep the end of the path and return -E2BIG when it doesn't fit,
+  instead of wrapping around the buffer to keep the start (Tejun)
+- Say which reads now fail when the path doesn't fit
+- Stop walking as soon as the buffer is full
+- Update the kernel-doc for the kernfs_path*() functions to match
+- Add patches to move sched/debug's "..." to the start of a truncated
+  path, and to update the comment in cgroup_iter's fdinfo
+- Add numbers for more realistic depths, and for the effect on fork and
+  exit on other CPUs (Tejun)
+- Say that it's up to the parent to set cgroup.max.depth when delegating
+  a subtree (Tejun)
+- Drop Fixes: and Cc: stable, since this now changes behaviour as well as
+  speed
+- Rebase onto driver-core-next
+
+v2: https://lore.kernel.org/r/cover.1795930577.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/au_pnu4s141ylqHD@chrisdown.name
+
+Chris Down (3):
+  kernfs: Build paths in linear time with respect to depth
+  sched/debug: Drop the "..." suffix from truncated group paths
+  bpf: Describe cgroup_iter's fdinfo path for paths which don't fit
+
+ fs/kernfs/dir.c          | 83 +++++++++++++++++++++++++---------------
+ include/linux/kernfs.h   |  7 ++--
+ kernel/bpf/cgroup_iter.c |  6 ++-
+ kernel/sched/debug.c     |  8 +---
+ 4 files changed, 63 insertions(+), 41 deletions(-)
+
+
+base-commit: f62fba71a846ebe59423bfd057af023b418935a0
+-- 
+2.56.1
+
