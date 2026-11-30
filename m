@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796069415;
-	b=TR5NLRa6m2GMBSfaTty07vUiJlQqVeCngQewvd9k+5mcrAMK2/ozJHYJsu65MBYjEb6j
-	 LQRHGlfLhLzF77pZQMLvDEjv+zubafUrPRQYk4xjbOVSru2vDG3kYpkDIHBE9x+XAJNcU
-	 qAlO5UHeJCzMg2QkscJ+wuoopnuuGgi24DXu+W0WZ3CslN5WLXfDdt7wt3QJwPbNTp8zD
-	 AUyTpG5kqEzLr4DHhDMYqiiOqqcuFS50WinH3PC0CSj6RrxE9AhwZwuC6BRYnIlkBOmH5
-	 PplacqtCmN/O/Qe4UwCkbfekiFI2ZSGauaGnG26Ta8RB5xNnO+rfa9jFwZz2ZsNOblw==
+	t=1796070087;
+	b=zbRcCoe+yHcCMbpo6gRBjbRcRuwBi1B6PLcW5IymknqHc/piLjZ/UeFOmyoC6JekH04J
+	 2O8jCIydCWZZEewjF1EQvKAa2I52vm1eww/eJhkmbFwKZWQnkVXuO3RiuBbBmnpNls1tj
+	 /mKoPH0GjrNMlqSCsDnvJCwOmh8UDZThg4hZb/mAQtAofNxuUMfH21oAeI95ap8lX3C8A
+	 P/A1/FNNbYVgBjNR89wdYcH3QkuzXSRRyHy3+AOP3R6mzwtb+Nt9pRs3yRtdNnmJ/fh0T
+	 0abCVFAjo40F5n6umwKuE6/VfardxYwJxf61vsK3EaudynS97RhUU2cMkP7ieeCoVqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069415;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp;
-	bh=W6UfvLk+AZK2LHzT16RT+U2Ae7lJ+kOOo+cUbWsXstM=;
-	b=IKzRkvOROIiH8SR+PQJ2+bW4JbszdWAsSOrtoFbB4y53upNmOtayXmWnskFvd94GMm33
-	 BOZDl6KsrPYK/7e6pD+pPb1kLBsQfDj0Z3MIHbTkwjbk1wDR9jABXT2cdy1+WCMTBRVW+
-	 WKwB+Fvm5+DSwUOkoMBRg61S0yVMdYKELzoEzXSXzbu1KpYsF+S+HPKbu0jkXzcBVYf6E
-	 V1DubuF4el8VX+KuU1cj30pQ+7PeAuTkTt3Qgut0C3JOKuk5170mxQcxvjRBBQOo5vtgA
-	 g6WTXpVkE6G8eclyXzGCt3z5F0GQ0diryb4JWc7RdZfsyMf5lnX4Kud4w6h0V3HSCdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070087;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	b=MXGJAcJVkjq8dgHkbb0FyBnFp6XaCwKkDXhuJIv0G5oKvwZIDYN/tv0Vu1gFGBrVVGIZ
+	 9NDRa8uyLawE+1U7LlbybKPa3wUtWBqcSIiN/t/CrLoXBPB9sWEQiqNRgFT2L/c6pa1Jb
+	 ibw18sfYXy6KARPSlsxbP1Ve5eyHlJ1CE27Jk/pGWhgObLSTBcXY788SjoBVBmn9XGiim
+	 Q5nnmQeQxDPA4PdSyBUuzm8KKzwbEx1nI3sSxmDpPExb8bNwo1epH1CAvQntP8CIxRhHk
+	 7jdJLTmYISzdCQcRwA78i+uhAHNvGHvJYs747cS6vwwy3arneLhqsdpLATjuGu4dmRw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=X9hHEPAu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EE9606A32E;
+	Mon, 30 Nov 2026 20:21:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796070086;
+	b=vdCS9MIMPdC3yEZiqqxs4AISCzygtcMv3k1QctFHqcTP9+Kcqox5Vu227Ev/ZKhfWe9Z
+	 A184OtB23xgRrkd4GYiI1PUjA7lT4ejMus6bkjt3MifbCFyAF4dQSlnuBrVf2z1GDoZ5a
+	 WOyfUk1HJ2y/45R20QytMi+oL+4aQFYWbX20zt659gthKj4p4lvGDF/fXLonWbqJBQyW7
+	 g4wpDb63asNM+bcK3QJyq8HP3XYEcEfdWcNraNOSK7jNQaqCK1mg3ZQTfgtFdYtwWuRkz
+	 CtJCuXVRQqKPjRqd4bdjTKbw8lCoJkGER+o8QzphOSeSYszUiE2VoCB4Yf+5IsQxAzA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796070086;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	b=X+C1oquLhSX5UrFwWgMPAX99FS7XQqPwCMCI7pLh9J3p2kIAQjGUY0gnnI/6pCzEuUdg
+	 lFXvpeiumwxMn7jiatyq4QilghhXJ3FtqUmF1RYGxq4VZsL1FCtfqYLgypKZji7HLZub2
+	 BX6zVwUCtp+XgykasdtH4PvTg5UzyMkyGNLftCLP+qe9um3YlHJH4p5o/JBITYKGmHFee
+	 B1JrdNHqJSzDQdKseig4ejSSjtn0tC2ulz+NNgfXCwon62QLOL0Njzu81/OLTydxknp2n
+	 W93XVQqgKHKzUUuem91U2DEc1Y0miDVX9p8u8hDcknUoqhTazoRtpvCpMPkP7XbOyWA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A1F606A31A
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 20:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=X9hHEPAu
-ARC-Seal: i=1; a=rsa-sha256; t=1796069391; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=cd2HXL7GqDegYAg/+G/59mQWY8+d4Oz9O9AwqvYWX84fh9F9BvYo+jM9GSkEHC2FqpTOiXIkQ2j1GTsmUjBrUYuq6W1Rb4pBed0RbAgQq4kDTPHe44T8pTEkR3ILwsNYW0BuTnRY8zox+Uyo3qvevpjx9Dc/nLzihAkGihXFD9M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796069391; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=W6UfvLk+AZK2LHzT16RT+U2Ae7lJ+kOOo+cUbWsXstM=; 
-	b=X3fEg3StKKp6nmItakBuryuJUAkDW5uWEPQrCIPlMTomBvIyaiXXM1cLU/uHO6tKTiYF0bA7BBWAKQpoeKNMpOvxNS2C2Z+Oyxp5jBFM8/tcfDI9flZbWrVBpgyZojoSqrqq9LwLmQcKvbUUrApIl6CQ5Xezi8Fh2zVzVD9SGF0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=X9hHEPAu66Y4v07FYEiyzWkdznVF28BjRE3rHfQN2rPAKxVvQQGycKH4SdBPpX4aOkRjQlSGi185iY8St17rujV3wgJsBmUg7aJDaXIgbkLBSxnPFgNl6BD3k4diAqobgy0QcpjMu1bArXKnnYoF3fA7ACFwCdau6CwAOJP01Pg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=W6UfvLk+AZK2LHzT16RT+U2Ae7lJ+kOOo+cUbWsXstM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796069390675601.3466517747487;
-	Mon, 30 Nov 2026 12:09:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:09:49 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: Alvin Sun <alvin.sun@linux.dev>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	rust-for-linux@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	driver-core@lists.linux.dev, Ke Sun <sunke@kylinos.cn>
-Subject: Re: [PATCH v7 09/10] drm/tyr: support write-combine BO mappings
-Message-ID: <aw3YDYBT9lqkbRNj@um790>
-References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
- <20261122-tyr-ioctls-v7-9-3a2af624b992@linux.dev>
- <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D41861F00899;
+	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070086;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bUBvdxJMg7l7e1d1CPeJl7qedd0Xju8SrQgf7/zWCymioGwwpbnNBdTyS+34o4hZw
+	 F4QBiEjss8xZDdsFklH1qBFbncdTEoOf8afiencv/FQ5bDEletLD5P12FJyVbJKe4H
+	 YhQNE3Ep+4dg0T0H7vrbkb6NXyJ/Zt2hL1fbaSomCwjFRPcu29wFo2hf8WA2fC3G61
+	 eNExeiTWY9zl6sgQEFqLwWelnW12xdFDTbD0KgNVTyeWUxtBGbVNTQDkrg81UA3rcD
+	 ATwhsgrI5cSjXsn77QMyr32TKTqudhQRATpobvi3AtlCLZc3La5Zle1jLa7k5eh8cg
+	 iSV8ZuUxFmzXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65BD24E99F;
+	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH 0/2] regmap: Fix bus context frees on init failure
+Date: Mon, 30 Nov 2026 20:21:20 +0000
+Message-Id: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,65 +83,58 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE2ikyBcRSy0HTUSP2kRibi7Y
+ vkt3rsgsBcOUCcXeD4kyDJHqDQBM3SzYxQbDZRRoRRV6NlN3YqWjwnNdiJVea41GZWVJcRq9dz
+ L+R2b9nfY9chmezdw3w+gWYvtcwAAAA==
+X-Change-ID: 20261129-regmap-devm-ctx-2955bb2c1077
+To: Mark Brown <broonie@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
+ Xu Yilun <yilun.xu@intel.com>, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1029;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=7IyTG9neOYjEwSRPDRGVYcf0HkHPqpiOzqe0u9jjxeg=;
+ b=U9YaBrK9EWG0KFeh2j8Ge0vHDisAER/ZhudYiauCF1NZuRZB6D11paLn6tkAqvYOCl7NG0htP
+ GAUtxex5KEeA6i3YWAGZfxMdfFI9jbER64yShtOu9JI+yxDTPk07D37
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-On Wed, Nov 25, 2026 at 04:59:08PM -0300, Daniel Almeida wrote:
-> Hi Alvin,
-> 
-> This patch does quite a few things at once and I'd rather split this.
-> 
-> The change we _really_ need in your series is the stale cache eviction
-> problem. It is unfortunate that this is a problem in general, and not
-> only in Tyr. For that, using the DMA API as soon as the BO is created is
-> enough. You can do that in patch 6 by calling sg_table() before the CPU
-> is allowed to touch the buffer, like you already do in this one.
+Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
+context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
+old behaviour. Patch 2 fixes the mmio context leak on init failure.
 
-I agree you could add this to Patch 6 (the helpers patch) and I think a
-comment would be very helpful. IIUC something like this might work:
+Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
+finds the mmio leak, and with patch 2 alone KASAN reports the double
+free. With both patches, no reports. spi-avmm and sch56xx were not run.
 
-+    // Ensure that the CPU cache is flushed before userspace writes to the buffer.
-+    // This prevents a subsequent CPU cache eviction from overwriting user data with
-+    // stale zero data remaining from the initial allocation.
-+    // This mismatch can occur when userspace is using the write-combine
-+    // caching strategy.
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 
-Then if we remove coherency from your series (which I agree with Daniel
-is the cleanest approach) then Patch 6 could also
-take a very pared-down version of should_map_wc(), something like:
+---
+Arun Iyengar (2):
+      regmap: Don't free the bus context when devm init fails
+      regmap: mmio: Free the context if regmap init fails
 
-+/// Returns whether a BO should be mapped write-combine.
-+/// Write-combine and write-back are mutually exclusive.
-+pub(crate) fn should_map_wc(flags: u32) -> bool {
-+    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP == 0
-+}
-+
+ drivers/base/regmap/regmap-mmio.c | 18 ++++++++++++++----
+ drivers/base/regmap/regmap.c      | 20 ++++++++++++--------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
+---
+base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
+change-id: 20261129-regmap-devm-ctx-2955bb2c1077
 
-Then the only place you would need should_map_wc() would be in
-new_object() since the dummy object and kernel bo can just keep using
-write-combine.
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
-Finally, Patch 6 could also have your getter function for BoData flags
-which we will still need for your bo_mmap_offset() callback.
 
-> 
-> Two other things are done by this patch:
-> 
-> - Honor writeback mappings -> this should be its own patch.
-> - Add a "coherent" flag, and thread it through the driver.
-> 
-> What it does not do is "support write combine mappings". In fact, write
-> combine mappings is the only thing properly supported and tested so far
-> :)
-> 
-> The problem with the second bullet point is that a) everything else
-> needed to support coherent==true is missing and b) I don't have a system
-> where coherent==true to test this. If others do, great, but even still,
-> lets do this as a separate series. So I'd prefer if the coherent flag
-> was dropped, along with patch 8.
-> 
-> — Daniel
