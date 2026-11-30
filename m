@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059512;
-	b=Ua+w44tVmKXm5PLjYJ2yA0x0zqdbLoCLRLycX06hPBZkbbk5ozzoIq/j6FO4UY1jp7y8
-	 YuJBkQZjPAek/dfWDaBbtCk9DVfYs+mNrqszHR3KXQXd0RV3El245JIsDgA2XVRs0CZoX
-	 MgHrvLFmZkUZNAeFZ4l8vJT7O5UKu/7EjkO13c0EpvprlMokt2+kEIafU3UAnlwX6UXT2
-	 QtSb1wtglp4pOBJuCL4nmjWyicxZ3BMVpgVnWRYSmFxF5kIXqCl2Sjbu9ZFGoIOJrhIJO
-	 6Ld7Uuwsx8CD3wDb06sDnv9jnapJvIS+PX6yY9h+r1vm7zve2F8Lp7Rgvzn+GN+GkEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059512;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PbR+m8rpbxgrR4rkgwTMXbJy2IiCHxMoFt8r4x9dDiU=;
-	b=z5P3Bf9rU3jLZkeRuiTTjZhHb7QQv2Cu1eqLZWTFpyDzBDt9faQFBYq+PBBUhNciUW7H
-	 YvE+jTKILWdvHlBNBXrydHjI+uMatUsYsulghRsembaS/E0qp9vUsUg1jsqH1O1D12SoX
-	 3uUFB7iDgRpSqRGkPWFrGm612/fakzJyPdVqnlcFEXDY6NMUxfU/4jGX9rGFzWRxA8V0u
-	 CPL+JPhHXiaCOF+V3ojYq6AEcZHTWi0Jl5XUOgyWpq3LDRHMgyL20doL37nu1S/bqUXrQ
-	 bav6ONthzTAdbraoe/E7KoRvpFFd+6ZalF1fgNLPZQppz3fjU6Xvc6SRLFs1e6F99YA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFTJ2HMe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796059889;
+	b=DQAZiDkDU/MTz7/LuJMlTPjjF86bzogtrp9IYhJFzGYzhp1jw38myaeCCKzbbRWoVlx9
+	 cn3AP29c1XDbPB7kQMLS9pp9Mjviql8dPWbUAP6q1wTsGqrkfMCggW7yqg2ejDGkXE+Jl
+	 P6wB3VJXNS94LeOL3uNExiCDwW5tmMIDOFaBT5Ql1XLH2DGiR1Dn6xc4E44bObfHSNi15
+	 KVe1tHR11DJTgKbBOEqErqB6JED3dV06dNeEuRqMnofsTiY0GSc5Yn0HO7fgP5YgYQql/
+	 uYjB3066gxQHk/JpZyhBBlUopIf3xKpLG/OItsDKJ8t4CPASref+62Af0i6yH7ZK1HA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
+	b=nyKplU+5Hca7ELL7GtaYHqAb0tABOuvWXTn0GO8x4lhLAbM+RXHoe/XNrd/x8jnX6//A
+	 pT3X2Huzy+c3+6b9VT3wGyAb/Oriki+aXfDJKQDOVmJm6WuzaG1zjMkNM3860wDd9Pp4N
+	 XgUsj+GrYlVBAOqZedP5rfG476+xFmrGak12dTCBq9pho3A/E4UHDkx3hnuhD8Qi+SdBI
+	 0SDxWcT0BbEyMOmBfXbo1a2vGKMJ8b8jBSUadUsd2Ek0ALJI1PhJHf3LFdkMjw3UROLaE
+	 6I4DqeHbASTIp5jnWAjADNOYboccmjyVHIKMTHgWBo/h0jAMIYfcnnpe4QYcFSFzluw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1H8K7vc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7460606A31C
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1FD606A325
+	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1FD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFTJ2HMe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DD81F000C1
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 17:25:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059512;
-	bh=PbR+m8rpbxgrR4rkgwTMXbJy2IiCHxMoFt8r4x9dDiU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HFTJ2HMex5w0iA3VU2pMtaQf0pHqOoO30EaKDknEMldkds++sIKPgCyji88W4SDBu
-	 7gVmeTHQJWkKpUS8c0X3rBiOcVKv3tbp4gwVxPcv7DJFr1TGnWgV4xqNicqlf+SikT
-	 seNnkgU8lu1nL//i+pu4x5bMviO4l90D40IADnBzDt31v4eM1Glo/T+KWkTF3HlPcS
-	 jCyuA/7j+l6N1ct9ma69s53mccGEzlXZzYQwLnnwNmgzI7hthH7nKhGERNPiKuFLk7
-	 azd+NoVZSGc8Fn8Qp3Ehevzicfqoa5pzcbJqcp0OwE1f16tyqsSKvyjDkafhY0YIqe
-	 bDl5Gu1nuTdaw==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so96393201fa.1
-        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 09:25:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHzpek/eDcSIfFF4jDhPp//MvpvmgENuJ/V7dUZjN1hFEGqH0I68nJ3M3pOoEqo3JtRODmil8kCQhPVyA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8vdeoouKrnyi76/L7adrAh3wEOkaMRZe/nwQTFQrydW8qtxQOe
-	ulKE/zJ3pnVHCoOHINLNrHK5Dvj8BZWdPUcNZBPRPqbRImQjE9EhTvN7M9emmqFw5/2Eoj3qOb3
-	vapx5BcZhfwHPCgyk9gK/L2GnS+jxrFA=
-X-Received: by 2002:a05:6512:2389:b0:5c1:acf1:974f with SMTP id
- 2adb3069b0e04-5c1bc7bb27amr11066488e87.22.1796059510670; Mon, 30 Nov 2026
- 09:25:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1H8K7vc
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1435367a12.1
+        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 09:31:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796059888; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AzUpIAQde1PV+x9gFts9gN11O4N2BFFyaiXaS1EciQzTifCqLqs8vz4Yn6wUbT1Vv+
+         hYxXxmm73XF1iho/przi6srQZAVlaGMsddXU92vkA0nR/qwU5PuVoZi8ZIHn4tWnuZ6r
+         F2QjPPxW6kOeuGOSZmNrdw3XEalvOFAY9WknexAFoSmqu/Hv9zgSiLrsn4+7/FY2baAC
+         HgUDrPgdaz0i6VeIdYefZ2tVuUJG3uAjLYKCo7IlKxbz2luFDLjcldZgL/rkJ+u/mB8g
+         BON1QNi/XYOqaNKy1gA7BELIL6pOPRNF7lDt28cOTQwxUG/X7glm0Izzuz+o8JNQj4Sw
+         WWCw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
+        fh=aU74WAAKly4t2kPagL93aZgGSJ8UEzON0hLDPkg64Cs=;
+        b=roFdIdzScouh20VZoCLLOkQR6+IwLMyR5wNu4uEmec/XbqNZ9nBDuSub6Y/S/ByeSH
+         AeDRfQ9Nv9GWkyG52b4nEBIjohljZhoWGtZOjuyfQpEst6KksKFYc28+iV2mGNBl055P
+         HdNu8awclmq56uwhj31AIfJcKCTzHMZ+TQ6WvmLETvIQG8Uvn73zgysuZWfHTUmUBWgh
+         UQTiktq9UpfDm2aThB1xgKuAIKUmoq7IYxivKHksqJloQBSq73tyaCAwjix1QXJ1bsSA
+         Usc2uQmQBRsjXaX1i3EeYMYEt7NRnlWpUAmKQn8WklfpvayP9Yq91X7MlY2n4bndQsrQ
+         /6Iw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796059888; x=1796664688; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
+        b=J1H8K7vcDuRwKAvHVDej83cqKtQ2/DE9bWZSg8QkLSjV+/UexG9AtgEJI4fNVR6qVL
+         xbVg0EBx48E4dfHsj0UKIuE2YwFkqGrFrtsPbxNicrtYWRb6R8wO5K6Sv5EqbayaHbwE
+         lEitzCU37kLyyuttPRpjZj/5JqPB1tZbQ+EFr8XYWFrJ5dN2Y5simjkuyZcfQWS6ptvh
+         n/OMl7bfhJMaail89Kl+J5vfO787UCBOKqIItnoDuNEUclLk/UJqJa7P1m1nixiwXmA3
+         Lz8e23Yy/TU/u2VvGjirrABzyVbt2pLiwjSZG2T3agOBPJEFGz9acuf8fQz6naZUucfQ
+         XmgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059888; x=1796664688;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BcRVMOisJAxv3bIhi4sP+Zd7F0lxSv3pGE6fdEUv7FQ=;
+        b=OCAxyopHbMy0+vnr39xD/8dPBoohCUkpI6Fz2pH85KHvWQ70Wdj+jT0whX7AX+ioSI
+         Dh0fDXAg3w4gpI85dYydHEwJge8KzvPDUDSho3oK/Dtk1bDmj7biNR453IEHx7/eWqkr
+         9lvPYThg5R9UuMGwbKU2HdTM1eLn4I8+PRX+c5/nxDR8RPTi1CCznCItO2FdC+LGWrR2
+         0ESlI2k2aq/TNhFqdo25Mz6ZqJvXZhy9cVC1rkmVAmuQcvpsJQ6GRVn2qKRgyb9h6WCQ
+         Qc4wd+RIfLOLzTY15SLYDl5ppJdD8p86yrm1VGmJwdapLW9jJT1ZpDSWXJE1aRdX5Hdm
+         jAeg==
+X-Forwarded-Encrypted: i=1; AL+hErEmg0Xb+r/r+JDo3GCSnQDRczq23ycocp95V/fMwJcsXZEPjwmeeAKLyobV+QDt5j3e5Kd1TvR4R7RRqQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Vlyyd9JHhO3FMz/q2Q9w1UUcUplYFF/BFN5XDnGfp6CwC+dbS
+	IDf2/zwUvON5aEOkMH8xBY2l46wdYn4cmagE6uwW2mwRTgriQmK5JEXu7tqEbeNR+pGTytNuvSX
+	91+1Go0ht92QpqcmjZR35cI44EdUjeB0=
+X-Gm-Gg: AZFdTZfxgP80wHd4xwRgO/90gfiEYiquEB6XVyoyR87P9A09iUZTjoNBqFVxHjNRdE+
+	us8mjBP3Srv3l1BZo6viw4rnmwrNJAzEbWQF5+CzyNB3kBUmiTuCFf9f/YjTGe1JBnETlmeFZe8
+	OISKwSsbvEnxZSNNKkdMOOYXbswrp9/LbXBbyrQpL9+Dx+L0UEJ2LTCU+k5dYAtrp9X7nyCY09p
+	7jTcVb0oFG4aq3AtrbDlqESLKUYanvb4BNEwBvZrvm1y6Zv8BB8HEi/w+zNTOG+CW0N9rAciuNj
+	K0Ig6r3KiYA7rfSgriyTEn6DcjwEVTKtLEtsOqJ9UE+qF5vhndweK6k+dsYfZvywJPnfHBQoq3U
+	4c1tDXusIq4T7hwHP+3MIqTLID5Y/2prwODlDtJHBqlbUjj5wmE6howYAfWjtWO/gLHRp
+X-Received: by 2002:a17:90b:288e:b0:3ac:7556:8eda with SMTP id
+ 98e67ed59e1d1-3b41c9cf219mr31037397a91.26.1796059888106; Mon, 30 Nov 2026
+ 09:31:28 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -59,140 +104,99 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
-In-Reply-To: <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 30 Nov 2026 18:24:57 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-X-Gm-Features: Aa3M54r4WEbwSHzyueu8cZKplsivAOF1QU_RTrxwHNZj_2AN0lRkxMm9vbojZlw
-Message-ID: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Brian Norris <briannorris@chromium.org>, Alan Stern <stern@rowland.harvard.edu>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>
+References: <20261130081359.158313-1-michaelkongboming@gmail.com> <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
+In-Reply-To: <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
+From: Boming Kong <michaelkongboming@gmail.com>
+Date: Mon, 30 Nov 2026 12:31:16 -0500
+X-Gm-Features: Aa3M54q84WF9NS9K67t0BMyaxPegv6_6wvYP5C9JX_Sau77m6T7TnbERgKqz-P4
+Message-ID: <CAPmuOwD=Rnp763aKKbY+pgt-FVLpGCS3eFt6wLtWy8PqdZKhyQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
+ bitfield! and register!
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>, 
+	Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	driver-core@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
+(Resending as plain text, the list rejected my previous reply as html.
+Sorry for the duplicate.)
+> Hmm... Why would we keep it disabled by default for `bitfield!`?
 >
-> On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kernel.=
-org> wrote:
-> >
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > If rpm_resume() actually resumes the device successfully (that is, the
-> > device's runtime resume callback is invoked and does not fail), it call=
-s
-> > rpm_idle() to check whether or not the device really is in use and
-> > possibly start an autosuspend timer for it or advance its last_busy
-> > timestamp.  However, rpm_idle() is not called by rpm_resume() if the
-> > runtime PM status of the device is RPM_ACTIVE to start with, which is
-> > inconsistent and may be confusing.
-> >
-> > Most importantly, if no runtime PM references to the given device are
-> > held when rpm_resume() is about to return, skipping the rpm_idle()
-> > invocation means missing an opportunity to suspend the device that is
-> > not otherwise prevented from suspending.  If autosuspend is used by the
-> > device, an autosuspend timer can be expected to be started for it when
-> > rpm_resume() is about to return, but that will not happen if the
-> > device's runtime PM status is RPM_ACTIVE to start with.  The next
-> > opportunity to start an autosuspend timer for the device may not
-> > appear at any time soon.
-> >
-> > Address this by rearranging rpm_resume() to call rpm_idle() also if the
-> > device was already active and drop the direct last_busy update carried
-> > out in that case as it is not necessary any more because rpm_idle()
-> > updates last_busy.  Also make the rpm_resume() kerneldoc comment match
-> > the new code flow.
+> Alexandre said it is a feature, but how common is overlapping expected
+> to be? That is what should drive the decision, I would say.
+
+Hi Miguel,
+
+Thanks for having a look.
+
+I checked by temporarily enabling the check for all `bitfield!` and
+`register!` uses and builds the tree with the Rust drivers and samples
+enabled. The only place with intentionally overlapping fields is in
+drivers/gpu/nova-core/mm/pagetable/ver2.rs, where:
+
+// Page Directory Entry (PDE) for MMU v2 - 64-bit entry at levels 0-2.
+...
+53:8    table_frame_sys =3D> Pfn;
+/// Table frame number for video memory.
+32:8    table_frame_vid =3D> Pfn;
+
+I also found a kunit test in rust/kernel/bitfield.rs called
+test_overlapping_fields() which explicitly tests overlapping fields. I
+assume it's the intended default behavior, so I kept the check off by
+default to stay consistent with it. But I agree the check should be on
+by default, since the majority of bitfield definition don't use
+overlapping fields. I will do this in v2, and opt out the `Pde`
+definition in ver2.rs and the corresponding KUnit test.
+
+> Please use lore.kernel.org for mailing list archive links, and add
+> some context of this context to the commit(s) implementing it, ideally
+> including Link, e.g.
 >
-> While I in principle agree with the change, I am slightly worried
-> about users that call pm_runtime_resume() and who call pm_runtime_get*
-> quite soon after. I can tell if this is a common behaviour, but I am
-> sure I have seen something like that. Did you check?
+> Link: https://lore.kernel.org/rust-for-linux/DDBW1JYMK8Y7.37R0EJR5VFEO4@n=
+vidia.com/
 
-I don't know how many of them there are, if that's what you're asking,
-but they should at least use an autosuspend delay.
+Will do, thanks.
 
-Also note that if the initial pm_runtime_resume() resumes the device
-and there is no autosuspend delay, it will suspend immediately even
-without this change.
-
-> Anyway, for these cases we may end up doing an unnecessary round of
-> suspend/resume of the device. Maybe not a big deal, but something that
-> could have a negative impact on probing/boot.
-
-If this adversely affects anyone, I'd like to understand why and help
-them to do the right thing because they are probably doing something
-super-fragile that works incidentally.
-
-To me, consistency in the core is more important than preserving the
-existing behavior to support such fragile cases.
-
-> > Note that if the device is prevented from suspending when rpm_idle() is
-> > called, the overhead of calling rpm_idle() boils down to checking that
-> > the device in fact cannot be suspended, so it should not be significant=
-.
-> >
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+On Mon, Nov 30, 2026 at 5:35=E2=80=AFAM Miguel Ojeda
+<miguel.ojeda.sandonis@gmail.com> wrote:
 >
-> > ---
-> >  drivers/base/power/runtime.c |   18 ++++++++----------
-> >  1 file changed, 8 insertions(+), 10 deletions(-)
+> On Mon, Nov 30, 2026 at 9:14=E2=80=AFAM Boming Kong <michaelkongboming@gm=
+ail.com> wrote:
 > >
-> > --- a/drivers/base/power/runtime.c
-> > +++ b/drivers/base/power/runtime.c
-> > @@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
-> >   * suspending (deferred_resume) or wait for it to finish.  If the RPM_=
-ASYNC
-> >   * flag is set then queue a resume request; otherwise run the
-> >   * ->runtime_resume() callback directly.  Queue an idle notification f=
-or the
-> > - * device if the resume succeeded.
-> > + * device if the resume succeeded or the device's runtime PM status wa=
-s
-> > + * RPM_ACTIVE to start with.
-> >   *
-> >   * This function must be called under dev->power.lock with interrupts =
-disabled.
-> >   */
-> > @@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
-> >                 pm_runtime_deactivate_timer(dev);
-> >
-> >         if (dev->power.runtime_status =3D=3D RPM_ACTIVE) {
-> > -               /*
-> > -                * The attempt to resume the device means that it is ne=
-eded for
-> > -                * something, so update its last_busy timestamp as in t=
-he case
-> > -                * in which it actually resumes below.
-> > -                */
-> > -               pm_runtime_mark_last_busy(dev);
-> >                 retval =3D 1;
-> > -               goto out;
-> > +               goto success;
-> >         }
-> >
-> >         if (dev->power.runtime_status =3D=3D RPM_RESUMING ||
-> > @@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
-> >         }
-> >         wake_up_all(&dev->power.wait_queue);
-> >
-> > -       if (retval >=3D 0)
-> > -               rpm_idle(dev, RPM_ASYNC);
-> > +       if (retval < 0)
-> > +               goto out;
-> > +
-> > + success:
-> > +       rpm_idle(dev, RPM_ASYNC);
-> >
-> >   out:
-> >         if (parent && !dev->power.irq_safe) {
-> >
-> >
-> >
+> > I propose adding optional overlap checking to bitfield! and enabling
+> > it by default in register!, while keeping it disabled by default in
+> > bitfield!
 >
+> Hmm... Why would we keep it disabled by default for `bitfield!`?
+>
+> The commit says it is because it is the current behavior, but if the
+> check makes sense to have by default to avoid mistakes, then it can be
+> changed at the same time.
+>
+> Alexandre said it is a feature, but how common is overlapping expected
+> to be? That is what should drive the decision, I would say.
+>
+> > Overlapping fields were previously discussed and confirmed to be an
+> > intentional feature [1]. This proposal preserves that functionality
+> > while allowing accidental overlaps to be detected if user request for
+> > overlapping check.
+> >
+> > [1] https://lkml.iu.edu/hypermail/linux/kernel/2510.0/05029.html
+>
+> Please use lore.kernel.org for mailing list archive links, and add
+> some context of this context to the commit(s) implementing it, ideally
+> including Link, e.g.
+>
+> Link: https://lore.kernel.org/rust-for-linux/DDBW1JYMK8Y7.37R0EJR5VFEO4@n=
+vidia.com/
+>
+> Thanks!
+>
+> Cheers,
+> Miguel
