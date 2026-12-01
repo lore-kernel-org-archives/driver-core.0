@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132397;
-	b=HcKoED9U80Pv8X5st+LvWXTbK8XH1jxdlzhLKgplrGqBGmqxI/QW/90Q29H7KY2jFbao
-	 pv5BdPHcotBFp03JbS0HDLtsQFjXi2RhsWUhACQwwZ8r3wMQeys+hUdH6gVQoQiiJ9/cM
-	 sV2iLxIhfppvxCJIkcRt6x101jF7T31Gh/iFuUEb2drGp/KEqMeogJSrVetcfOU3+xl08
-	 QZOyA7/xmOkLibJQRbIGfgMHvIz/ZjmJ7YxsbuEiTfIZzBBUMug2Tl7O1GxgW+3h0sQkn
-	 D7B/HMMRXwBUq5UAyfc8WOx6s/9f48dMdIlicqF1EgoFh0ofIv5HMRgbc68U8b8C3oA==
+	t=1796132571;
+	b=Tx3WgXC9/ZSFwQX/d0BjucUIuL4qnOxWnlPMYhZPbOv7Epd3rLxzj5fjLWd4nC3MLqLy
+	 d3esyopMQXA6vemf21Idx2CD1FaTPaTCPkGtUUhPDEP3mqRT5Mm2ka8SFTSje/rgAaL7J
+	 uBLh50RltZ/iV+eupOPsISHpjZxxBiCxWV5Ug6qSpnoEP1Is0DAc0xZRQ6f2z+90WOjgQ
+	 M8Amke6/SkroQQ1fMNkvM0xyhSxtll09/7/LeiapzJCvbPIyXCrKEOt2wuLiO5ZLVc8i0
+	 vwf+mDVQ3rBSBsJDdUGEgpeUbJF4wYdrvwJq2TzeJKV8XKvd4WO4ZiCYAll7rfT62fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132397;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
-	b=BHDy8fba0YSyOTUuFO2w5pUB5oaigD0UFt+v6aRwFOAyXgJnJRxMBHLOMKH5feM+c5H+
-	 uWu01ZaRisFqw4C89ZHYWKXyHwBdmzdARErHXbf5vuYqe+cn8n+3WLsT2RyGHqXcTad+0
-	 8RAZ3iCyX3Zup8Brw9wYJVhS4iRTaiO2mRkPnn6MylrKIG7g4fn0chl1LjlyegonuIjK3
-	 H74Qn1duK1xbkWfYNhcxlsUkRpVSvXABaAijZ/iNC3j1Lb/ljlYJVz8fTwPbcLCpnQcbC
-	 25x9G9mH4xhesX6EUG6SY7qRFCy9yrOpzUtztywPy1x3Y+Ac7c6iWab+ivuDfIbV36A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132571;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZM5+3bweoy3x0T6XC0D94fp9rlQvx6TRY4yz+Vtr1w=;
+	b=wqXyRddR8X/8PBYt2GV+oB1dxoPMM0wLzdpPzdr0dGvkgOlBkhtY0uuOBUz2pZGxVeJ0
+	 +nEJf1C1hl3K2R+x4UbQLKSPv/ZhhxgT0gAnyQ5k6bNH5hsI4HeSVbUrjuOUdt7mmRzqM
+	 CnIuA+LhYPyFg97NKYCJBc2wY+4BoehSNlDo0hPXFxU0Xi+u1uGayIzy3N//XvZ1mDZ9W
+	 0DIWR9fLgMWAFSgp1hWYyxpka44fFRG6UNDUFwLRxx4OoFkZ+aL0oW/ysg45R9uXZN22T
+	 w6J+VjVmi/hPjhcw9dkgH9VepTaQ//qWFgNgmG5w2zxXalL17xTEK6DQfWcP7UxlN+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Snh2EIEp;
+	arc=none smtp.remote-ip=91.218.175.23
+Received: from mta0.migadu.com (out-23.mta0.migadu.com [91.218.175.23])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1F5606A31A;
-	Tue,  1 Dec 2026 13:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE4C606A33C
+	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 13:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE4C606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8A41F000C1;
-	Tue,  1 Dec 2026 13:39:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132397;
-	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HtosHI0rCXPbE4j4OHVme3zAkrGD0ARCingtYoItMLeX/eXAmLJXxTeKwL1J0sMXg
-	 l6mec2m483yjQx+VMP93Uk31BPljZISBhEtd7AH8cP7NYdNH72B8nVTZY7x526zG1o
-	 CNf/nqmKkq9EFdZhHUB153dbPO0I0iAWAwNZOdXF3g8wPVpD6/hZShOUq8iwQ0U1ZM
-	 KNbYjL6FzJCyNSHGe078xTtar1oNZCmvAXgHHjjlkZ4Ksl9v2uLzMe75WciD6g2X4k
-	 9jkQ0VqdOG90yKclqritVJSEFeKSzRYDqvv2Oc4E63YPvOfYm6wVXryxdDC0MQZHD5
-	 qAnGbd48k9ltw==
-From: Christian Brauner <brauner@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Snh2EIEp
+X-Envelope-To: driver-core@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=lUuLkuE0jQjqiJx9dzztjsLvEFJYoX8EOpB4iHl419g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796132568; v=1; x=1796737368;
+ b=Snh2EIEpPK5IKiG21Upe1rT+CqBe2aE2hCn2VlT9T4I2WxdlfpMLE5bopjg6aB0Y51aW8jFo
+ pph0Gc+WO/w13jPSEJ/DxBI26qn99jZ49ukyJDouYSEe2fDuwZXUDuE/8oNguOxnksEE7l9ymD7
+ ep434FZUux0A7q0QIAYz1R24=
+X-Envelope-To: driver-core@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 455ae7c41d332bef;
+	Tue, 01 Dec 2026 13:42:47 +0000
+X-Mizu-Trace-ID: 455ae7c41d332bef
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 1 Dec 2026 21:42:39 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kernfs: allocate in open before taking the active reference
-Date: Tue,  1 Dec 2026 14:39:49 +0100
-Message-ID: <20261201-atomkraftgegner-hausgemacht-leinen-269ed042978e@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261119191923.2223993-1-shakeel.butt@linux.dev>
-References: <20261119191923.2223993-1-shakeel.butt@linux.dev>
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org,
+	Xu Yilun <yilun.xu@intel.com>
+Subject: Re: [PATCH 0/2] regmap: Fix bus context frees on init failure
+Message-ID: <aw7Oz_PKMcZFz8wq@fedora>
+References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -66,40 +69,26 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=brauner@kernel.org; h=from:subject:message-id; bh=nbLCgFc49HN+Dbpd6LYP+iQgGDrvD5Yls10vbG3Z3YE=; b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTznVNdeeR0ptH7stZv7wLdvGafPN/EJzZ5Wrb0njsyg TNMEmM/dJSyMIhxMciKKbI4tJuEyy3nqdhslKkBM4eVCWQIAxenAEzkjhAjw5Wv4o7irgcPfjyj dm42T8NqPoV3HxRfqT94uVrDnfOwWx0jw5GXqRtTJe3+v7v63ypNZEfsqoN6216p/etgKD4d/pr fnxUA
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 
-On Thu, 19 Nov 2026 11:19:22 -0800, Shakeel Butt wrote:
-> kernfs_fop_open() allocates the open file, its seq_file and the open
-> node while holding the file's active reference.  The seq_file is
-> charged to the opener's memory cgroup, so in a cgroup at its limit the
-> allocation reclaims.  Removing the file waits for active references.
-> cgroup rmdir does that with cgroup_mutex held, so every cgroup
-> operation on the host waits for that reclaim.  Deleting a netdev waits
-> the same way with rtnl_lock held.
-> 
-> [...]
+On Mon, Nov 30, 2026 at 08:21:20PM +0000, Arun Iyengar wrote:
+>Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
+>context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
+>old behaviour. Patch 2 fixes the mmio context leak on init failure.
+>
+>Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
+>finds the mmio leak, and with patch 2 alone KASAN reports the double
+>free. With both patches, no reports. spi-avmm and sch56xx were not run.
+>
+>Developed with Claude (Anthropic), which wrote the code and the commit
+>messages. I reviewed every change.
+>
+>---
+>Arun Iyengar (2):
+>      regmap: Don't free the bus context when devm init fails
+>      regmap: mmio: Free the context if regmap init fails
+>
 
-Heh, that's in the same spirit as my procfs rework. :)
-
----
-
-Applied to the vfs-7.5.kernfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.kernfs branch should appear in linux-next soon.
-
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.kernfs
-
-[1/1] kernfs: allocate in open before taking the active reference
-      https://git.kernel.org/vfs/vfs/c/8900b8b7e0d8
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
