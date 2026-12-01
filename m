@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796143001;
-	b=zF7znRW05Mp9fkeuBY1OfiCJEeXGeGmYxKbJDnSbV1xyy+st2f3UJAFgXBGWChmquRz9
-	 Ph/Ga56YUjFn5w4vKXc2mNU4CFDS9eBTkoOJKKRnGHjxw0vehy+itADhexuJ5B36EqfM0
-	 7P04nz8F6CD8JuoQ1V5HdnsbV1hbcvtnxOFydpB9uFM/SQTame627KOemNzU4R3aHmAfw
-	 yBTkhS/0y7YqaPIBHS3yjb9/mFkGlFEgdSo+5gMkIdP2iGtxYaIe/wSTLs6HP28l1Td0E
-	 K8otiIXMqcG7Lo8KE/XOutxXLGvSIlBQKPYOLyeg6g5+csF4rqtz1VJInL7nPaleCJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143001;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796144118;
+	b=f0TmxCmDUqnKoZrsN0Nj6EST8mBsno16hyBTzsN2YEMckoWcydBiL3dRPJNlpOLdyRWW
+	 +CWM3+gnJKO01QfMj94zmElgcaRBfcvprQg0TvwUGILwi38GwJjdfehryLLXskDPR/TG7
+	 /r+GRq2m5ub4jDuyY+Vuy1t05f9VCN2pjhboVfAP/NsaLHH57SdlHaC7C2gbpWSlpsl98
+	 hclFyyD8yXRLZiHqOBG/zlE6svkAEmEQF2xLV8+rbYYu7ZVFJaJj2NdbNcuheGB78Swln
+	 op5w782D3nnq38ef3jfwpvj6nKLFCJv6zwWG375vYym0H6ncB5cBkfwT9YF0VGyYM6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-	b=kwla+QoPXZrtTcz9D7nMlXUQJHndNuhCI2g9zFPgvjLAlRwTks4NruZUfXkf/CkvATa/
-	 6xvbQ+CmdfNn35bTahvyxPJt9lapD7pCEINKoA+Fy9Ek7VhBz9CH26wmcPFH/UUIQG/43
-	 uGCc723l+VyUzoyKL+bK3J+FkxhJQFWwcGrELIEuC4Wd1YkC8JL/W/fdB7Dxdn3uU3StO
-	 kiOrA270+aUsDMjnBSWssNooVDJj88L8p2xwGjkNU5ZjCtBz2tnOWgbnEOP2zd1k045R4
-	 UxT3oAgPKu8fHDzanj2AQLMZ78f/V2qn6qN/UcAhpwI9XttEaa7BWIgrVuBRzFmBLgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="j8/IxEse";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
+	b=ZYD3NsiAkfF1916rVkb4hskVEGiiZk7WRzQUS1ssnjqnrVJxGmz7SVUvQZpaxlMYSdkr
+	 HJfdJ2GBTnjZQR/kSKgLH9z70LT6ZEKNX9q+Fh8SVU/qR0THULDpFu4klmeGkWz1J3ky5
+	 jXXlK9EX9oxzsQ1kTX7aEcqI09rufpyQB2FCrJgOLvhOkJ/MK6G7fbMw4lBuzNZbRLMJ4
+	 /sDSweM4PTqZMuy6lcPDkVCdWX7n3vRIVLIlSDIQiiuREUbnlSBY5pyYezg5864Euqsrb
+	 xpS2AD7/jX959rG5Q5+hbJymKGj4CNmNF9lThdO8eBOiBufJ6MrqOPkuwZZRw25yGCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FD4+m5y0;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C281606A322
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 16:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C281606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B2A606A69B
+	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 16:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B2A606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j8/IxEse
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55be673e029so2808371cf.1
-        for <driver-core@lists.linux.dev>; Tue, 01 Dec 2026 08:36:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796143000; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DgDpXdKU0EUkyzSBeYVV0p1WkjWkPsznY8/adM1R1BkFxzn1O48T1v4mlIzKz4cEy9
-         wUVBBuKJbwxnHztxOM19G2ZyaoVBxODlSywMSGK9J6LH/y31DxkGCv0WaPlpgND8jIYn
-         2CIcKWaBuVV1R5FU1iyBXBE/aKpmVsqDZ0752vqslOHqsMSTobbCRqZgnXOlYSU4TQzY
-         6BRDdvDmBvo5jc7npg4mlvVfEvPVf4kuj8WyeaVKRZkAoQO++3jLh1EmyPYoghwu9GrF
-         6dR64SvJZMoKuPFAu2iqqpSbM4QYY/GBivDUN24AxXBrO5UOyKuwVW2kdso3oIZX/i5T
-         +evw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        fh=diX8O/gkXlaz+oIGwJGPMLCZriSunTcEOWL10oZIbdI=;
-        b=sfeFweyyWHA+LGsSawiv4x1+tGsRyMeQ65WcEdCRkRawwttATGt9BNwdZjAWlHed5i
-         Ui46zGosNOQi7JEWYgppAmTQNskRElwnw7fzeSmJDyTD/ecv4XvoDTlUKJpLvDnrWJ/8
-         zKbCpLNoGaZYauxwsofR9BQeVLzrylSduTDYAJcHZQN5zf8TO1JsM7WvzIJ4SBzI5RmL
-         nNn18EqTvk8aISpZt7aSSvFfpJnG1Z99OnEovQ8APUP2sVCF7PacExYBtGMtpmzAgvVT
-         LXbTli6pU00XEMiTJArrrigD3CTY/SBm1onFOPGoTU3m0QFem1HgAfGv7wRvE/xrdD+7
-         N2LQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FD4+m5y0
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso7038270a12.0
+        for <driver-core@lists.linux.dev>; Tue, 01 Dec 2026 08:55:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796143000; x=1796747800; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        b=j8/IxEseVDI+L5cHPOUJX5MYFfF3aJuWMONZxMmjKp3pm3ysopJAbAS6ixIOhIIyt4
-         E2Y8yEg6mglamDXyqyGnE/AorFhwLLYuYeWCkB/oYpPWHtVlRioFjaF/Pt5CtIW1Ow/V
-         DL5lY6s08+LWV4S+4VPS3W46FbaPHi4HFguu6IkSSY9mk7Nqq2DdFIapuBXn9yW91UUS
-         G4sYy4ydRprdHzCia+sq+GQlRmOLABYJFG/8FMiVg0WtZ3065noy03jcnhUe+nPyzOct
-         LpaiUVijcU0/Ymkw1A88RrMgb/MuE4wejT19N2w10w9GVD/Pgw9TSwPyi04gyMChZOU8
-         5ehw==
+        d=gmail.com; s=20260707; t=1796144117; x=1796748917; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
+        b=FD4+m5y0Q/6tQ5VPiCLvdKQeSQI+0+MAWwd6jaTk3ImsAqBoVQHKZVA0cDOml048A+
+         YPXpG+v9bHKLEBkXQYPwGSCVpUyG89JzYxcVbYIBMbfs7TTTFTYoBvUWPvRsE0gZmQFc
+         5H5TkFXlyZDE9M/aOTydEcirF6Mp8ayYjoajvSNl47LBw4sQNCHB+6aywBt3wNRjAusc
+         ptNeZJMgiEsaYSgpj7K4K294I1am2/AOvdEKs8TYKrMD100FpEU25xU0W+2J3/O5C53F
+         HxS3qiF2Prba/cO76UbJbmL1r4Zw2S+YqeX5mNoO76rWvGdyXc8sjZsPxF2PJofBCAG9
+         IzBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143000; x=1796747800;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5jD5AqPszLjg2X22l3cJWo5BGJx28lKMg0g44dn/5F4=;
-        b=AM99/91v0IWHu27sL7h/S8kXmlzOTIObxNcuGUQeO3bVDG436vi7rzvbncAzGksEfW
-         eTex3n9+q8+5D1veTyiVaLKgBUdLEfamkHxQfL5azwJNFEsDlwnKslHU39T8iT5CSjKo
-         IuGHf74Nud+ntMnblRbmJkXhoGPYbbbaf7xFY7jQ080fHea9YYF7Cg6cNLURW8MS5Wk9
-         iZydtsw6hxRWudcBIVG/rS0fYyyuGucsOBsI4yep/Waop5uUjhMl5X/TrA3Dc7qtjiy9
-         G1gPTNYQuy+YuRHKE+2MKsiiS2iv68X5ykVEYbOXHrWELO8ti6oMJsICq+iD+5wvEMFT
-         cfmA==
-X-Forwarded-Encrypted: i=1; AL+hErGOr3kUM5lw96Y0MSddsHR42QggaROT/0+MP/iMpvrUQmalyMSx+Ew7H9eysFnr7rsjTBEhPkOmQdsIkg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8zCz+/ct25PMtaJq1usqVjnqN7bNiYkmfPSPCHj4H/yDsymq4m
-	HyT2vUj76XNS+C+zjBXltrbeYV3Hbjm8CTiNOXUnK6HV02ZKUuKtRekmdel+pq+NzwXISzx7lZT
-	3emFpfVvUxgdPPmOG0TnTMBvL6ee7+OpX2eeFQuT8
-X-Gm-Gg: AZFdTZfKmImWrec+CvSY4JtDkkF5iAUghWX05iop+mP3egG1T5js98ZzUuSyd+w0egr
-	kJ2tm9EZ10KGB5aaQamZo3RwSA+ZgFBfvtN75PcjPvxXB/kCIzwiC3OUnr7g6tb+TGMvkiBbUeO
-	dK/62x7akNytH5rU6h569Ol39BW18YR7gKndH4y370jWI90ehp6OInp0dj+lyYZeMlVzpFXld67
-	WnLCxQf8tmm4gfW2kV8TnlfRWsScaM6RJDhJhh7Sl+yOZ4J+unhBeohZGQOszPiXBi5lL4HHpPH
-	Ue5i7jM4DsfR0GygXkewEb+wRaPNzvAJlzrNUl5YXFlf7BoqqcoCOVHqNqG8PPXKfv7ve5UpBJx
-	8XcdVLbcJzU2VTPR6KG7HUxDckQou/lgY0QtFbzNqSJJ0dHZO3d6DjPyUTUTMpokHiPU=
-X-Received: by 2002:ac8:6107:0:b0:55c:1ea6:e5e7 with SMTP id
- d75a77b69052e-55d89075aeemr88932621cf.13.1796142999547; Tue, 01 Dec 2026
- 08:36:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796144117; x=1796748917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
+        b=drGakC63xFqm4ES/FQRbHt8nyRTetLdyAsyK3ldGFRgVOnqfxWoqEm4C1lAqRfcnWA
+         YLqcWuT1JdDF8oBdy8UK6x/CX+vT2QBBrtPu4IbP9PBCWSv/Yww7d4sN0UEGqz8crmD1
+         8z0t4KuKzjMxtaUBJJWo6wTqEjlLHlIfXOgiP+vdhzfIsML25w3QJvkhVjJ1sBWNKWnW
+         ssLeqm+Iza1Xk3m09w2CEnsSp44t7J/LLvTiUfoi7aftg8s3I3AHtckdGobNikP44TXt
+         GriVYEZDnYTlDhfZzLgRaGPcvKtH0ZovZb+eTynBmOgSeb4yGEeugXsAsO1aqTTpCMmE
+         iYFg==
+X-Forwarded-Encrypted: i=1; AL+hErHebCY3kqdryxmNjaXu3PxSDJvxTDC2ipTKMdDhgq5GJ0xCmSMrW1ytsSIcpOXjIOLWlBjjXLcStUQGPA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9GV4Ohdd7D7St4FEOwBSh+JsfhxoyWK4Ipla9KMwZSXOvxZQdJ
+	W82cAT/MF3unSs8VU5xWSe6Km1Igpwk2lF2FFJhTg4nU5MoKH4BUXH+j
+X-Gm-Gg: AZFdTZesiWK6+dP8POwmCiYjY9+fc1OQQzwnc65y4xa5o4i7pt5qy9ydjGJxUQwQIsO
+	egP1Xk4+fe1CyhQiaV+a66qWDWwUuVTLY0XtzOle/obUDnM1zLU2jWvMMd7OVzAEYFCRK8HBslA
+	vGuoI5ryUsVbhZMSddONfGkqzwRW78BzBmM0gYKiOIah1dqZXzU1jydfiWrSrF6mETSbz2vHowx
+	g0+zBs4+WeK7OGmwko5A7GpbajmSchwNaiDveoeOhOJZDTpZHfiw8UvwsC66Nd13iLzxe3r/hJA
+	5gjILjEMSQrkedLwK7f6+2bQ36DCpSDlP7wOXfxi+NYN6tUu5KC32NLZDNbIaQf3/PyMFd2Hn7l
+	JnAbpUwJzpFCX/WGpEi31bjJutjGy4vuOvOriekk0wsB69W/08IsOdJ5ZXTBy8HKnBOmIRwOCYK
+	KyVolQSbL14DsyPSwGH3bOF1gxk0Pnv+HLA3THBAiw+JerEQg5VZlq8Mq1ODImENq7olZflHEuB
+	u2al+gv7TOfNyw33iHE+Z/pI1A+U71ENPgs07UgEfUr66Uk8ja6bAKZvKwe9VPtc/6TJ+41E8Qp
+	4GnM8ksWw/oSn9XphR5Fohl6mXKj9lF58fTjvHqXxrQrHkKVMnlh7S93nLioqWBqDMPOw/OJpD8
+	EzRVLP86WEjfE/g==
+X-Received: by 2002:a17:90a:e70c:b0:3ac:aa8d:19ee with SMTP id 98e67ed59e1d1-3b41cafd533mr37699132a91.38.1796144117459;
+        Tue, 01 Dec 2026 08:55:17 -0800 (PST)
+Received: from localhost.localdomain ([36.68.98.203])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 08:55:16 -0800 (PST)
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>,
+	linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v8 0/4] iio: position: add Rust driver for ams AS5600
+Date: Tue,  1 Dec 2026 23:55:04 +0700
+Message-ID: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+X-Mailer: git-send-email 2.50.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -104,75 +111,97 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225340.96859-1-irogers@google.com> <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
-In-Reply-To: <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
-From: Ian Rogers <irogers@google.com>
-Date: Tue, 1 Dec 2026 08:36:26 -0800
-X-Gm-Features: Aa3M54pueIRCPMHI04XmYYPCRUitSxVOFlNkll_7epai4FkslnSODhpyYvkybGo
-Message-ID: <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of class
- and bus_type name
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
-	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 12:26=E2=80=AFAM Johan Hovold <johan@kernel.org> wro=
-te:
->
-> On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
-> > class_register() and bus_register() pass .name to kobject_set_name() to
-> > register the subsystem kset in sysfs, which fails with -ENOMEM if .name
-> > is NULL.
-> >
-> > Annotate .name on struct class and struct bus_type with __must_init so
-> > missing names are caught at compile time.
->
-> I don't see the point in doing this as any superficial testing
-> (i.e. registering the bus or class) will catch this.
+This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
+position sensor. It also adds fallible I/O, SMBus access, and the IIO
+abstractions needed by the driver. The driver exposes raw angle and scale
+through IIO sysfs.
 
-Hi Johan,
+The internal I2C register interface remains an interim approach while Rust
+regmap abstractions are unavailable. Following the RFC v7 discussion [1],
+the long-term plan is to migrate drivers like this to regmap to avoid
+duplication, using this internal interface only until Rust regmap support
+lands. Feedback from I2C and Rust maintainers on this approach is still
+welcome.
 
-You are right. The hope is to push a run time problem into a compile
-time failure. If we have good run time test coverage a compile time
-attribute won't catch anything new.
+Thanks to Igor Korotin for co-developing the device ownership and
+bound-client lifetime rework in Patches 3 and 4, and for reporting the
+two Clippy warnings in Patch 3/4 of v7. Thanks also to Markus Probst for
+suggesting `Sync` on `I2cClient<device::Bound>` for Patch 2/4.
 
-For context, I gave this presentation at LPC:
-https://lpc.events/event/20/contributions/2392/
-And the series adding the attribute is here, with the first user being
-kobject::release:
-https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+Igor reviewed Patch 2/4 in v7, but since I added `Sync` on
+`I2cClient<device::Bound>` and updated some docs afterward, I did not
+carry his `Reviewed-by:` tag forward. Another review would be
+appreciated.
 
-The patches here come from a desire to try to capture this __must_init
-behavior as much as possible. kobject::release showed issues with
-users not initializing kobjects properly, these changes did not. I
-think there are 3 things I can do:
+[1] https://lore.kernel.org/all/20261128235858.39e8e5f6@jic23-hlaptop/
 
-1) try to adopt __must_init widely based on inspecting runtime code to
-try to make runtime problems compile time ones (the approach here),
-2) adopt __must_init only when bugs were encountered and __must_init
-would have prevented them,
-3) just avoiding __must_init altogether.
+---
 
-For (2) it is also evidence that we can add runtime checks. For (3)
-the feedback from people like Kees and Greg was that the attributes
-were useful and we should add them.
+Previous versions:
 
-I feel this change doesn't introduce much noise. There are advantages
-in terms of documentation and for new users, so overall, I prefer the
-change (and approach 1 in general).
+  v7: https://lore.kernel.org/all/20261109155743.83740-1-muchamadcoirulanwar@gmail.com/
+  v6: https://lore.kernel.org/all/20261016154819.17936-1-muchamadcoirulanwar@gmail.com/
 
-Do you feel the change is excessively noisy and creates churn, so you
-don't want to see it land or are you just kind of meh on the
-__must_init attribute idea?
+Changes since RFC v7:
 
-Thanks for the feedback,
-Ian
+- Rebase on top of Linux v7.4-rc4 (which includes the removal of
+  TryFrom<&Device> for &I2cClient).
+- Patch 2/4: Implement `Sync` for `I2cClient<device::Bound>`, as
+  suggested by Markus Probst, removing the need for
+  `unsafe impl Send`/`Sync` on `As5600Priv`. Update SMBus
+  documentation and invariant comments.
+- Patch 3/4: Gate `pub mod iio;` on `#[cfg(CONFIG_IIO = "y")]`.
+- Patch 3/4: Fix the two Clippy warnings in `rust/kernel/iio.rs`
+  reported by Igor Korotin.
+- Patch 3/4: Thread the `'parent` bound lifetime through `Device` and
+  `UnregisteredDevice`, and mark `UnregisteredDevice::register()` as
+  `unsafe`.
+- Patch 4/4: Remove `unsafe impl Send`/`Sync` from `As5600Priv` and bind
+  `Device` to the `'bound` parent lifetime.
 
-> Johan
+Testing:
+
+Clippy (`CLIPPY=1`) and debug builds (`CONFIG_RUST_DEBUG_ASSERTIONS`,
+`CONFIG_KFENCE`, `CONFIG_UBSAN`, `CONFIG_PROVE_LOCKING`, and
+`CONFIG_DEBUG_KMEMLEAK`) passed on ARMv7 (`I2C=y`, `IIO=y`, `AS5600=m`),
+with no warnings on `rust/kernel.o` or `drivers/iio/position/as5600.o`.
+
+Runtime testing was performed on a BeagleBone Black with an AS5600 on
+i2c-2 at 0x36:
+- Raw angle (including magnet rotation) and scale reads via sysfs, and
+  ENODATA when the magnet-detected bit is clear.
+- I2C bus disconnect returning -EREMOTEIO and recovering on
+  reconnect, plus clean module removal while in bus error state.
+- 10 concurrent readers, 50 unbind/rebind cycles (including concurrent
+  reads), 50 module load/unload cycles, and module removal during active
+  reads and with an open sysfs file descriptor.
+- KFENCE, UBSAN, lockdep, and kmemleak reported no issues (KASAN was
+  disabled because 32-bit ARM selects `HAVE_RUST` only when `!KASAN`).
+
+Muchamad Coirul Anwar (4):
+  rust: io: add FallibleIoCapable
+  i2c: rust: implement SMBus access via IoBackend
+  rust: add minimal IIO subsystem abstractions
+  iio: position: add Rust driver for ams AS5600
+
+ drivers/iio/position/Kconfig    |  11 +
+ drivers/iio/position/Makefile   |   1 +
+ drivers/iio/position/as5600.rs  | 193 ++++++++++++
+ include/linux/iio/iio.h         |   6 +-
+ rust/bindings/bindings_helper.h |   2 +
+ rust/kernel/bits.rs             |  29 ++
+ rust/kernel/i2c.rs              | 243 ++++++++++++++-
+ rust/kernel/iio.rs              | 519 ++++++++++++++++++++++++++++++++
+ rust/kernel/io.rs               |  62 ++--
+ rust/kernel/lib.rs              |   2 +
+ 10 files changed, 1048 insertions(+), 20 deletions(-)
+ create mode 100644 drivers/iio/position/as5600.rs
+ create mode 100644 rust/kernel/iio.rs
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.50.0
+
