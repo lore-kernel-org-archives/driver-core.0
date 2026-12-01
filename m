@@ -1,120 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146894;
-	b=Fo2uLQ7QE0BIMzyJME/JdQ/XTsl8iSTQHan6IaPATTmUbuLcP6levIWw38hwxi+jcY3Q
-	 NGfJMx+gX9Wg43S/q6WPiUBoRBmcFa8I91o5U4WTQHCxWhBJObkrIJCL7xg2C9B4n/BL5
-	 7XZwV2Dmm48GaLlYNeKw3QLesEbjP9hOPcH+rnd+VwgCeonCuUKY2nULTyA8HBn+XiAHl
-	 yNJ/0gVQ5ACwUPZdLkZ9DTjM2Q98B06xShjoNMBoMh6tlkGf6JQrIs/LeCpgmV+93swS2
-	 farq4H+TwDlPWnYcYrRsjaz97IxvBSJ9A5SNxa26e+5PsogIO/uvumvAEcpIy+Dx60g==
+	t=1796156025;
+	b=I85prW4UIbJkCyqn0u4yA8Hl3/4dEoPC69/iLv3gteuA1X3a+B507RltBOUGNtzKyFUM
+	 mP3nTIUcc6QqeugEUyn41j1XcxQOBydHYkxKpxsP/lYMD0VtIMuTZD5dAQJzMTd7YdgpI
+	 GwX3hmMVA1LPecJmveWidh7ey1ZGie0kJWPmil4DNC2T6ofnr3P6doFWUoN2bQ4eU8wMg
+	 z8WfzVCjFnLq7ig+SwqWjfXqMNGsTAQ4ROfqcTazVnL73Z2hVRxcFiDpn9lxGf+DSlZCL
+	 H+D7Rd0UaC/HOH/UqYQugc+p4RMCaKtJoLwC3FXCxgHNCmyJKihVG3RGiHUUislD+Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146894;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=Zih3pc8t/XugWBDLgkYXlR8i5uT08nCiMAhGY8iS8+I=;
-	b=PcKY+eIkHGe7uORo6C6ykzZap82Gf4u9EyzZPNW53YBk3ZS/TqxTZap8u3ntxRk2yZ8n
-	 S2GAzg7bdup8BScYL3X6qCQCrZCB17Q/f9rLBcT4tCDWROSbz2PANSlpcM9HYr//mRdm2
-	 tBUd+mX/U+GKb/hg9tCglUXSwXjLBsJeQPmtTATf2pV1PXwkV8Uuunpt3ai9xfwYAOyPy
-	 8agqr6XIFCSN/RIDxDYOHFev1b9fjxeMDXUDqNRyoQ3v26XbqrN6UPFIn9a80REt3gbiz
-	 LPPCawc8M7XOgGNWxaHBZ+t3qxtcZvdZ4sRKvWAWJvynYGTIhDgbTJ6HOGhXvUOWZoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
+	b=gXccqgMgumr9o6usxfQaP+tKg8pjLymzhXRtUis/+uucYzXrux1CyhiOFiOmEhBb2SAj
+	 yqi9cskmjRauBBaH1XQuipdEkMtxYNBe2g3vlbmJVW9QrWoDeaZVSZ+kGgyNDejbSSjKt
+	 zWPwNO73uDfRR98vZYpqFz8x/BtZLHp0G4KhOGpABkl9u8BtRouWuMT1W5XcBaUsCwNDB
+	 /UX9/mzbYxYDrT/Uii6dBSskUwhHJiHlmYspUscIsq+jOH93p9bNzHlWPcv7vpGRpnOEM
+	 7rO+QGKPjMKjpRIOMzVudyjM6f/gp7jXXDcmAMs3a/ZonahodjlExQrMLPpUkM9MqaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TNIvmIzS;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="VbjSkY/I";
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FE9606A33C
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 17:41:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FE9606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C531606A32C
+	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 20:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C531606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TNIvmIzS
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 0DCC324010A
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 18:41:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796146891;
-	bh=Zih3pc8t/XugWBDLgkYXlR8i5uT08nCiMAhGY8iS8+I=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=TNIvmIzS5k+JXlv+f9Kml1sk93EXvbTqN5qfi+fCojbSN8G64dQc/+6P5guAOnHZI
-	 tCcKsa3OExdqwNNyUqFirbJTDYwYg2hnMxl4IcdM3Imzb8DHj247R9gx06PK/7Y1iV
-	 Ea4YJgWIg9UN2snvRMk4Iv+7SeTW2hojdwc5tRQz9HQs5EYqIFzZIuQyDvgEfV+usu
-	 AYLz34g9b2odHd9PLwlxNH3ONik+mlkZu8zUOv0f9n1HxvDyxuWrSN7RVGF44TKLQK
-	 8yNFdNFgKi0UyEp0qeU24Vn0b2aKF/q25uQhwvJWnzJm1HVtOY0X54Mfw0reU/P6xD
-	 7iM0/hVLLTg5Q==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jf7VH5TMpz9rxD;
-	Tue,  1 Dec 2026 18:41:27 +0100 (CET)
-Message-ID: <1e83eaf5024e0da010cb9f7d118303f4c848740b.camel@posteo.de>
-Subject: Re: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via
- IoBackend
-From: Markus Probst <markus.probst@posteo.de>
-To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron
-	 <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Igor Korotin
-	 <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=	
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andi Shyti	
- <andi.shyti@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>, Joshua
- Crofts <crofts@kernel.org>,  Shuai Liu <847807867@qq.com>,
- linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 17:41:30 +0000
-In-Reply-To: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
-	 <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-LFzGMxqsNpbYQl5YFmIm"
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=VbjSkY/I
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so16669718eec.1
+        for <driver-core@lists.linux.dev>; Tue, 01 Dec 2026 12:13:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796156024; x=1796760824; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
+        b=VbjSkY/I45M5ChMAxgQCJRJwwg+oifgJ4j7rgPrG0pQA8kd1OM/OK0gcWRArTRV4Up
+         P6MBarHAzfiTDv+ALk+Q6MMI5LUboxo45grxn+2907pFhabtGzDj6SPy+9x1vyMYRkH9
+         tAdW4LrGErkf9rjGr0rI3WGlxeuai7PlAgjU0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796156024; x=1796760824;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
+        b=bSSOSst1BLgts9IMel5XRo+4H858SB2PV+dkSaA91trYXT2/BQ4oyI3fQJFz95Nr+x
+         Ozbyi/YHkRvCdAHEa0egF0AgteAxxl4IMM7hcoCRWXa8Jvpqd4QNPX8xim+Ag9kMIhzx
+         Ln8iiuDnvwjNoUpTT6hs/VDi1tsiTCZbVk0ns1fQrDMbkAvUjCLgeFgrPM7hWB7GFakz
+         yeypegR/YrlzjTWkRvBjwpzPJnXgMUeB5DEhGXVNtH7bY2EfEFSzpsOkdynlreNF8+RZ
+         XSc7ccEg5SxT4X6fhUPEX2R/cvabtxhRVXpRVVMZ6VWK6bPJCTLpMIIig5M479Zyo1i8
+         XbOw==
+X-Forwarded-Encrypted: i=1; AL+hErFW9BBl1DVXid4hA1TDm2aBHoVq8rQjmf2qxJovsDO5qNTQCf1ncOz0rO6imRC3IiZvcVyMF2xq+LKUyQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z86hzANITlMehg+oLnM7vtRzbU5fQGQVvnwg06O/eA4ZbtKlj62
+	zgYcKaCVvltyICF/9e8foc/QxDXmjr3X1oqYgGIqgA+5aYpmFBVtMkKVMJJH/qcYhQ==
+X-Gm-Gg: AZFdTZd1L/NnfDTtxDorWH0GnALyQASPBe+SV6DwUQwqWyFZuqyNmQm7T8eQxoZuWgd
+	LdnO+MtyLfrH+Q/2kh//MdPO0cEsMaRqx3fzkRXewiU7J+Hvy1oDIKk8fnmanVkj2K+cn+uPq2Y
+	AULCz2t3SfLy5CUwYJ6zEvm3gvud4xH1g+2jSDcpMjXiH2gfq6l417lPFeXeInaAeRwhbwL+n9Z
+	xX3/iMHhO2qCID3yoxjPKEciXPYlwrlhk8M4Uf4McggTk+c0fR3k0GBFtvMa4Jk7xWti3txkQgx
+	DfGbzBWT1ietXR60U4iTLB6wGzG1SHZGZjYOu6oG+i8fopaNwl6Q5DYW84eqSC9Af8bdgHg2T7W
+	AQQHpgYGv+6IPtw+jy767IEIMRAkxe+p8oV9zH3Mm9VQ9ANw48x4Klir8t/Kpy7Lo5g3Pt6dUp4
+	PHUSxhSkBrN7JS6jsmAiN1H6I+TfoMHN+MCLm8YM3g2y4JXe7jmLc7NVHdtnax/8eQTiX2K7uHq
+	H7+K5haxGfaD8bjyXb8lG62E50sBNnalhSImh7p+ZO0/UelUsL5GMzc8fdFeyBgwFzQXliLZD+u
+	yxQmFRAMj38Dw0cgydQms8Fm+/xJTERjod0NoLzVE3KzsHbh2cdA3ZxUftylxUSCf10BNKFwbDv
+	LPeeLAa6o5P0=
+X-Received: by 2002:a05:693c:414b:10b0:386:9e32:a65b with SMTP id 5a478bee46e88-3869e32aac6mr35899170eec.1.1796156024130;
+        Tue, 01 Dec 2026 12:13:44 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:4a1f:3e7:2ac1:9562])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-385666e99fdsm128403032eec.5.2026.12.01.12.13.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 12:13:43 -0800 (PST)
+Date: Tue, 1 Dec 2026 12:13:41 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+	Linux PM <linux-pm@vger.kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Linux Driver Core Development <driver-core@lists.linux.dev>,
+	Javen Xu <javen_xu@realsil.com.cn>, Andrew Lunn <andrew@lunn.ch>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+Message-ID: <aw8qdYUopKDRKZK2@google.com>
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki>
+ <3453261.aeNJFYEL58@rafael.j.wysocki>
+ <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
+ <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
+ <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
+ <aw4WwwCvh_cbkKpu@google.com>
+ <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -124,392 +106,84 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
 
+On Tue, Dec 01, 2026 at 03:08:13PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Tue, Dec 1, 2026 at 1:37 AM Brian Norris <briannorris@chromium.org> wrote:
+> > e.g., the dedicated wakeirq stuff here makes me scratch my head some:
+> >
+> >   56f487c78015 PM / Runtime: Update last_busy in rpm_resume
+> >   4990d4fe327b PM / Wakeirq: Add automated device wake IRQ handling
+> >
+> > Commit 56f487c78015 seems to suggest it's relying on a non-zero
+> > autosuspend delay to avoid problems. (Very sketchy IMO.) I can't tell if
+> > those are actual functional problems, or if that was just a suboptimal
+> > behavior / performance problem.
+> 
+> Wakeup IRQs are a special case to some extent because they occur
+> during system suspend-resume while runtime PM is disabled anyway and
+> their role is mostly to wake up the system as a whole rather than to
+> wake up a specific device.
 
---=-LFzGMxqsNpbYQl5YFmIm
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mostly but not entirely. They clearly care about runtime-PM scenarios
+too; otherwise commit 56f487c78015 wouldn't really be important. (It was
+intentionally provided as a prerequiste to commit 4990d4fe327b.)
 
-On Tue, 2026-12-01 at 23:55 +0700, Muchamad Coirul Anwar wrote:
-> Implement fallible SMBus byte and word access for bound I2C clients
-> using the generic I/O backend infrastructure.
->=20
-> I2C transactions may fail due to NACK, arbitration loss, or timeout, so
-> use FallibleIoCapable rather than the infallible IoCapable interface.
-> Propagate errors returned by the I2C core to callers.
->=20
-> Provide smbus_io() for byte-addressed register access and standalone
-> word helpers for layouts not represented by the Region-based view.
-> Also provide smbus_read_word_swapped() for devices that transmit the
-> high byte of a multi-byte value first.
->=20
-> Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
-> only available while the client remains bound, and implement Sync for
-> I2cClient<Bound> since its exposed SMBus operations serialize through the
-> I2C core bus lock.
->=20
-> Suggested-by: Shuai Liu <847807867@qq.com>
-> Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B=
-70907@qq.com/
-> Suggested-by: Markus Probst <markus.probst@posteo.de>
-> Link: https://lore.kernel.org/all/947615fd284c416891ac6de5d16cdd00ec5267a=
-b.camel@posteo.de/
-> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-> ---
-> Igor reviewed this patch in v7, but since I added `Sync` on
-> `I2cClient<device::Bound>` and updated some docs afterward, I did not
-> carry his `Reviewed-by:` tag forward. Another review would be
-> appreciated.
->=20
->  rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 242 insertions(+), 1 deletion(-)
->=20
-> diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-> index b4ff25c830fc..25a8fa2f6329 100644
-> --- a/rust/kernel/i2c.rs
-> +++ b/rust/kernel/i2c.rs
-> @@ -13,8 +13,15 @@
->      devres::Devres,
->      driver,
->      error::*,
-> +    io::{
-> +        FallibleIoCapable,
-> +        IoBackend,
-> +        IoBase,
-> +        Region, //
-> +    },
->      of,
->      prelude::*,
-> +    ptr::KnownSize,
->      sync::aref::{
->          ARef,
->          AlwaysRefCounted, //
-> @@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
->  unsafe impl Send for I2cClient {}
-> =20
->  // SAFETY: `I2cClient` can be shared among threads because all methods o=
-f `I2cClient`
-> -// (i.e. `I2cClient<Normal>) are thread safe.
-> +// (i.e. `I2cClient<Normal>`) are thread safe.
->  unsafe impl Sync for I2cClient {}
-> =20
-> +// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operation=
-s:
-> +// SMBus transfers serialize via the I2C core bus lock and read only imm=
-utable
-> +// client fields (`adapter`, `addr`, `flags`), and dereferencing to
-> +// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` i=
-mpls.
-> +unsafe impl Sync for I2cClient<device::Bound> {}
-> +
->  /// The registration of an i2c client device.
->  ///
->  /// This type represents the registration of a [`struct i2c_client`]. Wh=
-en an instance of this
-> @@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
->  // SAFETY: `Registration` offers no interior mutability (no mutation thr=
-ough &self
->  // and no mutable access is exposed)
->  unsafe impl Sync for Registration {}
-> +
-> +/// I/O backend for SMBus register access via I2C.
-> +///
-> +/// This backend implements only [`FallibleIoCapable`] and not
-> +/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
-> +/// regardless of address validity. The infallible [`crate::io::Io::read=
-`],
-> +/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
-> +/// therefore unavailable for this backend.
-> +pub struct I2cBackend;
-> +
-> +/// An SMBus view associated with a bound I2C client.
-> +///
-> +/// The pointer encodes a command offset and is never dereferenced as
-> +/// memory. Its type and, for dynamically sized targets, metadata descri=
-be
-> +/// the extent of the view.
-> +///
-> +/// # Invariants
-> +///
-> +/// The view is derived from the client's SMBus command region.
-> +/// Projections preserve the bounds of the source view.
-> +/// `client` remains valid and bound for the lifetime of the view.
-> +pub struct I2cView<'a, T: ?Sized> {
-> +    client: &'a I2cClient<device::Bound>,
-> +    ptr: *mut T,
-> +}
-> +
-> +impl<T: ?Sized> Copy for I2cView<'_, T> {}
-> +
-> +impl<T: ?Sized> Clone for I2cView<'_, T> {
-> +    #[inline]
-> +    fn clone(&self) -> Self {
-> +        *self
-> +    }
-> +}
-> +
-> +impl IoBackend for I2cBackend {
-> +    type View<'a, T: ?Sized + KnownSize> =3D I2cView<'a, T>;
-> +
-> +    #[inline]
-> +    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mu=
-t T {
-> +        view.ptr
-> +    }
-> +
-> +    #[inline]
-> +    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownS=
-ize>(
-> +        view: Self::View<'a, T>,
-> +        ptr: *mut U,
-> +    ) -> Self::View<'a, U> {
-> +        // INVARIANT: Per safety requirement.
-> +        I2cView {
-> +            client: view.client,
-> +            ptr,
-> +        }
-> +    }
-> +}
-> +
-> +impl FallibleIoCapable<u8> for I2cBackend {
-> +    #[inline]
-> +    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
-> +        // By `I2cView`'s invariant, `addr() + 1 <=3D 256`, so `addr()` =
-is at most
-> +        // 255 and the `as u8` cast is lossless.
-> +        let reg =3D Self::as_ptr(view).addr() as u8;
-> +        view.client.smbus_read_byte(reg)
-> +    }
-> +
-> +    #[inline]
-> +    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
-> +        // By `I2cView`'s invariant, `addr() + 1 <=3D 256`, so `addr()` =
-is at most
-> +        // 255 and the `as u8` cast is lossless.
-> +        let reg =3D Self::as_ptr(view).addr() as u8;
-> +        view.client.smbus_write_byte(reg, value)
-> +    }
-> +}
-> +
-> +/// The `Region<256>` view is byte-addressed. Consequently, its generic
-> +/// 16-bit operations reject odd command bytes and command byte `0xFF`.
-> +/// Devices whose command bytes each select an independent 16-bit regist=
-er
-> +/// should use [`I2cClient::smbus_read_word`] or
-> +/// [`I2cClient::smbus_read_word_swapped`] directly.
-> +impl FallibleIoCapable<u16> for I2cBackend {
-> +    #[inline]
-> +    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
-> +        // By `I2cView`'s invariant, `addr() + 2 <=3D 256`, so `addr()` =
-is at most
-> +        // 254 and the `as u8` cast is lossless.
-> +        let reg =3D Self::as_ptr(view).addr() as u8;
-> +        view.client.smbus_read_word(reg)
-> +    }
-> +
-> +    #[inline]
-> +    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
-> +        // By `I2cView`'s invariant, `addr() + 2 <=3D 256`, so `addr()` =
-is at most
-> +        // 254 and the `as u8` cast is lossless.
-> +        let reg =3D Self::as_ptr(view).addr() as u8;
-> +        view.client.smbus_write_word(reg, value)
-> +    }
-> +}
-> +
-> +impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
-> +    type Backend =3D I2cBackend;
-> +    type Target =3D T;
-> +
-> +    #[inline]
-> +    fn as_view(self) -> I2cView<'a, T> {
-> +        self
-> +    }
-> +}
-> +
-> +// SAFETY: The bound client borrow remains valid when the view is moved
-> +// between threads. The view exposes only SMBus transactions, which use
-> +// the I2C core's bus locking, and pointer projections that never
-> +// dereference the encoded address as memory. `T: Sync` preserves the
-> +// shared-view restriction.
-> +unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
-> +
-> +// SAFETY: Sharing a view permits concurrent SMBus transactions, which
-> +// use the I2C core's bus locking. The bound client remains valid for
-> +// the view's lifetime, and the encoded pointer is never dereferenced
-> +// as memory. `T: Sync` preserves the shared-view restriction.
-> +unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
-> +
-> +impl I2cClient<device::Bound> {
-> +    /// Returns an I/O handle for SMBus register access on this I2C clie=
-nt.
-> +    ///
-> +    /// The returned handle provides fallible read and write methods for=
- the
-> +    /// SMBus command byte range (`0x00..=3D0xFF`). A command byte is a =
-data byte which
-> +    /// often selects a register on the device. The 7-bit device address=
- is handled
-> +    /// separately by the I2C core.
-> +    ///
-> +    /// [`crate::io::Io::try_read16`] and
-> +    /// [`crate::io::Io::try_write16`] on the returned handle reject
-> +    /// odd offsets because the [`Region`]-based bounds check requires
-> +    /// `offset % 2 =3D=3D 0`. This model does not cover every SMBus reg=
-ister layout,
-> +    /// including layouts where auto-increment or auto-decrement results=
- in command
-> +    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
-> +    /// [`Self::smbus_read_word_swapped`] for word access at an odd comm=
-and byte.
-> +    #[inline]
-> +    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
-> +        // INVARIANT: The view borrows this bound client and covers the =
-256-byte
-> +        // SMBus command region.
-> +        //
-> +        // The provenance-free pointer encodes a command offset rather t=
-han a
-> +        // memory address. Its initial address is zero, and the region m=
-etadata
-> +        // supplies the length used for bounds checks. Projections selec=
-t command
-> +        // offsets; SMBus accessors extract those offsets without derefe=
-rencing
-> +        // the pointer.
-> +        I2cView {
-> +            client: self,
-> +            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::withou=
-t_provenance_mut(0), 256),
-> +        }
-> +    }
-> +
-> +    #[inline]
-> +    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
-> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
-nt`
-> +        // pointer as guaranteed by the type invariant of `I2cClient`.
-> +        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
-> +        let ret =3D unsafe { bindings::i2c_smbus_read_byte_data(self.as_=
-raw(), reg) };
-> +        to_result(ret)?;
-> +        Ok(ret as u8)
-> +    }
-> +
-> +    #[inline]
-> +    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
-> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
-nt`
-> +        // pointer as guaranteed by the type invariant of `I2cClient`.
-> +        // `i2c_smbus_write_byte_data` accepts any u8 command byte and v=
-alue.
-> +        let ret =3D unsafe { bindings::i2c_smbus_write_byte_data(self.as=
-_raw(), reg, value) };
-> +        to_result(ret)
-> +    }
-> +
-> +    /// Reads the 16-bit SMBus word value returned for a command.
-> +    ///
-> +    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMB=
-us
-> +    /// command byte (`0x00..=3D0xFF`), a data byte which often selects =
-a register on
-> +    /// the device. SMBus transmits the low byte first.
-> +    ///
-> +    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit =
-the
-> +    /// high byte of a multi-byte value first.
-> +    ///
-> +    /// Returns `Err` if the bus transaction fails, for example because =
-of a
-> +    /// NACK, arbitration loss, or timeout.
-> +    #[inline]
-> +    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
-> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
-nt`
-> +        // pointer as guaranteed by the type invariant of `I2cClient`.
-> +        // `i2c_smbus_read_word_data` is safe to call with any valid cli=
-ent
-> +        // pointer and any u8 command byte.
-> +        let ret =3D unsafe { bindings::i2c_smbus_read_word_data(self.as_=
-raw(), reg) };
-> +        to_result(ret)?;
-> +        Ok(ret as u16)
-> +    }
-> +
-> +    #[inline]
-> +    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
-> +        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_clie=
-nt`
-> +        // pointer as guaranteed by the type invariant of `I2cClient`.
-> +        // `i2c_smbus_write_word_data` accepts any u8 command byte and u=
-16 value.
-> +        let ret =3D unsafe { bindings::i2c_smbus_write_word_data(self.as=
-_raw(), reg, value) };
-> +        to_result(ret)
-> +    }
-> +
-> +    /// Reads a 16-bit word from an SMBus command and swaps its two byte=
-s.
-> +    ///
-> +    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`]=
- to the
-> +    /// result. The `reg` parameter is the SMBus command byte (`0x00..=
-=3D0xFF`), a data
-> +    /// byte which often selects a register on the device.
-> +    ///
-> +    /// SMBus transmits the low byte first. This method swaps the return=
-ed bytes
-> +    /// for devices that transmit the high byte of a multi-byte value fi=
-rst.
-> +    ///
-> +    /// Returns `Err` if the bus transaction fails, for example because =
-of a
-> +    /// NACK, arbitration loss, or timeout.
-> +    ///
-> +    /// # Examples
-> +    ///
-> +    /// ```no_run
-> +    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
-> +    ///
-> +    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
-> +    /// // Read a word from a device that transmits its high byte first.
-> +    /// client.smbus_read_word_swapped(0x0c)
-> +    /// # }
-> +    /// ```
-> +    #[inline]
-> +    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
-> +        self.smbus_read_word(reg).map(u16::swap_bytes)
-> +    }
-> +}
+> There are also other places where pm_runtime_resume() is called in
+> response to a device wakeup signal, but those cases rely on the
+> .runtime_resume() callback to recognize whether or not the wakeup was
+> genuine and do something to prevent the device from suspending again.
 
-Tested-by: Markus Probst <markus.probst@posteo.de>
+Sure. And presumably "dedicated wake IRQ" devices should also be doing
+something similar, but it's not clear that they uniformly do so
+correctly. And as I interpret it, I think commit 56f487c78015 implies
+the use case in question did not do that.
 
-Thanks
-- Markus Probst
+> Resuming a device without taking a reference to it doesn't guarantee
+> anything in any case because user space may toggle power/control to
+> "on" and back to "auto" at any time which will at least start an
+> autosuspend timer for the device.  This way or another, rpm_suspend()
+> may run for the given device at any time and if it is not actively
+> prevented from suspending the device, it will do that.
 
+Ack. I think we all agree there are many reasons this stuff is fragile,
+if anyone is relying on it :)
 
---=-LFzGMxqsNpbYQl5YFmIm
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+> > But drivers/net/ethernet/realtek/r8169_main.c is a similar one, that I
+> > believe is functionally wrong today, and possibly made worse with your
+> > patch.
+> >
+> > Specifically, see:
+> >
+> >   phylink_link_up -> rtl_mac_link_up() -> pm_request_resume()
+> >
+> > In that context, netif_carrier_on() has not yet run, and so
+> > rtl8169_runtime_idle() may still rearm its suspend timer
+> > (pm_schedule_suspend()). Because rtl8169_runtime_suspend() does *not*
+> > recheck netif_carrier_ok(), this means that 10 seconds later, we may
+> > runtime-suspend an active link.
+> 
+> That's correct.
+> 
+> > I believe this technically regressed with commit 8a3c76523e44 ("r8169:
+> > add support for phylink"), where the calling conditions for
+> > pm_request_resume() changed.
+> >
+> > I'm no netdev / phylink expert, but it feels like maybe the driver
+> > should be doing get()/put() in .mac_link_{up,down}(), rather than
+> > relying only on carefully crafted .runtime_idle() + pm_request_resume().
+> 
+> I agree.
 
------BEGIN PGP SIGNATURE-----
+OK, I sent a bugfix here:
 
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsPBscbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSdi4P/1gGSTmkWeO5tVYmMaw8
-Snt8kTXEu/dCFQ/mtUi86t+lxqRcnozSZon+XU+OvdwpS907T5+BZ8YiydSYlCgb
-OQ8mtvd/kRPkDeXNFMhbaDkv8wH9SSL/uM10Dub3Kkf1KfXkg/M6ikoTv85VsooM
-TIQyOhd05M/sUZ0n9VxZgTR4zwAO7FWZK9iEKqGC9cbKIOMnVRW07h0sHPVnmw/Q
-gTPpNQeUp0r1/AyQiYTzjMKxSvYZ7d87WTWDaJ7Lz5r34K7D7oZudA6YnwZmy1+G
-+SRw9Dvof9c0DJd38QYtWIJFDDEKHESAjcZ8C2RZU0cH+yVlKgi1sYYxxJwRM6DB
-mWgcIBIvjZwMgaEW0HyL6zp5fcTpC2mmi6c4qpla2I1uP1rtraNp/fjwxAf90qoj
-U2sCuJMdVFScbNoZWrDKN2tDfoc5ZScL7MRQ9v5OJ/d7+MPXh8ZUaQS0XMPRSRIc
-sVophCBnF/u7gy10QqTzLQmDNviWLAEqHz0gpJiy/9DfZc2BZkBSNh1FJtm03uY+
-Av/aomMtoDhPqK7b3vIcBS3lfws3MxvfjsYthDmFvShNW/FL5UGMFDCX+C5eDDdb
-1KevTVZ0QOPa7H5lQ11LbkHFVWRQ92+1ra48kEnN5PHmNsTRqeroW1P4HD7mnmZD
-vGpqmKwcUE2dAKe3ld1VnKIO
-=KAr/
------END PGP SIGNATURE-----
+[PATCH net-next 1/2] r8169: hold runtime PM reference while link is up
+https://lore.kernel.org/all/20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid/
 
---=-LFzGMxqsNpbYQl5YFmIm--
+and paired that with converting to autosuspend / dropping
+.runtime_idle().
+
+Brian
