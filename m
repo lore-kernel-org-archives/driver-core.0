@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796080317;
-	b=RYIPPNnEZ3I7sqy1Z8RAFoIaPcdN3kuRMc2Ryf1YzmA60vOSWFAHVSI3CHKLb8DoynZ0
-	 YQ+kLVDIU+y+TtWh0zF8M+9hlx9b80pQcvFqfqWzrf1Qi0vJ8DcasLD8ccEegDYhtDC2u
-	 3uIpU9NphcsOU5dqqWLvZ9TovKZaeK1e8BT7MIajITOxiD3+XbwI3SZ2Tg+uElUzO0nLm
-	 QLA7bWxbKNg5n+m92oAQn/pJ4q7HzZH7bcd3r2vJ6qh43cS4WDNB7TnAw/jOrm0MZVP4P
-	 /eb7rMuUupjAPJnj69OKE0UaQZciUMQgMzfi7UwDlWDq16uwXDwnnH+4bubeXRAjULg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080317;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=;
-	b=bOLr/akKnCY3o9nPzfCrjLie7SEWh+8TznjcNJKG/CXLspYdydL33cC8Y4otYOrgYBnv
-	 PeNrJKUNMsAdvfpcNI/oIOs6CfZ4OJvAFBcv06dkiq2/xBnX4JNnj8bqq3EzD/xKgDj9a
-	 35jSWGoL4bW2XARB0g3xFuQJRJrwEcJ9agbEteMKcXvnUXnqhlGJVurlraodGE/SZKAwD
-	 q24479Ke1fI7qGoE5BDET3lif9GOct3YZlsy4HE57wJ0IrMDkyKvrmFz1stqZdeUPiDVv
-	 /IIGiVNb2F3kqZ4KVLry8rGBkXUW2gkctXCP5Q/o+C3RKY/Fi/TNNvtqt/wTLshTuCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cn4ZP8j7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796085452;
+	b=N5vec5zEieqwNdzahkKiovdi2EnITCLIJLw0VM7hxMEBpPFdc182WE8pHlfPDkbdHWLz
+	 DInITiumLaz8YR2O/kvlFEdcLvsnBdvROQEiWGqS7PnO+1lRECi+1QyBpliXII+jx0NRI
+	 9v1w4F/m62c4IS/WPA3xGzpUJmyH8YXFr7PybJOO1XD5ImFR963NqlQ8xm5GrsmbHicnt
+	 uLvP6g78IQJ+6eRi6eCI2TK9j6N/lP1x+RSj9zUy0biEU2JRGGT2rTQMm0CGWR3j58diF
+	 kmEpD/2z2PRp+TARZSExZxMZlT/h5Ey7kapWBKPNZM7MTFYBMsx5PN18xYuwunMK0BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
+	b=3USsYnqHj9vcNv0Ej9c91rKqGTly8UhKWTg2apGU3HNcT8V02MKhjJHR9UEkWlfoqaNO
+	 WBNxc/VL2pm3vst9VxHKAj0NwEbZL+wPPatPWwyI3MbiWvn7LlV+07vuJ0N9iXD9+i7e0
+	 s403tj4vzUOv4l7G6dUfgj2JwT12yN3m5UxKhfkzIL2GyecWkzkS7RfFXLgC96hOsEuhu
+	 FBslqDDIjvQK4JlVRfGV1y81POOyk2i+MmELXOnzEXsUm2w0KzSWxQRIuxkEFMooUnPRA
+	 65dCdc3Za6zfF51mysc48peB8X6azkX+9MyadFJ77A/Sn/c/DiXE5j/DNnEj53qB8+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d3q3b08r;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8012D606A31A
-	for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 23:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8012D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9CE606A320
+	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 00:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9CE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cn4ZP8j7
-ARC-Seal: i=1; a=rsa-sha256; t=1796080293; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=dck5sFxxkkaNsdW6dovcix37dnRWFLajbpOX1pOHOp4ljWESGpJY4Cr2Zh/lK28kNtNSb5aJ3Wy+qc6EiqPmDxxM1zRVRZbg9xTrEl4lZgzBA99gEwFiTgTiMwyONQ+ogJ+QQi1MeKmZZP5VG/+eZiR8r8HasJoMUCJRHa39fC8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796080293; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=; 
-	b=ngVeNgNUuaIsa/yy7SJAER978X7kwhaHqzD9+N6ZvSD1ar+nPQaCOTE/eVhYIHp8DSf6o6gHYW0AxBznLIqtEOvFYu1L2ZQ8pPIlbDFBgnH6yccsPaIHIijfOwjuiGZOA4VkaDmeM2hSFs8cPXtK7uQ7NoElVu2ZiXC3X6Bodqo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Cn4ZP8j76XPW2amnb1/nH7/KvtjCfpkzJVMVkoNtPa///3ffHNuYAoc1C1s+alSY6uT30V0xs3xmOc9LPB3hoz4PIIcYvMkGmLzBGL1blsW8g40cgyfSlZocCmvuKrr+Q40WeT9IkvTThHm1xiqquKaoPKaYcIz1cW53816ctBk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=q4IN6hViwTZZktgyxqNI/o/hCjWE/nNqtSEptV5w6VI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796080290433613.8283999760099;
-	Mon, 30 Nov 2026 15:11:30 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d3q3b08r
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a3c08d6928so16971398c88.0
+        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 16:37:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796085446; x=1796690246; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
+        b=d3q3b08r3KgYGMQ3fov1AolkvA1PrI5b/cFZ1+iOsC0/Htqna1UBGXYW9qAu+3nOs0
+         k028OiHVDJ7H53b2GNGVyRC+EkxFiUkFKVOn5ytpz1fqNUzRIBMVzpDdG3oCh+2AD2BR
+         YqggTAPPeo42SVY/ZqYG6HL+jaYHE0WTX5amk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796085446; x=1796690246;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
+        b=AMmW5MWOGE/ZrgcVA8LjaWqhBH8udvlenc9r7sq/ZtaXEctvz/t3G5GVq+hHPx/gXv
+         IXhIZUdgLI2KSe25XQD8qLp2MTZJgfM8/TwR/LRuBvaqlVj6qHyZ0MWykyOzmEpfYPx0
+         2co6kyZptRcl269x3G0lYTro2uwmIyD/eVBhJVOT1hoKqIn9SwEGex3Kugihax3SyT+y
+         jH5HAZEZEZRldoGxHaE1/OOc43QRqexlVutgVyRFwP41Koyb2jtLSIQYZ6G7Z/cwuA9H
+         8kD/l3LqYVU3T/hgjUa3dpb+7hemr+uhUatvgmFumHFUiIbzpxaNdyYNpLHjSEtleEan
+         It0w==
+X-Forwarded-Encrypted: i=1; AL+hErEC29ST4ZDSEvv5Qs/vZTJiNFhmSCBITKSdd5CuNw5jH9URLwHZfNGd7yebdXzUYVEluZZONFZyieP7iQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+sqijOmjfSmzRXfnqvNI1EvV4p8euvg4AP3M9LwxPJNeSMxxOG
+	WTgtfEAQfhdLnbsr4evDVfSbK6Fe3XCAa5WX0MT+FA9MacAby4GMNTnboc7L0887AQ==
+X-Gm-Gg: AZFdTZeH8Zqr4etr4oMsBTBPsiqP58Rp2fVPVot92KsK+cBQ0uvBbtYNqKTDTqg0fS8
+	k/w04wEKvyBcShKelB2Wk3ZTlO+FP0at55YJ1fEWhgEN6vk31YtiBHQdH/GCwT8f0z+BsiBYM31
+	gEZ+dJXeZKKP9VaGR4WbHkp3EmCJGK7yAjtdYUGTW1AOpbWHtUYTH9ju0bKgG1eHNHicrC9REuf
+	sxnGb6d6sFRX/V1HxdK0OOgL11EbAMg5rNVHIQjcyqS4xa8hE0Aq4484oVtcngb2b+OO63nOYzx
+	iFBfeK2PiEkwy7SllRpKfCn4KTGBq6NDrKMeZj4UQ+1DmeYP7gOmyOwg/3Gv8cnQlIWkqio0IzZ
+	PHNYShq4RTFG8VRILS2VFGB7KPUUy93XKI/HZyfPWZi0zTpUvQxzgTCfuO+pNwjfhB84hEmi8MH
+	HXywrL5xDb6esJ2QPzmrrO1rGVUgAM+tF8UpjXwGusBX2kThgH6QL4ps0gjpFCJGZhmocV9gvn3
+	dbCnf6SOISXXFDmQeACWV4p//LkHZRoAN0Z4/0tLPVp4zz5UozFQ7w20ijat4H3JZWcb0FrvcJ3
+	H2cFUTTWYANOkMBCuCDpgSQ39m7rulbwi89CAJPYnqUB7l98kdSXk51QdqJSb7zMnbm+Cw==
+X-Received: by 2002:a05:7301:6908:b0:381:1926:dba3 with SMTP id 5a478bee46e88-3856983c0ccmr28838804eec.0.1796085445860;
+        Mon, 30 Nov 2026 16:37:25 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38566cd40c5sm126321340eec.10.2026.11.30.16.37.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 16:37:25 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:37:23 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+	Linux PM <linux-pm@vger.kernel.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Linux Driver Core Development <driver-core@lists.linux.dev>,
+	Javen Xu <javen_xu@realsil.com.cn>, Andrew Lunn <andrew@lunn.ch>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+Message-ID: <aw4WwwCvh_cbkKpu@google.com>
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki>
+ <3453261.aeNJFYEL58@rafael.j.wysocki>
+ <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
+ <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
+ <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -57,133 +102,128 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v7 09/10] drm/tyr: support write-combine BO mappings
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <aw3YDYBT9lqkbRNj@um790>
-Date: Mon, 30 Nov 2026 20:11:11 -0300
-Cc: Alvin Sun <alvin.sun@linux.dev>,
- Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Lyude Paul <lyude@redhat.com>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Johan Hovold <johan@kernel.org>,
- Sami Tolvanen <samitolvanen@google.com>,
- rust-for-linux@vger.kernel.org,
- dri-devel@lists.freedesktop.org,
- driver-core@lists.linux.dev,
- Ke Sun <sunke@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <676AD4ED-AE96-4DE3-9479-BE6F714BAACB@collabora.com>
-References: <20261122-tyr-ioctls-v7-0-3a2af624b992@linux.dev>
- <20261122-tyr-ioctls-v7-9-3a2af624b992@linux.dev>
- <992B7455-18DB-46A3-8C94-EE5EE937EFC4@collabora.com> <aw3YDYBT9lqkbRNj@um790>
-To: Deborah Brouwer <deborah.brouwer@collabora.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
 
++ CC Javen Xu, Andrew Lunn for r8169
 
+On Mon, Nov 30, 2026 at 08:25:22PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Mon, Nov 30, 2026 at 6:24 PM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 6:08 PM Ulf Hansson
+> > <ulf.hansson@oss.qualcomm.com> wrote:
+> > >
+> > > On Mon, Nov 30, 2026 at 4:08 PM Rafael J. Wysocki <rafael@kernel.org> wrote:
 
-> On 30 Nov 2026, at 17:09, Deborah Brouwer =
-<deborah.brouwer@collabora.com> wrote:
->=20
-> On Wed, Nov 25, 2026 at 04:59:08PM -0300, Daniel Almeida wrote:
->> Hi Alvin,
->>=20
->> This patch does quite a few things at once and I'd rather split this.
->>=20
->> The change we _really_ need in your series is the stale cache =
-eviction
->> problem. It is unfortunate that this is a problem in general, and not
->> only in Tyr. For that, using the DMA API as soon as the BO is created =
-is
->> enough. You can do that in patch 6 by calling sg_table() before the =
-CPU
->> is allowed to touch the buffer, like you already do in this one.
->=20
-> I agree you could add this to Patch 6 (the helpers patch) and I think =
-a
-> comment would be very helpful. IIUC something like this might work:
->=20
-> +    // Ensure that the CPU cache is flushed before userspace writes =
-to the buffer.
-> +    // This prevents a subsequent CPU cache eviction from overwriting =
-user data with
-> +    // stale zero data remaining from the initial allocation.
-> +    // This mismatch can occur when userspace is using the =
-write-combine
-> +    // caching strategy.
+> > > > Address this by rearranging rpm_resume() to call rpm_idle() also if the
+> > > > device was already active and drop the direct last_busy update carried
+> > > > out in that case as it is not necessary any more because rpm_idle()
+> > > > updates last_busy.  Also make the rpm_resume() kerneldoc comment match
+> > > > the new code flow.
+> > >
+> > > While I in principle agree with the change, I am slightly worried
+> > > about users that call pm_runtime_resume() and who call pm_runtime_get*
+> > > quite soon after. I can tell if this is a common behaviour, but I am
+> > > sure I have seen something like that.
 
-This is not about userspace. If you vmap() and then write a BO created =
-with
-map_wc=3D=3Dtrue before you call sg_table(), you'll run into the same =
-problem.
+This can also be pm_request_resume(), for the record.
 
-The problem is that the pages are also mapped by other parts of the =
-kernel
-itself with WB caching. The initial values of the cache lines need to be
-flushed before you read or write that memory from the CPU side, or they =
-will be
-clobbered, regardless of who does it.
+> 
+> Out of curiosity, where have you seen it?
+> 
+> There are not too many direct callers of pm_runtime_resume() in the
+> tree and the majority of them don't do anything like this AFAICS.
 
->=20
-> Then if we remove coherency from your series (which I agree with =
-Daniel
-> is the cleanest approach) then Patch 6 could also
-> take a very pared-down version of should_map_wc(), something like:
->=20
-> +/// Returns whether a BO should be mapped write-combine.
-> +/// Write-combine and write-back are mutually exclusive.
-> +pub(crate) fn should_map_wc(flags: u32) -> bool {
-> +    flags & uapi::drm_panthor_bo_flags_DRM_PANTHOR_BO_WB_MMAP =3D=3D =
-0
-> +}
-> +
+I'm not quite sure about the particular pattern Ulf mentions, but I see
+lots of sketchy code the more I look.
 
-I=E2=80=99d prefer if honoring writeback mappings was its own small =
+e.g., the dedicated wakeirq stuff here makes me scratch my head some:
+
+  56f487c78015 PM / Runtime: Update last_busy in rpm_resume
+  4990d4fe327b PM / Wakeirq: Add automated device wake IRQ handling
+
+Commit 56f487c78015 seems to suggest it's relying on a non-zero
+autosuspend delay to avoid problems. (Very sketchy IMO.) I can't tell if
+those are actual functional problems, or if that was just a suboptimal
+behavior / performance problem.
+
+Or maybe some Intel soundwire / intel_component_probe() (with
+comments!)? And there's a lot of similar-looking code elsewhere in
+sound/.
+
+t7xx_mode_store() (drivers/net/wwan/t7xx/t7xx_pci.c) looks buggy too.
+
+I think those tend to use autosuspend delays. But see below.
+
+> > Did you check?
+> >
+> > I don't know how many of them there are, if that's what you're asking,
+> > but they should at least use an autosuspend delay.
+
+Even autosuspend delay is risky, as that's just asking for a race
+condition. Any such users need refcounts, or proper failsafes in
+.runtime_idle()/.runtime_suspend(). And it's quite subtle to get the
+non-refcount approaches correct.
+
+There are some strange ones that I pointed out here:
+
+https://lore.kernel.org/all/aweHkBnEGG5f8veE@google.com/
+
+    drivers/net/ethernet/intel/e1000e/netdev.c
+    drivers/net/ethernet/intel/igb/igb_main.c
+    drivers/net/ethernet/intel/igc/igc_main.c
+
+I think they're functionally correct (due to .runtime_idle()
+safeguards), even if strange.
+
+But drivers/net/ethernet/realtek/r8169_main.c is a similar one, that I
+believe is functionally wrong today, and possibly made worse with your
 patch.
 
->=20
-> Then the only place you would need should_map_wc() would be in
-> new_object() since the dummy object and kernel bo can just keep using
-> write-combine.
->=20
-> Finally, Patch 6 could also have your getter function for BoData flags
-> which we will still need for your bo_mmap_offset() callback.
->=20
->>=20
->> Two other things are done by this patch:
->>=20
->> - Honor writeback mappings -> this should be its own patch.
->> - Add a "coherent" flag, and thread it through the driver.
->>=20
->> What it does not do is "support write combine mappings". In fact, =
-write
->> combine mappings is the only thing properly supported and tested so =
-far
->> :)
->>=20
->> The problem with the second bullet point is that a) everything else
->> needed to support coherent=3D=3Dtrue is missing and b) I don't have a =
-system
->> where coherent=3D=3Dtrue to test this. If others do, great, but even =
-still,
->> lets do this as a separate series. So I'd prefer if the coherent flag
->> was dropped, along with patch 8.
->>=20
->> =E2=80=94 Daniel
->=20
+Specifically, see:
 
+  phylink_link_up -> rtl_mac_link_up() -> pm_request_resume()
+
+In that context, netif_carrier_on() has not yet run, and so
+rtl8169_runtime_idle() may still rearm its suspend timer
+(pm_schedule_suspend()). Because rtl8169_runtime_suspend() does *not*
+recheck netif_carrier_ok(), this means that 10 seconds later, we may
+runtime-suspend an active link.
+
+I believe this technically regressed with commit 8a3c76523e44 ("r8169:
+add support for phylink"), where the calling conditions for
+pm_request_resume() changed.
+
+I'm no netdev / phylink expert, but it feels like maybe the driver
+should be doing get()/put() in .mac_link_{up,down}(), rather than
+relying only on carefully crafted .runtime_idle() + pm_request_resume().
+
+> > Also note that if the initial pm_runtime_resume() resumes the device
+> > and there is no autosuspend delay, it will suspend immediately even
+> > without this change.
+> >
+> > > Anyway, for these cases we may end up doing an unnecessary round of
+> > > suspend/resume of the device. Maybe not a big deal, but something that
+> > > could have a negative impact on probing/boot.
+
+If it's "only" unnecessary suspend/resume, I think we could live with
+it, or patch them up later. I'm a bit more worried about all the
+functional bugs hiding around the tree.
+
+> > If this adversely affects anyone, I'd like to understand why and help
+> > them to do the right thing because they are probably doing something
+> > super-fragile that works incidentally.
+> >
+> > To me, consistency in the core is more important than preserving the
+> > existing behavior to support such fragile cases.
+
+I agree, I think anything that's noticing this change is at best fragile
+and probably buggy. It's probably worth making sure we don't completely
+break obvious stuff, but I don't think we can maintain every fragile
+thing that exists today.
+
+Brian
