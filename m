@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132233;
-	b=YJ/HujtpT7wI29Q6kaOn2d5n2UolEt3Du24GBHB5WnniRH58yvFNX6ux83VnavztDYv/
-	 nJP/6wXtVhS1LwVuS1/YPqnpbjKsXZ5h+vKqgCwek7YsXf5WJGkFRIB/OKdGOTj7S45du
-	 pGU/hIsFEGMxkZunA1fq+CQZmHsIX49yeDfDGEKWf3LMNG3ytCsX8OH9Us0HqS5Fwi8jC
-	 wBIJ61KEt+k6bBGl3qRvRoXPGgt+9UPb2jNM9BS4MTYul8HuypxXIix+xUpEP90jLg/MZ
-	 A0sr/8MW+2j3h2ln3JaXeKuju9XESkyFOOK4v5SC3VpC6CRedu5gvAzThsSeJ2uPYcQ==
+	t=1796132397;
+	b=HcKoED9U80Pv8X5st+LvWXTbK8XH1jxdlzhLKgplrGqBGmqxI/QW/90Q29H7KY2jFbao
+	 pv5BdPHcotBFp03JbS0HDLtsQFjXi2RhsWUhACQwwZ8r3wMQeys+hUdH6gVQoQiiJ9/cM
+	 sV2iLxIhfppvxCJIkcRt6x101jF7T31Gh/iFuUEb2drGp/KEqMeogJSrVetcfOU3+xl08
+	 QZOyA7/xmOkLibJQRbIGfgMHvIz/ZjmJ7YxsbuEiTfIZzBBUMug2Tl7O1GxgW+3h0sQkn
+	 D7B/HMMRXwBUq5UAyfc8WOx6s/9f48dMdIlicqF1EgoFh0ofIv5HMRgbc68U8b8C3oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132233;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Zg5xsA2MtJBryHvyT9DU6QjsX+ri3NAENppLMWa2BM4=;
-	b=nrQ/t69ZiXuIz1h+TMHhnxyJPvHoliNtbSSlCIoxOx4/M0tb8BWPzW2WF9AdinqbSGEJ
-	 Y1PuUJYK5ZczN/CgdMMrsu0ibcB8Z3xY1oVO+byuVMT35VFRQXAKonD5mWlpFyeeosIe2
-	 SThyYvra3Qz/4rXlt+bamHRrFycN8snJv0Rcc8Irw2x1I3Y1ZEBUkg3/OS0XqmOxtjnhJ
-	 peW4uJZHZmwv7mB0gIO7u08cLDigD3WAeCq3XiRkowzAEsmT5B/JEKVh5BaEIeHZZmg+A
-	 EIAwpSycYfOgKxsT0G4Ntn6yyCsieG3ufycfDMao+LIPlGMTHcWtyW2FE7dvma+3H7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132397;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
+	b=BHDy8fba0YSyOTUuFO2w5pUB5oaigD0UFt+v6aRwFOAyXgJnJRxMBHLOMKH5feM+c5H+
+	 uWu01ZaRisFqw4C89ZHYWKXyHwBdmzdARErHXbf5vuYqe+cn8n+3WLsT2RyGHqXcTad+0
+	 8RAZ3iCyX3Zup8Brw9wYJVhS4iRTaiO2mRkPnn6MylrKIG7g4fn0chl1LjlyegonuIjK3
+	 H74Qn1duK1xbkWfYNhcxlsUkRpVSvXABaAijZ/iNC3j1Lb/ljlYJVz8fTwPbcLCpnQcbC
+	 25x9G9mH4xhesX6EUG6SY7qRFCy9yrOpzUtztywPy1x3Y+Ac7c6iWab+ivuDfIbV36A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIjrup7c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0333606A32F
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 13:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1F5606A31A;
+	Tue,  1 Dec 2026 13:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIjrup7c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8091F0089B
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 13:37:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtosHI0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8A41F000C1;
+	Tue,  1 Dec 2026 13:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132232;
-	bh=Zg5xsA2MtJBryHvyT9DU6QjsX+ri3NAENppLMWa2BM4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gIjrup7cqHG5EO07ZbA9mNzO4OIDmA0PNEBF/VfZ4DhLDTdxHotWC5m9xR6g00f9s
-	 jx21Mua/LdDFOBkvtPd7kVLGdp4NvSLcbxNHQO2WlS1jl8zsSHSikYzADJksW8NkI0
-	 RgTncN/BsopZW8XSddxoIO0tvCKK9mtX47PoGBwea9IUubGL+3zR7Di/2RVchVWovk
-	 JMr+XLc+i2DkKE/tohjrGZ9vY99AYvuKMncqMAqVPy2MMVaokfWiYpXbodtUQwUfTg
-	 3ZJZOGFFjBiWZcyHmxtFWPRRmDd0odfkwd/sbifPiSvoRMnYw3ZRPZdJeym10RhF0N
-	 6H+9VZTTVN3Fw==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso10178104e87.2
-        for <driver-core@lists.linux.dev>; Tue, 01 Dec 2026 05:37:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFwPSa6+z//JdlgX1YsOvLJ5yPG6Oq9s29Zk6wVF0VUiXl/npaBbQ9SX0w9D03Rz4oOe9tZhU54FOyOGQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+cXYB0KJx5mSBDbklw/jl2JZiElSi8OK44WQfRDGIdGu8GCdhK
-	3UxQt+fm3aXTLtZv0e/17EsiRWiW1TCdnzdevRe7xZHoko2RGHMzNB/pO6CO2iPNyfuGIJQWvDp
-	DKlE+1NeJkW3TxiMndk1nFd/8pk5ETlc=
-X-Received: by 2002:a05:6512:1293:b0:5c1:4bcd:c31b with SMTP id
- 2adb3069b0e04-5c1bc848c6bmr11771354e87.23.1796132230500; Tue, 01 Dec 2026
- 05:37:10 -0800 (PST)
+	s=k20260515; t=1796132397;
+	bh=T9mfYd0iZEv1ioqtEZtexadwg4xYjeIAoeN/CJpS3xQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HtosHI0rCXPbE4j4OHVme3zAkrGD0ARCingtYoItMLeX/eXAmLJXxTeKwL1J0sMXg
+	 l6mec2m483yjQx+VMP93Uk31BPljZISBhEtd7AH8cP7NYdNH72B8nVTZY7x526zG1o
+	 CNf/nqmKkq9EFdZhHUB153dbPO0I0iAWAwNZOdXF3g8wPVpD6/hZShOUq8iwQ0U1ZM
+	 KNbYjL6FzJCyNSHGe078xTtar1oNZCmvAXgHHjjlkZ4Ksl9v2uLzMe75WciD6g2X4k
+	 9jkQ0VqdOG90yKclqritVJSEFeKSzRYDqvv2Oc4E63YPvOfYm6wVXryxdDC0MQZHD5
+	 qAnGbd48k9ltw==
+From: Christian Brauner <brauner@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] kernfs: allocate in open before taking the active reference
+Date: Tue,  1 Dec 2026 14:39:49 +0100
+Message-ID: <20261201-atomkraftgegner-hausgemacht-leinen-269ed042978e@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261119191923.2223993-1-shakeel.butt@linux.dev>
+References: <20261119191923.2223993-1-shakeel.butt@linux.dev>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -59,113 +66,40 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
- <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com> <CAPx+jO8optWjJzF_z_L7c2V3EWNQyZ8PJCYhzHyUd_z2VT_h2A@mail.gmail.com>
-In-Reply-To: <CAPx+jO8optWjJzF_z_L7c2V3EWNQyZ8PJCYhzHyUd_z2VT_h2A@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 1 Dec 2026 14:36:58 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hp3_rdOJPKwBBUdTqW1x-kmcVKy0NL2LFKV59U6r4f+w@mail.gmail.com>
-X-Gm-Features: Aa3M54qIi9NmspIgIa5Nfo3ZD7FkdYayft0jxBAcVXaGpdqXT3I0Pi-5-tzbyN4
-Message-ID: <CAJZ5v0hp3_rdOJPKwBBUdTqW1x-kmcVKy0NL2LFKV59U6r4f+w@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Brian Norris <briannorris@chromium.org>, Alan Stern <stern@rowland.harvard.edu>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=brauner@kernel.org; h=from:subject:message-id; bh=nbLCgFc49HN+Dbpd6LYP+iQgGDrvD5Yls10vbG3Z3YE=; b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTznVNdeeR0ptH7stZv7wLdvGafPN/EJzZ5Wrb0njsyg TNMEmM/dJSyMIhxMciKKbI4tJuEyy3nqdhslKkBM4eVCWQIAxenAEzkjhAjw5Wv4o7irgcPfjyj dm42T8NqPoV3HxRfqT94uVrDnfOwWx0jw5GXqRtTJe3+v7v63ypNZEfsqoN6216p/etgKD4d/pr fnxUA
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 10:16=E2=80=AFAM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
->
-> On Mon, Nov 30, 2026 at 6:25=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
-> > <ulf.hansson@oss.qualcomm.com> wrote:
-> > >
-> > > On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@ker=
-nel.org> wrote:
-> > > >
-> > > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> > > >
-> > > > If rpm_resume() actually resumes the device successfully (that is, =
-the
-> > > > device's runtime resume callback is invoked and does not fail), it =
-calls
-> > > > rpm_idle() to check whether or not the device really is in use and
-> > > > possibly start an autosuspend timer for it or advance its last_busy
-> > > > timestamp.  However, rpm_idle() is not called by rpm_resume() if th=
-e
-> > > > runtime PM status of the device is RPM_ACTIVE to start with, which =
-is
-> > > > inconsistent and may be confusing.
-> > > >
-> > > > Most importantly, if no runtime PM references to the given device a=
-re
-> > > > held when rpm_resume() is about to return, skipping the rpm_idle()
-> > > > invocation means missing an opportunity to suspend the device that =
-is
-> > > > not otherwise prevented from suspending.  If autosuspend is used by=
- the
-> > > > device, an autosuspend timer can be expected to be started for it w=
-hen
-> > > > rpm_resume() is about to return, but that will not happen if the
-> > > > device's runtime PM status is RPM_ACTIVE to start with.  The next
-> > > > opportunity to start an autosuspend timer for the device may not
-> > > > appear at any time soon.
-> > > >
-> > > > Address this by rearranging rpm_resume() to call rpm_idle() also if=
- the
-> > > > device was already active and drop the direct last_busy update carr=
-ied
-> > > > out in that case as it is not necessary any more because rpm_idle()
-> > > > updates last_busy.  Also make the rpm_resume() kerneldoc comment ma=
-tch
-> > > > the new code flow.
-> > >
-> > > While I in principle agree with the change, I am slightly worried
-> > > about users that call pm_runtime_resume() and who call pm_runtime_get=
-*
-> > > quite soon after. I can tell if this is a common behaviour, but I am
-> > > sure I have seen something like that. Did you check?
-> >
-> > I don't know how many of them there are, if that's what you're asking,
-> > but they should at least use an autosuspend delay.
-> >
-> > Also note that if the initial pm_runtime_resume() resumes the device
-> > and there is no autosuspend delay, it will suspend immediately even
-> > without this change.
->
-> Okay, honestly I didn't know this was the case.
->
-> I believe the device stayed runtime resumed until there was another
-> explicit request arriving to runtime suspend|idle it.
+On Thu, 19 Nov 2026 11:19:22 -0800, Shakeel Butt wrote:
+> kernfs_fop_open() allocates the open file, its seq_file and the open
+> node while holding the file's active reference.  The seq_file is
+> charged to the opener's memory cgroup, so in a cgroup at its limit the
+> allocation reclaims.  Removing the file waits for active references.
+> cgroup rmdir does that with cgroup_mutex held, so every cgroup
+> operation on the host waits for that reclaim.  Deleting a netdev waits
+> the same way with rtnl_lock held.
+> 
+> [...]
 
-Which may be triggered by user space via power/control at any time anyway.
+Heh, that's in the same spirit as my procfs rework. :)
 
-> In that case, I guess the impact from this change should be rather limite=
-d.
+---
 
-Yes, it should.
+Applied to the vfs-7.5.kernfs branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.kernfs branch should appear in linux-next soon.
 
-> >
-> > > Anyway, for these cases we may end up doing an unnecessary round of
-> > > suspend/resume of the device. Maybe not a big deal, but something tha=
-t
-> > > could have a negative impact on probing/boot.
-> >
-> > If this adversely affects anyone, I'd like to understand why and help
-> > them to do the right thing because they are probably doing something
-> > super-fragile that works incidentally.
-> >
-> > To me, consistency in the core is more important than preserving the
-> > existing behavior to support such fragile cases.
->
-> I completely agree, but just wanted to point out the potential risk
-> for regressions.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-I see, thanks.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.kernfs
+
+[1/1] kernfs: allocate in open before taking the active reference
+      https://git.kernel.org/vfs/vfs/c/8900b8b7e0d8
