@@ -1,99 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085452;
-	b=N5vec5zEieqwNdzahkKiovdi2EnITCLIJLw0VM7hxMEBpPFdc182WE8pHlfPDkbdHWLz
-	 DInITiumLaz8YR2O/kvlFEdcLvsnBdvROQEiWGqS7PnO+1lRECi+1QyBpliXII+jx0NRI
-	 9v1w4F/m62c4IS/WPA3xGzpUJmyH8YXFr7PybJOO1XD5ImFR963NqlQ8xm5GrsmbHicnt
-	 uLvP6g78IQJ+6eRi6eCI2TK9j6N/lP1x+RSj9zUy0biEU2JRGGT2rTQMm0CGWR3j58diF
-	 kmEpD/2z2PRp+TARZSExZxMZlT/h5Ey7kapWBKPNZM7MTFYBMsx5PN18xYuwunMK0BQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085452;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
-	b=3USsYnqHj9vcNv0Ej9c91rKqGTly8UhKWTg2apGU3HNcT8V02MKhjJHR9UEkWlfoqaNO
-	 WBNxc/VL2pm3vst9VxHKAj0NwEbZL+wPPatPWwyI3MbiWvn7LlV+07vuJ0N9iXD9+i7e0
-	 s403tj4vzUOv4l7G6dUfgj2JwT12yN3m5UxKhfkzIL2GyecWkzkS7RfFXLgC96hOsEuhu
-	 FBslqDDIjvQK4JlVRfGV1y81POOyk2i+MmELXOnzEXsUm2w0KzSWxQRIuxkEFMooUnPRA
-	 65dCdc3Za6zfF51mysc48peB8X6azkX+9MyadFJ77A/Sn/c/DiXE5j/DNnEj53qB8+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d3q3b08r;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796089551;
+	b=c919e3aLXtL/JOpmHbFANQFY9mv0WQsaLuGY0k0j3MwqvbvwX79N2XLXCARBT/Uu+roB
+	 yccG+G1qhbL/6TztjhxxlfwjVsDxWlK7XcAJxgcu0J0+sPQ0ujmcKlr6pfrSK42qhnlvI
+	 UJRyJZs2w9bgg1JF/QSXESZ2tuAz3cwd7VKNUfo5TU9KlOM6Nf18SR7wBUS8Sgo7CzgQr
+	 pOsr/pTfKEkHWfOLIeez2/yMEcuSQNYTRefVWfdfXloJeRIDjpIzAjcMw+MhO+I0vWjYp
+	 ZJVmJc65+vOfe8obn+84AdaJ1qzulsyzsp1U+W/O14OaOzqDRsPs4zQq1VJ7Gf6Yhbg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089551;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dtF0AxTyTwzfrGq04dRWapFjDp0U5dNe4EGhWRAAYVg=;
+	b=oOoe/v5FxnQLqhL5EfhcWq7lxozRDtfaDislS4oBctbFc8YgTrFW5+rgfJf8luo7QK5J
+	 4DfnDvOzqo8e6XPC1HoyznbmpZPhqP4jlAFnyDRARUvzs3mZB6V8F83iZc0ZDWqJ9+QPS
+	 +4gpsbNlYquBOIyvsyaBsph+aTF82GRxWy4GKY3jFBO2YeIEAHyARzDjoOTFysJPGIXDD
+	 jhkFJw8YLmNwqzEgM1UzF/mw66rO+PRN3OHLoiDOpeoHY3DZkO+vlXtY+k7JEdPkjE3HQ
+	 MpPR0ey5ssVvCphq5/aLnzyikZAIZcTUMOEZjnmJREv9V1coaeRWSgBmLAgxrHgQa9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="RWh/1vI9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013035.outbound.protection.outlook.com [40.93.201.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9CE606A320
-	for <driver-core@lists.linux.dev>; Tue,  1 Dec 2026 00:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9CE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F31606A320;
+	Tue,  1 Dec 2026 01:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F31606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d3q3b08r
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a3c08d6928so16971398c88.0
-        for <driver-core@lists.linux.dev>; Mon, 30 Nov 2026 16:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796085446; x=1796690246; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
-        b=d3q3b08r3KgYGMQ3fov1AolkvA1PrI5b/cFZ1+iOsC0/Htqna1UBGXYW9qAu+3nOs0
-         k028OiHVDJ7H53b2GNGVyRC+EkxFiUkFKVOn5ytpz1fqNUzRIBMVzpDdG3oCh+2AD2BR
-         YqggTAPPeo42SVY/ZqYG6HL+jaYHE0WTX5amk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796085446; x=1796690246;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AtKkRXM+JUs3lcI+W1AOWEmu6bZh+dtmLlXv20sg1EM=;
-        b=AMmW5MWOGE/ZrgcVA8LjaWqhBH8udvlenc9r7sq/ZtaXEctvz/t3G5GVq+hHPx/gXv
-         IXhIZUdgLI2KSe25XQD8qLp2MTZJgfM8/TwR/LRuBvaqlVj6qHyZ0MWykyOzmEpfYPx0
-         2co6kyZptRcl269x3G0lYTro2uwmIyD/eVBhJVOT1hoKqIn9SwEGex3Kugihax3SyT+y
-         jH5HAZEZEZRldoGxHaE1/OOc43QRqexlVutgVyRFwP41Koyb2jtLSIQYZ6G7Z/cwuA9H
-         8kD/l3LqYVU3T/hgjUa3dpb+7hemr+uhUatvgmFumHFUiIbzpxaNdyYNpLHjSEtleEan
-         It0w==
-X-Forwarded-Encrypted: i=1; AL+hErEC29ST4ZDSEvv5Qs/vZTJiNFhmSCBITKSdd5CuNw5jH9URLwHZfNGd7yebdXzUYVEluZZONFZyieP7iQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+sqijOmjfSmzRXfnqvNI1EvV4p8euvg4AP3M9LwxPJNeSMxxOG
-	WTgtfEAQfhdLnbsr4evDVfSbK6Fe3XCAa5WX0MT+FA9MacAby4GMNTnboc7L0887AQ==
-X-Gm-Gg: AZFdTZeH8Zqr4etr4oMsBTBPsiqP58Rp2fVPVot92KsK+cBQ0uvBbtYNqKTDTqg0fS8
-	k/w04wEKvyBcShKelB2Wk3ZTlO+FP0at55YJ1fEWhgEN6vk31YtiBHQdH/GCwT8f0z+BsiBYM31
-	gEZ+dJXeZKKP9VaGR4WbHkp3EmCJGK7yAjtdYUGTW1AOpbWHtUYTH9ju0bKgG1eHNHicrC9REuf
-	sxnGb6d6sFRX/V1HxdK0OOgL11EbAMg5rNVHIQjcyqS4xa8hE0Aq4484oVtcngb2b+OO63nOYzx
-	iFBfeK2PiEkwy7SllRpKfCn4KTGBq6NDrKMeZj4UQ+1DmeYP7gOmyOwg/3Gv8cnQlIWkqio0IzZ
-	PHNYShq4RTFG8VRILS2VFGB7KPUUy93XKI/HZyfPWZi0zTpUvQxzgTCfuO+pNwjfhB84hEmi8MH
-	HXywrL5xDb6esJ2QPzmrrO1rGVUgAM+tF8UpjXwGusBX2kThgH6QL4ps0gjpFCJGZhmocV9gvn3
-	dbCnf6SOISXXFDmQeACWV4p//LkHZRoAN0Z4/0tLPVp4zz5UozFQ7w20ijat4H3JZWcb0FrvcJ3
-	H2cFUTTWYANOkMBCuCDpgSQ39m7rulbwi89CAJPYnqUB7l98kdSXk51QdqJSb7zMnbm+Cw==
-X-Received: by 2002:a05:7301:6908:b0:381:1926:dba3 with SMTP id 5a478bee46e88-3856983c0ccmr28838804eec.0.1796085445860;
-        Mon, 30 Nov 2026 16:37:25 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38566cd40c5sm126321340eec.10.2026.11.30.16.37.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 16:37:25 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:37:23 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Linux PM <linux-pm@vger.kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>,
-	Javen Xu <javen_xu@realsil.com.cn>, Andrew Lunn <andrew@lunn.ch>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-Message-ID: <aw4WwwCvh_cbkKpu@google.com>
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki>
- <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
- <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
- <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RWh/1vI9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lT0Mf729hwkNWus45k8+rvE8oT2j9vx6JMZcGJRtJeo0S8DzhbxCbDboIzl8CSG9jpw+98F4Qr30O5COIAkLuL6V2V0wAzWSRGSQrpLT1KZk3VrjyI5RjXYB/ACfNNfuyDZnLxxaiCIJm9GEkgmSpAftFa+sGEEMjWuCfu81ZAHCsdM6zGexmOooEGKD9bhDkGwRXOygyZ6+Rod4xVuQAGLapmsMT2wL6tIr/WoUXIZE32oMW4F1JhZkw8mR9gr6G5RZKKfnoS1kMV9ZdLcrrceAfSTJ6WZFsIGqPxu6CnGyzWQ0UbMkxe1Pbik5HaSG2KAy/N7rX93I9o5I3IpXGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dtF0AxTyTwzfrGq04dRWapFjDp0U5dNe4EGhWRAAYVg=;
+ b=LycrCqbCLSi+5oZ5swklZlOYlb0NvAQqKyzjQFuCZp8wg8iMf0PRGuAucMihmojp4cJGW+LthMAqEOuL5aiGe+s6wKqxSd6d2c3cPXHfho3JGqXk3ytUjXGKXYqe+uY0cpzD94dEZG8s3bcmGODtwUJJrg3dG7PMs+Yb1DCQPLigQhWlGMWISB9ZxXgEYkkgpY+AQ5+lIwHlhWAq89eFjNS0iRxm/4+hegsu6EQqRDdPy8DMFHHTN6xwbf/AsEhy/ygITpVAGyvOswY6zMoNWGVbQtljZrwuN1/yO3tJeBlNa1Iff7ReJq1uTebZ2U8zjk8zQy4s4hr6bDD+yqHPLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dtF0AxTyTwzfrGq04dRWapFjDp0U5dNe4EGhWRAAYVg=;
+ b=RWh/1vI9gYjzKeGP8yzHGBHIxup0TJZYtdX5yIEjQawwyLlkLlfJFb8fuMe5J02hft7c1Xhw8QoWqYmGtcU42bIKlk2rumuXGTXMb5ptqA8pd/Hyhd1nlznIPzPf9gFnlITxtJA2KUnDnfWicuin8Er+6u1w9ExKUpMeBO3azFE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH8PR12MB7376.namprd12.prod.outlook.com
+ (2603:10b6:510:214::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 01:45:44 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 01:45:44 +0000
+Message-ID: <976a20b1-9e40-4cff-ba70-5c58c98a340d@amd.com>
+Date: Tue, 1 Dec 2026 12:45:37 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 02/10] coco: tsm: Register the TSM class before device
+ drivers
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
+ linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-3-aneesh.kumar@kernel.org>
+ <20261123152903.GG179082@ziepe.ca>
+ <9f92f7ed-5198-45aa-9cef-515ccbf98398@amd.com>
+ <20261124170754.GB114530@ziepe.ca>
+ <17ee3598-9cc3-45d8-b068-31fafa06268a@amd.com>
+ <20261125141722.GB246011@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125141722.GB246011@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY0PR01CA0009.ausprd01.prod.outlook.com
+ (2603:10c6:10:1bb::10) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -103,127 +113,113 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH8PR12MB7376:EE_
+X-MS-Office365-Filtering-Correlation-Id: 042a798b-ed01-4d8c-c282-08df4f4cd07f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|4143699003|11063799006|261009223027099003|261009220027099003|261009223327099003|261009221227099003|22082099003|18002099003|261009221727099003|10067099003|56012099006|261102130727099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	JHBiDqs1WaamMWye+u2SowcFVxOlpqXMlMmvGcOU4dlrhfWsEi48NxzDu46qHVdefQQd4k0fzpVbjlL//XUZQB9x5060u1/0pQOlyj0LIa5z973VRexpcXi3z9e3ddRLX4Qase+/a97SWXSwrerPIXXasrnyJJHaHnd+gxfSxn597MQ3PTpUfCyf/oU0XTV6snVnsD0FSiyHAv2SY2OFs9T1xP0zqYBgz2boSHSwrv2DyGU5CMFoCuXfZ1X2FWXfJtTHABrNF/CHzBOzIbizn1mMPcKjWCVQjb+LapIxy7DwenRVLXFYheBdoVhdWRjhZpnKyX1tRmJ5aXicd/uahdd88go1DyeXZxMcXXuKPxWAncw0H/SzD3rA9maRQFT7+lY5syOWGMRWdzWpLSieI+G9NCRrfVwzs7UPoozCg+6vh6GZY2TG9LXrRIy5F1aUa1jaY1YxWv1bBxKQ8qI92XCAefSgN6IWGe2Vt5845raA6tIbWgNCEZ/LVPYuZB1U9Zuw9wQ6uGnBFri1ZXjP30vjCZQ0Zn/w42AxnDpVIIr2+OrL65CCr9lBh8klR/bPfU5Ip8yGW2CdjxZPIm07NYoXijUvfTf6EjkvTZojh+BEc2i7cqTSm/JGOLPqxbn4XdsQS49a5v+BjREqy5MNUmaWTT2231n/9l1CAFB0/Jo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261009223027099003)(261009220027099003)(261009223327099003)(261009221227099003)(22082099003)(18002099003)(261009221727099003)(10067099003)(56012099006)(261102130727099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cUdxL0w2dmtFbnhwZXI2SHhxblFlQkdXK0laOE1RWDVLTUxRV2VaOUpFSm50?=
+ =?utf-8?B?Yit5U1VkRTZLMjVhTFhCTkIrMTFWVkN1SU41QS8vUlFEaDJSWTBuUG83UUJY?=
+ =?utf-8?B?MVMweVRvRTV4TnBIV1p4U1k3WkNkQjRoc1g3Qmozb1ZEOFhVVVhDMUlSQ3dG?=
+ =?utf-8?B?TERGNmtHaysyVG0zNGdTRzhkQVJaQ3gwblJUTGhDbEh3Y1c1SHV4MzRuS2F0?=
+ =?utf-8?B?ZlErNHhjZFFCN05WaTIwTWxwK1VzVEdlVGpXTFVrakRsSkZ0WkhtVVR0eXRM?=
+ =?utf-8?B?dWZXQjEzcm9Gd3c3TmNjUmxrcXh4a2J0NVBDNVhYZjhEdi9lY25qVkdPRTlI?=
+ =?utf-8?B?ZzJIWEdJMzBMOFlQdkNSSXRVREpGT0dOQVFoYlJiZWJGbG4vWHJpbHhRb3Nv?=
+ =?utf-8?B?RmtuVitORGNzc0hiZHdyVFNKWmtuTEFWUnI3TWo5YWJ1YS9sSmg2Rm1kK2J2?=
+ =?utf-8?B?V0cwNDliYUthNEcyVExiOTArRGV4N2lkWmVFOWx1djdZU0FnVnkzM0lUeHNh?=
+ =?utf-8?B?djlzZEc5VEcvSUFRSmZCcWVsV091a0tkTktEQ0tLRGlzRWZNRjh0MEdiMmR2?=
+ =?utf-8?B?d2JMaE92SGpzMFA0Z0hTa092Qi81MG9EUVBMd3VOQklCN29JNElFL2lyeEpj?=
+ =?utf-8?B?ektHdUhhdHZYWUxSOHR5ZVp0MDVTRXJzVis0OVE0YnBnbVc4bElKbUZTQ0c3?=
+ =?utf-8?B?SnMxY0dQd1BCNHFvSUFjQnhDd2NqREpodzVtS3U4OGE1L04xTi90aXd3SnFi?=
+ =?utf-8?B?bHNydEpXOTRQUnhIbmErRjRnNk42Y0ZISitkTmNzZXVDUVJnaTVrbS9sUnBS?=
+ =?utf-8?B?RHg2WlFlcVVDT3VTaFY0aEhnSGVmdkZFR3FnR3hJTXB4QjZNYkxqMzhOTzR4?=
+ =?utf-8?B?UWN2S0VxcXRxYjQ2VHU5U0FlS1paaG9VRnJCWitMTTU4UTV4cG5vOTVxcndV?=
+ =?utf-8?B?QkxzRUNGWHB5UVhGVEcwL3oycUt1MDdPQXVsVGZ4VXlQNDMwd2NKT2NMYVVl?=
+ =?utf-8?B?UWdXYnlSa2dweG1WZ3ZIYXhkRURCcUZkUmtqbUM2ajRxT0lnNXFpOW9IZjd4?=
+ =?utf-8?B?dVFwVkNEYkZLTFRsWXJHRlpkTWQrOUlqM1BMNXFFVVRDalhFNXB4WHJCbzd6?=
+ =?utf-8?B?U3dvZndYSFRNT3RwaXFMbmhWQUtEWjVOcjN5VXdIeFlpbTZoK1NBdXU3QUF1?=
+ =?utf-8?B?WVBJRXpWdUx3YVBHcmZIc2V0VWZMS2VnWHFaZ2VDakNPSUtieFBUVkg2T3NT?=
+ =?utf-8?B?NUE5b3BvNlAxbHc2ZXVMVFc4cytUMmlFQUhZV1pmTEZtWHdkZHZZaGluNDlJ?=
+ =?utf-8?B?T2Q0c1A4M1B0YXRzTW9uMHcxYmYwVC9JTnhFOUMvOU54bzBPQU5pcDRBTmE1?=
+ =?utf-8?B?eG1WZGxWYVRPMmUvcDk0TzRYRFVscmp3U0lZSU9VODd5eHluaWRteDlCdGNl?=
+ =?utf-8?B?ZTMzNTY5V2pCRkNiZDBqdDViY0dMdVA1b3UwNzRrOFlnRG5YeTE5ZnROZVBu?=
+ =?utf-8?B?SHhLWGRUZXdLQU1qRk8zUUhHbWZldnJyNVl0NVdNQ0Z0K3c5R0VlcXQ3MjVT?=
+ =?utf-8?B?ZWRMRk1yVDlWQTlNVllJQmQ4VmM3L3dpa0l6QzhYZndnYjdaL2lsR2xPMDhs?=
+ =?utf-8?B?THhMSGFSWUlnR2IvNk96WlRVYk1YWGtXQ2V4RHpCNGlHRHRNRWdDVUwxUmFR?=
+ =?utf-8?B?WldSY2NmaFVCMXkzWGRkbG1FZEQyK0VzTHhzbzQ0UkJ4Z3VnbkI0V3V5RlFs?=
+ =?utf-8?B?WkZRSm9ocEtENUFocWlOQkxqYnFmeWNYUHpoQnhreXd3end2RW0rWHl4L2Nl?=
+ =?utf-8?B?SnA0enczZzZWazg4YVhHNFJnV2RtekZKQmk2anowVGNHQ1FzWU0wWFpiK29w?=
+ =?utf-8?B?OFRBb2NLaHV5UExlbkFnaDREakxjeml0VnZsSUR6TGs0QVpxRUtxWE51R2JT?=
+ =?utf-8?B?STlTdlMxYWpMSGdRTHR0VGlIdjVTbmt4ZXhpdXhncGNlV05od1NKVGxpYnpU?=
+ =?utf-8?B?WnpNZ25sWW5XNVRKdTQwbUJLN295Ym5oTHFMMVBtV2ZFS29wT0cxOXJKTEJo?=
+ =?utf-8?B?YjcvUlQ0TmJVTnN2eWJpOEd0bEF6MTZkWFJmaGphd096Y3VJTC9nMFlFZnVD?=
+ =?utf-8?B?cUU3aWh5NCs2cEJyQWNIVmhKaFQ2Y1VwWXZjdkRPVzQ3aWFGU1BpMDMzbWg5?=
+ =?utf-8?B?THpiSHJQN2FzQXFJRGRkNEtjWk8yYWJMK1dSMXYwRDVqaC84bWttMGRuOWRs?=
+ =?utf-8?B?UHg1dTJNSlh5OG5Jdm1GQTJVcTczS1BSbzkzQ1cxVnFvNDVyaXFXUzNZa1di?=
+ =?utf-8?Q?s59GabT9e33oIGKiJQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 042a798b-ed01-4d8c-c282-08df4f4cd07f
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:45:44.5160
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: aDIS55sjvn2WfAs5GK/g8B5gkSr/BLBI/kpkCNCxVEsmtqwwx1xWLCvZJsYng00fsEmZpWGIr/Atbn5T3Jx9nQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7376
 
-+ CC Javen Xu, Andrew Lunn for r8169
-
-On Mon, Nov 30, 2026 at 08:25:22PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Mon, Nov 30, 2026 at 6:24 PM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 6:08 PM Ulf Hansson
-> > <ulf.hansson@oss.qualcomm.com> wrote:
-> > >
-> > > On Mon, Nov 30, 2026 at 4:08 PM Rafael J. Wysocki <rafael@kernel.org> wrote:
-
-> > > > Address this by rearranging rpm_resume() to call rpm_idle() also if the
-> > > > device was already active and drop the direct last_busy update carried
-> > > > out in that case as it is not necessary any more because rpm_idle()
-> > > > updates last_busy.  Also make the rpm_resume() kerneldoc comment match
-> > > > the new code flow.
-> > >
-> > > While I in principle agree with the change, I am slightly worried
-> > > about users that call pm_runtime_resume() and who call pm_runtime_get*
-> > > quite soon after. I can tell if this is a common behaviour, but I am
-> > > sure I have seen something like that.
-
-This can also be pm_request_resume(), for the record.
-
+On 26/11/26 01:17, Jason Gunthorpe wrote:
+> On Wed, Nov 25, 2026 at 02:34:38PM +1100, Alexey Kardashevskiy wrote:
+>> On 25/11/26 04:07, Jason Gunthorpe wrote:
+>>> On Tue, Nov 24, 2026 at 11:40:16AM +1100, Alexey Kardashevskiy wrote:
+>>>> On 24/11/26 02:29, Jason Gunthorpe wrote:
+>>>>> On Mon, Nov 23, 2026 at 02:03:29PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>>>>>> Register the built-in TSM class with subsys_initcall() so it exists
+>>>>>> before a platform TSM driver probes, independently of object link order.
+>>>>>> CONFIG_TSM is boolean; remove the unused module exit path.
+>>>>>
+>>>>> Why isn't it modular? This is going to force alot of stuff to be
+>>>>> non-modular.
+>>>>
+>>>> The TSM core registers a class. The platform TSM drivers register
+>>>> TSM devices of that class. If a platform module loads before the TSM
+>>>> code - the class is not registered yet so it fails. We could either
+>>>> teach modprobe or have dependencies in the module or do this:
+>>>
+>>> I understand that and Aneesh's patch is fine to solve that problem.
+>>>
+>>> I'm asking why it isn't modular. They don't conflict, using
+>>> subsys_initcall works just fine as a module.
+>>
+>> it "works" because it is module_init() in include/linux/module.h:
+>>
+>> #ifndef MODULE
+>> #else /* MODULE */
+>> [...]
+>> #define subsys_initcall(fn)             module_init(fn)
+>>
+>> and then the dependency problem again. Do I miss something?
 > 
-> Out of curiosity, where have you seen it?
+> What have you done to make that a "dependency problem"
 > 
-> There are not too many direct callers of pm_runtime_resume() in the
-> tree and the majority of them don't do anything like this AFAICS.
+> The module loader chases the symbol graph and orders the module_init
+> calls based on a depth first ordering of the graph.
+> 
+> How do you get things out of order in that world?
+I tried again now and I stand corrected.
 
-I'm not quite sure about the particular pattern Ulf mentions, but I see
-lots of sketchy code the more I look.
+PCI_TSM is built in (drivers/pci/tsm.c) and is using the drivers/virt/coco/tsm-core.c's exports (in C terms, these are not even EXPORT_SYMBOL_GPL) - tsm_get, tsm_trylock_registration.
 
-e.g., the dedicated wakeirq stuff here makes me scratch my head some:
 
-  56f487c78015 PM / Runtime: Update last_busy in rpm_resume
-  4990d4fe327b PM / Wakeirq: Add automated device wake IRQ handling
+-- 
+Alexey
 
-Commit 56f487c78015 seems to suggest it's relying on a non-zero
-autosuspend delay to avoid problems. (Very sketchy IMO.) I can't tell if
-those are actual functional problems, or if that was just a suboptimal
-behavior / performance problem.
-
-Or maybe some Intel soundwire / intel_component_probe() (with
-comments!)? And there's a lot of similar-looking code elsewhere in
-sound/.
-
-t7xx_mode_store() (drivers/net/wwan/t7xx/t7xx_pci.c) looks buggy too.
-
-I think those tend to use autosuspend delays. But see below.
-
-> > Did you check?
-> >
-> > I don't know how many of them there are, if that's what you're asking,
-> > but they should at least use an autosuspend delay.
-
-Even autosuspend delay is risky, as that's just asking for a race
-condition. Any such users need refcounts, or proper failsafes in
-.runtime_idle()/.runtime_suspend(). And it's quite subtle to get the
-non-refcount approaches correct.
-
-There are some strange ones that I pointed out here:
-
-https://lore.kernel.org/all/aweHkBnEGG5f8veE@google.com/
-
-    drivers/net/ethernet/intel/e1000e/netdev.c
-    drivers/net/ethernet/intel/igb/igb_main.c
-    drivers/net/ethernet/intel/igc/igc_main.c
-
-I think they're functionally correct (due to .runtime_idle()
-safeguards), even if strange.
-
-But drivers/net/ethernet/realtek/r8169_main.c is a similar one, that I
-believe is functionally wrong today, and possibly made worse with your
-patch.
-
-Specifically, see:
-
-  phylink_link_up -> rtl_mac_link_up() -> pm_request_resume()
-
-In that context, netif_carrier_on() has not yet run, and so
-rtl8169_runtime_idle() may still rearm its suspend timer
-(pm_schedule_suspend()). Because rtl8169_runtime_suspend() does *not*
-recheck netif_carrier_ok(), this means that 10 seconds later, we may
-runtime-suspend an active link.
-
-I believe this technically regressed with commit 8a3c76523e44 ("r8169:
-add support for phylink"), where the calling conditions for
-pm_request_resume() changed.
-
-I'm no netdev / phylink expert, but it feels like maybe the driver
-should be doing get()/put() in .mac_link_{up,down}(), rather than
-relying only on carefully crafted .runtime_idle() + pm_request_resume().
-
-> > Also note that if the initial pm_runtime_resume() resumes the device
-> > and there is no autosuspend delay, it will suspend immediately even
-> > without this change.
-> >
-> > > Anyway, for these cases we may end up doing an unnecessary round of
-> > > suspend/resume of the device. Maybe not a big deal, but something that
-> > > could have a negative impact on probing/boot.
-
-If it's "only" unnecessary suspend/resume, I think we could live with
-it, or patch them up later. I'm a bit more worried about all the
-functional bugs hiding around the tree.
-
-> > If this adversely affects anyone, I'd like to understand why and help
-> > them to do the right thing because they are probably doing something
-> > super-fragile that works incidentally.
-> >
-> > To me, consistency in the core is more important than preserving the
-> > existing behavior to support such fragile cases.
-
-I agree, I think anything that's noticing this change is at best fragile
-and probably buggy. It's probably worth making sure we don't completely
-break obvious stuff, but I don't think we can maintain every fragile
-thing that exists today.
-
-Brian
