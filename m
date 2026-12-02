@@ -1,106 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.126
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217249;
-	b=KqZA9HJSK02rwuoYti9APAHAxfaxRJD3lYR0mL/g2XM9vLvDSZSgV4EjxYJWtyl7c9Qt
-	 7r9dD7fe+g+feMXLz/D4hykQU1mMPzlCMN1hWrjj0G1oSNPRC5P/yFERmDAeSsa0T37n6
-	 QGQlMuiiCucO0SNuHcon3eSPO6a9CbjuVqaN4LM7rP/CPOObNsesD/tZ5SlNul4ViwSo8
-	 zb1xHgV2/r3GG8EAhMSMy6gjRKZgdzzUNi3Xztzumm9VR8f50yrRwODtdBxLWTWkBHWD2
-	 e8iV/sbdsOjX8uz4tOXBy18B7t+tWsqDwzQobDpBcD5PUjwfk0bz57iB1hRrJkZaSEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217249;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=w59efZbRH/zntkIsYe1qdMQF708MFo3Zcd3e3fiiiU8=;
-	b=p37WhbO35CvKZcmdRj4hH+xpuSb3r2+I2ugUNrIC/5oKF2W2vXp9Pd8C7WuvI9vVhTvz
-	 cp0RW6tSRhKYhXeZ0Lu8We5ufDQTOcxmY4SJ8g2KDCqJYLC9BDIpSvNWMm0bSVCdwyDEV
-	 07z7KkhFABng+tWGdJQhRlXOqsQ6NmW4hNHeYuEaGOKQmS7a6QU/TrTL/vKGFF8mihjV7
-	 khJERy6TvFLE2kTYHa04Seiu4qyKIKf4RGv0nD0osGKGiwBJZRpbs4jWpp8NkVSoOy58w
-	 aYM+ab3DDV1ZQME/x7AhkeOiLcnkpwGXgQXQjopoNeL6KY6K6mYGSJRLLMHf1n6TxfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Szf6yl7t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.126
-Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022126.outbound.protection.outlook.com [52.101.96.126])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796222353;
+	b=VHKwsU52X25pmDel3rDP/vNBH8/nOGDXcF4JVWdSsIVTGKZHHK0iSh3d6/+2DBXsh68o
+	 VfwXzjao9iclpiJYmNqd5VJVWyRxsHDf5OXDjqs08lTzVxaBGcUVXFC/w4n5m6ZrQQtor
+	 dSsHjMGjC9CIYj6XZVdv108s5mXUqMagK4xEZMZLg9Sj/SeLlTYjTZsY/QqvZ3aC71UaE
+	 iRMPaz64QmykWsnwAS1Sg1NxfJ5hxStCe3deKoVqbUaSMymn4LoGjbJnqVM/1bsdMNgQQ
+	 euD0M4Nvpr5SZzGc969LfgMdwLHchSHxpRoqflG4qIaee4ffLWi4Qe6SjtyQUz+D0xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222353;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
+	b=Psquhc/EU+iDdkPqpmaREBB7SGXNBZ4NOwcVHptwdiwFRChiqc0O1hSz6p4MS0Ta30bB
+	 QI7+rzFGCjT3unLFu0u13RsgfF4Qg7RRqBrVb5JbdItYQsCJeEwNUoybx0xHCeSJpBF12
+	 HBqDD+Y+2MwSbV2dPKCezCr4uAnyxp4pbFCZJkQD90oTgQaRSYED98qg+Xx646Mz7gORz
+	 tdt4Yli720mvOLD3Wv6O44o+MBrbsUQrSC7wx5jgx0UZNRPOTH5JuWgWyuUfe5dnZBxos
+	 62Z8wDtL35ZxM5kjGQsK+X7oK0UwWx3sLX6vPxcSaF23hPaePy1i9csCQJyuIqKpDHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3;
+	arc=none smtp.remote-ip=195.121.94.185
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D03E606A322
-	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 13:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D03E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F48606A322
+	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 14:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F48606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Szf6yl7t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=A5qxAy4IYF9DmTweUVbNYP664QK0tGk6VX4Ik/EVmO6tDnIoPrjoXSeJH5QX8yuTx3vsmWlEAQ2dsGNehjdGe19VFjUTVz/lZ8Z6o0Pd+VZh0eYeC+dCp7eRu1Dm/1Q7/B1D5Oo+WoCN0J9qRjwco9hQwGAhHC5Z6mnFnSDLSaUn/yRv5nd4Jy4oFHaHNGEM2O4iLRj04/H52n05QIGhC+f32iXibq8F/QYVEBOoGvYs7qARp3FB8I6Vzdd4h28yM39y8045cDRm/QaejczaP8XPl2NiMBLtsyNDOKVTIMPwR2RiQP/K7q3ziIaCNHwREa22mqUHMxhD5QRDal6MNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w59efZbRH/zntkIsYe1qdMQF708MFo3Zcd3e3fiiiU8=;
- b=XxC+i7rUz0ubW163YRmZfIg3yppIfksri8vg3AbCkQE3pNzzdrZK9Uu+JFalFczZqOfcKdai+dF6wERNuz3UuyxuppwwyVjuE4Zk/aBimNv9INo4qnAJr0ZaK0x5CsVxnsAFJCuVFJopDpDn7CGDpNdQasA+WwQWulzFtLC6+qymxOF4V8gcyUeB1W7ek+8jLyZ5Ynow+uGsofW+96YpAV3I8KcaLjhMJfPGmQ/lvYesb1Sd4LJwZ2uw9x50GQ5kdH2ghZAiZRANrxnTPPZBkuLyyYr2JJPOZjAgztD/itPO971ptQajyFC/I0lM+48eyEVo2QUyjgAJzgXnFkCshw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w59efZbRH/zntkIsYe1qdMQF708MFo3Zcd3e3fiiiU8=;
- b=Szf6yl7tinQQ7YHvLl+ISnhzcQAYfaOPuv914upOMPAkVloWD/rXlP1Q1B/UTSONGvE0RrgBL/UqWEQNUzFftjZBlRjJycv7G1QFy2LoDn71NQCgfiJ/cQXA9AMyLUNN1C7np1KSXdsrYyoMGM5dLLh4VdZIXla82lg23YyJXw0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB3058.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:d1::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 13:14:03 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 13:14:03 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 13:14:02 +0000
-Message-Id: <DNA9VDOGX93P.30VU84MD3BFQQ@garyguo.net>
-Cc: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>,
- <rust-for-linux@vger.kernel.org>, "Yury Norov" <yury.norov@gmail.com>,
- "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- <driver-core@lists.linux.dev>
-Subject: Re: [RFC PATCH 0/2] rust: Add compile-time overlap checking for
- bitfield! and register!
-From: "Gary Guo" <gary@garyguo.net>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Boming Kong"
- <michaelkongboming@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261130081359.158313-1-michaelkongboming@gmail.com>
- <CANiq72nDMi8K6cMww6kGx=jOQy5DsMU0cQUZna41yOcZjZKPMA@mail.gmail.com>
- <DNA14YJRDLGO.246ZA6IZKS1M7@nvidia.com>
- <CAPmuOwA_6ay+VjV=QeQ3S=zb5bHX+cr+K8nxGCJYb=aapjo89Q@mail.gmail.com>
- <DNA5EVEDY8IW.BGZ0ZA19MSJV@nvidia.com>
-In-Reply-To: <DNA5EVEDY8IW.BGZ0ZA19MSJV@nvidia.com>
-X-ClientProxiedBy: LO4P265CA0196.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:318::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3
+X-KPN-MessageId: 22a4c8dc-ee5e-11f1-964d-005056999439
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 22a4c8dc-ee5e-11f1-964d-005056999439;
+	Wed, 02 Dec 2026 15:39:10 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 2293859b-ee5e-11f1-92bb-0050569977a2;
+	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
+	b=vTaqcYi3rYbQP/fDI6duy+pYyraD1kGAaeJ12NVfTFshRSQBLMKcxVRoa3GxnFdVihhyAWUPK75gY
+	 q532qlDsTd1yvjWCAPIQOupYuWavT2UzYP3Vv7rdW5G/OViDatiMYUW2NTN4/73FRGdUaYrp7Z9BNq
+	 N/EB2jxFrgc0ip5swCY3LEbxo8a1S3bxKMS6GZ3Zpl7X/JBs6sdebz/5k4RkgXCLDoBTRHBdGy237U
+	 HL4pWbdc0O1hdD2kB7zihwOl/vE+i/pHtLB0RhbtubzU0bH2j0B88bvMtY0tzEfbTt3HUFdu2POw5Q
+	 doysNcErrLr5XHWeW3H5VeH6SGwgX1Q==
+X-KPN-MID: 33|MopagRDs+rS5gXZROsjHcJ7uN5SB4WnoT5Eevtz2lI0Ssk2K8MC1b25ehcnstEt
+ fDTZDkXY+qLze7d9H7huYIYth+34jYwkh9Zve1wn/rCM=
+X-CMASSUN: 33|Cw2Qc//mSzG6xvFxNTZjm6RfWbQBvULFUP8IsogmIYtZ7lWu2FO8OEcjLBRW4de
+ ke4Ku+C7MYGUazARZSRp0aw==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 228779ce-ee5e-11f1-acfd-00505699eff2;
+	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
+Date: Wed, 2 Dec 2026 15:39:09 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
+	driver-core@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
+	Ian Kent <raven@themaw.net>, Meta kernel team <kernel-team@meta.com>,
+	stable@vger.kernel.org
+Message-ID: <871107479.3496122.1796222349878@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
+References: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
+Subject: Re: [PATCH] kernfs: clear i_nlink before deactivating removed nodes
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -110,109 +82,100 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB3058:EE_
-X-MS-Office365-Filtering-Correlation-Id: e5f85aa5-a478-4683-889f-08df507622e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|5023799004|4143699003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	rt8LkPysFNgRgGhOtxRkTyUHVYvXGb8OY5M8K7irOc/VUiBEoMEuFRq1pXSbEKjorGKPVQ0St+Hh0zFRwF1z1+EHJ0K7B+6Ky+TFjluMNl6CoIdWwTCTYnBI3wZjlIo413/2HcAVLmi9y7TEnfaDLviumXQkop6GaJcIxuIrGcdii1Gzr/UM+tLrpTNX9+UJXPlXBs45k7bXmxXTbZZbb4phz9NycfuRcjqW16gXU4Xkc8kcgqd8Puosl2e4JvyRJpabEJE0BiH/fJwanmPmnnm3QEWl2DQbZukD1mTC+kpjS1nTOCGlvFaZAECBjKes75Kod02Hagjjvh7hF5VCxD+SdVt2odugAn+g9Cyjr01DAenKrJgLJG++dooaTPlo1shGu6CK86Eqtwfvdm4jKKj37qdWUHsV6Lqjc7eRb3uReTwBOdf6M2HJ2EEtRfDYsgIRXBGe23dQ2+ZUXlNnoLan7yc4cV2s9xFTqsTrqg4o3X2g9VLXjH4NZpaknPIhXZyHte/AHv2a+uHqzN0tlrpc+Janci8qW0qvtDSEF+XP76664P2QdtQoxugFMCRxtiATWCCFdgp6Een2yw/mk9XjGG5PmFOCSQN7nSLMF2eoHDScQBr+OuZFH9mnrcu/Kf59fh8giGENcVfQXLPIyNqNyxRDwd8yIGvCGC6HBGc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(5023799004)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N3JYTVNZVmtpeUdlU3J4Z0F2Tk0xZ2tsc1c2K2FnRlE0SGJtQmJHN0plQmF5?=
- =?utf-8?B?S2pPSVQvOVdOYmt2SndHZHB0MmlCc1ZXOCtjeVV0VnV6bUlCSURpSG9XeUtx?=
- =?utf-8?B?RUFrUWJ6bVhWb2xaZm9WcVlZTDRtNWlCaW9Uek4rMWQ2T1UrUU5JRFljb1dZ?=
- =?utf-8?B?d0FhSmE0MVN0YndabW10Rk1PVHJwakpmMU81amUxb1c2ckFEcnB5TFMrWm5Q?=
- =?utf-8?B?VGZYV2hBcHdIZ3JWWHZ2OExOcXJDbUErSlc1RlBtMFJvcWh5REJ4bkY1ZTcx?=
- =?utf-8?B?Vk5OZDFKTHdHS1VyOHljSXBUWEZFWEQ2MGtvSSs0b3VjRWM5ajBJbzRCWWFU?=
- =?utf-8?B?dFRtTldGTzRKYUNZbzUyb05tTWJmYXNaTFliMmNKQlpSQjhiTCtxUGFaMlVm?=
- =?utf-8?B?MW8wTVRkeHF6Ni9Ca3JtNW5iYkYwUWI0YnZSK1h2cHNUaThqVmNZbHNQWWx3?=
- =?utf-8?B?dWRwUEIzU05FNFVGMk8wTzdVZ2x1L0FXTnozNWhwYnJjMm1JVVAzU1pMUUli?=
- =?utf-8?B?MG90YjJwQngwaTFkY0E5dVN6ME9qdXIxME1SRHA2YWg4SVA0TFhUTWJCL0tD?=
- =?utf-8?B?ZzBVNGV1TVRMSHhQV0VPYVgrSlEzL2s3ZGtJVFZHMkV4ci9IZy9zMlRHS3dj?=
- =?utf-8?B?WUlKckNyZHAvUDdlVTNOMXRtaDE0K3RSdExvcm5rdDMxeTE4cnFYTXpLTHJl?=
- =?utf-8?B?TkpTcXBzVytyaTFRK2NnT1BtdGg0THBUTzcvZmRqMEVudzN5dFNHMVg1MVNm?=
- =?utf-8?B?OVZsNWhEaDhSVVFWTXlCMi9Ramt5bW05RXJZSitoOXQrU1VZSjdCUzFBOG9F?=
- =?utf-8?B?MWVhbVFSN1p1UHBYMHlCTnRSWXRWaXAvdTVSVkdGSGNHTFRLbk5Ld2dtS3l3?=
- =?utf-8?B?TFliNENLVHVVS0hQUVgyNVBiUCtwdXZKbjJPaFhnNVVicGs3YVcwTVI1T1R0?=
- =?utf-8?B?RHJpclFjNmVlOTYzQmZCVzFnMDlBSzNhcnJab3lMZ2IwTXN5K0RPM2libFFL?=
- =?utf-8?B?R0pIQTVkRUdYS0FudkNxVWxncndZTXFWbjJGbWlTQTRzMFBFOE82bVBkWVp1?=
- =?utf-8?B?R1JLSWpzSi9lMFQ0bkRZMnVsN25LL3NlOS9IQzVXWU5Wb3c5aElaN01jemJ5?=
- =?utf-8?B?NlcwaW4wL050YVhJK1dUZWxNSThlbHE0SERyWUFsNkx0V1lQdEtvS3lVWndy?=
- =?utf-8?B?aTRVUTllZzhnN0gzVzdTVWNTUE1xaFVxcWFwVVZYRjlHM0Rya1RQMTlacFB3?=
- =?utf-8?B?UHBEY1RSKzBTQitGMUFPbDBMcWNRcWhYS29SbEp0QjJ2VUFqNXRBQ1A2Ym4z?=
- =?utf-8?B?eHdoc0tmSnpVb2NpV0lvSTNJaHJWOUZpckRXeFNKdmduK05UNkFCNTZtZlZ1?=
- =?utf-8?B?aGdXUWxlZ2hIZlJvQVZZbVNLVkIvcGxKajk3QmRqMnY0czBRMzRSYlVxaXdO?=
- =?utf-8?B?ZUh5UjRZek5mRkd4a1hJN1o0VnZRalBtYXR2UmtaTTBpNGRZQ2orR21Oa21V?=
- =?utf-8?B?bkppYjcvTmlwZlVDZE51YWxGZkNJTDVMSHVpRTdRMHpxYXY2K2lWLy8wbkg3?=
- =?utf-8?B?Y0g3dmUybU1ydC9QT3ptQU5lTHJUSWtNR1VrUWdTVmtEZU5CUDA3T1pOUzZC?=
- =?utf-8?B?UzVQbVppZkxydkVPclE0SDhtVFdGNGxTRWo0eEdOcXJwcEVJcjlyU0wyOHB5?=
- =?utf-8?B?dytDb1hqbFN3VmtQZmhWdmZpSXlhVXNSK3VYbU1DNG12Kzcxb2xvNnZoZnNS?=
- =?utf-8?B?azgyN1lOQmxOTE5ncjRJYVpPZWhqTmZIVlh4M2RDWGVqM1VsUTBac05JQkRZ?=
- =?utf-8?B?TDcyWE5HSjB4L1BNSEVSSXV5OWdRWDBFd0x4bjFiL0xwRUtYay9KNUh0UUdl?=
- =?utf-8?B?ekFtQkNZMTduWk5vckZVVS9lNkVhRzBuYXhyOTU1bzVNTHhKN2dOaDlPYTgy?=
- =?utf-8?B?b0IwK0tXMXBJejI0UWxLRURscjBVR3lubmxwbG1FdGNFNHM1Y0xzRE41RmtF?=
- =?utf-8?B?UmtrTHlMTTlvWkVtVnZsckJwa3MxenRybzNkOVhHK2hPMkdaamhFaFFDendo?=
- =?utf-8?B?cGFOaXhWbXdJbFVSN0VvV3RybnlmZEQ5Q09idXdTTW9vWm14T2JFOXB1ZmlJ?=
- =?utf-8?B?a3FPTGJHSXpFUUNYSGx5NFBkRU9xdlJQcUFpaDNTeGRLYy80U2FZcDdSaXgx?=
- =?utf-8?B?b1g0M3BoSUVLYlhhTDI1WEVscmZqR1k3Rk4vQVhxN1pXeWtoQm5uUjJhY2Fp?=
- =?utf-8?B?VWxqWVRSdHVvSFE3UE5VYmhlK25FRU9JSnJ2aXFzeXQ5L0xpdXI5K2R5aUFq?=
- =?utf-8?B?RFF6bzZYOVM1SkRIbTdsWjZXN0N5L0V2bStoZllMMG1XZE9EMEZIQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5f85aa5-a478-4683-889f-08df507622e9
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:14:03.3048
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HjXbiAkeS7IwC03Rn5TPdS+/v2yyGNxmgyCz3dmWJubDm7LMEVUsuHw/qHMzUFuDyneVc9x+SgCjIGZ6UbGx4w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB3058
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-On Wed Dec 2, 2026 at 9:44 AM GMT, Alexandre Courbot wrote:
-> On Wed Dec 2, 2026 at 4:33 PM JST, Boming Kong wrote:
->>> Boming, do you think you could produce a v2 that does this,
->>> and turn the overlap check on by default after updating the couple of
->>> bitfields that need an exception?
->>
->> Hi Alexandre,
->>
->> Sure, I can do that.
->>
->> The syntax off top of my head would looks like this:
->>
->> #[overlapping]
->> 53:8    table_frame_sys =3D> Pfn;
->> #[overlapping]
->> 32:8    table_frame_vid =3D> Pfn;
->>
->> where table_frame_sys and table_frame_vid would escape checks.
->
-> That's the idea yes, although maybe only the second field needs to be
-> tagged in that case.
 
-I'd prefer the order to stay unimportant. So perhaps we can define this as
-"#[overlapping]" fields are not checked instead of "second field that overl=
-aps
-need to be marked as `#[overlapping]`".
+> Op 20-11-2026 21:59 CET schreef Christian Brauner <brauner@kernel.org>:
+> 
+>  
+> __kernfs_remove() deactivates the whole subtree first and only clears
+> i_nlink on a node's inodes later, once it unlinks the node from its
+> parent. In between kernfs_dop_revalidate() already fails for the node,
+> so a lookup that runs into one of its cached dentries kills the dentry
+> while i_nlink is still 1. For a file of a cgroup that is being removed:
+> 
+>   rmdir("cg")                          stat("cg/cgroup.events")
+>   css_clear_dir()
+>     __kernfs_remove(cgroup.events)
+>       deactivate the node
+>                                        kernfs_dop_revalidate() == 0
+>                                        d_invalidate()
+>                                        dput()
+>                                          dentry_unlink_inode()
+>                                            i_nlink == 1, no IN_DELETE_SELF
+>       kernfs_unlink_sibling()
+>       kernfs_clear_inode_nlink()
+>         i_nlink == 0, but the inode has no dentry left
+> 
+> The inotify watch keeps the inode alive, so nothing ever sends
+> IN_DELETE_SELF for it and the watch only goes away once the watcher
+> closes the inotify fd.
+> 
+> The window covers everything between the two loops in
+> __kernfs_remove(). kernfs_drain() drops kernfs_rwsem and waits for the
+> active references and open files of the node, and the clear itself
+> waits for kernfs_iattr_rwsem behind every concurrent permission check
+> and stat(). In a VM with a few threads stat()ing a cgroup and one of
+> its files while the cgroup is removed, IN_DELETE_SELF for the watched
+> file got lost in 16 to 33 out of 150 rmdirs, and it didn't show up even
+> after dropping the dcache.
+> 
+> So clear i_nlink in the loop that marks the subtree as being removed,
+> before a node turns inactive. kernfs_rwsem is held for writing there, so
+> no new inode can show up for these nodes while the loop runs, and once
+> a node is inactive kernfs_get_inode_locked() refuses to attach one. Two
+> overlapping removals may clear the same inode twice, which is fine.
+> 
+> Fixes: eea5d2bb34ba ("kernfs: Send IN_DELETE_SELF and IN_IGNORED")
+> Cc: stable@vger.kernel.org # v7.1+
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  fs/kernfs/dir.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+> index fb1dcf35d900d..aab5f5f12036d 100644
+> --- a/fs/kernfs/dir.c
+> +++ b/fs/kernfs/dir.c
+> @@ -1604,10 +1604,18 @@ static void __kernfs_remove(struct kernfs_node *kn)
+>  
+>  	pr_debug("kernfs %s: removing\n", kernfs_rcu_name(kn));
+>  
+> -	/* prevent new usage by marking all nodes removing and deactivating */
+> +	/*
+> +	 * Prevent new usage by marking all nodes removing and deactivating.
+> +	 *
+> +	 * Clear i_nlink before a node turns inactive.  From then on
+> +	 * kernfs_dop_revalidate() fails and a lookup can kill the node's
+> +	 * dentries, and only a dentry dying with i_nlink at 0 sends
+> +	 * IN_DELETE_SELF.
+> +	 */
+>  	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  	pos = NULL;
+>  	while ((pos = kernfs_next_descendant_post(pos, kn))) {
+> +		kernfs_clear_inode_nlink(pos);
+>  		pos->flags |= KERNFS_REMOVING;
+>  		if (kernfs_active(pos))
+>  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
+> @@ -1638,8 +1646,6 @@ static void __kernfs_remove(struct kernfs_node *kn)
+>  
+>  			down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  
+> -			kernfs_clear_inode_nlink(pos);
+> -
+>  			/* update timestamps on the parent */
+>  			if (ps_iattr) {
+>  				ktime_get_real_ts64(&ps_iattr->ia_ctime);
+> 
+> ---
+> base-commit: ccf2a4692fed0fa77751d32d2690585127a152c5
+> change-id: 20261120-work-kernfs-delete_self-a1fdb64ebcce
 
-So in this case, you'd want to annotate the larger-sized one, i.e.
+So the only change I see is that you mind end up with more ilookup()s when
+you have concurrent removals, but I see no issue with that. Can't imagine
+this is a load-bearing operation.
 
-    #[overlapping]
-    53:8 table_frame_sys =3D> Pfn;
-    32:8 table_frame_vid =3D> Pfn;
-
-So if a field overlaps with two other fields, you only need to mark the sin=
-gle
-field (in the devfn case of PCI_DEVID, if we were to introduce devfn, only =
-the
-devfn one is marked, regardless placement).
-
-Best,
-Gary
-
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
