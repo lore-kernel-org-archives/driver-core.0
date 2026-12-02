@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240469;
-	b=OUhmNd/hpsmhHh8cIyP/phRhdGCSLeDFMD6UKd/RvuzTNvhRCZownubKAF8V3U5dHNpQ
-	 qW/liT6QXws/6D/eusCD+vyXScj/4RG18bgoC0a7J5cwhNbMReHLF7d26Cg6lFwIZOER4
-	 KwCUHTHyUvCC3KVw0tfnFw0rBov/UGhyFQUrj2wCXAI70SnC1fn90RbHoRgGziENDfWOX
-	 gvlJqJh+BGE+NmutyGxynzJkst8Ubn6xZ0XuB/9oS+mI1G7slpcLGNqFp2FTbCq+9Vrkd
-	 SGiSxw1cbWj3xi/GpfZ16wSOc19hNUJWTv6NNslLcCbaL7NCiGs8IkhKLMTsv0qD1TQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240469;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aqHny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=;
-	b=NOCPnqNaKZ/QHA5yp+qIs85f08ynkKDiuPDvtgHElApf1bc3OyRn5r1MkjHc/uqqSFjq
-	 WjmsQSzRdjHVXcEq+aWA4V8o73DuoM9YAKO8rjr1Tav6HRKJrTl1KjKifbylcebNj8Q1M
-	 fkmFcwKlFJ71ZjHh1W+AKRWOYrrnNQ9zzukmDQCBoCGC2cApbpyp/hDj/AwWkv6OxEm66
-	 sljvJb40ejeOfbFW82GT+LxUIhnxfHHLN3/gM+6g+xl+XAbeJWam2HYtKPI+d0JnLM8Z4
-	 3JZ1x/qQffukKCNz58rCfzgU0SLeF6BLiWEdO/6NrIIXGjxVAmBK//FVizCI4pU+6KQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796241337;
+	b=Ma5JMVxUDEiEEa8lt/j4Oh3Y1Z7xLuchYQeIIcL4v7P4V+zX2vj4pIO0KocSi0hwpIf3
+	 1mwz9cCO3dKSjm4BtF3SB35GP/oTAgMYcTAZmV8PevXRG2wwR2cMP2dTympT7tKWhmvWs
+	 N1+9oeAteysXSfED0VwBsWXzQwR5Gizq2E0dxeaFosap2GCGJ/waoryJ35Z4bi837y4XJ
+	 wgTvPGhYIJtOCjyPSqATFeGmCm+KZcxemxjYYzfuuHWEfWgLtdhaZxPn53Zk87Dknc4FM
+	 bRiWF/G8V8lY/Bv3DWAH6flmMxXAAMdJ2SnbZqApIDoHhBIjPEOVM8+73mYFN663ESw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241337;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
+	b=Be7vLuvTw+VMJsKizJxAFdJZ4iDWRrWNBxZErBPykyGhNlHAm8j0s39RREUxcBElHcvu
+	 izNeW9V5xcDQjo3bUjNR5FP9Vi7NkxswbH31uKVoacuRqvep7nPTscwN0/JAo6tnaZt90
+	 1W2BQEEd2hjjx9woqC0ja3l9eMSgfx8o/B5lpmwQ6v0oDkoqQ6CS6FPGQFmnH4QE+bVjD
+	 FtuGvAfmfcMYmRRNZs/OngxOWuRqS+9hYg9bIC5CBDINVPRvTc67qyrc/QqKsXmWphJeZ
+	 G337xfZ2joRDA0uzQmU2hwVh4+JXRKCwavnpNUnmNFSv+FKW0QGCqX69G+h3Zvs0OiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6J+HISd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22802606A33A
+	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 19:55:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6J+HISd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796241336;
+	b=FlRCi4RzAJArhrhsYiV77AHttLAkkTvdQ/FsN0mZbJcRB3AicFyKsDgg3/xeffAtdz9a
+	 /R4np5vkXC3vSifscqo1gF8w2Ry12oAY1cr6FVibUT5jjK625eZvL79j9u4hlkzBJT+2R
+	 suybnEKUv/FsptdGSAlnzUdcDZywJkKcPL/gI7C4EaMj6GfqGMSyzJIIo0MqI0qJK3VAf
+	 y0srenfTx6eecraQ7MdSv/xXxeyLNuh5HoRUqQj1YUfpKewCiLCx8WLD8iHF6+mYQ94Ud
+	 YerC1bf3F2AJ2nuSkcylq6v9KzK0Hjr/+3xg8hwig+3IRTDvGuKWfU88reiV2JYI1kQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796241336;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
+	b=lEcDFGyknxjtS/5DTUMmKWM+zzEr5mGsmG1gkX/x9OZKcKGyVWD7fdfqvE3g8tq3ny2r
+	 J8Ia/D+JlcOzedDf+UgOWfhUgfaTB3spKWpxKAxwBhzQhLKdc61ZYMUQVY1Kj5xDaKkVh
+	 kzcAsP1QM4NKkkKxgJWR5vyEg5zgH1zYR6FUE0QRKhhXk3qD3D0zHbN1UDylSO6oMrcfz
+	 IOjS+M4rFR+/ORluhnqR9Ao94THN048dSpgIS/2+efV87PyzbbKKgbL+YWZlBs5ETaRZi
+	 rznEds8e8LcO4U4AKUS+O/txE3xGDNppxFk14mWPHRP0/9SazMb/gxfyHws4j5mlEow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0B7606A322
-	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 19:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0B7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id CD8E113003F0
-	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 14:41:07 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 14:41:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796240467; x=1796244067; bh=aq
-	Hny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=; b=lGQw6aFNCIL00vTqjX
-	cYJMR+tcAmrkH8ZLBE/eFoqakOgHxD1mVsGO5DDryVXmrgiQVEHSlV/GX5qixKlZ
-	DeGWhxB7M6adAviiOFjTEbM/9NbD2ERfOuYHCA2WJSNWhVk+Xwx2ni6TFG/saOUa
-	Pr4n734KtG5JkQghoiCjDbBvTPVazLtLukFpPLImRwM6iA54RaRbjMHsYp5zBnPR
-	42NFFSx7t3WpAFkfdc/mUbHl78JgXiC/1rAdzxTllexYqTvWpkdMq7rwrvOKX2+4
-	9WnrFUv8KfscPlDkmEIDgDvOHlCayVjuEQxS//o9lx86NDzxjHe00A3NfG606zTH
-	YlPw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796240467; x=1796244067; bh=aqHny3hNS3Twe6iThQ1AGrdXgv/c
-	N4JJAR8ilxLKQkA=; b=QxKm3LBg/OT//jQHZaJvVZctrjqF9XvbTfEXZNg451n9
-	WHi1evb1WZgpIW/wau+eRe4jv2c7vU1Dy1Ja4ksvzbkeAXGssuvcY09IbOIlrpbc
-	gyDKaPGxhqDYMMUdr5VsyL0gannvKVDgOdpBPYEHWNgTHiS2vAH4mGZeAHRKpIHz
-	tdLl3I/Qr0lS1bvg5yEQNc77kJzpSAPS2BO8veeG+cikx8B5xV4G/Wp+1k/u6Ca3
-	FCINQCVo2kz/5rCZ582QeC0WlZ64DwlJt1NUDW+kNWp33WZk2EDJbRn6t+ioaFzZ
-	XNRQY7VPO2+KS9mXawuQHyyEFYL73Isws/WozTt2ow==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796240467; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGRyaXZlci1jb3JlQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm1:rsa-sha256:FVUcG/vLyIc+5A2czlJkvxVdgMIQHF/JrRX7QmgaKv2JqEd
-	cUg13HV/EMSM1OPDL9vtb63L9TxRMBaquoEYTRH08dFbZxSIz9/ty1fkU/46uM2B
-	pxn9aTvyr7IbTzU7QrBELMZrJfBIbQks1IvHAVp/bqRVOt7F81bw2iKLjr0S5CGy
-	WMpuiatvZntFjCiQXbkdeOecaWkcw4Sco+sCN2CrClkIja+rk3dYX7rbenWE/HO2
-	Qh7fZPF/C7p7ok7/GqNqWXNubEvKaWQuxhpmJsAxRSwYO5RnnruREdcyAOUZPfhT
-	GzMOf+/n5j0jjya/CK3V4iIIl+YRRL9ym5FJ8yA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:ygsPzZHtaesbxftmHcfZy2FYGFpXbwy59jKl2ilrM0I=:Co/tmbuxkRRxQv5bAhDqvsGZ05hAdgcTOIYZeSKTdQQ=;
-X-ME-Sender: <xms:UnQQa6Mf9OEDE6P_uYHShCu4fnDJpOi9UqGAaMFnUVFZPbCOZ94LyA>
-    <xme:UnQQazy-MOmFp08DoV75cv5H7m8ZAchvBNVa3cLUv2tWSXYpGE9Xc6SkzvwodFzpX
-    _ijhXzdldIAXrh5abNB1_BR-yzMhVMtx0HDAhQiTiZBWIuxYY784-qh>
-X-ME-Proxy-Cause: dmFkZTFaLuNHKCmDhD2BA8L1mgcoMmy6BvPUUgkfoOIBomTaegByOv+KuwcI3IKxMKRmXq
-    XS+C9XnrDkhh81Y7fe4upMCVO6WpcGJrLOdqKm0bAMGiOOFmm1+t4BPhH2v8wbOyudQlxK
-    2khxDg1MQtPe6/RPKJNHjEmnbGAoE5SSL2F1B/FSmWSKvbbpuYHJ8OS4iEk52T8hBTIOLl
-    T8eQMgRvObZ1kZu14KgEUEW+6gf/6h+Eq0wqTIKmjQCnOOHtXLNYZnDp1L6iQDKuklqHT0
-    gYUp8D6ZHrRBR0vZHyjLhT5PrvQi5wHN11TR0pW3OvUqeP+UyY3wSf4B6HR1CoasJLqGY6
-    +cEFh1GypM6NaBB3OofVLLQMteISPN+SCwYJuv+LoXcgXnURXRrENDVMfk17xPHlTX34iK
-    tcjkyNrqGTCeKc3mCyOBIZTrGF/9b+n71a/Nn/0in8pQsCT4bXjOZVkG8SHF8B6vnYFfzo
-    3Bh4jSb2xtyb2uKWoi/AnPE+AkeUUx51Wj6H4BRFDMoAjOtKTu2A5t93gmFF/bOaxTHsRN
-    1qf4vQaC8EeaJlyNJdl+pn6eQyPt/HQ6J6Zt26KAfPYWZPu0qnb1G9KnUcj9S6HKGVTKhz
-    taXCq223tms3xtjYYF/SIPNtBMlrTy+tAKI580CEBRZ4CYFpzfCOI5XC4Tkw
-X-ME-Proxy: <xmx:UnQQazxkqxoIVQFD0Yfw38L7f9cSMsHm8BjOq525SKOGjoslTP-BOg>
-    <xmx:UnQQa9iZJcXqh0XsLxDSKK0Cd8hBZbC5_KrFsXVgp5kdqYlC_CSVmw>
-    <xmx:UnQQa_lsnsciVw0rTkosQiWSApFJaGyDbt2TXjfbuIAgwKSvJ_IiAQ>
-    <xmx:UnQQaziKl0ZP-uVbX_mhNcJwpLgajvRfTeag9F_VGu7Yq9vLZy9zYw>
-    <xmx:U3QQazK75oKaNxz0MeoELKN6WqWijWnOTEpF8gtRCk0jXTwua9tWLDuO>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C460DB6006E; Wed,  2 Dec 2026 14:41:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by smtp.kernel.org (Postfix) with ESMTPS id 827D21F00897;
+	Wed,  2 Dec 2026 19:55:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796241336;
+	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=K6J+HISd+TsuxKvAbb57tgPo8Sprd8DGG2cx3ABkN6tRRVaGGF+SZqnGADxUAgl7y
+	 97uGkIP8oSo6l4evxwhUzlFKdJVLpXazwhVtKZ3uU6Bfp8Q5RX7TAa3YBPs54YTpla
+	 b5haQ+xI6cFQFP1PQXoYbedsYplIH+ls4QVrXYC5+4yqDzDTIQhf62ySn+FzywMQyx
+	 qtSo1h/hFSMZNvu9HDCFYrIa7pTrl9OxtTrVTJVxMMhczmc6B0VqMNOffx6NpKlwrc
+	 7J+lrbA58sabjpVj34HUc55u6RHjlrQrnABjYhxF2bSFjM97T3UDjgRD1JyaKhPyV8
+	 3siE3Ra7QtWxQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F41D4F61B;
+	Wed,  2 Dec 2026 19:55:26 +0000 (UTC)
+From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
+Date: Thu, 03 Dec 2026 01:21:55 +0530
+Subject: [PATCH] devres: fix kernel-doc of the variadic devm_kmalloc_obj*()
+ macros
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -114,64 +83,100 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AdewOW5Vc26R
-Date: Wed, 02 Dec 2026 14:40:46 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Tejun Heo" <tj@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
-Subject: [PATCH] kernfs: don't take a failed id allocation for a wrap
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-fix-h3-devres-kmalloc-obj-doc-v1-1-7a9e351811df@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMyw6CQAyF4VchXduEGbwQX8W4oDMdKSJDpkpMC
+ O9u1dXJtzj/CspFWOFcrVB4EZU8GdyugtB3041Rohl87Y/O1w0meWPfYOSlsOL90Y1jDphpwGh
+ L/pTSoSVq3R6sMRe2w69/uf6tLxo4PL9R2LYPcrNgk4EAAAA=
+X-Change-ID: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>
+Cc: driver-core@lists.linux.dev, bob <bobmcd@tuta.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241325; l=3352;
+ i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
+ bh=z629i0YfsU6cSa16yzlajgaeVym5IL8v2AqtVlIIeeU=;
+ b=DRZalzI53zi/6baOsETqI+PJgjMsIOjkTHeuTvjLykhfbytNq+ulUhrmQr/BBs1w6IarddLJE
+ 9ot7ltc04DVDJTaBmcbt7N4Da9bqq+rnr/LdVmir7LljrwqZ/VKFswV
+X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
+ pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
+X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
+ auth_id=1726
+X-Original-From: bob <bobmcd@tuta.io>
+Reply-To: bobmcd@tuta.io
 Content-Transfer-Encoding: 7bit
 
-After one failed id allocation every new node of that kernfs root gets an
-inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
-getdents() fail on it with EOVERFLOW until the root goes away.
+From: bob <bobmcd@tuta.io>
 
-__kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
-last_id_lowbits even when it is an errno. The next id is below that
-value, so id_highbits is incremented as if the low bits had wrapped.
+devm_kmalloc_obj(), devm_kmalloc_objs() and devm_kmalloc_flex() take
+their optional GFP flags through a variadic "..." parameter, but their
+kernel-doc comments document it as "@GFP". scripts/kernel-doc therefore
+warns:
 
-Reproduced with failslab on radix_tree_node while making cgroups, the
-inode number of the first cgroup made after the ENOMEM:
+  Excess function parameter 'GFP' description in 'devm_kmalloc_obj'
+  Excess function parameter 'GFP' description in 'devm_kmalloc_objs'
+  Excess function parameter 'GFP' description in 'devm_kmalloc_flex'
 
-    before: 0x1000002c0
-    after:  0x2c0
+and the optional argument is missing from the generated documentation.
+Use "@...:" as include/linux/slab.h already does for kmalloc_obj() and
+friends.
 
-Getting the last id once more is a wrap as well, and the stored errno
-covered for that after an ENOSPC.
+Documentation only, no functional change.
 
-Fix by only recording ids that were allocated, and by counting an id
-equal to the last one as a wrap.
+This issue was found with scripts/kernel-doc by an AI coding assistant
+(Claude Opus 5.5), which also drafted this patch. It has been checked
+with scripts/kernel-doc -none -Wall (the three warnings are gone), and
+drivers/base/devres.o, which includes the header, was compile-tested
+with W=1 and smatch on x86_64 allmodconfig without new warnings. Not
+runtime-tested (documentation-only change).
 
-Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Fixes: 29a86e8818a8 ("devres: Provide kmalloc_obj*-style API for devm_kmalloc")
+Signed-off-by: bob <bobmcd@tuta.io>
 ---
- fs/kernfs/dir.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 800af10d9511e..95563c73aed78 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -671,10 +671,12 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
- 	idr_preload(GFP_KERNEL);
- 	spin_lock(&root->kernfs_idr_lock);
- 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
--	if (ret >= 0 && ret < root->last_id_lowbits)
--		root->id_highbits++;
-+	if (ret >= 0) {
-+		if (ret <= root->last_id_lowbits)
-+			root->id_highbits++;
-+		root->last_id_lowbits = ret;
-+	}
- 	id_highbits = root->id_highbits;
--	root->last_id_lowbits = ret;
- 	spin_unlock(&root->kernfs_idr_lock);
- 	idr_preload_end();
- 	if (ret < 0)
+devres: fix kernel-doc of the variadic devm_kmalloc_obj*() macros
 ---
-base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-change-id: 20261202-b4-kernfs-id-wrap-99d9a77c1300
+ include/linux/device/devres.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/include/linux/device/devres.h b/include/linux/device/devres.h
+index 7656c9ecd4da..a17077e07590 100644
+--- a/include/linux/device/devres.h
++++ b/include/linux/device/devres.h
+@@ -87,7 +87,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * devm_kmalloc_obj - Device-managed allocation of a single typed object
+  * @DEV: Device to scope the allocation lifetime to.
+  * @VAR_OR_TYPE: Variable or type to allocate.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Device-managed counterpart of kmalloc_obj(): the allocation is sized from
+  * @VAR_OR_TYPE and returned as a pointer to that type, not void *.
+@@ -104,7 +104,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * @DEV: Device to scope the allocation lifetime to.
+  * @VAR_OR_TYPE: Variable or type to allocate an array of.
+  * @COUNT: How many elements in the array.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Returns: newly allocated pointer to an array of @VAR_OR_TYPE on success, or
+  * NULL on failure (including when the total size overflows).
+@@ -144,7 +144,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * @VAR_OR_TYPE: Variable or type to allocate (with its flexible array).
+  * @FAM: The name of the flexible array member of the structure.
+  * @COUNT: How many flexible array member elements to allocate.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, or NULL on
+  * failure. If @FAM has been annotated with __counted_by(), its counter is set
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
+
+Best regards,
+--  
+bob <bobmcd@tuta.io>
+
+
