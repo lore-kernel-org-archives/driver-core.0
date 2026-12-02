@@ -1,59 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227983;
-	b=DXK4PMNen3M6VR1uLyhesHbPpkjgl+MkPPWoX0BsU6CSSewxzA35ejSLdd98VLZpRxvn
-	 tOaJDlLSd41BFvGQIX6W0wcymcY8FBl9KO4P2VxfPE9ACVlSl3M5wfzhGoqHIiNkkRNtT
-	 1AQUYdM+GB1XwrjBcYu3MEiRqf8YQybrc8TKi52XLDdwPESgtlRFglzeqEM2xZivlke6+
-	 dSHSdFUQezNMngj0unC6a8SCpIhq+u3LHUFZrf1EbjH7T+DWa79Aw6wvYcsCCJ+Yu2mTF
-	 D6nthxmbDRzNdCK3OgniH+VI/ardgVpcETmCEUFS+D7Xst64pkNLPhq28x8y8jpVJGA==
+	t=1796229749;
+	b=K827fNLCgoZKnewjoRHeSkXFfrcyIgAj/Rhnri3ve8ubkp+ZSumAwz0Qcky+f0C537zl
+	 q5YEY1X0/BeB0D1a7BM/tnJ1+q300P/+eh5CdYzwvDQOeN1iKZXvWY3d7ABzUi5mT9zUw
+	 FLlpCVUCF7xSnwpBTA9stqZfBsYGiX45k/EHybVsqtjs0epud+nZQd5Xku0dmTF8JnNoK
+	 rwpdJWL86mL6c2RU6FE4hY3PPyNOJ/Xt1ZwRRUvJfr+Cg6UBzrXM3JCwp004NpGxLJM8/
+	 nrDlUapDPt/CqcfwoZthD+WlCwdanXjRc8kmQ6kwOI+EaoAUydl0fZCOa/s07eGthUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227983;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=yFGWXaip6GZuWy+kGjqWDcStKzv6O0/UtW1EEXAkXCw=;
-	b=XKI03MmksTFs+TmGbia1bt6n5ItbcsD9D3cVDxuyw3gcl/gLx5eV6cme4H7QpySI/Lt1
-	 thTh2Yx+9fjVPBDqY2U0mHuJdr+J+FxT7C8YE8AxN7zPudys+4AuwU+zic0Cs2q/+mnKv
-	 dkkv4tz//HJrLt3V9fKZLdjKEQ45fllXZHS6QIeLKh4wDss1hvO5GnGDaO/Ao9qxWG5Kt
-	 zaMVT1579SzsYRwwL4TtC589bQes8rbuCFu6VCkPpvoeLM2Tbv99OySWywxxqB6UE+h31
-	 GZx54nyh6tHKhG4knKE6zV6oivEcujfdfVo6kZggBO2LnUsj1V00d2r2zED79CsS17A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229749;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=Xbn9YmvmsskCJ+QnfogPRgcIuemsqMgnoR6ratxeSUeW77Ap2/V/jSbjm4FpPdBQhe5Q
+	 dihD4VbEKdQ1sUA/mXt45fUlzmNOly2WghKF2dyi3gUTOcnohL80W638RemZhVqJx1YUF
+	 floHBK9mxo6eqqjAG3sSatf/RoKPfM5ChpxifhCqgcYtwrxA4p2ZJdnDMh8sc9QIpufsE
+	 uN/Q3yVTl7e7oj93PVZshAqNmi6etVA4atmUo9GUP4nxh5aEt06MfzwGPFYYuRCBXuxzR
+	 rSMUj1BmWs7+oTx8fkMNVYXIxC4rq86uvigNeX+4YkyzYKgE1+u6GmFz+HgcvL7e3Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFtxf70+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52450606A31A;
-	Wed,  2 Dec 2026 16:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C29F606A31A;
+	Wed,  2 Dec 2026 16:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C29F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFtxf70+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5E191F00893;
-	Wed,  2 Dec 2026 16:13:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227983;
-	bh=yFGWXaip6GZuWy+kGjqWDcStKzv6O0/UtW1EEXAkXCw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=NFtxf70+1u9YVsHosXVRazrszZYN29Z/5nzu52HrCL+KGPR5OvNG5yZUuV/yft47v
-	 xhnflUb5U/SSBMH5NsapWIiY12b13/zVaRyDNVpsRZjuYq4OMDG8X+5IakEii/+755
-	 VEO14COXJ1h8JVa0e46wElpCIsix/7snyiaNvmsgdUbQUnhngxtCB2EBMR3pMg8aVh
-	 wv26U2AQLJ9bNCfBJ+0w/i4RV8FwhRd1ca83GP8g7h4pSTws0cbWjBHgSDVU10up2e
-	 LsbFiDAjK1YUbwtfc8qP5dpj6tfsronFQlLbNeEgEi+yS293e9dkgkyq6W541N6d+I
-	 V/8aUj9N/gHrg==
-From: Mark Brown <broonie@kernel.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
- Xu Yilun <yilun.xu@intel.com>
-In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
-References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
-Subject: Re: [PATCH 0/2] regmap: Fix bus context frees on init failure
-Message-Id: <179621933584.5852.2487652292778452534.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:48:55 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 7ED762267B;
+	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796229746;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796229746;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
+	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id teo+KHBKEGuLbAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
+Date: Wed, 02 Dec 2026 17:42:24 +0100
+Message-ID: <8733sfws5r.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
+In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -62,59 +166,83 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1692; i=broonie@kernel.org;
- h=from:subject:message-id; bh=pj/gR0R1E7/CY2rHYNlS3li4SZd/mwrxggVe4IVUSUY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFnLs6Lcwrd+21nL5Ewe39gr0pVqstGAVdJy+6pNkRa
- N+s0WHQUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIlc38XIsOD6HU+RE04XVEw2
- b0vYUmo8V1yFs9XuG3+4/bVta5x7zzH8FZ5b6ljR1zynXnYfj+Esdm+Gkn0Fjl21Rc99OncsUEz
- iAQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
+	R_RATELIMIT(0.00)[to_ip_from(RL1dqoan3pgwcfehz76nsa44dt)];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	RCPT_COUNT_GT_50(0.00)[60];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,nvidia.com:email]
+X-Spam-Score: -10.80
 
-On Mon, 30 Nov 2026 20:21:20 +0000, Arun Iyengar wrote:
-> regmap: Fix bus context frees on init failure
+On Tue, 24 Nov 2026 10:43:40 +0100,
+Leon Romanovsky wrote:
 > 
-> Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
-> context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
-> old behaviour. Patch 2 fixes the mmio context leak on init failure.
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
-> finds the mmio leak, and with patch 2 alone KASAN reports the double
-> free. With both patches, no reports. spi-avmm and sch56xx were not run.
+> If the first control-interface probe fails after claiming streaming or
+> MIDI interfaces, freeing the card leaves those claims behind. Module
+> unload can then race with registration of the claimed interfaces and
+> leave dangling driver pointers.
 > 
-> [...]
+> Release auxiliary claims when discarding a newly created card. Preserve
+> them when a failed secondary probe leaves an existing card in use.
+> 
+> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-Applied to
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git for-7.5
 
-Thanks!
+thanks,
 
-[1/2] regmap: Don't free the bus context when devm init fails
-      https://git.kernel.org/broonie/regmap/c/e648012fd321
-[2/2] regmap: mmio: Free the context if regmap init fails
-      https://git.kernel.org/broonie/regmap/c/a0ca2536454a
+Takashi
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+> ---
+>  sound/usb/card.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/sound/usb/card.c b/sound/usb/card.c
+> index 59979b793fe91..56ebdd61f72e7 100644
+> --- a/sound/usb/card.c
+> +++ b/sound/usb/card.c
+> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
+>  		atomic_dec(&chip->active);
+>  		if (!chip->num_interfaces) {
+>  			usb_audio_disconnect_components(chip);
+> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
+> +				struct usb_interface *iface = dev->actconfig->interface[i];
+> +
+> +				if (iface->dev.driver == &usb_audio_driver.driver &&
+> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
+> +					usb_driver_release_interface(&usb_audio_driver, iface);
+> +			}
+>  			snd_card_free(chip->card);
+>  		}
+>  	}
+> 
+> -- 
+> 2.56.1
+> 
