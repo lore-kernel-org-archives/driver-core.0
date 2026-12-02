@@ -1,78 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222353;
-	b=VHKwsU52X25pmDel3rDP/vNBH8/nOGDXcF4JVWdSsIVTGKZHHK0iSh3d6/+2DBXsh68o
-	 VfwXzjao9iclpiJYmNqd5VJVWyRxsHDf5OXDjqs08lTzVxaBGcUVXFC/w4n5m6ZrQQtor
-	 dSsHjMGjC9CIYj6XZVdv108s5mXUqMagK4xEZMZLg9Sj/SeLlTYjTZsY/QqvZ3aC71UaE
-	 iRMPaz64QmykWsnwAS1Sg1NxfJ5hxStCe3deKoVqbUaSMymn4LoGjbJnqVM/1bsdMNgQQ
-	 euD0M4Nvpr5SZzGc969LfgMdwLHchSHxpRoqflG4qIaee4ffLWi4Qe6SjtyQUz+D0xA==
+	t=1796226941;
+	b=y85fCB4FFHEgUZ7sERr020V9E+Quw0J8f9/p3wnSoXJKBeZFjThpHKmUNYBkeZymAc/9
+	 yU64NFYvxR2M5cMaDSEcsv+sMfmEn2L5cOXW1lZheOmqQuqW2M4V7lJzXwz0rYVlXyVDv
+	 WKTgldzCms/uVC2rCQCXGbgjl+idDBiG4rFh8GMmdkoU1nC0ZbP8vzx4Uy7JgJPIi5CW5
+	 POGZ88djM+4xcGcXpsHVVUDkD5tWEmehoTf8tNqapky4su+4klPS7PbVl+mf0yIJekUAK
+	 e+3M+lsrS5lzKdqTr8TnnNvohAFgzSo52PWJT/tt+WLQrtLG/fQlU48B+FIlHrjF+Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222353;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
-	b=Psquhc/EU+iDdkPqpmaREBB7SGXNBZ4NOwcVHptwdiwFRChiqc0O1hSz6p4MS0Ta30bB
-	 QI7+rzFGCjT3unLFu0u13RsgfF4Qg7RRqBrVb5JbdItYQsCJeEwNUoybx0xHCeSJpBF12
-	 HBqDD+Y+2MwSbV2dPKCezCr4uAnyxp4pbFCZJkQD90oTgQaRSYED98qg+Xx646Mz7gORz
-	 tdt4Yli720mvOLD3Wv6O44o+MBrbsUQrSC7wx5jgx0UZNRPOTH5JuWgWyuUfe5dnZBxos
-	 62Z8wDtL35ZxM5kjGQsK+X7oK0UwWx3sLX6vPxcSaF23hPaePy1i9csCQJyuIqKpDHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+	b=eWxBSwSwCb6g1YJI6VTkTxpkeen0qv9Wh/UVEZndiwDxLW+rvetT2I4uPGm1+6Z6hIQy
+	 t5fGzWKSHFvH5Qy9L30F+bS8rzMvUvrFTSUXTgjUVGQXaoCpDMAJeinxsGbdFWgGlAd+c
+	 6fNVdie0Z19aXJhaZXYIJglUteKAkJOMJbZuvkaaAGKK92IQbmyzEbeBvqxq3CMT8bG/F
+	 pyfyXOh7DNw0D3cp4+mrLPASm1tAN+iGUgS9QgbhQPHFjCX22dIsd4DX6JYEttu1sUvZh
+	 l1YDcmFS8o0pZlD7OSy8cfXOuLbY+ebi5VUyeApAs0cRiwt9kbO+9IvWP6stD25VceQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3;
-	arc=none smtp.remote-ip=195.121.94.185
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=IZYZ4jvK;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F48606A322
-	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 14:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F48606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127C5606A323
+	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 15:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 127C5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3
-X-KPN-MessageId: 22a4c8dc-ee5e-11f1-964d-005056999439
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 22a4c8dc-ee5e-11f1-964d-005056999439;
-	Wed, 02 Dec 2026 15:39:10 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 2293859b-ee5e-11f1-92bb-0050569977a2;
-	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=IZYZ4jvK
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9212dac247aso129123236d6.1
+        for <driver-core@lists.linux.dev>; Wed, 02 Dec 2026 07:55:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
-	b=vTaqcYi3rYbQP/fDI6duy+pYyraD1kGAaeJ12NVfTFshRSQBLMKcxVRoa3GxnFdVihhyAWUPK75gY
-	 q532qlDsTd1yvjWCAPIQOupYuWavT2UzYP3Vv7rdW5G/OViDatiMYUW2NTN4/73FRGdUaYrp7Z9BNq
-	 N/EB2jxFrgc0ip5swCY3LEbxo8a1S3bxKMS6GZ3Zpl7X/JBs6sdebz/5k4RkgXCLDoBTRHBdGy237U
-	 HL4pWbdc0O1hdD2kB7zihwOl/vE+i/pHtLB0RhbtubzU0bH2j0B88bvMtY0tzEfbTt3HUFdu2POw5Q
-	 doysNcErrLr5XHWeW3H5VeH6SGwgX1Q==
-X-KPN-MID: 33|MopagRDs+rS5gXZROsjHcJ7uN5SB4WnoT5Eevtz2lI0Ssk2K8MC1b25ehcnstEt
- fDTZDkXY+qLze7d9H7huYIYth+34jYwkh9Zve1wn/rCM=
-X-CMASSUN: 33|Cw2Qc//mSzG6xvFxNTZjm6RfWbQBvULFUP8IsogmIYtZ7lWu2FO8OEcjLBRW4de
- ke4Ku+C7MYGUazARZSRp0aw==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 228779ce-ee5e-11f1-acfd-00505699eff2;
-	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:39:09 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
-	driver-core@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
-	Ian Kent <raven@themaw.net>, Meta kernel team <kernel-team@meta.com>,
-	stable@vger.kernel.org
-Message-ID: <871107479.3496122.1796222349878@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
-References: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
-Subject: Re: [PATCH] kernfs: clear i_nlink before deactivating removed nodes
+        d=ziepe.ca; s=google; t=1796226940; x=1796831740; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=IZYZ4jvKlsnGr3KGwBJzfl/IEv2IA7TxzwC76MOsH/Hwoys7i/pmxC6zkOtIeQuCnA
+         NW9x8aOlR0OTqY6sH+s6+z7WjrE2c7QSkOGGobCcloJkhWn9mNdAO3fZSDNXzMRWwPIL
+         mT9sPixvrQGa/M4q+Jw8ELjQMgVgUnNPSQSnmsgjjjp9zQmHB9csqk5YauLyCiBK8wBh
+         OGHi26DKpl0GBdbdLXKM0u4hTEGdK/1tC6/W2sMNj7E6ClCIxlvJNXLcwp5WOW/U4epi
+         7lGnh5BSNHqk9JCpNaDX9Fcn23kpKOo+z0KCC3IRcAhJAb2EaT8hYqI2waWmdLfP1Svr
+         DAiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226940; x=1796831740;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=LLavx0G7s0nyGUu+yb1pUj0rEIizkrkZkfMDPu7y+MaRjmRoaM27fbglDm8iAZEUVH
+         TDI2PZgNZAHYF5fehoJSo6w/uJNZx5Rz8MePj+aYtH0DVrpeuoA7JH1PN7IjBjkC2ynj
+         gnoRmCfue1gaM4vxdsQe+K7rHNqgj1yWCemxp+w7J38ZiG0y6AibLDJuBxV+kIhyXBIo
+         OlYcNLDiLUCyo2AJ3xr+mY8NmG+ECFAD0ZYhGs8TJ/e3ZE3WNxj/m/H2LAXGkNYqA3Eg
+         ItfmqRIm0LlSlRbtIdJF8cWMVKsfhF13dRSL/HK6nCfBCYle5p/42423vOCkL2GiR7NW
+         +m1g==
+X-Forwarded-Encrypted: i=1; AL+hErGyTqlHL4t5xkz1EjoOw1JVlOkULGq0QnSu8qQS+bjxzsUw9o+FfFa+i44ovjFIRm9ZUpPMRpylNCiQtw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/L7VBkFf6CTJtBqmXfVVoLcEppMhYGdP/GlluiE6XMDkPQZiru
+	Nq72GDXC4sLQjA2uC3vdvYDviKAgWMBmhn0IoBt670hGvfxRYvvzhlONsYcZeLRwA8o=
+X-Gm-Gg: AZFdTZddO5CVPH8C2Ab6LWiFs2IMYB2QFimGXjhe/lJU1ESJk64slLgWhhXD/ou8TPs
+	JBd8PQl8ORiiv+/A2u4N0kWcwoHoslSE6fKK86ESdZOe+4fFERGMpiQd7kziuqnTMTqpMhOnO6o
+	l8kv3QEyllviEmG+4yCQiQA4bVkcM20RJtN0wkg8s4E4vTibHTlET/N6ytktcZPb48FchWgOucR
+	L6J4lykvUxon04ZsFTTbaZCBPF8MhP8N8vwMxBK2q6cmrW+mmW8N2HTHk3THtycXi5CwmSQvxt8
+	h3P4bB3qZW5QzsMeLXppd5ZvaDFZ13JO/yP3yUt/rdwtBq77ShcTDH1f47CS6GS3KC18q1488uc
+	Bq3jf9oVLVw4DocuJaFMwThtY2gT7rYmWJuKU0b4rl5oRPXHTe1uvevcHeg2WB8Ydfg8Bm2btsd
+	3LG50CmtnLd78HtxLjSZjBEyHJXZl7VQ8Tdht1KCiiG1Wrg/5vC8UTDXBlkVSggXC1n1cEk42zB
+	AmzqiE8C34mtD6RnzFzdbvuaIEIVpJMWSxkl6zUa9YCfn7E3ymglzTMl5SmcFUlKhQwFGy9Pu4K
+	w0D0
+X-Received: by 2002:a05:6214:3216:b0:921:1042:c47b with SMTP id 6a1803df08f44-9213496c230mr827666736d6.1.1796226939986;
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b456csm358415596d6.13.2026.12.02.07.55.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYmgE-00000003wPA-4BIW;
+	Wed, 02 Dec 2026 11:55:39 -0400
+Date: Wed, 2 Dec 2026 11:55:38 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev,
+	Dan Williams <dan.j.williams@intel.com>
+Subject: Re: [PATCH v1 01/10] PCI/TSM: Report active IDE streams per host
+ bridge
+Message-ID: <20261202155538.GB919023@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-2-aneesh.kumar@kernel.org>
+ <f377271d-353f-4c8e-94d5-98159a66ab28@amd.com>
+ <20261124024842.GB9566@ziepe.ca>
+ <yq5azeux9xxm.fsf@kernel.org>
+ <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -82,100 +120,24 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 
+On Wed, Dec 02, 2026 at 04:39:54PM +1100, Alexey Kardashevskiy wrote:
+> should be enough to get the picture of streams. I have a silly script for that:
+> 
+> https://github.com/AMDESE/linux-kvm/commit/d2f2e4780b427222003c9b6d4ec2772a53bef87e
+> 
+> So the sysfs is cure but not necessary and I'd think ctlv will
+> report some of that at some point later on. Thanks,
 
-> Op 20-11-2026 21:59 CET schreef Christian Brauner <brauner@kernel.org>:
-> 
->  
-> __kernfs_remove() deactivates the whole subtree first and only clears
-> i_nlink on a node's inodes later, once it unlinks the node from its
-> parent. In between kernfs_dop_revalidate() already fails for the node,
-> so a lookup that runs into one of its cached dentries kills the dentry
-> while i_nlink is still 1. For a file of a cgroup that is being removed:
-> 
->   rmdir("cg")                          stat("cg/cgroup.events")
->   css_clear_dir()
->     __kernfs_remove(cgroup.events)
->       deactivate the node
->                                        kernfs_dop_revalidate() == 0
->                                        d_invalidate()
->                                        dput()
->                                          dentry_unlink_inode()
->                                            i_nlink == 1, no IN_DELETE_SELF
->       kernfs_unlink_sibling()
->       kernfs_clear_inode_nlink()
->         i_nlink == 0, but the inode has no dentry left
-> 
-> The inotify watch keeps the inode alive, so nothing ever sends
-> IN_DELETE_SELF for it and the watch only goes away once the watcher
-> closes the inotify fd.
-> 
-> The window covers everything between the two loops in
-> __kernfs_remove(). kernfs_drain() drops kernfs_rwsem and waits for the
-> active references and open files of the node, and the clear itself
-> waits for kernfs_iattr_rwsem behind every concurrent permission check
-> and stat(). In a VM with a few threads stat()ing a cgroup and one of
-> its files while the cgroup is removed, IN_DELETE_SELF for the watched
-> file got lost in 16 to 33 out of 150 rmdirs, and it didn't show up even
-> after dropping the dcache.
-> 
-> So clear i_nlink in the loop that marks the subtree as being removed,
-> before a node turns inactive. kernfs_rwsem is held for writing there, so
-> no new inode can show up for these nodes while the loop runs, and once
-> a node is inactive kernfs_get_inode_locked() refuses to attach one. Two
-> overlapping removals may clear the same inode twice, which is fine.
-> 
-> Fixes: eea5d2bb34ba ("kernfs: Send IN_DELETE_SELF and IN_IGNORED")
-> Cc: stable@vger.kernel.org # v7.1+
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
->  fs/kernfs/dir.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-> index fb1dcf35d900d..aab5f5f12036d 100644
-> --- a/fs/kernfs/dir.c
-> +++ b/fs/kernfs/dir.c
-> @@ -1604,10 +1604,18 @@ static void __kernfs_remove(struct kernfs_node *kn)
->  
->  	pr_debug("kernfs %s: removing\n", kernfs_rcu_name(kn));
->  
-> -	/* prevent new usage by marking all nodes removing and deactivating */
-> +	/*
-> +	 * Prevent new usage by marking all nodes removing and deactivating.
-> +	 *
-> +	 * Clear i_nlink before a node turns inactive.  From then on
-> +	 * kernfs_dop_revalidate() fails and a lookup can kill the node's
-> +	 * dentries, and only a dentry dying with i_nlink at 0 sends
-> +	 * IN_DELETE_SELF.
-> +	 */
->  	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
->  	pos = NULL;
->  	while ((pos = kernfs_next_descendant_post(pos, kn))) {
-> +		kernfs_clear_inode_nlink(pos);
->  		pos->flags |= KERNFS_REMOVING;
->  		if (kernfs_active(pos))
->  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
-> @@ -1638,8 +1646,6 @@ static void __kernfs_remove(struct kernfs_node *kn)
->  
->  			down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
->  
-> -			kernfs_clear_inode_nlink(pos);
-> -
->  			/* update timestamps on the parent */
->  			if (ps_iattr) {
->  				ktime_get_real_ts64(&ps_iattr->ia_ctime);
-> 
-> ---
-> base-commit: ccf2a4692fed0fa77751d32d2690585127a152c5
-> change-id: 20261120-work-kernfs-delete_self-a1fdb64ebcce
+Streams are a complicated thing overall, I don't know exactly what we
+will do eventually.
 
-So the only change I see is that you mind end up with more ilookup()s when
-you have concurrent removals, but I see no issue with that. Can't imagine
-this is a load-bearing operation.
+A chardev thing to manage them is a possibility I guess, but I don't
+have a good idea what it would look like right now.
 
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+Lets get through the basic spdm flows before we tackle more :(
+
+Jason
