@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796241337;
-	b=Ma5JMVxUDEiEEa8lt/j4Oh3Y1Z7xLuchYQeIIcL4v7P4V+zX2vj4pIO0KocSi0hwpIf3
-	 1mwz9cCO3dKSjm4BtF3SB35GP/oTAgMYcTAZmV8PevXRG2wwR2cMP2dTympT7tKWhmvWs
-	 N1+9oeAteysXSfED0VwBsWXzQwR5Gizq2E0dxeaFosap2GCGJ/waoryJ35Z4bi837y4XJ
-	 wgTvPGhYIJtOCjyPSqATFeGmCm+KZcxemxjYYzfuuHWEfWgLtdhaZxPn53Zk87Dknc4FM
-	 bRiWF/G8V8lY/Bv3DWAH6flmMxXAAMdJ2SnbZqApIDoHhBIjPEOVM8+73mYFN663ESw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241337;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
-	b=Be7vLuvTw+VMJsKizJxAFdJZ4iDWRrWNBxZErBPykyGhNlHAm8j0s39RREUxcBElHcvu
-	 izNeW9V5xcDQjo3bUjNR5FP9Vi7NkxswbH31uKVoacuRqvep7nPTscwN0/JAo6tnaZt90
-	 1W2BQEEd2hjjx9woqC0ja3l9eMSgfx8o/B5lpmwQ6v0oDkoqQ6CS6FPGQFmnH4QE+bVjD
-	 FtuGvAfmfcMYmRRNZs/OngxOWuRqS+9hYg9bIC5CBDINVPRvTc67qyrc/QqKsXmWphJeZ
-	 G337xfZ2joRDA0uzQmU2hwVh4+JXRKCwavnpNUnmNFSv+FKW0QGCqX69G+h3Zvs0OiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6J+HISd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245047;
+	b=mgti5uba9mfFqoy/C/VDQGsz5Q9NS2VaApkAClqt94T2nasb7R/pKhoCQ2KDT/0eda/5
+	 xlSLQI0DR2NCY3zgzR5guzIylZjQSPmTaIX9FwnaDlIYkJqyHSuuAhvfjRvz6klzudrH1
+	 DkREYhFffevBkQSPFwCW9aUVVS2q895m+m+QsTJeSeAqpI+qx6wzgoio6dO6TlwLe430I
+	 g3MYCYQyTZsVY/8oYV8ON9f0MvZ3LjZ/EI1jWhlbc4otowpVXF1AiVcNqs9CpqUn3Y2WU
+	 JjsAXdvs27wdM1GZE7ERb4Br9H37DhrwgZN38InzL7RSWxZIQZpJzDVIzc1vgcY5u4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245047;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
+	b=fJYWDkGkaIsv/rdFIdi/4NOPd1TuIDOwkVyiW8/nRuRmfyO0SHr/34Xrufdb02AlMq2C
+	 hm6CwkrThnboNA878z+Zr9dVWwYPzTbqHKZdNA09WnWD/G+067StkP9d0A5WAEZ+LOcPP
+	 5lmXTZOWihZz1NjK9Lxv9dTfKgdNBdRIICIX6r0k0/lCsabP+578BCGdKazMhTW+FWYWy
+	 CA3tr8t3qKgcBCGf+No+o6MKQR3RNUVLK4sCGHCjIOq15fmQESfjkUnTjuggRDkiRuPb1
+	 u+QXz30yCWLSILcQCJzfGN5vQ5l5qIhonaxt0IByekW36vVGQs4+95rv9daGDdiqkPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hof/nqFm";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22802606A33A
-	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 19:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA041606A330
+	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6J+HISd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796241336;
-	b=FlRCi4RzAJArhrhsYiV77AHttLAkkTvdQ/FsN0mZbJcRB3AicFyKsDgg3/xeffAtdz9a
-	 /R4np5vkXC3vSifscqo1gF8w2Ry12oAY1cr6FVibUT5jjK625eZvL79j9u4hlkzBJT+2R
-	 suybnEKUv/FsptdGSAlnzUdcDZywJkKcPL/gI7C4EaMj6GfqGMSyzJIIo0MqI0qJK3VAf
-	 y0srenfTx6eecraQ7MdSv/xXxeyLNuh5HoRUqQj1YUfpKewCiLCx8WLD8iHF6+mYQ94Ud
-	 YerC1bf3F2AJ2nuSkcylq6v9KzK0Hjr/+3xg8hwig+3IRTDvGuKWfU88reiV2JYI1kQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796241336;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
-	b=lEcDFGyknxjtS/5DTUMmKWM+zzEr5mGsmG1gkX/x9OZKcKGyVWD7fdfqvE3g8tq3ny2r
-	 J8Ia/D+JlcOzedDf+UgOWfhUgfaTB3spKWpxKAxwBhzQhLKdc61ZYMUQVY1Kj5xDaKkVh
-	 kzcAsP1QM4NKkkKxgJWR5vyEg5zgH1zYR6FUE0QRKhhXk3qD3D0zHbN1UDylSO6oMrcfz
-	 IOjS+M4rFR+/ORluhnqR9Ao94THN048dSpgIS/2+efV87PyzbbKKgbL+YWZlBs5ETaRZi
-	 rznEds8e8LcO4U4AKUS+O/txE3xGDNppxFk14mWPHRP0/9SazMb/gxfyHws4j5mlEow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 827D21F00897;
-	Wed,  2 Dec 2026 19:55:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hof/nqFm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E401F00925
+	for <driver-core@lists.linux.dev>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241336;
-	bh=mku9CSZNgM+2S/vBgelJtkFngGk4amZvKKS2w9wAn20=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=K6J+HISd+TsuxKvAbb57tgPo8Sprd8DGG2cx3ABkN6tRRVaGGF+SZqnGADxUAgl7y
-	 97uGkIP8oSo6l4evxwhUzlFKdJVLpXazwhVtKZ3uU6Bfp8Q5RX7TAa3YBPs54YTpla
-	 b5haQ+xI6cFQFP1PQXoYbedsYplIH+ls4QVrXYC5+4yqDzDTIQhf62ySn+FzywMQyx
-	 qtSo1h/hFSMZNvu9HDCFYrIa7pTrl9OxtTrVTJVxMMhczmc6B0VqMNOffx6NpKlwrc
-	 7J+lrbA58sabjpVj34HUc55u6RHjlrQrnABjYhxF2bSFjM97T3UDjgRD1JyaKhPyV8
-	 3siE3Ra7QtWxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F41D4F61B;
-	Wed,  2 Dec 2026 19:55:26 +0000 (UTC)
-From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
-Date: Thu, 03 Dec 2026 01:21:55 +0530
-Subject: [PATCH] devres: fix kernel-doc of the variadic devm_kmalloc_obj*()
- macros
+	s=k20260515; t=1796245047;
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hof/nqFmFjY2la4LTUd+TbGovSXkrhVfUVHqq28IQyh8IQZS0+v8Fm01VNSv92Txd
+	 esSrapTpBqxhIDa8rXIOdwuq1StnO81AW6bDxzAJ6H+lwiX2m01NPYkq2LwrH7lydZ
+	 mF58vUNx0S3joSZHY4a8dhiku+bGwayxwNBgT8djMmrjTr6BPcvbhwnxwIsgKg19ML
+	 l7ewMlLro6tP6+7ysM2QOwAroliqyfM7i5XwlcQXqxjfoERjihrvsXERwfnwyU4T2X
+	 BfG84E5xK6CE45uWHWRhUUMVcFSNWKbRxp3edRlERCnU/9QAnB8DfzznM0GmXnhPDk
+	 JwLH34HU6RIZg==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae85add512so116233571fa.0
+        for <driver-core@lists.linux.dev>; Wed, 02 Dec 2026 12:57:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGP8yd7WqV6Duhc7rVp+z2gcSRXWkbGeBL6WZsDG7hXcBYddxKmjrei4gPIHefpjzl/eeqXcZAlEhbkKA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+t0aR45bVTrr+NkJ7uCgVNH0dKnULPhuVU3tvJJ31gOScPlS9R
+	UtO8E1JWBC7RXgmMJvCJyVgTC5noRFwHdqySTB5HL3QiomRJkyAhxXcFGaO3Cb5fzmyTGZdB6LQ
+	sx6KMcPJwVJtg79/L2v/yzRC/UNnT+wU=
+X-Received: by 2002:a05:6512:1189:b0:5c0:465:3fb2 with SMTP id
+ 2adb3069b0e04-5c1bc691013mr11138019e87.3.1796245045562; Wed, 02 Dec 2026
+ 12:57:25 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,100 +59,186 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-h3-devres-kmalloc-obj-doc-v1-1-7a9e351811df@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMyw6CQAyF4VchXduEGbwQX8W4oDMdKSJDpkpMC
- O9u1dXJtzj/CspFWOFcrVB4EZU8GdyugtB3041Rohl87Y/O1w0meWPfYOSlsOL90Y1jDphpwGh
- L/pTSoSVq3R6sMRe2w69/uf6tLxo4PL9R2LYPcrNgk4EAAAA=
-X-Change-ID: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>
-Cc: driver-core@lists.linux.dev, bob <bobmcd@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241325; l=3352;
- i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
- bh=z629i0YfsU6cSa16yzlajgaeVym5IL8v2AqtVlIIeeU=;
- b=DRZalzI53zi/6baOsETqI+PJgjMsIOjkTHeuTvjLykhfbytNq+ulUhrmQr/BBs1w6IarddLJE
- 9ot7ltc04DVDJTaBmcbt7N4Da9bqq+rnr/LdVmir7LljrwqZ/VKFswV
-X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
- pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
-X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
- auth_id=1726
-X-Original-From: bob <bobmcd@tuta.io>
-Reply-To: bobmcd@tuta.io
-Content-Transfer-Encoding: 7bit
+References: <8497d7101dc7524be91edbaa5a9face5@gmail.com> <20261128232509.3175087-1-ragaprasanth@gmail.com>
+In-Reply-To: <20261128232509.3175087-1-ragaprasanth@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 21:57:13 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+X-Gm-Features: Aa3M54rktqxJPK21gtFVcBkechLX8jl6JEGKVbAVAWURQqlgs4s2b55qR9Pk-_Y
+Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+Subject: Re: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
+To: Prasanth R <ragaprasanth@gmail.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Support Opensource <support.opensource@diasemi.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Frank Li <Frank.Li@nxp.com>, Marco Felsch <m.felsch@pengutronix.de>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: bob <bobmcd@tuta.io>
+On Sun, Nov 29, 2026 at 12:25=E2=80=AFAM Prasanth R <ragaprasanth@gmail.com=
+> wrote:
+>
+> A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
+> dev_pm_set_dedicated_wake_irq() stays attached to the device after the
+> driver is unbound, unless the driver or its bus clears it. Many drivers
+> don't, and unlike the I2C core, the platform and SPI buses don't either.
+> When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
+> already initialized" and returns -EEXIST. The same happens when probe
+> fails after setting the wake IRQ, for example with -EPROBE_DEFER.
+>
+> Mark a wake IRQ that is set while a driver is bound, and clear it in
+> device_unbind_cleanup(), which runs on unbind and after a failed probe.
+> Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
+> device is registered, stay in place.
+>
+> Drivers and buses that already clear the wake IRQ, directly or with
+> devm_pm_set_wake_irq(), are not affected: it is gone by then.
+>
+> Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
+> unbound and bound again through sysfs without changes to the drivers.
+>
+> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo=
+.co.jp
+> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
 
-devm_kmalloc_obj(), devm_kmalloc_objs() and devm_kmalloc_flex() take
-their optional GFP flags through a variadic "..." parameter, but their
-kernel-doc comments document it as "@GFP". scripts/kernel-doc therefore
-warns:
+Applied a 7.5 material with one non-essential change below.
 
-  Excess function parameter 'GFP' description in 'devm_kmalloc_obj'
-  Excess function parameter 'GFP' description in 'devm_kmalloc_objs'
-  Excess function parameter 'GFP' description in 'devm_kmalloc_flex'
+> ---
+> Dmitry suggested doing this in the driver core instead of in each
+> driver [1].
+>
+> - It fixes rebinding of the platform and SPI drivers in [1], for
+>   example rtc-snvs and snvs_pwrkey, which I tested.
+> - Only wake IRQs set while a driver is bound are cleared. The PCI
+>   WAKE# IRQ, set in pci_device_add(), is kept.
+> - I checked all 64 callers of the wake IRQ setters. None sets a wake
+>   IRQ on another device that has its own driver.
+> - Wakeup sources from device_init_wakeup() are not changed. Drivers
+>   that check its return value, like rtc-atcrtc100, still need
+>   devm_device_init_wakeup() to bind again.
+>
+> I'm holding v2 of [1] until this is decided.
+>
+> [1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.c=
+o.jp
+>
+> I used an AI assistant (Claude) to find this and write the change.
+>
+>  drivers/base/dd.c            |  1 +
+>  drivers/base/power/power.h   |  3 +++
+>  drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
+>  3 files changed, 25 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 521232519..06ebe7ee8 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
+> @@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
+>         if (dev->driver->p_cb.post_unbind_rust)
+>                 dev->driver->p_cb.post_unbind_rust(dev);
+>         devres_release_all(dev);
+> +       dev_pm_clear_driver_wake_irq(dev);
+>         arch_teardown_dma_ops(dev);
+>         kfree(dev->dma_range_map);
+>         dev->dma_range_map =3D NULL;
+> diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
+> index 8823aceea..e8b7611ec 100644
+> --- a/drivers/base/power/power.h
+> +++ b/drivers/base/power/power.h
+> @@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
+>                                          WAKE_IRQ_DEDICATED_MANAGED | \
+>                                          WAKE_IRQ_DEDICATED_REVERSE)
+>  #define WAKE_IRQ_DEDICATED_ENABLED     BIT(3)
+> +#define WAKE_IRQ_DRIVER_BOUND          BIT(4)
 
-and the optional argument is missing from the generated documentation.
-Use "@...:" as include/linux/slab.h already does for kmalloc_obj() and
-friends.
+I've renamed this new flag to WAKE_IRQ_CLEAR_ON_UNBIND.
 
-Documentation only, no functional change.
+Thanks!
 
-This issue was found with scripts/kernel-doc by an AI coding assistant
-(Claude Opus 5.5), which also drafted this patch. It has been checked
-with scripts/kernel-doc -none -Wall (the three warnings are gone), and
-drivers/base/devres.o, which includes the header, was compile-tested
-with W=1 and smatch on x86_64 allmodconfig without new warnings. Not
-runtime-tested (documentation-only change).
-
-Fixes: 29a86e8818a8 ("devres: Provide kmalloc_obj*-style API for devm_kmalloc")
-Signed-off-by: bob <bobmcd@tuta.io>
----
-devres: fix kernel-doc of the variadic devm_kmalloc_obj*() macros
----
- include/linux/device/devres.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/device/devres.h b/include/linux/device/devres.h
-index 7656c9ecd4da..a17077e07590 100644
---- a/include/linux/device/devres.h
-+++ b/include/linux/device/devres.h
-@@ -87,7 +87,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
-  * devm_kmalloc_obj - Device-managed allocation of a single typed object
-  * @DEV: Device to scope the allocation lifetime to.
-  * @VAR_OR_TYPE: Variable or type to allocate.
-- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
-+ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
-  *
-  * Device-managed counterpart of kmalloc_obj(): the allocation is sized from
-  * @VAR_OR_TYPE and returned as a pointer to that type, not void *.
-@@ -104,7 +104,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
-  * @DEV: Device to scope the allocation lifetime to.
-  * @VAR_OR_TYPE: Variable or type to allocate an array of.
-  * @COUNT: How many elements in the array.
-- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
-+ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
-  *
-  * Returns: newly allocated pointer to an array of @VAR_OR_TYPE on success, or
-  * NULL on failure (including when the total size overflows).
-@@ -144,7 +144,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
-  * @VAR_OR_TYPE: Variable or type to allocate (with its flexible array).
-  * @FAM: The name of the flexible array member of the structure.
-  * @COUNT: How many flexible array member elements to allocate.
-- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
-+ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
-  *
-  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, or NULL on
-  * failure. If @FAM has been annotated with __counted_by(), its counter is set
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
-
-Best regards,
---  
-bob <bobmcd@tuta.io>
-
-
+>
+>  struct wake_irq {
+>         struct device *dev;
+> @@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device =
+*dev,
+>                                          bool can_change_status);
+>  extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_=
+disable);
+>  extern void dev_pm_enable_wake_irq_complete(struct device *dev);
+> +void dev_pm_clear_driver_wake_irq(struct device *dev);
+>
+>  #ifdef CONFIG_PM_SLEEP
+>
+> @@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device =
+*dev)
+>  static inline void pm_runtime_init(struct device *dev) {}
+>  static inline void pm_runtime_reinit(struct device *dev) {}
+>  static inline void pm_runtime_remove(struct device *dev) {}
+> +static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
+>
+>  static inline int dpm_sysfs_add(struct device *dev) { return 0; }
+>  static inline void dpm_sysfs_remove(struct device *dev) {}
+> diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
+> index ad23f0fa5..6280c007c 100644
+> --- a/drivers/base/power/wakeirq.c
+> +++ b/drivers/base/power/wakeirq.c
+> @@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, =
+struct wake_irq *wirq)
+>                 return -EEXIST;
+>         }
+>
+> +       /* The driver core clears this wake IRQ when the driver goes away=
+ */
+> +       if (dev->driver)
+> +               wirq->status |=3D WAKE_IRQ_DRIVER_BOUND;
+> +
+>         dev->power.wakeirq =3D wirq;
+>         device_wakeup_attach_irq(dev, wirq);
+>
+> @@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
+>
+> +/**
+> + * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver wa=
+s bound
+> + * @dev: Device entry
+> + *
+> + * Called by the driver core after a driver is unbound or fails to probe=
+.
+> + * Wake IRQs set up without a driver, for example by the bus when the de=
+vice
+> + * is registered, stay in place.
+> + */
+> +void dev_pm_clear_driver_wake_irq(struct device *dev)
+> +{
+> +       struct wake_irq *wirq =3D dev->power.wakeirq;
+> +
+> +       if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
+> +               dev_pm_clear_wake_irq(dev);
+> +}
+> +
+>  static void devm_pm_clear_wake_irq(void *dev)
+>  {
+>         dev_pm_clear_wake_irq(dev);
+> @@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct dev=
+ice *dev, int irq, unsigned
+>         if (err)
+>                 goto err_free_irq;
+>
+> -       wirq->status =3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+> +       wirq->status |=3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+>
+>         return err;
+>
+> --
+> 2.43.0
+>
+>
