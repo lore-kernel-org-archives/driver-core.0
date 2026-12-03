@@ -1,118 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317488;
-	b=u8BhnJS+zaGPPO9+mmmFmMVPsiS4yYoB9l7mnZTIm8novg6N38NkqYiXPUNBFqY2KmgB
-	 RaIydpaGxHWFXr8B0fXwTUA9AN7tcDHSFtO7a9VQoeUP3EmLueTvYPxgqfTVQm42O1kVp
-	 4KA4AgYFZT7apooybw5wv+9Nkf1+OocEZseR7USyh2rs3ScoqYWS/rN9pXOWj5r62fLMU
-	 rsbGYHtL1sMIbTDvPF8RD8u29HlCcN5KWM3cE53wwO4Iga4jv2/AC3PnSFT3QWGdpOLeu
-	 BPvSShJbysXkRKH7RcVhXPRcFibmUXwQXhs88GiPNw1cGNwSk/eVZGrZWHqSSR9jkkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317488;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=y+AP30OWuL7tfYApGUMw9Zhnx0A4ISlLqlSJd2xrQqY=;
-	b=CFky9IqeubrZtHVUX38SaI7VTZ0tsCyOm9Zqzxb3h812Jxi8I4HbCRxLUOYOspVou/GT
-	 +36fpgpQM/GeSpHkS+gmWxnW1QhyXe0m3ZhSmBt6oaF4vwCUA5t+JvuuVXsdzj2jTy54X
-	 mO0TX8hqjA0gbwmeNx8LOFBmCBrC1Mwy40skDMfcaHW5eGCgQYVJjglOocQdatyqklWHF
-	 zAE+YJGB+7Vf1MflC9LRw3Ik9ZMbbVMF6RHfYj50sepaaWu9yw+eZNiv1nIhFX1jlLqyC
-	 KRVoR5pSl6Z3VLMjrfQuz7xX/GjOYcoh7D10EoA44MVmI0LUKS0mpYElWiXTwWlpZvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fXpwB70R;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AgXPW7Ng;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796317792;
+	b=5EWnyq+1qnGJcJEOF25njh5lUBhckknryvMObUSZFWMh4q9VrFEpd8XX0FKZIgOAzgs2
+	 gEiO/CzAxfjCmYhnPHZg0C611yedqJnEtx/BmZ/0r1kLa9FWozE8kMtlpyqoHO9EUKD9I
+	 rvchPXoi5/a6BnKFRf1hXlo7gLtDw4Gn2GFFPB0MajWaKJaW/AinZsx61XUM6coNbi5QA
+	 CY4UoDLVTZqEmYHTMxpJDoMUnpbfjjv/7U60s8x+KyUlBhnLNZpxqLR89QDel3unSw7gm
+	 B/2SdnXficlGHNtDIPHCJfbZ/SvzITxq50EoL064rJl523VNgm6Mlsuwmfr2zAxABdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+	b=5BlPo6BJCGqmo+WaMMk4ec6GJUUOgx5g1JE97S+fValN9dJt/Wtrwixvh4tyySmnd05z
+	 PNZbTEYOAPibZkjv5aXijL87ie/lQr1bBNv9l3XiM40/zR5NxLWOuy9rdgJrHinKrGb+A
+	 ZWd1pjDpIEgHwy4GC5nejA+GrD4QUQWwgxeb7KFt0PnSvNJ4hxge9MDTC7SINjIw6GE1v
+	 rmmQnNTUMy0/NbcvfsKm5La9Du0gpDSKstCGa6CQGjY8ToTrj+PkkgV003nEeU3kc2RG+
+	 TI8wxLHBmB+LvNXLMfecs23K+uZYF0npwzGHFdZ0utdqWDAE8hdwttkh3fP0QCvHzmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB70606A681
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 17:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB70606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B8B606A330
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 17:09:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B8B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fXpwB70R;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AgXPW7Ng
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmJ2i3444737
-	for <driver-core@lists.linux.dev>; Thu, 3 Dec 2026 17:04:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=y+AP30OWuL7tfYApGUMw9Zhnx0A4ISlLqlS
-	Jd2xrQqY=; b=fXpwB70Rj0/n2Ujn7l/iPPCAQnpwsPheyE2gORF47GEhDbd6KIq
-	DQH3UR5FkOWm0ISkxMFl46Qi//3+vvZUGQvzNVHypjCkpL1RockArrMuG/qhcN2W
-	ZGD7ThFTbLCD7Sjuz02FE7aQZZRjeKx57l1WCVjxprGMFY5I9/wMSRreYsfjpUkN
-	Fr41f7zFsIEToyYICQ7vzGaeej8vhlY53+skhmgkwrsUap//zemYa+eIaBpCj3C4
-	p9DKI1WsagNtyDafx/6vicdZX7XxxXx5/JYPG9J9e9UUoEA1d0LfhXnR0GTQd+ac
-	duZa4cQc4kL+o18SqYDnmkt82+ai5NAaF7w==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28gay0r-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 17:04:46 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-99e0a55e4b4so3708880241.0
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 09:04:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-54492d8a988so364411cf.0
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 09:09:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796317791; cv=none;
+        d=google.com; s=arc-20260327;
+        b=I7mE6ENyb7aactTfSgwfJuYADuwkKKSL67H5ZFhemTCqGFuZzEwtHO/S2Yjrexr7F8
+         4gkWV4X2FRPZrKJ/skzfvBGUZIRhUluboX1yAsg5B4Nxlzj87I0jFuZB5MF47nezTJwL
+         zXQduIMEG6B2sH+uYPg1q+sSTXtngg/TOtSdL1n43ANFDHWoTHIkXDJYvYhYpHODpV7n
+         RdxAyyiBt6BvG8YhYsqy4hu3O+qbhFoXLtj/tMt+GadKdJ2qD8uCotWsEnyRFsl8Mrti
+         Y9b2OOS+fzTbgk8veldNxt8gMyOYIlPpsMNRrBMAwrD/UHkvA6MPtkxsu+qOrKrLSIX3
+         yCbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        fh=TcZ9NZpyrCmbDN+PeG83Dp4LwHU4GfP/V0idkY4YCNA=;
+        b=faRNWMIEbEd4QfEAF/8oov+6fNGi4wx92AnW6VBX267NxdzxuT7+ev9IWK8CPGhiDN
+         Vp7k/E/dwh7x0LHxG2d9diKgSN56qcCE7kKLTQIp8Zk3botdCdQejGAiVB90CpP6uX6M
+         iIKcdAja1RTRA3qm09HSL5MMyhZrIDydjqAbC5yGlGwNFQQr1H1szQhAht3DMgabQTpj
+         9No7VmGTDOWiAM1BZbtsCv2BhKl8D8zfyp4w6LHJ5r2g23jbuoccP1aE5kmp/HJuvdXX
+         Xm5TGXIH9orNAvL4NBTGg6p6rutq7vyIdWEC1U89FG3iOquU941LLF8jfyUXN1xrUwEe
+         4zIA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796317485; x=1796922285; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y+AP30OWuL7tfYApGUMw9Zhnx0A4ISlLqlSJd2xrQqY=;
-        b=AgXPW7NggCnR5XPO7N7N/jwJiBK5oA1UU/KU76VF5qA/fdpBlDXSNAetRsrcnun2zQ
-         KBgXgV5r9fHdUpEX5WWOyO3j7opTBbJ4Y9QgvEBy9RZqJY3lqqbq705wJRXXiEX7dZs1
-         Yk4F84o0zauHhjFICEP3RYULElXoAL2FEfaLsfvlQWAmVv4tePhp02dDDN2VthfaBGb+
-         47Rj6flOlCH4TCergFr+UAWO1xCcbULzxMs5Bm5j1mKzIBzRzbfKSQtbQ4xZd6jtaQDM
-         mxQ5mV6h6iZL6BvkD7cvYSeqkWzg0CXe8l23nk/zr9KXTp+876RcARwtwp7u96wjWW7K
-         e8xA==
+        d=google.com; s=20260707; t=1796317791; x=1796922591; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        b=HmRTrgmzceNpT8MyB/5lLFmwuMJDwF2t6KT0H40PNSbbsLCgnrkR1zUTjZulKEt4gw
+         zaq2HAAqnU3Jrem9HeFo/CkP6N/Lj6hGN/Gj8/89hqVMZe36HADgvMT5J6MBMm9bFMhi
+         Xsjpbsz4Afyzj/U2KReOvKwzGoUk2KpcassoPyR8egllIjm6OgnbjhmH0cSTQ8zsa7th
+         BNiOrsnfUvKpyPpJy6zYDvzkoZHHA7XgpQonT71Jv5QfJKWP5bH9LlecS0Nk+oe0yEsN
+         ISf04U6gWZ2Qyg8zMwX54cxQhJ+HrM3bfhqtIibt/OXgtpYLEDBs2a/EjwlGQPy5odAK
+         NjPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317485; x=1796922285;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y+AP30OWuL7tfYApGUMw9Zhnx0A4ISlLqlSJd2xrQqY=;
-        b=OVoYnlTlwFITg8PNWVRKb5SJXYX8UJM0GguWvrrlX7tAk4sxmvJurzoITRaUIMnGVv
-         v13tyI4bQ7zaO9PaOsWXcrRaj6lg1ub/ODrJLMo1Uq1Eh6Rq/JRW56EetZnIwrWRz5Mg
-         l5R9vLx5LnKvIIY75OtqCfDP4fBA1LJfEfy5xMfAdomoRMWCXMQoQtCMFT/AJ2ymuTdf
-         taakFP8+zxhBYJHV+byTHt4uIJT99Lioe4L9Zy7PZ0e3aVPtRT2u3ZOTm3QX7WZFP6mO
-         1eUIR4rRX9za9eShSWE7XYlJyXEA9XcugtzSeugub4bOSgTrQZGTj1pO8khwlPHs69xO
-         XKzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBMr1hJXwJdbCKvBRh8m+IGIBp2/9by2qZRcGTaRQzGcY3Z/5fu5TwKS/XLHVxMTvqNtoXbvg0rrRLWw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+2rtGx0AcIxdIVYF1ZX2fif1B2MqWAVR0qvMG99W4BukdEAeDU
-	uJn62SKHk5p4DdrnhwgxDvqG315FFqT560vllmbQEG0+KUyqTbKZ/awzsWjyCM8UtfW5ClA1giJ
-	Zq2gS2dGvjE46QiFLJQLWfDUtsHDBD7jUacRGWZCmhLa5h4mqQUwhd3yD45k8nJFjxQ==
-X-Gm-Gg: AZFdTZd7eJwFnP0EqwOne7JqXXv4X4KBj6BdQmwZbOo5gtD1uoGdozndu36M1b1zFHa
-	RX3CJkmQp9PEWXS9KdUodf9/vGIkW01mHkW8RyAsBCqQPdcl+xRSFoqcSx3YDGX59TFu/CzaQk6
-	IYdtZXkIv6j01PHY8xQDYRcO4Je7wjtud1lctZJ1e9KoE7S0diqE82ZrcuMvOiwlOW1yedls82f
-	eCGqyIE5d1a/0oA4C6thsVhPIvlT8qtcjoxsAL7GzuFftMhMauKtxvCfgyagw+7mbyzCzXK208S
-	KCYuK4KMRF5GPUs3bI7hCUzGjKMAvlpQYVH8XmlukZjcm93wtDrPVehTngBYxris7SKjxtE8KwS
-	oaVLdh53PLGWpvXGpSE9aZTuwgqVYN8GlnPplLF/BjAoB+XuAMtxacK+UH76au7zTRt9Y79zk41
-	pJnuaxhhj3cl+lU8Rru5zkRsRaCg8pa18=
-X-Received: by 2002:a05:6102:6045:b0:7cc:33c9:b3d2 with SMTP id ada2fe7eead31-7d7397bd06emr23340989137.25.1796317485224;
-        Thu, 03 Dec 2026 09:04:45 -0800 (PST)
-X-Received: by 2002:a05:6102:6045:b0:7cc:33c9:b3d2 with SMTP id ada2fe7eead31-7d7397bd06emr23340932137.25.1796317484703;
-        Thu, 03 Dec 2026 09:04:44 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa4343sm32133a12.6.2026.12.03.09.04.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:04:43 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@kernel.org>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] driver core: fw_devlink: Print supplier's OF node for a pending sync_state
-Date: Thu,  3 Dec 2026 18:04:35 +0100
-Message-ID: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796317791; x=1796922591;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
+        b=baBNMN4DsTdjClW/3dLviYAd1WZyZmK7RY6crIEyAh0WgLc6kiJdxF3XWH/vxfAuWF
+         xGyIlol31FZtAO/xtymnw/RI8/TYP+4O5Y5cvjloL4io5wIDwU+kkLepw7KB/rh8sfUA
+         kuP/lO0CU0T2wIfY/1+Qt9+K5RJ3ObNtQ2CYvcds0TFBHGGZSYycLvSEghn39STMXECx
+         glnA1dF5YbsSjqzTwUde2efb/XgWi9kQfT4mV9+eZ+BjLjG1n44dVhUo2j25sKuznIsZ
+         5l0zjjS+VHwkwJMevy20oTwzBfYY9SWH5zmGJRRdf3OaDkAywsTIUGHIvWJYhJs8LTpY
+         jxAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWpX7QbpT+0amlR6LnM+B4vyIa3Ky9C3aerdqwr3Z506uRZFv8mXddnbDemoNj9Xfhh3ErZkrCqfPG7Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/V48ScpjcE5JkKdOElM+3NX4HH/D9XLfRy8fJDRZj3XuhXzPE3
+	e7jPqJHNYRvfocp5fnKLcGg+n5hbSRiAY155BwX/rrP6WXCh/V6zCBWhuLrL1hvW+Jc7p5KUoRw
+	RCb74ff5T6ubB2Oufl8e7sY/mDKG6A4ij4C7sA6rSfjmb6NtIlwZBdFdDmdc=
+X-Gm-Gg: AZFdTZe2TL3EwhUkG05sxVFOLSpXYwkA2N49QEu1wuEno1JNfmx7e1CAFAsdDGvEbIH
+	H+GLvAuiU2Hll/qy5xHSHmTfKs2V2L/8Sb6jqJ4r/G83nOUOK8t727y7n0ZaLJG2cN7IeQf7nCF
+	Nr3T+nr7pEiAE4i39SCSdUOmD8tjhtySObBZhX8QsHWOnH/hqc5t2fkJvHpZgkhovZEb/hIVrBx
+	YmHwlMMrE7L7WX8gAUeRRTqsKXU9lMdzjmoXUZRykGwLfWIgdjYuom7ohMmYIyPmuh1y4CsQYhS
+	ECqQ0DWvBmd+dKeM6OJ8+pOfcfz0iBpVpXMBH9SH7zY/+uc++HN9vlPbltJdgRutXyJj0jA9RWD
+	GpsrfJdOCp94HEHquncVwHc2Kn3V89n15Gs4+P13ZaQBlU3V9sgsYWFqa2NC/nuO+Qunv8lLKBh
+	l7vD+F6urpOw==
+X-Received: by 2002:a05:622a:1f94:b0:55b:ce7e:e65 with SMTP id
+ d75a77b69052e-55e29b9934dmr14678461cf.12.1796317790603; Thu, 03 Dec 2026
+ 09:09:50 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -122,70 +105,121 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: D2zFw4ZVY_CKdPwZi5ZDyzcdgs1gvG3Z
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX3vAN1AnGpr13
- 7HxuTj42zYSGotaq7fk4w6eaTJhTZgJ5dq+RtClNCc8JYzke34S7C8DIzgTdg1lAPs3u1QPaSa3
- ygseF/Px9et4jDP7PItxJhKyEMArmq7vlPgOZePXlH9aYYZ2sfCP70D/tEAtUmI0INLQyiFCpsW
- qBIF/hU9297Lr4Md89EKOBuxP+8GLOcap7bH7PBstwb0gU3BGz+/bVi6hA5xY6ib49nqZgjiNCs
- VCPaGs57sbT3vqk7mamo3j5pWFnq/tZtbpdF+0oqfMqZmVwaO25x6e3Q5+qcr3ZpMQNGspkqIX0
- RoXsqVb37ifyqARCbSeGzPlrpUI8yQXX779Hh0612SCr1LphU1tWoaqMehAG5fywuGJzGfS/alO
- ExFxTB0UnPxdP6WSnykBq5vg47IstKFbKWHLvIvFeKCPHoVpr4fIR3+8eYFkllIiGLPNP4TgX8K
- HbDeAwjyPbsz+Qtjgrw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfXyNMlwNKYJiyO
- 4sd/8Lm3NjMOghBdQ2vPnDaX5sgcFvfijLsdmf/nVw4mVZl2Eo5povOZwMCqlxIr5MKV0GMzd+4
- ROmfuXIP6NuGhf9U5tPBnwo5u8a2Vqs=
-X-Proofpoint-GUID: D2zFw4ZVY_CKdPwZi5ZDyzcdgs1gvG3Z
-X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b11a12e cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=BbXBxWs0C9zC-EYhXv4A:9 a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030067
+References: <20261130225340.96859-1-irogers@google.com> <20261130225340.96859-2-irogers@google.com>
+ <aw6Esz54Cx2dG5JE@hovoldconsulting.com> <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
+ <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
+In-Reply-To: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
+From: Ian Rogers <irogers@google.com>
+Date: Thu, 3 Dec 2026 09:09:36 -0800
+X-Gm-Features: Aa3M54oL5MAhaTS8WmoLRPM8ttSqmpCxkYAR-rtVqXjeCpS7wdcDREov1NTdUs4
+Message-ID: <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of class
+ and bus_type name
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
+	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The current message that is printed when a supplier is waiting for a
-pending consumer may in some cases be misleading. More precisely, when a
-supplier represents multiple providers that share the same OF node, one
-expects that it's the provider's device name that is printed, rather than
-the supplier's device name.
+On Thu, Dec 3, 2026 at 1:55=E2=80=AFAM Johan Hovold <johan@kernel.org> wrot=
+e:
+>
+> On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
+> > On Tue, Dec 1, 2026 at 12:26=E2=80=AFAM Johan Hovold <johan@kernel.org>=
+ wrote:
+> > >
+> > > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
+> > > > class_register() and bus_register() pass .name to kobject_set_name(=
+) to
+> > > > register the subsystem kset in sysfs, which fails with -ENOMEM if .=
+name
+> > > > is NULL.
+> > > >
+> > > > Annotate .name on struct class and struct bus_type with __must_init=
+ so
+> > > > missing names are caught at compile time.
+> > >
+> > > I don't see the point in doing this as any superficial testing
+> > > (i.e. registering the bus or class) will catch this.
+>
+> > You are right. The hope is to push a run time problem into a compile
+> > time failure. If we have good run time test coverage a compile time
+> > attribute won't catch anything new.
+> >
+> > For context, I gave this presentation at LPC:
+> > https://lpc.events/event/20/contributions/2392/
+> > And the series adding the attribute is here, with the first user being
+> > kobject::release:
+> > https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.co=
+m/
+>
+> Thanks for the pointers.
+>
+> > The patches here come from a desire to try to capture this __must_init
+> > behavior as much as possible. kobject::release showed issues with
+> > users not initializing kobjects properly, these changes did not. I
+> > think there are 3 things I can do:
+> >
+> > 1) try to adopt __must_init widely based on inspecting runtime code to
+> > try to make runtime problems compile time ones (the approach here),
+> > 2) adopt __must_init only when bugs were encountered and __must_init
+> > would have prevented them,
+> > 3) just avoiding __must_init altogether.
+> >
+> > For (2) it is also evidence that we can add runtime checks. For (3)
+> > the feedback from people like Kees and Greg was that the attributes
+> > were useful and we should add them.
+>
+> I can see it being useful for fields like .release and other callbacks
+> not used during registration/probe, but for the first two patches here
+> it really only helps a developer with recent clang before the very first
+> test run (e.g. in the theoretical case that they forget to name their
+> new bus or class).
+>
+> So maybe start with a variant of 1 by adding it to structs where there
+> is a potential benefit?
+>
+> > I feel this change doesn't introduce much noise. There are advantages
+> > in terms of documentation and for new users, so overall, I prefer the
+> > change (and approach 1 in general).
+>
+> It does add some newlines and clutter to the declarations, but I guess
+> that's not too much of an issue.
+>
+> > Do you feel the change is excessively noisy and creates churn, so you
+> > don't want to see it land or are you just kind of meh on the
+> > __must_init attribute idea?
+>
+> No, I'm fine with this. It was just seeing this applied to two instances
+> where the benefit is essentially zero that threw me off.
 
-Unfortunately fixing this accordingly isn't straightforward, as we don't
-have access to the provider's device at this point. Instead, let's improve
-the situation by printing the name and the unit address for the supplier's
-OF node, as it's a better indication for where the consumer belongs to.
+Hi Johan,
 
-Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
----
- drivers/base/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Thanks for the clear feedback =E2=80=94 that makes a lot of sense. Focusing
+__must_init on fields not exercised during basic registration/probe
+(such as .owner, .release, teardown/error-path callbacks like .remove
+/ detach_ioas, and flags/masks) matches where the attribute actually
+caught real bugs in-tree, whereas class/bus_type::name and
+auxiliary_driver did not.
 
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 44f79f427b6b..4737a6b2de86 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1856,8 +1856,12 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
- 		return 0;
- 
- 	if (fw_devlink_sync_state == FW_DEVLINK_SYNC_STATE_STRICT) {
--		dev_info(sup, "sync_state() pending due to %s\n",
--			 dev_name(link->consumer));
-+		if (sup->of_node)
-+			pr_info("%pOFP: sync_state() pending due to %s\n",
-+				sup->of_node, dev_name(link->consumer));
-+		else
-+			dev_info(sup, "sync_state() pending due to %s\n",
-+				 dev_name(link->consumer));
- 		return 0;
- 	}
- 
--- 
-2.43.0
+Going forward I'll follow that "variant of 1" and prioritize structs
+with clear non-probe/teardown benefit (plus any registration-time
+fields subsystem maintainers specifically ask for - e.g. Guenter asked
+to mark both owner and start on watchdog_ops once __must_init reaches
+v7.5-rc1: https://lore.kernel.org/lkml/0cb20041-13a2-4b10-a019-facefe8d18ee=
+@roeck-us.net/).
 
+For this 3-patch series, I'm happy either way if you/Greg/Danilo
+prefer to drop patches 1=E2=80=932 and only consider patch 3 (fw_upload_ops=
+,
+where cancel/poll_complete aren't necessarily exercised on basic
+probe), or take them as-is.
+
+Thanks,
+Ian
+
+> Johan
