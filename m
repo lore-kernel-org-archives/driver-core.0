@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326896;
-	b=HgCfS3CpLlWgAacvaUtMOdBCxf9puHVVTuhxytzHFcf3hqYcDUf8FqIWPh0Cib3A1uJ5
-	 RAUdsYHSmxVvevPdhAP+o1//6T9ljl4Kg/q3ZTzewTu9EdCUGHdbArpjYCClyWSdp367i
-	 bkeMO/NLCQ+bhg1FJzrghqmznkAY8WsJUQ01F0dw5CRr6bJp7edAS9LMfYATUlFibgNgz
-	 KkYLZM3c8G9nLToEaaAtmwQFZIObfPYHzCDC5FhoOv36LmatqIs8ISxbIV13TUiLLkcRw
-	 Fd+DjbAg0ZDVjNMyU/Sc5G5tDwvrxImMGxERFwKz5Z/7JAI7/PHHdT8LRTXeI5Ic73g==
+	t=1796326899;
+	b=EdMz6xL5rlYo5W+Jkhi1JvRLZngONRGQb70yLj5S5oEFe/aaNXD+A/0B/M8QmyQCDAa9
+	 VCa5ZfzeNfDesWrgNrBSYPSUd7L4uB2DbYYgS1RZs0zQIbUO0dao8e0HG8f5AfSxLfwBS
+	 Ovlt4kJpBX4qfvSRhzXqimNvDPN13x5h9qUjULicvvG7KfrcgDEg6muluV4HrgHdL6y+f
+	 PYiUX4nOcFldl5LIWkyItx8gOQQ+qbWql2m2H8xH+g7FPa44A3Xnrwt7xv3G5jwu61gz2
+	 5f3ecej+apXTD00JFuRoXaAOBeLA2huH4s0gnYMnfOIQMiu9rxd7DcEoZQOp0Gqn7zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j4Xdbi9mikevSbNiu6DOBXq9bBzfHGWXDjr1coGFFvk=;
-	b=QmlJb6aHWGE5R5ZlyMp/eCXv1MI545Y5+7zBDT6/RyFP6i+XnX3mcq77+W9cMAlUGPC8
-	 2LMbw1NVuwxDZgvZriYrg6xPEmDJlA3Dn3ua71iSMFbt89AsUBT0FX8ZrJAIlhvWquiLu
-	 wNJlltDeys1nCY5vciLVMGMAQ9PUfbvgl2AcLOHrbeEIyFblk39e1CxggsNyBpbymRpSE
-	 w88ElknqdajFmch1e6xUOkSkcOpqIPJncKhHQM2KcMMLh5ajDkxAeHMT3sR0b9wpcs4HG
-	 e8J/xTqjlJ0v+6ETovPzr6+52d52rhC8wqaIeGp+upRzJDby23lomDY2w2k7XmO+EMg==
+	bh=uhmYfhcvTJWrGsjOcpEmrcElosc2+DV20KLWHl+nIzg=;
+	b=RJoJtS5xielpBbc3MywC3Uo/h1tpWbi3Wyj1mKBB/EZIUXcRSuj4n+s5Ozkt5YnCzDbT
+	 iWGGbYszBg7co856bHvvjXB872TV4nLVDSta7zBY2rXOBWZNHr4rkdKktXqmf3mc/pOrG
+	 vWwBAyjkT+SXPojIGaRAvVRoEt2+YxYOxHDc3ufjw5Hy8jmTbx2ufu8XeHYbYTSjaNykn
+	 jOFTcQ8ULdps3ET7f+0oXpA5TvF/ONufJgFLiaURddkopkie4rwqKLU9uk8Nc+M2W9i7Q
+	 AOqam96T4p8lnFOBgAoZnd86tirUlxvdkjMF0i43ZBaHduxwkRGeR4M1uK3PGG93WfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aq3V4Eny;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MAkBUF9M;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4722260A3825
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 19:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4722260A3825
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D0E60A3808
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 19:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D0E60A3808
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=aq3V4Eny
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b59dfe466bso253285c88.1
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 11:41:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MAkBUF9M
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso399165c88.0
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 11:41:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796326895; x=1796931695; darn=lists.linux.dev;
+        d=chromium.org; s=google; t=1796326897; x=1796931697; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j4Xdbi9mikevSbNiu6DOBXq9bBzfHGWXDjr1coGFFvk=;
-        b=aq3V4EnyAQRzMTiVF1czOSANu+VYMuIqzAfyQv2a9XxdXiNDd/QJwyKcz8Exxu9ccZ
-         1Sc0NXM1PF9W1oOIVJXf63Bl6dPgDr0BdJmDguaGRaDCEZRetXtu12vO8BjjhU3oTWQP
-         2P6VqsDd5OB3aT61BGDIEuE9bL173u7TKcsrI=
+        bh=uhmYfhcvTJWrGsjOcpEmrcElosc2+DV20KLWHl+nIzg=;
+        b=MAkBUF9Mjevuxt69dyXgXxTXoMIjrOMRFdxSerc19/ksu+r730zgNosDnPn675Xk7W
+         dHQCxq0ksvsxXqNnbgrh6im6ZNNj9xSYtJ6VMb+u3l7itBSXH2l2nHFlbjI/jz4QmD5Y
+         nVtvcWuxwf25m8YTfmZvqCEiu+oh9h6GsW//Y=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326895; x=1796931695;
+        d=1e100.net; s=20260707; t=1796326897; x=1796931697;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j4Xdbi9mikevSbNiu6DOBXq9bBzfHGWXDjr1coGFFvk=;
-        b=VEmgWgWFJxrLKThpw3ttqSdmgba9n4L7A63nrKTZ+p0FvC4/+s+i/Ipsu4PAIgGugt
-         ALy3Oj1AFbSh5+1gYt/qK/pLJkIwVrbqy6fvy4ZLsyRK3xu31U93Pn9lQUF8akFaZwPC
-         okhpPWsA987FxJIQSqxDpQk10id047tepR2cASMtSv8L7Bvnjn3aDG9QNKqA9fJTRAlB
-         FMNc1k8yek43oqe2dE1YFLOOj3k9xDHIsgu1e/2/j66ZcAs7QBHnp5Joho70LqIPiCuW
-         RPlEOF5Z0BQJT7zOT4F4GMrHOZ4QSiUsXqDrJbRlE9kRVvOKHL/IqyYSewX0VQUSdSFq
-         1DrA==
-X-Forwarded-Encrypted: i=1; AL+hErGbQFeQ/MdAgQLA1Rso+mnhJs/5JEJm/6F4LH6vnFUYVYVRX+16AvQsh7z4DDWD4hZuClQw1EFcaGqDXg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9fS0ZXdJ9gR/EF1WDg//aDLfp8yh5+3wkG51gQwi3nO2gAYd/e
-	dEbCe0dGFj8AdqtTVjw4GFYgh1+/JhjMmBJNWFbfbaWtyIMwCU79DtEQhI8A2M2wOQ==
-X-Gm-Gg: AZFdTZeSo2CBCbl9KIRjHCr99a6Lwt2801DWF6tfsW6yOiPQm6uW5WhIXViFYWl5Woq
-	+gc4teiHigiTu+/ORvkC6/vwGoEJ3NpRY7OFcyJe54ZqSjphCT4vswO3kbV5h/zQ8Ubx4Yfd6mL
-	y1BkRMFWyeponEg1s31ubpZi0eB6gYm6c/dCgIG6eh7SFeqCW4IVZl1Q054SfIhlCUzGU1an5lm
-	3ILRTj6bZ49MnKAltUa7KMs6t3Ly4z7OGHuWL8VQYcnpekedbfgMtVJ6np3ZQfRSxT8ZlyIYUHK
-	DbwZf2ARMt3anMnkzi2nMjHAmMy0NCY1WHlZLXk1EfQXHiEHJIcJzpQW4zjRvrQdjTtDGBv8EdW
-	XUFsm10R4YQC72xZ3SOGPF6BdJRH47u2Sg/ztejk9HTGEZnhfXe7+Yg44NqbwbGlDGzC7+1vaEI
-	8G27k+Cd1np5+M+E9s2mbZrzEGKoTklHcqDqZudOqDxhgGkyVfWAkbO+Pox7t8Odk9WAu76YyfO
-	Z+neE8+6/4PWswt7mxCMsZfmcYF8JaMoNNU1P74z+skG8Nff+LCDa/Kr0vfVB5Vr6gJ/TRHrr6t
-	TOEIi/d4TXz6MLohC8MOI6p7L+veDHl7sDsS6UvB7jHEJaB0Zlm6Kvkm7fKn7cA7FACkYJiEA75
-	Mp3JpvL4526X0
-X-Received: by 2002:a05:7300:d083:b0:380:f112:3cc9 with SMTP id 5a478bee46e88-3857093f06cmr41530806eec.38.1796326895196;
-        Thu, 03 Dec 2026 11:41:35 -0800 (PST)
+        bh=uhmYfhcvTJWrGsjOcpEmrcElosc2+DV20KLWHl+nIzg=;
+        b=bTxftE53oLIoS3AbdUmJVUBPtr5hn1P7W+8bhIp/CxtmpqcieBC+jeflWEK23jPrmt
+         vq8U3LbFOeV/IKxbuLCcUKTwzvgh9xCrqksHaJtr9HlqD+/ocu7AnedUb5gMttQ2JIJo
+         imJP+vUioh4UD7yPpr9LgUUH0+HjUArQBX3jFJ7ehgnw5GW2Ad2NiJDy1WH6zyU3mnG2
+         HN/F/kGvSf+/0tHbRCyK5tXugwRnYwlBG9CX/iHUw9Yi0RkUH2PHl3fnoyJJ10R/hKWU
+         sUpz+/RvalJOPKnGKoBF+opXkAlVNkLoGRMuUE31Nc0ANLpJTcw8UEULf8k+qmt3tQr9
+         CAOA==
+X-Forwarded-Encrypted: i=1; AL+hErEVeZl9t74RBrIGcKphuvQWcr1SsPhUKRyG8oH5+M73t3Sa2vfhHVGo4K1hd1+aZ79qOLGvAl5922VehA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8emHRGhpR9QgIjwoXEImriRCnURdovXoIxAADUSEAPaN3NeqWU
+	Jgmrg8dQ+8R4iNk2N9UVaDNidfX6XUM7W8OVNkRCvJ0FP5uIPqc6Vv/Zd4602uoYpQ==
+X-Gm-Gg: AZFdTZeCZvHKGu0UnlQ0czQuqsHhV0R6gDK2cU8QJULMLrYmQtf2OFRu4P+KWEHNea/
+	7NCEqZAZDy/X9w1i2ceL/EjSHMHLv9EBJGyET7POrQVXgVOJfJ4EksuO3lFHChIOUjA/kHvyR5p
+	JQNxbSk1dAnKm9GEesHQ+qPmtF6yHNedhCtw8/i3NbYugYmDerW+sN53RJfuRKpC8rkvLFjahDb
+	dKowv1oFOy/D8MeYzR8TO3qIKixTJp+pZTUrTlfFzuXjjNS1qNptyeVkK8VBSwUZB8zKF/nYzES
+	21wslmNAtV+UFvxWbkr3mwOItMahJBPxl32zobEJBC31dHI7+Qd0a8qs0WUgqyzwyzzDtN1MMx+
+	6MSF2ClxNFWBogZ8gTKxpYNcHhCmmywgLXWoX4/7dzJIk9QgRY/xaAx+wtLIg7WGwrL/h3RgtUc
+	ISfMKVLnuV+8oY/zeJLKfGjSRflRILLokWq0728UZYn/U5LoQUUVAsFOI5dX1sjP7umCAWZA+lz
+	5YDSGYJbhXV5pwfmjuCaTTvjPmKqwvcHyo171XNf+nEyFDA1tRSuyx8niYX3GcUvTAXR0q9zbPe
+	EkOW3CG2y0pKlpGwhQXY5I4slGUiqMnzuUOu2Vt7HYdFkOwuEH/SZsHEWEqOhYwZlDM=
+X-Received: by 2002:a05:701b:2719:b0:1b5:a525:aee5 with SMTP id a92af1059eb24-1b5a525b322mr17146943c88.36.1796326897345;
+        Thu, 03 Dec 2026 11:41:37 -0800 (PST)
 Received: from localhost ([2a00:79e0:2e7c:8:4525:1fcf:d79:44a0])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38707b612cbsm81202124eec.4.2026.12.03.11.41.34
+        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b5d6455949sm236888c88.9.2026.12.03.11.41.36
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:41:34 -0800 (PST)
+        Thu, 03 Dec 2026 11:41:36 -0800 (PST)
 From: Brian Norris <briannorris@chromium.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>
 Cc: linux-pm@vger.kernel.org,
@@ -83,9 +82,9 @@ Cc: linux-pm@vger.kernel.org,
 	Alan Stern <stern@rowland.harvard.edu>,
 	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
 	Brian Norris <briannorris@chromium.org>
-Subject: [PATCH 1/5] PM: runtime: Drop excess last_busy update from docs
-Date: Thu,  3 Dec 2026 11:41:02 -0800
-Message-ID: <20261203114105.1.Ib8882402e2091df5a6c7206c844ab1d74cb594ae@changeid>
+Subject: [PATCH 2/5] PM: runtime: Document automatic last_busy updates for idle/put helpers
+Date: Thu,  3 Dec 2026 11:41:03 -0800
+Message-ID: <20261203114105.2.I784485714a0b997df1c2f7bc62008d17be89126c@changeid>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203194116.2654103-1-briannorris@chromium.org>
 References: <20261203194116.2654103-1-briannorris@chromium.org>
@@ -100,27 +99,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rpm_resume() already updates last_busy on all successful resumes, so
-there's no point in a .runtime_resume() callback repeating it.
+Now that rpm_idle() and __pm_runtime_idle() automatically update
+power.last_busy before suspending or dropping the usage count [1],
+update the kernel-doc comments for pm_runtime_idle(), pm_request_idle(),
+and pm_runtime_put() to reflect this.
+
+Also clarify in pm_runtime_autosuspend() that it respects the
+autosuspend delay unlike pm_runtime_suspend(), since this remains as a
+rare case where *_autosuspend() suffixes represent important
+differences.
+
+Factor these updates into Documentation/power/runtime_pm.rst, where
+there are fewer cases where pm_runtime_mark_last_busy() is needed.
+
+[1] commit 26236a3e8803 ("PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+    commit f25af755f2fe ("PM: runtime: Avoid suspends without respecting autosuspend delay")
+    commit 236d545edb01 ("PM: runtime: Update last_busy in all rpm_idle() paths")
 
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 ---
 
- Documentation/power/runtime_pm.rst | 1 -
- 1 file changed, 1 deletion(-)
+ Documentation/power/runtime_pm.rst | 11 +++--------
+ include/linux/pm_runtime.h         | 21 ++++++++++++---------
+ 2 files changed, 15 insertions(+), 17 deletions(-)
 
 diff --git a/Documentation/power/runtime_pm.rst b/Documentation/power/runtime_pm.rst
-index ad700b63fecf..569456591071 100644
+index 569456591071..d29d45b437b4 100644
 --- a/Documentation/power/runtime_pm.rst
 +++ b/Documentation/power/runtime_pm.rst
-@@ -704,7 +704,6 @@ Here is a schematic pseudo-code example:
- 		lock(&foo->private_lock);
- 		/* ... resume the device ... */
- 		foo->is_suspended = 0;
--		pm_runtime_mark_last_busy(&foo->dev);
- 		if (foo->num_pending_requests > 0)
- 			foo_process_next_request(foo);
- 		unlock(&foo->private_lock);
+@@ -405,8 +405,9 @@ probe. This can happen with systems such as the network device layer.
+ It may be desirable to suspend the device once ->probe() has finished.
+ Therefore the driver core uses the asynchronous pm_request_idle() to submit a
+ request to execute the subsystem-level idle callback for the device at that
+-time.  A driver that makes use of the runtime autosuspend feature may want to
+-update the last busy mark before returning from ->probe().
++time.  Because pm_request_idle() updates the last busy mark automatically,
++drivers using autosuspend do not need to update it before returning from
++->probe().
+ 
+ Moreover, the driver core prevents runtime PM callbacks from racing with the bus
+ notifier callback in __device_release_driver(), which is necessary because the
+@@ -1096,12 +1097,6 @@ accordingly.
+ 		pm_runtime_set_autosuspend_delay(dev, 2000);
+ 		pm_runtime_use_autosuspend(dev);
+ 
+-		/*
+-		 * Update last busy timestamp so the driver core's post-probe
+-		 * pm_request_idle() respects the autosuspend delay.
+-		 */
+-		pm_runtime_mark_last_busy(dev);
+-
+ 		/*
+ 		 * devm_pm_runtime_enable() ensures that pm_runtime_disable()
+ 		 * and pm_runtime_dont_use_autosuspend() are called upon driver
+diff --git a/include/linux/pm_runtime.h b/include/linux/pm_runtime.h
+index db28b46bd0cb..7e27700aef21 100644
+--- a/include/linux/pm_runtime.h
++++ b/include/linux/pm_runtime.h
+@@ -355,9 +355,8 @@ static inline int pm_runtime_force_resume(struct device *dev) { return -ENXIO; }
+  * pm_runtime_idle - Conditionally initiate autosuspend of a device or suspend it.
+  * @dev: Target device.
+  *
+- * Invoke the "idle check" callback of @dev and, depending on its return value,
+- * initiate autosuspend of @dev or suspend it (depending on whether or not
+- * autosuspend has been enabled for it).
++ * Update the last access time of @dev, invoke its "idle check" callback, and
++ * if successful, initiate autosuspend of @dev (if enabled) or suspend it.
+  *
+  * Return:
+  * * %0: Success.
+@@ -406,7 +405,8 @@ static inline int pm_runtime_suspend(struct device *dev)
+  *
+  * First update the last access time, then initiate autosuspend of @dev or
+  * suspend it (depending on whether or not autosuspend is enabled for it)
+- * without engaging its "idle check" callback.
++ * without engaging its "idle check" callback. Unlike pm_runtime_suspend(),
++ * this respects any configured autosuspend delay.
+  *
+  * Return:
+  * * %1: Success; device was already suspended.
+@@ -445,8 +445,10 @@ static inline int pm_runtime_resume(struct device *dev)
+  * pm_request_idle - Request an asynchronous idle check for a device.
+  * @dev: Target device.
+  *
+- * Asynchronously request the PM core to evaluate whether @dev can be idled
+- * or suspended, invoking its ->runtime_idle() callback if provided.
++ * Update the last access time of @dev and asynchronously request the PM core
++ * to evaluate whether @dev can be idled or suspended, invoking its
++ * ->runtime_idle() callback if provided (and respecting any configured
++ * autosuspend delay if autosuspend is enabled).
+  *
+  * Return:
+  * * %0: Success.
+@@ -578,9 +580,10 @@ static inline int pm_runtime_resume_and_get(struct device *dev)
+  * pm_runtime_put - Drop device usage counter and request asynchronous idle check.
+  * @dev: Target device.
+  *
+- * Decrement the runtime PM usage counter of @dev. If the counter reaches zero
+- * and the device has no active child dependencies, asynchronously request the
+- * PM core to idle or suspend the device.
++ * Update the last access time of @dev and decrement its runtime PM usage
++ * counter. If the counter reaches zero and the device has no active child
++ * dependencies, asynchronously request the PM core to idle or suspend the
++ * device (respecting its autosuspend delay if autosuspend is enabled).
+  */
+ static inline void pm_runtime_put(struct device *dev)
+ {
 -- 
 2.56.1.915.g69d5ec7298-goog
 
