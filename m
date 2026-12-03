@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317792;
-	b=5EWnyq+1qnGJcJEOF25njh5lUBhckknryvMObUSZFWMh4q9VrFEpd8XX0FKZIgOAzgs2
-	 gEiO/CzAxfjCmYhnPHZg0C611yedqJnEtx/BmZ/0r1kLa9FWozE8kMtlpyqoHO9EUKD9I
-	 rvchPXoi5/a6BnKFRf1hXlo7gLtDw4Gn2GFFPB0MajWaKJaW/AinZsx61XUM6coNbi5QA
-	 CY4UoDLVTZqEmYHTMxpJDoMUnpbfjjv/7U60s8x+KyUlBhnLNZpxqLR89QDel3unSw7gm
-	 B/2SdnXficlGHNtDIPHCJfbZ/SvzITxq50EoL064rJl523VNgm6Mlsuwmfr2zAxABdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
-	b=5BlPo6BJCGqmo+WaMMk4ec6GJUUOgx5g1JE97S+fValN9dJt/Wtrwixvh4tyySmnd05z
-	 PNZbTEYOAPibZkjv5aXijL87ie/lQr1bBNv9l3XiM40/zR5NxLWOuy9rdgJrHinKrGb+A
-	 ZWd1pjDpIEgHwy4GC5nejA+GrD4QUQWwgxeb7KFt0PnSvNJ4hxge9MDTC7SINjIw6GE1v
-	 rmmQnNTUMy0/NbcvfsKm5La9Du0gpDSKstCGa6CQGjY8ToTrj+PkkgV003nEeU3kc2RG+
-	 TI8wxLHBmB+LvNXLMfecs23K+uZYF0npwzGHFdZ0utdqWDAE8hdwttkh3fP0QCvHzmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796323536;
+	b=aO7uSpWuYuK9BLXjbyMC4kAEArr5tw9KXHPYzlLWmMgqKHVEa1Vv5uKJQLolT4Xe1BUi
+	 agE8UxUB59aW7sucnW20JWiB9kV0bePWC06/Dinvay2ymrTLWoqsVtFVt/LIXunpzSYmW
+	 eCwbMtebbZjBtfAJQjDKWO0hzpRdIfgifgOtweIvoUvBVvHkCPZoD0HA72y0Thzyy7lpf
+	 25He98Tc9naSJJNSG3cBwETmlvZCSnkltoek7KvNA/NzJR32+D1LGQd4XLSVfAyPhgiJD
+	 hSfMuYKGmEN0lebFiIvuBpbbEiZR7ZrIVQOL5A8c90Q2LaSmEn4igPxbIcvxCceoTLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323536;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	b=134nbuV05lX2ub/54ldrmXoqnAh462Fhz10oui5R6ryW1xd0GVBRDbyNb7C0NkFfIgbj
+	 N/NrA/OmXcU8kFDWkdsO2T+DWQUW2SNUZH7s67eNr45aMA/2OYGSWDd+A+YDQP4//A5wu
+	 mmCrzuO4/sfs+mHtb+e7y1WPGnINjzFUy1534AkM3vEXKc6virKXUL2kQqrGsM6XJ205Q
+	 QAA5uIVh2rDSHJvMrKk3ncOX9e6woOAM7bitZ5O2MPU/QRSGgLaH9e3cvODalmwTDSa49
+	 MumczU/XJJMKesHaajT3UUQCriV7/sBZOp4to5QtYjb9iF+FQQU5m1ezRHZV1pyLeTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B8B606A330
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 17:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B8B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE1A606A688
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HmRTrgmz
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-54492d8a988so364411cf.0
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 09:09:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796317791; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I7mE6ENyb7aactTfSgwfJuYADuwkKKSL67H5ZFhemTCqGFuZzEwtHO/S2Yjrexr7F8
-         4gkWV4X2FRPZrKJ/skzfvBGUZIRhUluboX1yAsg5B4Nxlzj87I0jFuZB5MF47nezTJwL
-         zXQduIMEG6B2sH+uYPg1q+sSTXtngg/TOtSdL1n43ANFDHWoTHIkXDJYvYhYpHODpV7n
-         RdxAyyiBt6BvG8YhYsqy4hu3O+qbhFoXLtj/tMt+GadKdJ2qD8uCotWsEnyRFsl8Mrti
-         Y9b2OOS+fzTbgk8veldNxt8gMyOYIlPpsMNRrBMAwrD/UHkvA6MPtkxsu+qOrKrLSIX3
-         yCbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
-        fh=TcZ9NZpyrCmbDN+PeG83Dp4LwHU4GfP/V0idkY4YCNA=;
-        b=faRNWMIEbEd4QfEAF/8oov+6fNGi4wx92AnW6VBX267NxdzxuT7+ev9IWK8CPGhiDN
-         Vp7k/E/dwh7x0LHxG2d9diKgSN56qcCE7kKLTQIp8Zk3botdCdQejGAiVB90CpP6uX6M
-         iIKcdAja1RTRA3qm09HSL5MMyhZrIDydjqAbC5yGlGwNFQQr1H1szQhAht3DMgabQTpj
-         9No7VmGTDOWiAM1BZbtsCv2BhKl8D8zfyp4w6LHJ5r2g23jbuoccP1aE5kmp/HJuvdXX
-         Xm5TGXIH9orNAvL4NBTGg6p6rutq7vyIdWEC1U89FG3iOquU941LLF8jfyUXN1xrUwEe
-         4zIA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317791; x=1796922591; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
-        b=HmRTrgmzceNpT8MyB/5lLFmwuMJDwF2t6KT0H40PNSbbsLCgnrkR1zUTjZulKEt4gw
-         zaq2HAAqnU3Jrem9HeFo/CkP6N/Lj6hGN/Gj8/89hqVMZe36HADgvMT5J6MBMm9bFMhi
-         Xsjpbsz4Afyzj/U2KReOvKwzGoUk2KpcassoPyR8egllIjm6OgnbjhmH0cSTQ8zsa7th
-         BNiOrsnfUvKpyPpJy6zYDvzkoZHHA7XgpQonT71Jv5QfJKWP5bH9LlecS0Nk+oe0yEsN
-         ISf04U6gWZ2Qyg8zMwX54cxQhJ+HrM3bfhqtIibt/OXgtpYLEDBs2a/EjwlGQPy5odAK
-         NjPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317791; x=1796922591;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6wfDSBSvYPgbnPX/IMDpHMCvuolkErrcQz4fZovcGL0=;
-        b=baBNMN4DsTdjClW/3dLviYAd1WZyZmK7RY6crIEyAh0WgLc6kiJdxF3XWH/vxfAuWF
-         xGyIlol31FZtAO/xtymnw/RI8/TYP+4O5Y5cvjloL4io5wIDwU+kkLepw7KB/rh8sfUA
-         kuP/lO0CU0T2wIfY/1+Qt9+K5RJ3ObNtQ2CYvcds0TFBHGGZSYycLvSEghn39STMXECx
-         glnA1dF5YbsSjqzTwUde2efb/XgWi9kQfT4mV9+eZ+BjLjG1n44dVhUo2j25sKuznIsZ
-         5l0zjjS+VHwkwJMevy20oTwzBfYY9SWH5zmGJRRdf3OaDkAywsTIUGHIvWJYhJs8LTpY
-         jxAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWpX7QbpT+0amlR6LnM+B4vyIa3Ky9C3aerdqwr3Z506uRZFv8mXddnbDemoNj9Xfhh3ErZkrCqfPG7Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/V48ScpjcE5JkKdOElM+3NX4HH/D9XLfRy8fJDRZj3XuhXzPE3
-	e7jPqJHNYRvfocp5fnKLcGg+n5hbSRiAY155BwX/rrP6WXCh/V6zCBWhuLrL1hvW+Jc7p5KUoRw
-	RCb74ff5T6ubB2Oufl8e7sY/mDKG6A4ij4C7sA6rSfjmb6NtIlwZBdFdDmdc=
-X-Gm-Gg: AZFdTZe2TL3EwhUkG05sxVFOLSpXYwkA2N49QEu1wuEno1JNfmx7e1CAFAsdDGvEbIH
-	H+GLvAuiU2Hll/qy5xHSHmTfKs2V2L/8Sb6jqJ4r/G83nOUOK8t727y7n0ZaLJG2cN7IeQf7nCF
-	Nr3T+nr7pEiAE4i39SCSdUOmD8tjhtySObBZhX8QsHWOnH/hqc5t2fkJvHpZgkhovZEb/hIVrBx
-	YmHwlMMrE7L7WX8gAUeRRTqsKXU9lMdzjmoXUZRykGwLfWIgdjYuom7ohMmYIyPmuh1y4CsQYhS
-	ECqQ0DWvBmd+dKeM6OJ8+pOfcfz0iBpVpXMBH9SH7zY/+uc++HN9vlPbltJdgRutXyJj0jA9RWD
-	GpsrfJdOCp94HEHquncVwHc2Kn3V89n15Gs4+P13ZaQBlU3V9sgsYWFqa2NC/nuO+Qunv8lLKBh
-	l7vD+F6urpOw==
-X-Received: by 2002:a05:622a:1f94:b0:55b:ce7e:e65 with SMTP id
- d75a77b69052e-55e29b9934dmr14678461cf.12.1796317790603; Thu, 03 Dec 2026
- 09:09:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B0F1F000C1
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323536;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hw5IBcPKXjPV5HSDtVyvErTC9ukN31O+Q0tFTfAf2H9h5HZFFyo88OwSCO5dQez5n
+	 cAV0YtAeRJ7XA2OXW7ky6+SyPoXt9YaZ7lrqkj92t5KRezshg0pu0sMN4Bvi6f+0eV
+	 Z0z/nDrLZ8V+zRSi/gYHCGxSE3xfQUTmB9L7ipZA9BdSVQi9Aqr/g8sH5UkXbH0lQY
+	 etpAG9EPVoiY3+EZFEPk3q3nSTwf0UAumujhUnb2A5g6jhkMJuA3qYSRQy2Ew1voNo
+	 YT/yBEgT8UNb06+n2YNzmuKxXc5zqMWDvtfxkIITETsNDoJttE81PVyte4+PeX19wB
+	 atbpjd9fODJSA==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ab4354db11so962581fa.1
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 10:45:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFh6ruJfwW/oadKGoYGOF0tn17ZEBC/te5A0BCMMS+TDFErOWy3mbBUubi0mILrJRgvipm7as8RcFP2eQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8FzKa/yriZkMbJHKPHabFnrbf87LjGTe6LpqGxrx2GLHSFlJZ6
+	1t2Cl0mEBeM8yOKd4BxVnHOYqzTzvtM9kJBMTg8mQAP4dzquH7IYRT1WD6mWYqGxnxdBLcVFImL
+	op24hGTfQQr6xDdQ5u8x+ei083G4U/kE=
+X-Received: by 2002:a05:6512:3d9f:b0:5c1:ad16:2100 with SMTP id
+ 2adb3069b0e04-5c1bc6912a7mr12855168e87.8.1796323534513; Thu, 03 Dec 2026
+ 10:45:34 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -105,121 +59,219 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130225340.96859-1-irogers@google.com> <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com> <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
- <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
-In-Reply-To: <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
-From: Ian Rogers <irogers@google.com>
-Date: Thu, 3 Dec 2026 09:09:36 -0800
-X-Gm-Features: Aa3M54oL5MAhaTS8WmoLRPM8ttSqmpCxkYAR-rtVqXjeCpS7wdcDREov1NTdUs4
-Message-ID: <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of class
- and bus_type name
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Dave Ertman <david.m.ertman@intel.com>, Ira Weiny <iweiny@kernel.org>, 
-	Leon Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 19:45:21 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+X-Gm-Features: Aa3M54phVzqNj0s9vLG1uM2D1kcESspgd4oUpuFZWJiGi7PZeR25U4Gfk6US64Y
+Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 1:55=E2=80=AFAM Johan Hovold <johan@kernel.org> wrot=
-e:
+On Thu, Dec 3, 2026 at 5:51=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
 >
-> On Tue, Dec 01, 2026 at 08:36:26AM -0800, Ian Rogers wrote:
-> > On Tue, Dec 1, 2026 at 12:26=E2=80=AFAM Johan Hovold <johan@kernel.org>=
- wrote:
-> > >
-> > > On Mon, Nov 30, 2026 at 02:53:38PM -0800, Ian Rogers wrote:
-> > > > class_register() and bus_register() pass .name to kobject_set_name(=
-) to
-> > > > register the subsystem kset in sysfs, which fails with -ENOMEM if .=
-name
-> > > > is NULL.
-> > > >
-> > > > Annotate .name on struct class and struct bus_type with __must_init=
- so
-> > > > missing names are caught at compile time.
-> > >
-> > > I don't see the point in doing this as any superficial testing
-> > > (i.e. registering the bus or class) will catch this.
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
 >
-> > You are right. The hope is to push a run time problem into a compile
-> > time failure. If we have good run time test coverage a compile time
-> > attribute won't catch anything new.
-> >
-> > For context, I gave this presentation at LPC:
-> > https://lpc.events/event/20/contributions/2392/
-> > And the series adding the attribute is here, with the first user being
-> > kobject::release:
-> > https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.co=
-m/
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
 >
-> Thanks for the pointers.
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
 >
-> > The patches here come from a desire to try to capture this __must_init
-> > behavior as much as possible. kobject::release showed issues with
-> > users not initializing kobjects properly, these changes did not. I
-> > think there are 3 things I can do:
-> >
-> > 1) try to adopt __must_init widely based on inspecting runtime code to
-> > try to make runtime problems compile time ones (the approach here),
-> > 2) adopt __must_init only when bugs were encountered and __must_init
-> > would have prevented them,
-> > 3) just avoiding __must_init altogether.
-> >
-> > For (2) it is also evidence that we can add runtime checks. For (3)
-> > the feedback from people like Kees and Greg was that the attributes
-> > were useful and we should add them.
+> Note that, the put_device() calls are done outside device_links_lock to
+> prevent a potential deadlock, in case it triggers the release path to run
+> for the device.
 >
-> I can see it being useful for fields like .release and other callbacks
-> not used during registration/probe, but for the first two patches here
-> it really only helps a developer with recent clang before the very first
-> test run (e.g. in the theoretical case that they forget to name their
-> new bus or class).
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
 >
-> So maybe start with a variant of 1 by adding it to structs where there
-> is a potential benefit?
->
-> > I feel this change doesn't introduce much noise. There are advantages
-> > in terms of documentation and for new users, so overall, I prefer the
-> > change (and approach 1 in general).
->
-> It does add some newlines and clutter to the declarations, but I guess
-> that's not too much of an issue.
->
-> > Do you feel the change is excessively noisy and creates churn, so you
-> > don't want to see it land or are you just kind of meh on the
-> > __must_init attribute idea?
->
-> No, I'm fine with this. It was just seeing this applied to two instances
-> where the benefit is essentially zero that threw me off.
+> Changes in v2:
+>         - Move the calls to put_device() outside of device_links_lock. Sa=
+shiko.
 
-Hi Johan,
+Now it complains about something else:
 
-Thanks for the clear feedback =E2=80=94 that makes a lot of sense. Focusing
-__must_init on fields not exercised during basic registration/probe
-(such as .owner, .release, teardown/error-path callbacks like .remove
-/ detach_ioas, and flags/masks) matches where the attribute actually
-caught real bugs in-tree, whereas class/bus_type::name and
-auxiliary_driver did not.
+https://sashiko.dev/#/patchset/20261203165132.455351-1-ulf.hansson%40oss.qu=
+alcomm.com
 
-Going forward I'll follow that "variant of 1" and prioritize structs
-with clear non-probe/teardown benefit (plus any registration-time
-fields subsystem maintainers specifically ask for - e.g. Guenter asked
-to mark both owner and start on watchdog_ops once __must_init reaches
-v7.5-rc1: https://lore.kernel.org/lkml/0cb20041-13a2-4b10-a019-facefe8d18ee=
-@roeck-us.net/).
-
-For this 3-patch series, I'm happy either way if you/Greg/Danilo
-prefer to drop patches 1=E2=80=932 and only consider patch 3 (fw_upload_ops=
-,
-where cancel/poll_complete aren't necessarily exercised on basic
-probe), or take them as-is.
-
-Thanks,
-Ian
-
-> Johan
+> ---
+>  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 31 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..1c394714d6b1 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+>
+>  void device_links_supplier_sync_state_resume(void)
+>  {
+> -       struct device *dev, *tmp;
+> +       struct device *dev;
+>         LIST_HEAD(sync_list);
+>
+>         device_links_write_lock();
+> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
+)
+>                 goto out;
+>         }
+>         defer_sync_state_count--;
+> -       if (defer_sync_state_count)
+> -               goto out;
+>
+> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+> +        /* Stop if sync_state got paused while unlocked. */
+> +       while (!defer_sync_state_count) {
+> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
+evice,
+> +                                              links.defer_sync);
+> +               if (!dev)
+> +                       break;
+> +
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +
+> +               device_links_write_unlock();
+> +               put_device(dev);
+> +               device_links_write_lock();
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+>  void device_links_driver_cleanup(struct device *dev)
+>  {
+>         struct device_link *link, *ln;
+> +       bool put =3D false;
+>
+>         device_links_write_lock();
+>
+> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
+ev)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put =3D true;
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> +
+> +       if (put)
+> +               put_device(dev);
+>  }
+>
+>  /**
+> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
+>
