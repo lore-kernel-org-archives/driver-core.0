@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796302894;
-	b=a1DRNVKOMr/71LT09zjd1Lpbi19oACp7U+vhA0XSgOfmZ7IIaAWzszEHJPE2Kt9vbUOo
-	 RRAO2F4dXc1pRf5efOoqfl7rATIUSGFzzcLPmrA3t89Mz0jYIJAZRfVOC+PLmAX4WPiPE
-	 696KBiirA4rdqy1r6u+GvHg3CPjfOi55E3mcytT/z6GRTSMlKS36XVXR7SXcc+4zxc4bl
-	 R1VP61KK2WGZgROhnJi5ByoEeUDXGBw65BMn5K/RRdnpw2QeOVuuzxr1/Ht94SVXV6Y3n
-	 BGhiId0vHYRHmfJHPOiD8OIB25ihA5ywnQSifmuchiJMtAY3TpSbBhYwvoEZAyaksXQ==
+	t=1796307172;
+	b=qH7H3eGqXrWaIoHLuF6HCKkBUz5S89H9lnL9RIQLXkCcXeGun+Eks6I8jnc2emkz+0Xd
+	 Icnr48mGcpvU3WPlvxCebwzGXn4ZawMculy1ABub3iWExOIEjCNDI8h1yo+jFAW2e9CHJ
+	 0U60ZV50FgF2suBUP0T2R4VWIgqo4K3KNhe66zuONNowVGz91RcTDIx3n/vsV77TGp86+
+	 YPWO8oUHwVsGZYoufJOIqmZnX34alZ4Lqr+zOfjTbhdlqGVWcSdfgaVNDvMpV3Uyvba7r
+	 sPZYWEedJNVZwHk4/0J99WBgfHqV+Lt19d/AGIZPL7x5Onhg+OaENa1PhxfL+/RR47A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-	b=Z1AYdd/jVzTbf/IL8l2RPZ8QscQ1n2ei8fzFG6X7QRbB58Lv8PFoX8G51V53hZw+8c1l
-	 5SKoXMS3l0Y7VivB/yam6tVsm172k0TBgfa+gLZ+ujS/7TwVoR/8j3fWWrfQhc+As1zwW
-	 O3IDwEQkrdLynPKDwSezRyA4Y4BkiFC8MaM5veERbKPqERW1FPZK8llDcy+DKdJC6Upte
-	 NbZUzD4ErL8/i+NE9NRMP4jYKLax1NNY1NhcTPi7Zsh0PT44QxqLT4aXg+elgsikC4EIK
-	 +y+ywd1lx4MQL6CDs/ZiX+O793IHG64/1vDzHABwN9+W+EAMbyFxSDSr9n2ekCCvx9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307172;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3G9codtXeqHukxKC4cUrIITAZame9LG+zKAAVEiicFQ=;
+	b=wtq9BvuflGF8S4J+vSlXcnv5ZF+ffDAl/oqYCpk7MP5kduB9QgnEe7XbQAIK9QMS0U2H
+	 vsMR4f35PN+kjORTk7Ixv2Di4S8k53R5l3RfC15CEORFnzuuR93BdmfSx09Lx6FC7aRXQ
+	 NggtO0E/k7Hn7kUOjHk0OCqgiRwRjLP4hu61LtCzcBsDKSPkB2Z8qyP2NHOCQ6WKIp9rr
+	 ymmhnO7PIrIkQupZZ4xISs4wE6ZZirlOfC5ajayKCKJ0F/fUgxfN4alHgi9Pc7UJ41alY
+	 XTCvey9EqjOYqhBa/LLp7hLEqUitHAZdHyqZlqeXqrtIRCYlHjj3hdefEPsDV535bWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZWwkbuu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUFaFQfx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9398D606A322
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 14:12:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUFaFQfx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796307171;
+	b=yNQOSiXijjyw96MV86Y0a1kQdZH5XTUcv53zMr35lYzm/1JOH8gqb8PjOL8cvZ5CttG2
+	 vWZxWNd526N5CnqN4djDm7Y6iUm9ZNZ1C9v9rmbxvu06zBjaxobUVqTEX9O+7aXoMehyu
+	 /i9xbjQK+wDjsC+FSZffLB7jNqentblZYP3TJ9yvyzKo41313OW59pQ6j69L9Lnmg/zvK
+	 v68LVX+Xfs+FPqNMCPO4UAl4TtbUpkWbbg7aktF1NarRYBFmJNrS5xnn1uxP9nELi7vWs
+	 JkZfwx87GwMjyZV6Q05S1iIXO7M0YUHTz8AEbk+CFUiOkuadwgzkkn5LpXhJVs8kqzg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796307171;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3G9codtXeqHukxKC4cUrIITAZame9LG+zKAAVEiicFQ=;
+	b=UZLlJXYEtosMLRUQSYLEbDrrgjSd2tsnKw7MKvq05QMMjYB1e/HiBvuvWpd2TP9nk4YG
+	 LMepCNm30U0RqV/nIxPRaqmkBUVGSW8fFem58+koy6VNS8xUaPQc6mfVFkqyBkUP5rQD7
+	 poKIwGoJ3PHha3BoW3KtFQIxxwgLPS3cqAMd1mZBhn8ljvT5QRZU1sVl21DtIju5v8SN8
+	 eJFBIjWBPdowQCOdHRYKv8CYLuq5Cc1TtE56PVkZy0KDe4OgiLFxSALpbYmdxiOMJplil
+	 NyJiOcJBoauaAITBlIbNa4mQpSHR7WNni2anPR2s0YWTkWd1DE0VGeTtNqIF1IgCC4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A1D606A32F
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 13:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A1D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZWwkbuu
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c09dbe96b1so966527e87.3
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 05:01:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796302892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=csAd2I0FG7hfjih7E8d9rhi2CJYlCiuwkygq1N7+PCIRbZePh63+1q2KVQRP7IMeWN
-         oaq7lGQrqnbY/riIyozZqSEea+KRXljnOYRd5lMcNdqgr7IgIiUI6VOdt9fP11rwWWjk
-         I1jKyKCVs3xS1T7eHyBb9UE0lV322UvNx+zbRbxopHjnqVdUtgkm5CM0GIryan8mRQDQ
-         OnjvsLbX8wQMWED6m8+Uvn0hZQfJJFBr00Q1FxShoR1Ad+JrCnMRP3bDfvylEhyb1UNI
-         oXykdPqq5Z93ODNYzhEe2YJVjwR8Pa9JYfC0V0OvPz7AGPXUSd1cARIMyxZs7X6qpCn9
-         1hLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        fh=r8SJHWY2QFNyE35VsQo5xbANoeqeO9D3IePB4V6WDzE=;
-        b=fgTwsyy5p/Qsx+Nkm5sEghIFmscg2oLviNSzTvdUtnhNIeMWmpFRyx4pCGW7ZTXy7b
-         PzuiaTOV8f313KTJG9EdJRREAf1YC5o7jRylPusmYsnCI8Lq3WAZY/jJhgiG1tO4tTmZ
-         /YAVJOXJTak89GOEadfhyYMyrOdZi4Xhyb3OTOgNXuiM9X1tJHZGRjU9G3ruXkCUTLvB
-         tMZjjL291PZi4ghbgQRMukYF+bl023GNyLkhMJv9RjBsKU8J80clpqOc5cWkrUbjD80j
-         0jwm8TNLTK+SXNUhwEi1TAPG/Hs49JI5qUjr7apSZegoML1kRjnmY8i1wtL0Gb0u2ge3
-         62GQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796302892; x=1796907692; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=xZWwkbuuJalmRNTv/x0Kv0b2IsZUVdowYBZ8Nn5J7eUaLF32/EvhbZJJbAP6TGOUA3
-         pFX+HfUYizrU+4C0KTfREVm7kVuajMM6hd+AVqwf2H1Ty/jzVn1+Q3Y6GHdCZssJJ/pY
-         QixjsHBz4+q5paELUGW0mxmOK7Gyfw1wtbzkUBd9CCovJwdvYCUtVF8vCC8LC9Ro6z3E
-         TR9o74O2WYu3aaTovRmzE0mBYwncRrQ8YVkNnOZdut7WmWWE8EFpjPlc6TaPtWrefO4m
-         yBhJklJa804R6wQqiEtIVXuBSWNKSZCQvZTsl1KOZ6CB4f6SJm5y56eNQbpCRkDXqIMu
-         64Vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796302892; x=1796907692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c3tkzEYfnTgcLysWhKtNjkeo7ilelnQsl4n8pHt3Goc=;
-        b=AJPVVP1QjITBvfD8Iy0VCHFnpYYQbCvhApB3oIlnU9OvzJdCPOi81JdmNZWCydll5d
-         1YZMCmGYDTbuPEDza6kmzLT4QKFiR0y+HvStNo4aJOs1mGiYPpJEA32ZN64NSBpFCjT2
-         w3rVdW5oU+uccI9fr2kZ5lMDv8EsiJuv/YSrhZBNNgWtSt49K7qaxcDq2EPyCgu+53lL
-         NNO7JdHGLtY+axto43Qb3HP3fgfKXdpznH8ZMXzWoAdXdxTnw87Js+H8sBGQgOS1o1U4
-         QrAidmXHnSOo99UnPBLyGwB44ZylvnAbB4JNP6tk/PpdUTRUnQ7yefPMBEcAgSUJzXkc
-         SqWw==
-X-Forwarded-Encrypted: i=1; AL+hErE8Df4fjMMSnUznqL3/S6DCB1nKCnZYO7mpBo29BBgiGtcxjGSUBEYxxy0nDISi40YZi9ZmbRnPPHuOgw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+co2i6a2waSFULDtRGEIxKKWfrxCNRmZ4ZF1L/oFUcxpS96inQ
-	uHyKOmp52NOVT1h78LYeMULnDkAH4FkaekLZ+O23sdoAV/j1tzPv3I4Cm2ucgshOXxbIARmo4+L
-	pA64pNKqQVAr6iCfjfsrXFHJr+ACiwmA=
-X-Gm-Gg: AZFdTZc39S3qFq5+vRG46xiM9EonzAJ2CBEQ0brEFDWhHt/mE9A3xgDWA77Cr4zNvM8
-	Od1ybMrW9OrZMoGj/3FhOXLSEsBExWaDqgU0H5GyarjLxol8b96wLXzKZiJ22C6VpnZyxFj2v2d
-	VxOH1rTYpgxiiMvDPAUkSeEhrfbNOkeskipb/zvzAr5YL1c3pvqPR6D8hKlE4ECt/EkaaqJfz/Z
-	Aw64vRMw6aOJT4gNjep9G2GhIjqy7PTlhhabPux5gMDOWXnUU8nSexPB3Z/PJV7oCwSmr+6e+nS
-	52S0YiNlKMa+9q/K2QHTw0Qgyodh5+cM9EOoGOC8WfNF93HFNG7yZtnUD191zwJPEST6AogCmLg
-	LiAfBkdK3+sUP6/ypKmap7++SAQ7AVv1bqjsO5WJf1AvNfIFBdqgWf8EWCtXo9QmP6o34f10oL9
-	FdF0OEHDADPwWPmA55sM6x1XDJV6uQJGoRZKULQVQTyD81YjVjkg2hEJkotraQkKsLyH0NvE435
-	e63Du6gMXUFJ4r4jj4Icb5vpQiGOyxM2E0fw0b7DVcIImgaunDrs7eYfytH24kGhVHzSZEIS9a8
-	Cmvp6CZIY5qRSKsEyw==
-X-Received: by 2002:a05:6512:3d1e:b0:5c1:7a17:6f69 with SMTP id
- 2adb3069b0e04-5c37b6a6b4dmr839807e87.6.1796302891605; Thu, 03 Dec 2026
- 05:01:31 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id DE02A1F000C1;
+	Thu,  3 Dec 2026 14:12:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307171;
+	bh=3G9codtXeqHukxKC4cUrIITAZame9LG+zKAAVEiicFQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aUFaFQfxbv69sQ0v3FJXb0yb+8kMSk8iYNVOJSgOzz5pUa1Mltd9+pkuD9/VggrMl
+	 oWGSz1AW9QCp0rtR1cjUnQO6LDVywIV1LsbIZNAbiWzVg5CDqHqyJSvznUoRNd8MW/
+	 0WZcMp6CN96DSDp3RpOpwd0slMfAQ8m4UuLCmIcV+PmvozH962e+Hz7PNdHtlU0wTw
+	 il+EkRLsoZxzEnP/kdGVL8hvGIYAAy6uY/Rd+9I7GO/UU+xhKItBMpVC4z4cJ179jd
+	 434ewsLAgfHFO3Rd0ELz1MycJnKb4zMYqwQ/m80UWqYZbQgNVqfYKNzCJfkJisXCXo
+	 bOzuk5P+iTy9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4182C4F9BB;
+	Thu,  3 Dec 2026 14:12:40 +0000 (UTC)
+From: Yashvardhan Saraf via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
+Date: Thu, 03 Dec 2026 19:42:39 +0530
+Subject: [PATCH v2] devres: fix kernel-doc of the variadic
+ devm_kmalloc_obj*() macros
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -107,96 +83,107 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com> <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local> <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
-In-Reply-To: <axFf0BwAZAcU1mai@ashevche-desk.local>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 14:01:19 +0100
-X-Gm-Features: Aa3M54q_sj6JO2-9m45sWlfKrhTRMXHvr23DR3B99N1Kn_q1Bcl_Qjf2KouNbvE
-Message-ID: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
-	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
-	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-fix-h3-devres-kmalloc-obj-doc-v2-1-af447f976374@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/42OQQ6CMBBFr0K6dgxTRNCV9zAsWjqVIlDTlkZDu
+ LsFL+Dq5yV/3vyFeXKGPLtmC3MUjTd2SsAPGWs7MT0IjErMeM7PyPMCtHlDV4Ci6MjDcxTDYFu
+ wsgeVUvJK67KWssYTS46Xo3Sw++/Nj/0se2rDJt0anfHBus8+IOLW+/dXRECoxIWKEmtEpW9hD
+ uJoLGvWdf0CmhLuSNoAAAA=
+X-Change-ID: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>, driver-core@lists.linux.dev, 
+ Yashvardhan Saraf <bobmcd@tuta.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796307159; l=3641;
+ i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
+ bh=HE24l4vmvGxRXk0wBZolHDVA6R3/Os4UVurYwzVmpvs=;
+ b=8yLlQaW/hMeBqhhA2XkejOvvd09KDAkkUzLYPDiTO21iHKll7WNozDhfrdEFAOc9hlfDxiNc2
+ o3FCmE+BUuADAwrblVI8v7nr9CYKEnuvpTfz2QjLT8zi3q4zYb12ThT
+X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
+ pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
+X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
+ auth_id=1726
+X-Original-From: Yashvardhan Saraf <bobmcd@tuta.io>
+Reply-To: bobmcd@tuta.io
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 1:26=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
->
-> I don't. To me odd Link tags give no such a connection you have.
-> As an independent reader I can't see it at all.
+From: Yashvardhan Saraf <bobmcd@tuta.io>
 
-The connection between Reported-by and Closes/Link is documented -- in
-fact, it is a "should", not just a suggestion:
+devm_kmalloc_obj(), devm_kmalloc_objs() and devm_kmalloc_flex() take
+their optional GFP flags through a variadic "..." parameter, but their
+kernel-doc comments document it as "@GFP". scripts/kernel-doc therefore
+warns:
 
-  The tag should be
-  followed by a Closes: tag pointing to the report, unless the report is no=
-t
-  available on the web. The Link: tag can be used instead of Closes:
-if the patch
-  fixes a part of the issue(s) being reported.
+  Excess function parameter 'GFP' description in 'devm_kmalloc_obj'
+  Excess function parameter 'GFP' description in 'devm_kmalloc_objs'
+  Excess function parameter 'GFP' description in 'devm_kmalloc_flex'
 
-The Suggested-by one isn't documented -- we could add that explicitly
-to clarify; I am happy to send a patch for that one.
+and the optional argument is missing from the generated documentation.
+Use "@...:" as include/linux/slab.h already does for kmalloc_obj() and
+friends.
 
-Please note that the "followed" implies the order of tags is
-important, which is why I was saying they should be swapped in the
-case of this patch so that they are not "unreferred" anymore, as you
-say.
+Documentation only, no functional change.
 
-> Doesn't matter. Link tag is often added by `b4` in order to find the mail=
- in
-> the archives. That kind of Link is unreferred (as it refers to the messag=
-e
-> itself) and I understand all of those as this one. Which becomes especial=
-ly
-> confusing when there are more than a single odd Link tag...
+This issue was found with scripts/kernel-doc by an AI coding assistant
+(Claude Opus 5.5), which also drafted this patch. It has been checked
+with scripts/kernel-doc -none -Wall (the three warnings are gone), and
+drivers/base/devres.o, which includes the header, was compile-tested
+with W=1 and smatch on x86_64 allmodconfig without new warnings. Not
+runtime-tested (documentation-only change).
 
-As Mark says, those links that Linus was complaining about should use
-msgid (that was the agreement that was reached), which already
-disambiguates.
+Fixes: 29a86e8818a8 ("devres: Provide kmalloc_obj*-style API for devm_kmalloc")
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Yashvardhan Saraf <bobmcd@tuta.io>
+---
+Changes in v2:
+- Use my full name in the Signed-off-by line (Randy).
+- Add Randy's Acked-by and Tested-by. No code change.
+- Link to v1: https://patch.msgid.link/20261203-fix-h3-devres-kmalloc-obj-doc-v1-1-7a9e351811df@tuta.io
+---
+ include/linux/device/devres.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-> Strange. If you, for example, create a patch based on my mail and add my
-> Suggestion it's kinda common sense that I may or may not Ack this, right?
-> So, unacknowledged Suggested-by:s are meaningless.
+diff --git a/include/linux/device/devres.h b/include/linux/device/devres.h
+index 7656c9ecd4da..a17077e07590 100644
+--- a/include/linux/device/devres.h
++++ b/include/linux/device/devres.h
+@@ -87,7 +87,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * devm_kmalloc_obj - Device-managed allocation of a single typed object
+  * @DEV: Device to scope the allocation lifetime to.
+  * @VAR_OR_TYPE: Variable or type to allocate.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Device-managed counterpart of kmalloc_obj(): the allocation is sized from
+  * @VAR_OR_TYPE and returned as a pointer to that type, not void *.
+@@ -104,7 +104,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * @DEV: Device to scope the allocation lifetime to.
+  * @VAR_OR_TYPE: Variable or type to allocate an array of.
+  * @COUNT: How many elements in the array.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Returns: newly allocated pointer to an array of @VAR_OR_TYPE on success, or
+  * NULL on failure (including when the total size overflows).
+@@ -144,7 +144,7 @@ static inline void *devm_kcalloc(struct device *dev, size_t n, size_t size, gfp_
+  * @VAR_OR_TYPE: Variable or type to allocate (with its flexible array).
+  * @FAM: The name of the flexible array member of the structure.
+  * @COUNT: How many flexible array member elements to allocate.
+- * @GFP: Optional GFP flags (defaults to %GFP_KERNEL).
++ * @...: Optional GFP flags (defaults to %GFP_KERNEL).
+  *
+  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, or NULL on
+  * failure. If @FAM has been annotated with __counted_by(), its counter is set
 
-No, the point of the tag is to give credit to the suggester, not to
-make the suggester a gatekeeper of that change or to force them to
-review (if that is what you mean). And nobody should blame a suggester
-if someone implemented it wrongly or if they misunderstood the idea...
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-fix-h3-devres-kmalloc-obj-doc-b27ff58bb814
 
-That is why "unacknowledged Suggested-by:s" are useful (and common) --
-it is to give credit so that people will send more ideas:
+Best regards,
+--  
+Yashvardhan Saraf <bobmcd@tuta.io>
 
-  A Suggested-by: tag indicates that the patch idea is suggested by the per=
-son
-  named and ensures credit to the person for the idea: if we diligently cre=
-dit
-  our idea reporters, they will, hopefully, be inspired to help us again in=
- the
-  future. Note, this is one of only three tags you might be able to use wit=
-hout
-  explicit permission of the person named (see 'Tagging people requires
-  permission' below for details).
 
-For instance, I give plenty of suggestions in the list, and I don't
-expect people (maintainers or authors) to wait on me to use them -- at
-all.
-
-There are plenty of commits in the log with such tags...
-
-I hope that clarifies.
-
-Cheers,
-Miguel
