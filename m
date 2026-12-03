@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326900;
-	b=Nhl1Mzw1o9koSxQiSS/RpOAyd6bjwrwgYutFhgh9P8yUGXG9Piw+I7abKL9ws1hM0PLT
-	 d2Yobkrcs/yRY2x2s65ktxU5Hn+enePTvZ4bcK4zsfTMxOj9mci3JRhv0vbdCA5WbDKB/
-	 gnZpQx7gvKMXAkUU1ZzAdQBOh6sNVesnYp4U7xCS2icdZdHqMy33tg3NnjTtLDTvYTqRT
-	 2V+dj7JzPFZtAmS2vFlGPymizSAjWnK7hPdPZeW2RfVB4HNxJRT8rnANEEjRKD/y1oCTR
-	 d1msi/sLM8MqxJ/X8nA/RKAqhyBnoSV3/9NQfaQfixCkjvJfbgOK/USZG0CvzRk9kUA==
+	t=1796326902;
+	b=fIgCw7UlCzpToQNr+plD2Vns7pwGsDA55GITxOIt2qHbtssIRn4WlbC7mYnmuLD8r0eK
+	 ZzS5LvtBJ8rc0XhzY00YRkqstLKXIF/s9l3BQZkAWcm4riBcdxHC5HcuApL6CoMoVK+GG
+	 A5o+94J4ZH3S7zFhnh4M4lTAHFVESaDU1QcCLz6l/yiPJu0qT5jpykfsIVmDTp1axeDMD
+	 gbcnpIsnYs6SdlmpcB3h+q3WIbE4rBQZ3p2BSrlgMonYOHzRp8HbGmBbfM92X2AwWeQDc
+	 7MRTqaDEsIqg7rlqzJCkEFvdTpb5HUU/7C4HXQdgVzVkUaM+CcLpPkFjoxbqPaCRNOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326902;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dsbUHxM67o03xJoL6Zz53eb2nHaRq3ADYGNGiTgHncs=;
-	b=BfTfoa5iLbtX1kgW/05TijIN1tq8ZUsfYI9Kf07H5wvnWO0SQUYLWAsxQBfcaSnYsiYz
-	 EDvSGlGUki6uqDP5EVOvXphh963jpXf3gq5ISI4RiMwlLIrQYka9tOLRv/D+fQ76aDuu1
-	 emt2C7ZlC/zRIHrAzuB93/DwxlTnks4GiyrBu+jiXzWD6SnnYIHuHxkrch2BsRtP2v2mT
-	 PwLBI9xwT171aV4tk3X95pIB/HKCA0siGL172oECaU3DQ8U33dzkeyVSu2tWpbQ42nw7H
-	 OCH25E2sWOJ9IyzoF1O4HlqYnifCnFJGrWSRM6toiEz2FsteFEW6hiQjwopuP6tzIfQ==
+	bh=rEaMv6kzGhOdr3jZNWaAZ4KiKRUUM4xXQ6ywfB6no1g=;
+	b=NoAy9QosmMWXaOVadKxkzRD9271zAMqM9vgGr3ZLacTEM+fFZuxs33c7cmVAF37b1GGe
+	 ggiY2gin3M5QG6prdbVnpdckQGjYp0/29jwb51HDX1c0obIar+CQoDq1GHoR5zrHmDLRr
+	 9RhGLiBoYuepL39T3ksXEvCvl/YouOMyMSsfDctU20jFlTEy64kKMzjuVPD42nwQI5hbr
+	 tg1/tTmj1+1h8JIgY7M3bcv77r0PrDnr2MdTGlTV2Pm3/E0MtOzv6FJ3qBLdd5L5mBgIO
+	 fP5wSlFX82kZLfaUnFPRxhEzOwU3if41zjC/PoWQzmX51CaR4I2ql+dyn2W2ny4SZ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P+qXCGjP;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Itgpftn7;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF4A60A3808
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 19:41:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF4A60A3808
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA76160A382C
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 19:41:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA76160A382C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P+qXCGjP
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5df1f13so190296c88.0
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 11:41:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Itgpftn7
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38431138772so145047eec.1
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 11:41:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796326899; x=1796931699; darn=lists.linux.dev;
+        d=chromium.org; s=google; t=1796326901; x=1796931701; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dsbUHxM67o03xJoL6Zz53eb2nHaRq3ADYGNGiTgHncs=;
-        b=P+qXCGjPiDmlUsHrTnNcGntxbM9rLV5nVAdqd8755D9vTm36KfW9ZT0g+0T1elUNa9
-         HE1V7SIGeO3X/HxvBTtPaP1L3NML5VSotEITX77vGh/ZAEl2sjccNMZdwux9PwtfHMH0
-         NIFoHvpQaLg80z1d/k7IXzjlcvXz4R37Z3dYg=
+        bh=rEaMv6kzGhOdr3jZNWaAZ4KiKRUUM4xXQ6ywfB6no1g=;
+        b=Itgpftn7yafcuFmcRRDO8nOouH69MXc1UtHCbO2OFc25UaPTdkvV24ihGFwKc2ypDV
+         F3ZzIKPgQtlIjDS/HMM8R9dBwsqdAeGjyciCAa46iBxFtmhF/Aap9ZaKwI4JJhuHcSWO
+         bbIRITPSR9EUaA4Lte2bWzOkaMgF6qNHOf0eE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326899; x=1796931699;
+        d=1e100.net; s=20260707; t=1796326901; x=1796931701;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dsbUHxM67o03xJoL6Zz53eb2nHaRq3ADYGNGiTgHncs=;
-        b=AicblLNqN+MByO6BXyGyMy44+Kg5q6rIbxwOjItweWJeSHIEoPsKw2VVoVmbmTuWOV
-         Wux0B5nv93WoqSqG1ys+wjUE+EN9nwzirEd2hNs+XMMNAX8oe1CGITP2km0R9gQ5k8eT
-         A41YN2vUj8koFrauc5yTQCCPc8I1Fy4knQvUvF76TODAavpN8Ue4oCtCYDlOk3E9VXHx
-         E6ToEwYW49NOv1IscqnihkCViRF9PQiu+L8Zilzl3NBdPrP40m0gnqItKF9DhPMlqnBd
-         t1QTTpvUmx68GTIP2+TuXC82QB2imtBvqJkW8seLej9WFNVM5FTd5f3eoVKR+bF5g3kf
-         2D1w==
-X-Forwarded-Encrypted: i=1; AL+hErHw7Y7zoZvCNmCi2iwBrmSJf8qam7/nQslQxCJ4iaSJ5tEi7pQr2HalNxhzQs88soxx4O0kGsX7vrn3FQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8xkvFEll29VVhTD5enufwHj28a6+rFG935mGgKepIUmY+iVp3h
-	x/5atx9v7yhgHdmNBnWCH1Brent5QKrQLHcQ1fO7Vp2Nlak+XI4u85BD+IrIZfbZoiFxmCGH/kw
-	Lavc=
-X-Gm-Gg: AZFdTZcqGi8E6fVg98ktBUvBWue2mAuRQqU6QsiE+Vtjyu+jCnmi5UzfwGMdQb07B+q
-	l5r/aVV2zO4oR9HEBItQML++eSWRi1RIB0zPWnxCt9s3tqAUcaTBNsgnz2M15DYpeBlrIzE7Pcj
-	vA3/T10Jr2Vo/N8S6oZmrw2KlxsAi/8+uPJPwChRJBozxYoAievuOf4GbDnT4UaTJo/61OP+AW5
-	+r+2tPtyWJ2Fxt+7sOpOCk/ryi5oMIk8NfI9fcqqV2GbCNWCmC4bURuh2Qo0QZxHsSWmcjGtbFV
-	eigwFWv2/LxPC86rmYMeO0Bk1x29GleJfD7bx1jh1Q3A+hDAFxEpSZxQnmUmgC7PKoGp1QxyNpu
-	wqRSrRaY+zvkBz3nIFwzzU7WM1CiwkkoSfXckJPEWXyVxwcpvox7Epxs4wwj2bv1WhFJDFnK1+O
-	lfE5ko8+6PN2mXkEpdKm9OgD+KztAj8t1Qq4iVQX4DOemlUGov80ELgsQcd2vZragrP8vxfsl4F
-	A0n6/Wxvvh7rgrjKLqoKZj6YiS9Sr0k+VzeITkmDmztLCgk+satHSzzeCF4elroV7N5jws0jgMX
-	4XUHE+9coKAGfOwGUcOlqzVTCoVptQU+EIvvh8SbaL1u9YjwmMInnH1InE4JEwAIyFg=
-X-Received: by 2002:a05:701a:cccd:20b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b55692aa4emr42535234c88.36.1796326899117;
-        Thu, 03 Dec 2026 11:41:39 -0800 (PST)
+        bh=rEaMv6kzGhOdr3jZNWaAZ4KiKRUUM4xXQ6ywfB6no1g=;
+        b=S/kSbUtnK9/FOL8vh3/AnCA8NWlprOkioKoYBuSfAzxFKyRkiBOTHekTdAm5DCUgOv
+         qrL+KPDN+4kaBzfcFkgt5+A+pi57Ek+TY3hXpfmEUcksrqY739LuaMIVSD1cBKbueBzU
+         bY6u6elYnvPZfXZKJGVgtuYcC8nIXZHetBmSoJOSBpd57qHp2045rdi25FdQ9EL5weZs
+         n8/u0hWtgATppf4fNWSgCuE8n3HvzhDCMVlKfv4UtaHxF1+oEbHvF0Ufg5/htxLfiTFf
+         0p4Bu844oMb8vfRbQacWhBydrJdKRPDQKrlr+ua/MRlHBG86QyIVyVsxceaqZICG9XTV
+         ronA==
+X-Forwarded-Encrypted: i=1; AL+hErETaWJbGL80pYnuRsEcgUd4OSQ7/ZbxmckqHfje9hZ9lkPo7BTuNz8e0t7+On4lLsqQayKu4L41Dxae4g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Hp0CGOMb1oeGdIGrC2UcXGTfaR3iS9ZOtLz7B3ISrMKf/myEo
+	IULW/f+iMrw/MN8rPEOjrGSt9vyIddAVD12+0Uo9KgZWkfjd5vrVv7cih4+cq5aOzw==
+X-Gm-Gg: AZFdTZf/eYTb2NGDTFbLmEsRXF7R318rsoZUIYrylY46VQW2LWG4p82tyazbYcUDUDJ
+	fz+TQo7ErS0L1imMAFD34GbZyh9rsSPSICpcqc5pYwTUCeZnuNs+rpJKuXcpM68kHBU3vfcgnlj
+	gnrPqrpUTOEZDKOavlmj6WAZWH4QBvtCEOXqhmHjHRL/5nxEOIydhs3zPlaD1zt1MSETjeLfRlx
+	r89UfMSlAzRDBwTCa/3LNeq5m9hVBqhuhLa8X4tRq0aeWC5uh3Uc6S0+cxyW61CPS1Ckg1VW6DI
+	jjq1ZdPw/MwIgVW/FvafD30tUngnavZiZAdgwt4YFWsDFks/55xsj1yb/sSfSd9edcZoNaeTNus
+	VSGQIWV4gX9I7R1pReZWG9JJOFmCiCpggz7erE7rD3CMcO9TggfL/hLjXPmZ5xDDCXvh4n0cJUe
+	qA2GNMIfOSwXj/oMgQtkYwCUjG5BA5k0c4uw9q9kLyRHnIUOPYcxO1tuA7SszDqj5o71a8XHU+X
+	SjR3ja3guu9vQiJYLlsD78pCMkotfBoI4x+awiJ20PRfgPUTrWPJg6auuTbrCKx11Hhn3mJOVU7
+	yym37fA8bmQlWoEjizi7q1ZAtA+FOKnDJZ/wiSAszlOzE28x4IIQnPv/XvTB2rxS32U=
+X-Received: by 2002:a05:7301:1e92:b0:387:4b48:637c with SMTP id 5a478bee46e88-3874b486628mr1605301eec.8.1796326900999;
+        Thu, 03 Dec 2026 11:41:40 -0800 (PST)
 Received: from localhost ([2a00:79e0:2e7c:8:4525:1fcf:d79:44a0])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b5d64706d3sm226146c88.13.2026.12.03.11.41.38
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38744926333sm8139265eec.27.2026.12.03.11.41.40
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:41:38 -0800 (PST)
+        Thu, 03 Dec 2026 11:41:40 -0800 (PST)
 From: Brian Norris <briannorris@chromium.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>
 Cc: linux-pm@vger.kernel.org,
@@ -83,9 +82,9 @@ Cc: linux-pm@vger.kernel.org,
 	Alan Stern <stern@rowland.harvard.edu>,
 	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
 	Brian Norris <briannorris@chromium.org>
-Subject: [PATCH 3/5] PM: runtime: Deprecate *_autosuspend() put and guard helpers in pm_runtime.h
-Date: Thu,  3 Dec 2026 11:41:04 -0800
-Message-ID: <20261203114105.3.I612b0b90d56da7c77168d567529bace7612a41c7@changeid>
+Subject: [PATCH 4/5] PM: runtime: Update autosuspend helper recommendations in docs
+Date: Thu,  3 Dec 2026 11:41:05 -0800
+Message-ID: <20261203114105.4.Ide792abd8f6ea7c2a29ea4d3ed23ad58d50218ad@changeid>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203194116.2654103-1-briannorris@chromium.org>
 References: <20261203194116.2654103-1-briannorris@chromium.org>
@@ -100,189 +99,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Now that rpm_idle() and __pm_runtime_idle() update power.last_busy
-before suspending or dropping the usage count [1], pm_runtime_put(),
-pm_runtime_put_sync(), and the PM_RUNTIME_ACQUIRE*() macros
-automatically update power.last_busy and respect any configured
-autosuspend delay.
+Now that pm_runtime_put(), pm_runtime_put_sync(), and the
+PM_RUNTIME_ACQUIRE*() guard macros update power.last_busy and respect
+the autosuspend delay automatically, their autosuspend-suffixed variants
+are largely obsolete.
 
-This makes pm_runtime_put_autosuspend(),
-pm_runtime_put_sync_autosuspend(), and the
-PM_RUNTIME_ACQUIRE*_AUTOSUSPEND() variants largely redundant with their
-no-suffix counterparts, differing mainly in that they bypass
-->runtime_idle() and that pm_runtime_put() returns void rather than int.
-
-Separately, I'm working on removing their remaining differences [2][3].
-
-Regardless, at this point, the differences are hardly noticeable, and
-therefore it makes little sense to have runtime PM users make a choice
-between them -- we should simply recommend the simpler-named choice
-(e.g., pm_runtime_put(), rather than pm_runtime_put_autosuspend()), and
-prepare to remove the suffixed versions.
-
-Update the comments in include/linux/pm_runtime.h to reflect these
-recommendations and reduce mentions of the deprecated *_autosuspend()
-variants.
-
-For kerneldoc, I turn the deprecated functions into non-kerneldoc (/*
-instead of /**), so we can stop bothering with the full documentation
-format, and they stop appearing in the rendered HTML.
-
-[1] commit 26236a3e8803 ("PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
-    commit f25af755f2fe ("PM: runtime: Avoid suspends without respecting autosuspend delay")
-    commit 236d545edb01 ("PM: runtime: Update last_busy in all rpm_idle() paths")
-
-[2] .runtime_idle() should go away eventually, per discussions here and
-    elsewhere:
-
-    https://lore.kernel.org/all/avXs826ikSctpUnA@google.com/
-
-[3] Much of this series has landed:
-
-    [PATCH 00/13] PM: runtime: Convert pm_runtime_put_autosuspend() and friends to a void function
-    https://lore.kernel.org/all/20261006231900.3230373-1-briannorris@chromium.org/
+Update the Autosuspend section of Documentation/power/runtime_pm.rst to
+list the deprecated suffixed put/guard variants alongside their
+preferred non-suffixed counterparts, while keeping the remaining
+exceptions where pm_runtime_suspend() and pm_schedule_suspend() still
+ignore the autosuspend delay. Also switch the Section 9 pseudocode
+example and the PCI probe guidance in Documentation/power/pci.rst from
+pm_runtime_put_autosuspend() to pm_runtime_put().
 
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 ---
 
- include/linux/pm_runtime.h | 83 +++++++++++++++-----------------------
- 1 file changed, 32 insertions(+), 51 deletions(-)
+ Documentation/power/pci.rst        |  4 +--
+ Documentation/power/runtime_pm.rst | 44 ++++++++++++++++++++----------
+ 2 files changed, 32 insertions(+), 16 deletions(-)
 
-diff --git a/include/linux/pm_runtime.h b/include/linux/pm_runtime.h
-index 7e27700aef21..abf148bd9841 100644
---- a/include/linux/pm_runtime.h
-+++ b/include/linux/pm_runtime.h
-@@ -584,32 +584,18 @@ static inline int pm_runtime_resume_and_get(struct device *dev)
-  * counter. If the counter reaches zero and the device has no active child
-  * dependencies, asynchronously request the PM core to idle or suspend the
-  * device (respecting its autosuspend delay if autosuspend is enabled).
-+ *
-+ * This handles both autosuspend and non-autosuspend devices and is preferred
-+ * over pm_runtime_put_autosuspend() for new code.
-  */
- static inline void pm_runtime_put(struct device *dev)
- {
- 	__pm_runtime_idle(dev, RPM_GET_PUT | RPM_ASYNC);
- }
+diff --git a/Documentation/power/pci.rst b/Documentation/power/pci.rst
+index 38e614d92a4a..a22b835bd1a8 100644
+--- a/Documentation/power/pci.rst
++++ b/Documentation/power/pci.rst
+@@ -1069,8 +1069,8 @@ to decrement the device's runtime PM usage counter in its probe callback
+ function.  If it doesn't do that, the counter will always be different from
+ zero for the device and it will never be runtime-suspended.  The simplest
+ way to do that is by calling pm_runtime_put_noidle(), but if the driver
+-wants to schedule an autosuspend right away, for example, it may call
+-pm_runtime_put_autosuspend() instead for this purpose.  Generally, it
++wants to schedule an (auto)suspend right away, for example, it may call
++pm_runtime_put() instead for this purpose.  Generally, it
+ just needs to call a function that decrements the devices usage counter
+ from its probe routine to make runtime PM work for the device.
  
--/**
-- * pm_runtime_put_autosuspend - Update the last access time, drop usage counter
-- * and request autosuspend.
-- * @dev: Target device.
-- *
-- * Update the last access time of @dev and decrement its runtime PM usage
-- * counter. If the counter drops to zero, asynchronously request the PM core to
-- * suspend the device once its autosuspend delay has elapsed.
-- *
-- * Return:
-- * * %1: Success. Usage counter dropped to zero, but device was already suspended.
-- * * %0: Success.
-- * * %-EINVAL: Runtime PM error.
-- * * %-EACCES: Runtime PM disabled.
-- * * %-EAGAIN: Runtime PM usage counter became non-zero or Runtime PM status
-- *   change ongoing.
-- * * %-EBUSY: Runtime PM child_count non-zero.
-- * * %-EPERM: Device PM QoS resume latency 0.
-- * * %-EINPROGRESS: Suspend already in progress.
-- * * %-ENOSYS: %CONFIG_PM not enabled.
-+/*
-+ * Deprecated for new code. Prefer pm_runtime_put(), as it is functionally
-+ * equivalent.
-  */
- static inline int pm_runtime_put_autosuspend(struct device *dev)
- {
-@@ -630,6 +616,10 @@ DEFINE_GUARD(pm_runtime_active_auto, struct device *,
-  * The difference between the "_try" and "_try_enabled" variants is that the
-  * former do not produce an error when runtime PM is disabled for the given
-  * device.
-+ *
-+ * Prefer pm_runtime_active* guards over pm_runtime_active_auto*. The latter
-+ * are functionally equivalent to their non-auto counterparts and will be
-+ * removed eventually.
-  */
- DEFINE_GUARD_COND(pm_runtime_active, _try,
- 		  pm_runtime_get_active(_T, RPM_TRANSPARENT), _RET == 0)
-@@ -640,7 +630,20 @@ DEFINE_GUARD_COND(pm_runtime_active_auto, _try,
- DEFINE_GUARD_COND(pm_runtime_active_auto, _try_enabled,
- 		  pm_runtime_resume_and_get(_T), _RET == 0)
+diff --git a/Documentation/power/runtime_pm.rst b/Documentation/power/runtime_pm.rst
+index d29d45b437b4..88fdb0f80a52 100644
+--- a/Documentation/power/runtime_pm.rst
++++ b/Documentation/power/runtime_pm.rst
+@@ -628,19 +628,35 @@ registration the length should be controlled by user space, using the
+ /sys/devices/.../power/autosuspend_delay_ms attribute.
  
--/* ACQUIRE() wrapper macros for the guards defined above. */
-+/*
-+ * ACQUIRE() wrapper macros for the guards defined above.
-+ *
-+ * Prefer:
-+ *   PM_RUNTIME_ACQUIRE()
-+ *   PM_RUNTIME_ACQUIRE_IF_ENABLED()
-+ *
-+ * over:
-+ *   PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-+ *   PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND()
-+ *
-+ * The AUTOSUSPEND variants are functionally equivalent to their
-+ * non-AUTOSUSPEND counterparts and will be removed eventually.
-+ */
+ In order to use autosuspend, subsystems or drivers must call
+-pm_runtime_use_autosuspend() (preferably before registering the device), and
+-thereafter they should use the various \*_autosuspend() helper functions
+-instead of the non-autosuspend counterparts::
+-
+-	Instead of: pm_runtime_suspend    use: pm_runtime_autosuspend;
+-	Instead of: pm_schedule_suspend   use: pm_request_autosuspend;
+-	Instead of: pm_runtime_put        use: pm_runtime_put_autosuspend;
+-	Instead of: pm_runtime_put_sync   use: pm_runtime_put_sync_autosuspend.
+-
+-Drivers may also continue to use the non-autosuspend helper functions; they
+-will behave normally, which means sometimes taking the autosuspend delay into
+-account (see pm_runtime_idle()). The autosuspend variants of the functions also
+-call pm_runtime_mark_last_busy().
++pm_runtime_use_autosuspend() (preferably before registering the device).
++
++Historically, the runtime PM documentation has also recommended using
++autosuspend-suffixed versions of many helper functions.  These are largely
++obsolete, as they behave nearly identically to their non-suffixed counterparts.
++Avoid using them in new code:
++
++=======================================  ============================================
++Preferred                                Deprecated
++=======================================  ============================================
++pm_runtime_put()                         pm_runtime_put_autosuspend()
++pm_runtime_put_sync()                    pm_runtime_put_sync_autosuspend()
++PM_RUNTIME_ACQUIRE()                     PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
++PM_RUNTIME_ACQUIRE_IF_ENABLED()          PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND()
++``pm_runtime_active`` guard              ``pm_runtime_active_auto`` guard
++``pm_runtime_active_try`` guard          ``pm_runtime_active_auto_try`` guard
++``pm_runtime_active_try_enabled`` guard  ``pm_runtime_active_auto_try_enabled`` guard
++=======================================  ============================================
++
++There are a few exceptions still, where, for example, pm_runtime_suspend()
++ignores the autosuspend delay, so prefer pm_runtime_autosuspend() when using
++autosuspend:
++
++=======================================  ============================================
++Non-autosuspend                          Autosuspend
++=======================================  ============================================
++pm_runtime_suspend()                     pm_runtime_autosuspend()
++pm_schedule_suspend()                    pm_request_autosuspend()
++=======================================  ============================================
  
- #define PM_RUNTIME_ACQUIRE(_dev, _var)			\
- 	ACQUIRE(pm_runtime_active_try, _var)(_dev)
-@@ -675,6 +678,9 @@ DEFINE_GUARD_COND(pm_runtime_active_auto, _try_enabled,
-  * If @dev uses autosuspend and respecting its autosuspend delay is not
-  * desirable, consider using pm_runtime_put_sync_suspend() instead.
-  *
-+ * pm_runtime_put_sync() handles both autosuspend and non-autosuspend devices
-+ * and is preferred over pm_runtime_put_sync_autosuspend() for new code.
-+ *
-  * The runtime PM usage counter of @dev remains decremented in all cases, even
-  * if it returns an error code.
-  *
-@@ -703,9 +709,8 @@ static inline int pm_runtime_put_sync(struct device *dev)
-  * Decrement the runtime PM usage counter of @dev. If the counter drops to zero,
-  * suspend the device synchronously.
-  *
-- * This API differs from pm_runtime_put_sync() and
-- * pm_runtime_put_sync_autosuspend() in that it ignores any outstanding
-- * autosuspend delays.
-+ * This API differs from pm_runtime_put_sync() in that it ignores any
-+ * outstanding autosuspend delays.
-  *
-  * The runtime PM usage counter of @dev remains decremented in all cases, even
-  * if it returns an error code.
-@@ -728,33 +733,9 @@ static inline int pm_runtime_put_sync_suspend(struct device *dev)
- 	return __pm_runtime_suspend(dev, RPM_GET_PUT);
- }
- 
--/**
-- * pm_runtime_put_sync_autosuspend - Update the last access time of a device,
-- * drop device usage counter and autosuspend if 0.
-- * @dev: Target device.
-- *
-- * Update the last access time of @dev and decrement its runtime PM usage
-- * counter. If the counter drops to zero, synchronously suspend the device (or
-- * schedule autosuspend if the delay has not elapsed).
-- *
-- * Prefer this API over pm_runtime_put_sync() for devices that use autosuspend.
-- *
-- * The runtime PM usage counter of @dev remains decremented in all cases, even
-- * if it returns an error code.
-- *
-- * Return:
-- * * %1: Success. Usage counter dropped to zero, but device was already suspended.
-- * * %0: Success.
-- * * %-EINVAL: Runtime PM error.
-- * * %-EACCES: Runtime PM disabled.
-- * * %-EAGAIN: Runtime PM usage counter became non-zero or Runtime PM status
-- *   change ongoing.
-- * * %-EBUSY: Runtime PM child_count non-zero.
-- * * %-EPERM: Device PM QoS resume latency 0.
-- * * %-EINPROGRESS: Suspend already in progress.
-- * * %-ENOSYS: %CONFIG_PM not enabled.
-- * * Other values and conditions for the above values are possible as returned
-- *   by Runtime PM suspend callbacks.
-+/*
-+ * Deprecated for new code. Prefer pm_runtime_put_sync(), as it is functionally
-+ * equivalent.
-  */
- static inline int pm_runtime_put_sync_autosuspend(struct device *dev)
- {
+ Under some circumstances a driver or subsystem may want to prevent a device
+ from autosuspending immediately, even though the usage counter is zero and the
+@@ -675,7 +691,7 @@ Here is a schematic pseudo-code example:
+ 	{
+ 		lock(&foo->private_lock);
+ 		if (--foo->num_pending_requests == 0)
+-			pm_runtime_put_autosuspend(&foo->dev);
++			pm_runtime_put(&foo->dev);
+ 		else
+ 			foo_process_next_request(foo);
+ 		unlock(&foo->private_lock);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
