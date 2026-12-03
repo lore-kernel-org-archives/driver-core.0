@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289131;
-	b=iVNLTXqMdkw8fbRs3NaAaE5CvKkZ7RtKHoyeso7VNMx/xlqCdYJHLaz9QkzFduBPHgvo
-	 o41wmKk89bj9lap3Iy2f6dqljpWcRtCky9Y/kUh3N3NhcdpL74SQPHcaoOParf0EJ5JXN
-	 4Mef+NAX0TcTatxoWouzHI9s7yoI7eW50outOUIVPwlwPULy0T+1YaiKGVYYqAFk0BwWB
-	 iQoIX25yHMpjNT0tQk1saBFPMzCIPPIFCW71eBtfZXtz8FbC8io7wTqILPYxWxvhiY5ba
-	 fHFpeoFu/OiRE1THhigWNIQZXk96xp+a7ID7QxY1hTS5NCjTevHurGJqJK0NUznBpjw==
+	t=1796290724;
+	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
+	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
+	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
+	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
+	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289131;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=u4rGscN/FD/7Y1lQBwXNORFOe2gGL88pRdp1Gw8+XV8=;
-	b=Cg+AGGc/noPOn7M3PDtYRMkGG28udzp3wt+Wkai7GiwsOqjRmZYiRl8mbyjuBbDCzEOo
-	 /QyI8cvIQ/FQ2AWDVgQBm53hQhZ4s6+KRU5/c7HVczgkfJUzVWWQ565HvleYTGMYBooNZ
-	 s10WxzyXzbT0LgaNRNeeprHCilaxeT6JsGx1iC6rDSJbRGFhosxdvo/BqOW727XzZ0ib+
-	 2RxeDJZA2trCfAVXOEcbqlPW9qHpBU84seIvt+Hy7t3j4DwrokggqOdwc/u56fvEkkhTu
-	 /qHomFhI6f7d/fXE7RUfSNwu+8nwkOeXsIJGRI2DqT/WHS1qD2K3kDPj76B1d099YKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
+	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
+	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
+	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
+	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOkt1UCS;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A5E606A322
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 09:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
+	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOkt1UCS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=u4rGscN/FD/7Y1lQBwXNORFOe2gGL88pRdp1Gw8+XV8=;
-	b=nOkt1UCSKsEUfXYYb+tSilIRsA8Z7ZhifNcNxuHawOY97pR6uICUtGWxsJoP2v
-	/ZTxY3GaAzFX7evHHRR7CCX9rTaHCBmfLoEcP9wGL4tNbTqZUs4HY7OtuBM6Et1b
-	O4dKQ4zcvTvKOAHY2MxsUVmQCo5ytdGy+yFp2YhI9h35Y=
-Message-ID: <31e7f688-fa8d-4aad-b7ed-d03a06758ac1@163.com>
-Date: Thu, 3 Dec 2026 17:11:12 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
+	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290724;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
+	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
+	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
+	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
+	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
+	 eqbJ3yfTBGulQ==
+Date: Thu, 3 Dec 2026 11:38:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
+ level
+Message-ID: <20261203093839.GO31440@unreal>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+ <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
+ <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -51,203 +103,91 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] PCI: dw-rockchip: Enable async probe by default
-To: Robin Murphy <robin.murphy@arm.com>, Danilo Krummrich <dakr@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Heiko Stuebner <heiko@sntech.de>, Niklas Cassel <cassel@kernel.org>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Wilfred Mallawa <wilfred.mallawa@wdc.com>, linux-pci@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Anand Moon <linux.amoon@gmail.com>,
- Grimmauld <grimmauld@grimmauld.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, driver-core@lists.linux.dev,
- Lukas Wunner <lukas@wunner.de>, Andrew Lunn <andrew@lunn.ch>,
- dmitry.torokhov@gmail.com
-References: <20260226101032.1042-1-linux.amoon@gmail.com>
- <177260693908.10259.13055467642416391434.b4-ty@kernel.org>
- <87bc37ee-234c-4568-b72e-955c130a6838@arm.com>
- <f7tfshf7riljjibuqge4ubfjmludubpyh3ppdf6lasurzdzbtj@sw4xxagfhnn3>
- <5d88fb5b-e771-4ea6-8d2c-c5cfd21e5860@arm.com>
- <qwanhqrpztzkudik5fmberhabnzaly7v53677dohqzj5nq4wi2@6ndpiubyxcbi>
- <DGZXF3LPSRK6.2QYN63QTKUQAX@kernel.org>
- <cp5uktfqdf6zs53qsye57ior2ikmssgevxxdtevkzpisaif22h@7mrxspkuibow>
- <DH09EDBW3X6T.2996UB1CFCAW2@kernel.org>
- <55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com>
- <DH0TM60TVX5D.20W4O1X696ALA@kernel.org>
- <6cfe4bda-036f-4bb9-8a08-ed75f61cae24@arm.com>
- <DH1QCLS89ADR.3H0XABP0GEFQT@kernel.org>
- <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
-Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDHjJgwMhFrDOB1Jg--.21591S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKrWkGw43KF1fZFW7WrW7urg_yoWxGFWxpF
-	W5JayYvFZ8JrWxZr17tF4SvFyFyw4xAr45Wrn5JryUZas0yFnavrWxtay5uFyDur18Ga4j
-	vr1jga43uFyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZ0eLUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BK3W2sRMjLG8gAA3c
+In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-
-
-On 3/14/26 01:36, Robin Murphy wrote:
-> On 2026-03-13 2:39 pm, Danilo Krummrich wrote:
->> On Fri Mar 13, 2026 at 2:15 PM CET, Robin Murphy wrote:
->>> On 2026-03-12 12:59 pm, Danilo Krummrich wrote:
->>>> On Thu Mar 12, 2026 at 1:48 PM CET, Robin Murphy wrote:
->>>>> On 2026-03-11 9:09 pm, Danilo Krummrich wrote:
->>>>>>    From a driver-core perspective I think we're rather limited on 
->>>>>> what we can do;
->>>>>> we are already in async context at this point and can't magically 
->>>>>> go back to
->>>>>> initcall context.
->>>>>>
->>>>>> So, the only thing I can think of is to kick off work on a 
->>>>>> workqueue, which in
->>>>>> the end would be the same as the deferred probe handling.
->>>>>
->>>>> Hmm, in fact, isn't the deferred probe mechanism itself actually quite
->>>>> appropriate?
->>>>
->>>> Yes, I've also mentioned this in [1], including the fact that it 
->>>> technically
->>>> even complies with the guarantees given by PROBE_FORCE_SYNCHRONOUS. 
->>>> I.e. the
->>>> documentation says:
->>>>
->>>>     Use this to annotate drivers that need their probe routines to run
->>>>     synchronously with driver and device registration (with the 
->>>> exception of
->>>>     -EPROBE_DEFER handling - re-probing always ends up being done
->>>>     asynchronously).
->>>>
->>>> However, I'm still not sure how I feel about this, since I consider 
->>>> this to be
->>>> more like a workaround that just moves things to a "more approprite" 
->>>> async
->>>> context.
->>>
->>> I guess the underlying problem there is that there are at least 3
->>> different significant aspects to what "synchronous" can mean:
->>>
->>> - literally in the context or device/driver registration as documented.
->>> Off-hand I'm not really sure what useful property may be *specific* to
->>> those conditions that a driver might rely on, other than for
->>> super-special cases like platform_driver_probe().
->>
->> I'm not worried about this one, as it is already special by not being 
->> compatible
->> with deferred probe. I.e. the caller already has to promise that the
->> corresponding probe() call will never return -EPROBE_DEFER.
->>
->> This is a much more error prone requirement than just "don't call this 
->> from
->> async" already.
->>
->>> - serialised, i.e. probes of multiple devices won't happen concurrently
->>> on multiple threads. This is probably the one hiding the most driver
->>> bugs, e.g. internal shared/global state without sufficient
->>> synchronisation. I guess this falls out as a side-effect of the first
->>> condition, but AFAICS it *can* also still provided by deferred probe
->>> (given that it's a single work item iterating a list one-by-one)
->>>
->>> - in some regular thread context that isn't liable to have issues
->>> synchronising against other async_func workers (i.e. the request_module
->>> case). Again, deferred can't have a problem here, or it wouldn't have
->>> worked properly in general for the last decade.
->>>
->>> So it's not that we'd be relying on some dubious "deferred is always
->>> synchronous" assumption - AFAICS deferred *can* launch async if the
->>> driver permits it - more just ratifying that deferred is still able to
->>> effectively honour all the useful properties of PROBE_FORCE_SYNCHRONOUS
->>> other than "during registration of the thing".
->>
->> Yes, and as mentioned above, EPROBE_DEFER has always been a valid path 
->> for
->> PROBE_FORCE_SYNCHRONOUS, which is why I brought it up as a a 
->> workaround in the
->> first place.
->>
->> (The reason why I still say "workaround" is because nothing actually 
->> needs to be
->> deferred.)
->>
->> Anyways, as I mentioned...
->>
->>>> On the other hand, eventually we want everything to work with
->>>> PROBE_PREFER_ASYNCHRONOUS, so maybe it's also good enough for the 
->>>> time being.
->>
->> ...plus there are not a lot of PROBE_FORCE_SYNCHRONOUS left anyways.
->>
->> Do you want to send a patch?
+On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
+> On 24/11/26 20:43, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Attestation needs to hold devices before driver probing and DMA setup.
+> > Authorization on individual buses does not provide a common policy that
+> > drivers and infrastructure can use.
+> > 
+> > Introduce a shared admission policy and operating trust level. Keep the
+> > accepted level fixed for the device's lifetime because unbind or failed
+> > setup does not necessarily undo hardware configuration. Retain active trust
+> > through teardown so cleanup uses the same assumptions as setup. Preserve
+> > existing behavior when no trust boot options are supplied.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Sure, I just wanted to check that you didn't see anything obviously 
-> wrong with my reasoning-by-inspection - if you're sufficiently happy 
-> then I'll write this up as a proper commit message and post the patch 
-> (likely on Monday now) so we can all nit-pick the details :)
 > 
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
+Thanks
 
-Hi Robin, Danilo, Dmitry,
+<...>
 
-I have the exact async-probe-vs-phylib case on the Cix Sky1 SoC: the 
-PCIe controller (pci-sky1.c) sets PROBE_PREFER_ASYNCHRONOUS, and probing 
-a Realtek RTL8126A NIC behind it hits WARN_ON_ONCE(wait && 
-current_is_async()) in __request_module(), reached from 
-phy_device_create() -> phy_request_driver_module().  So I tested the 
-deferred-probe idea from [1].
+> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
+> > +/**
+> > + * enum device_trust_state - Device trust authorization and commitment
+> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
+> > + *	policy changes are enabled, any policy can be selected. Selecting
+> > + *	blocked enters %DEVICE_TRUST_WAITING.
+> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
+> > + *	authorization requires adversarial or unrestricted and enters
+> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
+> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
+> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
+> > + *	been committed.
+> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
+> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> 
+> 
+> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
 
-As posted, it doesn't actually work: the child device is silently 
-dropped — never probed and never queued.  driver_deferred_probe_add() 
-bails out immediately when dev_can_match() is false, and in this path 
-that flag is only set later in __driver_probe_device(), which the early 
-return in __device_attach_driver() never reaches.  The device ends up 
-neither bound nor on the deferred list.
+I don't think so. This is internal state required by the trust_state logic
+and its corresponding KUnit tests.
 
-The one-line fix is to set the flag first:
+<...>
 
-         if (!async_allowed && current_is_async()) {
-                 dev_set_can_match(dev);
-                 driver_deferred_probe_add(dev);
-                 return 0;
-         }
+> > +/**
+> > + * device_is_adversarial - Test whether a device is operated as an adversary
+> > + * @dev: device to inspect
+> > + *
+> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
+> > + */
+> > +bool device_is_adversarial(const struct device *dev)
+> > +{
+> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
+> > +}
+> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> 
+> Can be static inline.
 
-With that, on Sky1 (two RTL8126A NICs) both NICs bind and link up, the
-__request_module() WARN is gone, and boot time is unchanged (both NICs 
-up at 2.13s / 2.15s, vs 2.22s / 2.44s with the WARN in the baseline).
+This function is used later in the patch "iommu: Use device trust for
+DMA restrictions".
 
-Dmitry, this respects the principle you raised: a driver's probe type is
-its own property, not the parent's — the defer makes the driver core 
-honor a synchronous child even when the parent probes asynchronously. 
-Deferred reprobing is already the documented exception to 
-PROBE_FORCE_SYNCHRONOUS's synchronous-registration guarantee.  The 
-separate question of why PCI does initial probing differently from every 
-other bus is a deeper issue, but this patch is the general driver-core 
-fix for the child-context problem.
+> 
+> > +
+> > +static const char * const device_trust_policy_names[] = {
+> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
+> 
+> This "default" is a bus-specific default? 
 
-Robin, you mentioned [2] writing this up as a proper patch — do you 
-still want to send it yourself, or would you like me to post it?  Either 
-way I can provide a Tested-by (Sky1 / RTL8126A) and the 
-dev_set_can_match() delta.
+Yes. default means “don’t override” - each device keeps whatever its bus decides.
 
-[1] 
-https://lore.kernel.org/driver-core/55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com/
-[2] 
-https://lore.kernel.org/driver-core/4f9fdfc9-f2ad-49b1-a6b9-ae64aaa47cfd@arm.com/
+> I'd probably call it "bus":
+> 
+> device_trust.default=bus
 
-Thanks,
-Hans
+Sure, let's change.
 
+> 
+> 
+> Seeing device_trust.default=default makes my brain explode :) Thanks,
 
-
-
-
+Thanks
