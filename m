@@ -1,110 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.120
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313487;
-	b=vskzD7H23K7SvOPtAbsYVlAaxALCeUssfyrBYPLjq7XhULiIbvN5XT3EA3wL9jSfioez
-	 PoXaxzohbuNiYICiAK0Tz0WgRdPolxp2cnPq/1bxMSvnq3dO6OfZ3Jr849Y3Fj6CBorcJ
-	 dns9tI53acKGoRNV3jv2AMni5/wIKkLEFE5u9YNpeLyAld5t6BW/Ceh0yfjiPSsghWtgR
-	 Pkh5n/pLZSf+7xTevhgsI2RIuBe3JXmieqlgUvighm0wIo/y8UKkluubcAmLHa4zxeiqW
-	 HJoi5D+KhcmTsTHx3amJAPe+MgKx179J3HEq6lNTdiGfjuRkt24zxm4KhS6SpV88Oxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313487;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
-	b=mArxKza3igh8gIXZjv6ouM1Drge65O9RdCHw7EEcY0dgLTlkRONmkHysuWSy6RxQ6trt
-	 qtD6Zfdgh5QRNWhvKls+KZ7rZUkqY/LLpao6hXK3DsMh+YDxdOQHTKCVR0svP/sKE2cbs
-	 z09uwhxzUsMv1NTN5nlOuRa9JMloJgdjpY9yO7cqa4+14A+EWBBLdbsZwPPZPYcHegQkY
-	 kKccbLfXwnwvzKvIODTs2f3Uy1gAFr4GXyWMualEIYfKv4YKKmvxCM4X81r2VkMr1TdH6
-	 HubdTOxfnqyabk9G8dtMLAQnfM4dGdhr7d8FAOVt/1M9K8kg8pi/y8yyPY7oMMqU+Ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=kJklBV3q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.120
-Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020120.outbound.protection.outlook.com [52.101.196.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796315643;
+	b=B2LZMyosn6MJficnjQKPYRuczjrfZ/9AKhFNqgKDZyKsHg8ksVq3Qk6qoiUP/iOGgYGV
+	 GYUWhkduUL4DyZLpKnwRuc4+Ox9JpQDr1qBhC3stFJPY6zuA8Lm+Lk5IA0bady7nIsnye
+	 lp3q54PfQaspjHFwreOs9yCx7SG71sKAsqizqO86Dg6o2YD5hWxc8CQPxUNviTSA0jMhX
+	 HlwF3NTfP8JXArqRmWFNW85lcFKCiV2EAIXTYudGWIxxrDQBH4uk9FEqogoY1lrB4XUJL
+	 E///KnJ8oYIv5KdBNg/Wxx2HgP7ZwXb4i8NmhFl18likRe5WGEEg7CtKYJISNqEO0sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
+	b=htjBMjkBLV0/2b5urfJRyuCgXLL3UsdbMRdf0+TASxR85tRzIB4agfdgyJ0YTD+8VllQ
+	 W3vvWMwKrNsbfx/iO9Y2md9p0KBNR0TxAdcPH04uULMWvbJz74j3NMXRIiWXwt0SkQ9Dh
+	 pyw10GWfg3WZnjdKX8abB26yRfqqUeUBh/iWHdCidSg7g7J7+P//KGPoypCLt49cmcGS5
+	 2zeHOk24qZRTOGv+n2vuEEjvcQAc7ZwrEJ7DgYFVaafDY4DGk3f2soIeoGdafaYANeSz3
+	 6mKZDsjCGFqmCFfxkcDhIrMkKgDCxb5pGSk40vV9QzJ+V67SCxazfas00IxqKBKna3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DA6606A6A6
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 15:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DA6606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114F6606A32C
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 16:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 114F6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=kJklBV3q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N3GEH3IzMVA3XMjP+aAE2+jg2XZ0l07Xwi4iXV1lPVr+aqZZ/iS6B3SedAhxNLgw/EbMNh94WSYpfduvNaB5qqwxzNcHsPxFUY9pgjPSi8PhDAxjhmf2vFctFU7aGNo3bpUTFcDssvqAWfB0Rh5ynglpkhIZFWH2tVyuFkiALWjZ5CKwxslBZWdH2gi/kEEdKy+PCtuINXj+lIlm9t+V1sfO1QIWPftbL19NzluzIJvIjTgK8knS0eZwUMcRRrm6pqrwbwV7/QqVWdsPC2rO23w3bISEygXQK7Tzx6Y77GBkzctTvZcnCD7A5oiDuabgoa91qR0Eb+A+G4Ma+aOtgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
- b=nJJLkfnQq9aNs+Tb3mm/UIA8G+jFoga9TtAdddqLMh7ib9Wb5HFF+znR7Oqj1AIRTlqS+I4m43xuZp6wT/DVlo2q+SzX+DCoiQeqe5swj5VWW3RRLIMNrUCoWXGuU8v++3u7Xs6ru57CtRcluudl9/5eHjpfX+MxfxY3WnGFpTIUnubEC+Rqx2G+AXUdLuc3htX+idGGRGweX0G+wTv2jwEGWvvfh7oApYqE0gnE/v8hns+oz5CsqxFbF12VoNfVv8Vw0wSOncAFHpYQdffnQHlAqR6UuY5B+oZgtpwahDmWwDQNE64M0M7Df/0wOT4N14oX8+Gn6pn4ong+P1XjKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SZBz7KqjvPRLii0lM7GkK06qORNsnb/u6GuFyjcyDEQ=;
- b=kJklBV3qM061YUyLCWahUpMNLYUmKbIVUHKfz8KyMS8tB8iAIZ8ZXQLQmsyEAccCN/Ab93lOjd8n0MJmKVvDRSqaCNroFpWClbFu4uKZeg/J9lqQ3YNK2OVfzBNs/jtfdU5zumvipgsKN8nkfcYgJPdgJ2JhcUhxcFmP7KjUhYg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB7377.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2d6::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 15:57:59 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 15:57:59 +0000
-From: Gary Guo <gary@garyguo.net>
-Date: Thu, 03 Dec 2026 15:57:46 +0000
-Subject: [PATCH v2 4/4] rust: io: convert to use `#[macro_export_scoped]`
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-macro_export_scoped-v2-4-55d1b09238e2@garyguo.net>
-References: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
-In-Reply-To: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Breno Leitao <leitao@debian.org>, Luis Chamberlain <mcgrof@kernel.org>, 
- Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>
-Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- driver-core@lists.linux.dev, Gary Guo <gary@garyguo.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796313475; l=4386;
- i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=8sfBEzd8ilIkxzxkYCzb2yxONwBY4Vp2VRKrr+tkIdA=;
- b=K2UQN4IJWA4NdEid+KuScDTOdsqooE7fu8/AAR3YhxuIMkuT7EwducMHEubYO8GAZyIEFMU97
- EFx9wtnHLVKBuIFOScODNvLr/5veikGhE4v392wPYaUZyX+WKSXY16+
-X-Developer-Key: i=gary@garyguo.net; a=ed25519;
- pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
-X-ClientProxiedBy: LO4P265CA0136.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c4::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8Lxugrc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796315643; x=1827851643;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=0WkzrOl10h2Ul//yq7mZLV/p7PlqoLyEQh5tD2DbYzY=;
+  b=V8Lxugrc3Fy00XEty3Z2wBQ+kh+Boqg62Nf1ssomAsdYlWjY4xhG9i6O
+   D8myASnZlPyTBU4hXSBVkwfAV+cWxMuEnhkP3qNchPJeiPs4e5XYELl3F
+   lbwIO299L2z9D6mPqubLu2GXRTA2OLfby+9cYhLTOAApuV1ugaIiio27T
+   Wcue+HY7NQdoNzo4VC6bVJ6u/zPOtTHqRUOkFRGLmi38DPqTo9vzdy3dV
+   FvkgVbBlULGi15A+6kQXPDdoOusDSbaLn4A+54rT/IWmqu4qmqNUXytg0
+   uVpuQUwn4mVehHzsn/7KWoDNUVoQuH1QDEhgtG2KoWrVHbTx4p5WclLQe
+   g==;
+X-CSE-ConnectionGUID: 0DS3v59KQ6yhpLTChAwm3w==
+X-CSE-MsgGUID: +N2I1obMTPmTeivciQ+jMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5278301"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5278301"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:34:02 -0800
+X-CSE-ConnectionGUID: mestQWR5TfSaJoq6hhRG4Q==
+X-CSE-MsgGUID: +g/MD6klRuKuoYzgSTPxRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15600865"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:33:57 -0800
+Date: Thu, 3 Dec 2026 18:33:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axGZ8ql5zlmFyzKO@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+ <axFJKXaMzzkLcdXv@ashevche-desk.local>
+ <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
+ <axFUz_LkQH-VHc8N@ashevche-desk.local>
+ <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
+ <axFf0BwAZAcU1mai@ashevche-desk.local>
+ <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+ <axF5yvztR_VnOXmO@ashevche-desk.local>
+ <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -114,188 +102,147 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB7377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 507b7f5c-0849-44c3-8516-08df5156335a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|10070799003|5023799004|261009223027099003|10067099003|921020|22082099003|18002099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261021135927099003|261102130727099003;
-X-Microsoft-Antispam-Message-Info:
-	mMiBweDXnA2TzYrrykn3IM31mmzOKCHZXgYQ4qJd+MnE5YD4cMgOrOdi4mydpBf0ngGk8OL67xlNsJbVZdxcIaFQfXF9nns6XxBpFj276maJPpTYL6cN4CiC3aqtx17pD+w3hELQaWLluLukS10tMqnNDirWtZcnbL8VtfHgYB8aO0vMItPVoOcRqxgZgwzdwFGrZ4GBzptJ0fc0A5DAbwojy+uViAJaKL9YN4Vtx8joYYGnrqd2nT9npQ/Gu+SbIbfQFg3p/MY+9XDJbV5SFsaQPNg/IzYYo8WTvbgOeAXO5bYd73N+BrK+UaJDggjqxbQuptFnuK8W6ix/ofSvaAmPlF3GrUIJ6CTCGU2JJ5k8u2OF1veJJ9G3lQjsO4oLwi7P72NXUWxPgtoFhJBE1N7LKiIBgCcwmubLKJ8xwMLyOgs4ugYOI9x6PkcWcCITWfgNxZ1CPbE7/00X+LQROPzLncU5/6AZZ4FO44Oa2SgVH3QPuDrUodlTh8irClxOEWIVcLxeGd9g53vGuGF6PpBNcOpUyeHFdudwfK1H8EQCM21Rwia6/k1Q8cO56oQszKwopRSedS/r21G0Qy4A13xyftN6wpmytfFIQZBCn94t17U60tsWo3vdL9pZrfd1hqmRdeXRjyaJ+1NGD7Q/W4lKzDQe/k2DkkRh7FWiqEmEvauzaH5fGQFXPnicNJdOLBYy2P5u259Q19V58LHZVA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(10070799003)(5023799004)(261009223027099003)(10067099003)(921020)(22082099003)(18002099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261021135927099003)(261102130727099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bXZWeDFXbHFZRnRDOTRtTUNQVUsvY09FV2l6b3c3SzdmMVEwWUJaRWswYkda?=
- =?utf-8?B?UVAxRXVjT2pLcnFNSmpjaTM2bFgwTHhiMzhKYzY4RXBHY214MnFnKy9aZWxQ?=
- =?utf-8?B?ZFEwQnhtbXJxRFR0OTZVeHlJaDRyTStvSjNqdG43eitsWWNsR1A1NUdUSUcr?=
- =?utf-8?B?SDFSOGo3NjBSUUZESVNMNTQ2L2pyaG5IVVJ4UEg4RzE1dzBmQ1dZOFovbC90?=
- =?utf-8?B?S2ZLMFJyK0czeTRKOGlsM1BqM0FvaC85VmNsN3J0YjBrcGpmT2RVQVdwaVUw?=
- =?utf-8?B?Wk1LM1U1dmpBUTluVzZsUHRGMkNnMHk4Z29UYWEvc05HS2R2NGxvOFRQczJp?=
- =?utf-8?B?VkVJTVprb0dML1orbWpJSFppR1BabmhWdUNyQzkyY0YvS0ZLVThCT0EvNytG?=
- =?utf-8?B?bEtHYzY1N3dqajlaTWtDd2hDVG1EckNVb3RaRWY2Mlhib1d4d3owUkNrTFRZ?=
- =?utf-8?B?bWk1dTVlcE5rTGtybUVaRUNwenkzQklsTmFzc2F2a3RzTDdSaEU4WnBGb0ho?=
- =?utf-8?B?dzU1NzFZdWxjWVlySXVrWnV5RjBSQW5GemVmVTBvNEo1bGhLamxndFgxV2lY?=
- =?utf-8?B?RTI0MGRrTUhBb0JHN2UxRU5KbjRlSkZHTDhXTGljdGg3bjRseEVDaXRYeHds?=
- =?utf-8?B?S1RJMGJrQ1hIV1F1TS8yWEFNR1BVQTNtUUsxUmVMQjltRTFvQ2EwQ1B5S0FM?=
- =?utf-8?B?VGE0K01Tb0hRSG9PRUkzUGVpYnBqOEdqRGxzSUFZektmajl4N2VvWFFWejZx?=
- =?utf-8?B?elVYeEpBM3h4V0J0TkEvN3VMaTZtNnQ0VGlYNElpVVRoUjJ6NUN4L2F3OHlj?=
- =?utf-8?B?WTY0bitIVSt6UEIyVmR5N2lveHN5dDF2WG1pY3dPc2h1YzhuZ0locHgzeGJL?=
- =?utf-8?B?b3RRUHBieDdGenFJRW0rOFFkcUpKVy8xK0Y5WTlnbGEzc25GZEFIZTFDL3FG?=
- =?utf-8?B?Q3JMWjUvbjFVZXpaUWJOa2tXV3BzeXdMVE9BSkhvYWNRbGh2NzlZRVNRYllP?=
- =?utf-8?B?N1IvY3dPUzVSQy9OSmNIMGptbmJmTE9qYlBPOVRta0Z4SFR2OEJER1F3UG9R?=
- =?utf-8?B?TFFPOThKaHFvMUUxWUVXSVMxVE40U3ZiWmU5Wm1ISDJ5YWVyaS9LZmNHYVRk?=
- =?utf-8?B?ck5RRnU1ZGJqWGJZZmJvVHJjN3hwaEFTNThjYnh4T0toMDgwQTk0S3d5d3VQ?=
- =?utf-8?B?Y0g2Ry9uZEFUR1B5aFRRNlRoY0VqaStRcXpVdDQvdmg3OUlEMW5hc3k3TldV?=
- =?utf-8?B?NnVBUUVTRHZDR0poVjM3ZjJVSzV2bGVSOWZ5MEtFTnVtTHhKUEhhWnBrOFBP?=
- =?utf-8?B?WEUwMlJaeGlGZmpnbTNIMUtPRVVUZ1VLblhndHl4RXRrTjVnNUJudlRlQXVP?=
- =?utf-8?B?L093czVEYjJEdmllQUMrQmYrZ2hMSkxzL1BhNnlzUUN6a3cvMHRmNG1SbmNF?=
- =?utf-8?B?d0VpRzJRdERoc3IvL28rcVRaZlFPakRESTZqcUVuL1ZQYUZHb3JzRkpQVEdL?=
- =?utf-8?B?ZnVQaldmTFZyRXMzMzF0aEgvVTJpTkFnQ0pkajVOTnBYZ3FNQzdTdVA0VFZR?=
- =?utf-8?B?N084QUVTYTZVWSs2ajdVWXZlUFUzQmI5OFlQWGs0SmI5RXJtaGRjVzkxRjc2?=
- =?utf-8?B?TXhCcDNGTklLMlpqQkxzOGZPemhtd3dCSlp2VWhYNktkN1FRd3dWcW5FY0dB?=
- =?utf-8?B?bDZFVDZVVnduZ1ZMeVUra2NGbmtEWU05eXg1VGdlRGM1c0UyemFJckJjNUJj?=
- =?utf-8?B?VkJJWVQzRG1ZMWR1ZVZhczJtSmF3L3VEZ28zT0JXZ2N4dFI4eGJOL01GeERw?=
- =?utf-8?B?QzRxc3JjbkdoNk9MZTdyc2oyTWtNc3A4ZDFhYThoSjJWaE80RVFJRGxFS2o2?=
- =?utf-8?B?YzREdVhmL01zaWFidTJkSXU2UTJodEpqK1dyM1RvaFlVNGxIdWk1ZzVFWjla?=
- =?utf-8?B?dGpGSGt1QW1wbTFDZTdUeVN0R3U5YkZyOUVNMk9qWHFxc0JlNDdZb0pLVWI1?=
- =?utf-8?B?MGtTVXdSZVF3azIzaWlxTERlZ1hTc3pjTlY2YWJUSHlQSnZ6dUVxWnZIRFhW?=
- =?utf-8?B?VExNeHVoSTNkNk5CamtzQTVMWXgwbE8ySC9QOVBteWw4ZXBEWTBxNTdmaW0v?=
- =?utf-8?B?TnYzcWRRbDhQUU5DUFFDTmFYZytxMzFLTkpXSEkzU242NUJrUGJ3R05qZ0lU?=
- =?utf-8?B?amxQMHpKaGd4SkwxRXNHNXdCcEFHMG5YcGcvTnNwT0pjNzl5NFBINHJNZThC?=
- =?utf-8?B?cTIydDNOOGtaYTJuME50L0NJbG5jQ0tZOWFiZzVQem1pNWhGT0x4YmpBREhu?=
- =?utf-8?B?ZENPSUpIZVJqanM0a1FxMnlvVlZ0cGIwNVZqNCsrTTRQVFhlU3hqQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 507b7f5c-0849-44c3-8516-08df5156335a
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:57:58.2535
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: akWdF4mmZPavvaPff8zE+WFDIMhQeK+9sQ24Jc0O4Dtf8qrivji7Wvg+nuwDwJPK045Xc/Xag86YsMV67XlGuA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB7377
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANiq72kGySL7Sc4cSecn=AWmLBK5KjrkfCX9T=z83LbFtkt9pA@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Convert I/O macros that use `#[macro_export]` + `#[doc(hidden)]` trick to
-use the `#[macro_export_scoped]` macro.
+On Thu, Dec 03, 2026 at 04:11:25PM +0100, Miguel Ojeda wrote:
+> On Thu, Dec 3, 2026 at 3:16 PM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> >
+> > Please! We really need to clarify more to avoid such time-consuming
+> > discussions.
+> 
+> Sounds good, will do.
+> 
+> > Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
+> > (and even if there are 2+ of those pairs, but yes, order helps to connect).
+> >
+> > Link is broader tag. And when unreferred it's really hard to see. Even in the
+> > above citation the Link is only allowed when the issue is fixed *partially*
+> > which means to me that the commit message should probably mention that
+> > explicitly and use _referred_ Link tag.
+> 
+> Hmm... I am not sure I follow or if we are disagreeing or not here.
+> 
+> If the issue is closed, then one uses Closes. If it is partially
+> closed, then one uses Link. Either way, it follows the Reported-by and
+> thus it is clear it is about the report. It is unrelated to other Link
+> tags used by the commit message (which yes, would ideally be
+> "referred" from the text, and ideally not placed right below that kind
+> of tag).
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Gary Guo <gary@garyguo.net>
----
- rust/kernel/io.rs      | 31 ++++++++++++-------------------
- rust/kernel/pci/cap.rs |  4 ++--
- 2 files changed, 14 insertions(+), 21 deletions(-)
+Yes, that's how it is documented now. But this is exactly the problem
+that if there are 2+ Link tags and they for some reason follow each other.
+Consider this example
 
-diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
-index a877df11a03e..746187cf49f4 100644
---- a/rust/kernel/io.rs
-+++ b/rust/kernel/io.rs
-@@ -10,6 +10,8 @@
-     num::TryFromIntError, //
- };
- 
-+use macros::macro_export_scoped;
-+
- use crate::{
-     bindings,
-     fmt,
-@@ -1818,8 +1820,7 @@ pub fn project_loc<U, L>(self, location: L) -> <T::Backend as IoBackend>::View<'
- /// let reg: Mmio<'_, FIELD> = io_project!(whole, build: FIELD);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_project {
-     // Register projection
-     ($io:expr, try: $ioloc:expr) => {{
-@@ -1848,8 +1849,6 @@ macro_rules! io_project {
-         unsafe { view.project_view(ptr) }
-     }};
- }
--#[doc(inline)]
--pub use crate::io_project;
- 
- /// Read from I/O memory.
- ///
-@@ -1867,15 +1866,12 @@ macro_rules! io_project {
- /// let field: u32 = kernel::io::io_read!(mmio, [try: 2].field);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_read {
-     ($io:expr, $($proj:tt)*) => {
--        $crate::io::Io::read_val($crate::io_project!($io, $($proj)*))
-+        $crate::io::Io::read_val($crate::io::io_project!($io, $($proj)*))
-     };
- }
--#[doc(inline)]
--pub use crate::io_read;
- 
- /// Writes to I/O memory.
- ///
-@@ -1894,27 +1890,24 @@ macro_rules! io_read {
- /// kernel::io::io_write!(mmio, [try: 2].field, 10);
- /// # Ok::<(), Error>(()) }
- /// ```
--#[macro_export]
--#[doc(hidden)]
-+#[macro_export_scoped]
- macro_rules! io_write {
-     (@parse [$io:expr] [$($proj:tt)*] [, $val:expr]) => {
--        $crate::io::Io::write_val($crate::io_project!($io, $($proj)*), $val)
-+        $crate::io::Io::write_val($crate::io::io_project!($io, $($proj)*), $val)
-     };
-     (@parse [$io:expr] [$($proj:tt)*] [.$field:tt $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [$($proj)* .$field] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [$($proj)* .$field] [$($rest)*])
-     };
-     (@parse [$io:expr] [$($proj:tt)*] [[$flavor:ident: $index:expr] $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [$($proj)* [$flavor: $index]] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [$($proj)* [$flavor: $index]] [$($rest)*])
-     };
-     (@parse [$io:expr] [] [try: $ioloc:expr, $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [try: $ioloc] [, $($rest)*])
-+        $crate::io::io_write!(@parse [$io] [try: $ioloc] [, $($rest)*])
-     };
-     (@parse [$io:expr] [] [build: $ioloc:expr, $($rest:tt)*]) => {
--        $crate::io_write!(@parse [$io] [build: $ioloc] [, $($rest)*])
-+        $crate::io::io_write!(@parse [$io] [build: $ioloc] [, $($rest)*])
-     };
-     ($io:expr, $($rest:tt)*) => {
--        $crate::io_write!(@parse [$io] [] [$($rest)*])
-+        $crate::io::io_write!(@parse [$io] [] [$($rest)*])
-     };
- }
--#[doc(inline)]
--pub use crate::io_write;
-diff --git a/rust/kernel/pci/cap.rs b/rust/kernel/pci/cap.rs
-index 62f263ada1b3..81e59798ab1c 100644
---- a/rust/kernel/pci/cap.rs
-+++ b/rust/kernel/pci/cap.rs
-@@ -237,7 +237,7 @@ impl ExtSriovCapability<'_> {
-     /// VF Offset itself.
-     #[inline]
-     pub fn first_vf_offset(&self) -> u16 {
--        crate::io_read!(*self, .vf_offset)
-+        crate::io::io_read!(*self, .vf_offset)
-     }
- 
-     /// Returns an iterator over decoded VF BAR register encodings.
-@@ -252,7 +252,7 @@ pub fn first_vf_offset(&self) -> u16 {
-     /// memory BAR, or if a 64-bit encoding has no upper DWORD.
-     pub fn vf_bars(&self) -> Result<impl Iterator<Item = ExtSriovVfBar>> {
-         let slots: [u32; NUM_VF_BARS] =
--            core::array::from_fn(|slot| crate::io_read!(*self, .vf_bar[panic: slot]));
-+            core::array::from_fn(|slot| crate::io::io_read!(*self, .vf_bar[panic: slot]));
-         let mut slots = slots.into_iter();
-         let mut bars = [None; NUM_VF_BARS];
-         let mut count = 0;
+  Reported-by: First Last
+  Link: blablabla
+  Link: foofoofoo
+
+Which one for which? follows doesn't mean immediately follows. I think
+the partial fix has to be a referred Link.
+
+> If it is not obvious why the commit only partially closes it, then
+> sure, one can add a comment in the commit message. I am not
+> disagreeing with that (on in general with adding clarifications where
+> needed).
+
+Again, it's not clear even with a single link. Because in my mind, like
+we just noticed in the discussion, even message-id like Link tag at a
+brief view is odd. I need more energy to understand why that Link tag is
+in the message.
+
+> Similarly, Suggested-by can be followed by a Link (the docs don't say
+> that, but that is my suggestion, so that we can consider those also
+> "referred").
+
+I think it's not required, but if it has some useful information *in addition
+to* the commit message of the patch, the referred Link can be added.
+Consider this example:
+
+ message 1:
+ (From: First Last) I suggest you to use temporary variable.
+
+ patch:
+ Use temporary variable for blablabla.
+ Suggested-by: First Last
+
+In this case any Link tag is redundant in regard to the Suggested-by as it
+*does not* add anything to the commit message.
+
+> And then there are the msgid ones which are also "referred" since they
+> have a different domain for that purpose.
+
+These are the only Link tags that I consider referred by themselves.
+
+> And then there are other Links, for which, yeah, I agree one should
+> add a reference when useful (though not mandatory today, from my
+> reading of the docs).
+
+Yes, that's what I want to.
+
+> At the end of the day, this is about trying to confer information
+> without repeating ourselves too much...
+> 
+> > No, the point is to have the same (or close enough) idea to be implemented.
+> > If the suggestion was a doctored record, how can we rely on it? It has to
+> > be acknowledged. Or at least it should need an acknowledgement.
+> 
+> I don't follow what you are trying to say. The tag doesn't require
+> permission, and thus nobody should hold you accountable for someone
+> else's mistake.
+> 
+> Nobody "relies" on this tag for anything, or at least I am not
+> understanding what you meant by "rely on it". What do you think people
+> rely on it for?
+
+Imagine if the "suggested" idea was bad at the end, but there were no such
+(confirmed or acknowledged) suggestion, this will affect *my* reputation in
+case somebody put *my* name to that tag. This is an important nuance I think.
+
+> > Yes, if anybody uses *my* name for something, I really wanna check that.
+> > There were several cases when I explicitly mentioned that Suggested-by
+> > with my name was a mistake. And that's why it needs the acknowledgement.
+> >
+> > We need to clarify this in the documentation as well.
+> 
+> That would be a change to the current policy (from my reading of the
+> docs, at least, i.e. not just a clarification), which may be fine (and
+> I understand it can be frustrating if someone makes a mistake with
+> your name), but there is a cost to require permission in all cases
+> too, i.e. it is a balance.
+
+Yes, and currently it assumes that Suggested-by person should confirm
+the suggestion. Currently it works "by trust" which might be abused or
+mistaken. In lieu of the tons of emails nowadays it's really hard to
+follow all of them and filter Suggested-by (yes, there are tools that
+may help with filtering, but still needs an additional work). My point
+is that for the maintainer the unconfirmed Suggested-by should be not
+recognized as a such.
+
+> In any case, when someone adds such a tag, there is a chance to
+> correct the mistake, since one should be Cc'd, plus the maintainer
+> should also check the tags make sense when applying. But mistakes can
+> still happen, of course.
+
+Right.
+
+> Recommending a Link to follow the Suggested-by may reduce the number
+> of mistakes too, which is why I was bringing it up.
+
+I'm not objecting that, but having it just to repeat what's already written in
+the commit message is not valuable in my opinion.
+
+P.S. I'm truly don't know where you get so much time and energy for this
+discussion. Let go with documentation update rather than continue spending
+precious time on this.
 
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
