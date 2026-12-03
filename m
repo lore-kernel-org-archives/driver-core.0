@@ -1,96 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307410;
-	b=DnanCcVz9X6vTg9EntirNiXDyETws17+lCnSEf4ZMQbmICo6yiturvlekh6IPzs/dR0E
-	 gcRP2uPomS1bzAjiiP92qV0GHQlxfT19MLu7rhp5B8+17+Nq9MKkmVr8jAcfHKSM5ghj9
-	 FHfTgYo8pFj3kBE8ar1V8PeqLMVASySm8S52XGu8Legso0Xul1+oqUjQF626+Ey9kxWz2
-	 Pxi5yZ9jZNYc4kfeSAeSjmweQrj2XyqkH52gWF1Rp9XyZTOL4JDdlMz0LqdlChfFNk7kD
-	 CAv/16A4VhLcP49FNIBI2i4JPWN0r4GaYoGqGYcQ2evMULBiL4RViPEyR4ONgKJIbpg==
+	t=1796308177;
+	b=kle2vFmBd7JlZ5myS3KhyzHH0atn9RQdKOLhx8xYUmDmr5jE3fNnwn5/6JKMaFJfyRb3
+	 HDC651kcquuGduO16Ns3ziz72gqMn8nRLy0iKOCV9fcdwIcVPdiM4T/3QvvgJorEZ8rqx
+	 5psE73fB1yeDfJoFXzkMTRNFJe9argYFLm8swtEUx0W61O40w2U+b73V7+b4+TcUnw8Mi
+	 SjyaCLzZ9rNyZ/6fISts1BN8lTWtoN4YMs5oNCM2DYDMuVduS7w3trSCNTaLdROULG/g6
+	 f45u/K+NmI6u7oVchKUeQA4IIcXrlIBY6rns2RlyY+0RCpe4Y94DoWhOk2XnLA3bTtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307410;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-	b=oShIntstqWPkjvHIbAhKlvA2JMn3msM1Md8tXRwnVYabxdByNTHv9jmcfiGlNqxlu2Bm
-	 9JsqQNlJjqvEWsIMkRnYG5IWGcNKIdd/8aQBVKGQdg+oBmBj72amei9gOKtDAXrHKrbIH
-	 th4I4SNDzyJbZLvQOnfiW8VdKWWf4YLAfWOV6FkuNPtKxDN7MwClFXBryutSYu9M9GDQ8
-	 AFRLkXZgZrLaI4w6Vv+W63iz+fL1ifQvPDa6xe88iL5tebZ7EFLLu3euNE9aM39ExOIn4
-	 JOSItEv9BZycckWvaHj8he5mWE6AfLgnb3oH6+Fuer0prBsai1Kfh0QGbCa4qmiIhWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308177;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=4JZpUbhFV2oZtFGs6K1c7dkiPSQaEql+gMWzesNCg+M=;
+	b=EH/jNbiiCKRNMmKS1fWFkgS8A5rhLj6tjahutQq8n+aw5k22z4eLzOB5qZsbzpRWYO57
+	 bJMMl2sht5n1R1cGnsJP0Lng2mYnByFr0jLcTIjLk6s5YJ6D6tUZYRHk1cJBGVSYB84NX
+	 FdzWBXn6BeKn4zknh0XSF7NYqcf1rkj0MFjqJkO/eO/TdQBUYF3IDYb+/gBrRGmq4Kc8u
+	 rP5ruRPxcN+XDH6sg3ArFxax9QfGVculgUAPSe9fgIkm/3bSYPI1BuILJLIjzYG+Vqdh8
+	 iCnIZQAOUExbck6x4+il6P5lmxjScxnWMzScwP4QTsrDfrKyQuRXbU2Nlt/bJ/UmtnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a1W3ff2f;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=RqbF3M1c;
+	arc=none smtp.remote-ip=195.121.94.185
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF2D606A322
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 14:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF2D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63565606A335
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 14:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63565606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a1W3ff2f
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=RqbF3M1c
+X-KPN-MessageId: f1a6116f-ef25-11f1-964e-005056999439
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id f1a6116f-ef25-11f1-964e-005056999439;
+	Thu, 03 Dec 2026 15:29:27 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id f1a5075e-ef25-11f1-92bc-0050569977a2;
+	Thu, 03 Dec 2026 15:29:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796307409; x=1827843409;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=CUuNXZYbHmGTCPKCqv0N9PysPGFCyNcriqOK03yDmHY=;
-  b=a1W3ff2ff5/Uyo0beAM6DHmYSRAgRtkJg+ou747OWakjpW29qAdOXja9
-   kXp9Xu5Nc0LET7BRHh4sJ4W9Ax20oknzieUbYsS0KwX9cF/tQpsZRMDhC
-   HRvwdQWnfZTNpCmHeahVcb4d8OgsZ05BHUYyY8yR0fwy3v3GSO6LSHsZW
-   5Fex8mft0xQYtVN/kKfWRHbqSLJe+ncg0aCD4eJlsXwIgrTSWjTcdvWZK
-   Ns3itqmA27XkCJ9OjehwESUzH2KgT4TaGksmm1d5EwUrav0sBrKsaInpQ
-   gk3nq+JP/efeZ64tkuLlhP5ADOzLYCFSfcBJlJg4Pv/da86dStZ/qOnQj
-   A==;
-X-CSE-ConnectionGUID: I5lEXZ8sSYSuAYPKsKk5fg==
-X-CSE-MsgGUID: MAhOXV/FQNWsauUo/Y6wQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5242052"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5242052"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:49 -0800
-X-CSE-ConnectionGUID: TkN24xZyTtClSCSUZ8/H4g==
-X-CSE-MsgGUID: Zzd4vIwcRDOEaucCx7l+AA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="13890381"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:16:44 -0800
-Date: Thu, 3 Dec 2026 16:16:42 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
-Message-ID: <axF5yvztR_VnOXmO@ashevche-desk.local>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
- <axFJKXaMzzkLcdXv@ashevche-desk.local>
- <CANiq72kgrHE1v62+Oh7=Eja67+sbpTnT83zQPey6x5UY5xmS5Q@mail.gmail.com>
- <axFUz_LkQH-VHc8N@ashevche-desk.local>
- <CANiq72kCGQvmjEBu9E9rF4FeT3n9n=5JwOAMD6XVDEYGyXNMfw@mail.gmail.com>
- <axFf0BwAZAcU1mai@ashevche-desk.local>
- <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=4JZpUbhFV2oZtFGs6K1c7dkiPSQaEql+gMWzesNCg+M=;
+	b=RqbF3M1cbOjLVf+BcPE4tXRpOgT7kEXD0ORXp68up3TneVuq0vvoZkSlsgCMSPRawPiBhACTxYVAM
+	 wkl8i0rPIAAy+UQhEl4oOJU3O3kPZ2KZrtCWr+WnNdcLJm/zPFH40XpLDBhE4V/v1qXDV5451Q9ns7
+	 5v3BXHxm5pDtKCKD52eQTdoRSH1geZcNp5y4n+sDHj6elCg0DurFZSrA48ZhSyxxTQgGZleXal3ZlP
+	 tN+1ntEEFL953ZmZlAuQ5m4Err0dEehHlaNKkHRfR/WKQZdNgyyW1C4+QpKgH3w3m3V/rdPZIeVXLn
+	 n/4Xm4mqYuDw7W7JgvcqZdsHU6bwqcg==
+X-KPN-MID: 33|Mi+CFcabfW/QYAJrxovujNkgGYuVrXP5dnyU8+/+s+D1SSNs43eRxTpnPGBBYrL
+ vC71prorfT7HMkwZ+iSJE91AQ/a1EMZp9sjThmTARo9g=
+X-CMASSUN: 33|HzGN8t9OgW81YyseV+tdakiCvUZ3d5ZGjcp8vcZ+h/XIN/SA9iKrPe5/K81qmfq
+ FJubawInPOL606AyZFgCX4Q==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh06 (cpxoxapps-mh06.personalcloud.so.kpn.org [10.128.135.212])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id f19a5849-ef25-11f1-acfd-00505699eff2;
+	Thu, 03 Dec 2026 15:29:27 +0100 (CET)
+Date: Thu, 3 Dec 2026 15:29:27 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Shakeel Butt <shakeel.butt@linux.dev>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Meta kernel team <kernel-team@meta.com>,
+	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Message-ID: <771874345.3709540.1796308167142@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261118220154.2965621-6-shakeel.butt@linux.dev>
+References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
+ <20261118220154.2965621-6-shakeel.butt@linux.dev>
+Subject: Re: [PATCH 5/6] kernfs: update a directory's times without
+ kernfs_iattr_rwsem
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -100,102 +86,37 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72k4LBSWOA59+-HEsrUMfCg1FScdkqGfbDiWnxVr1OvnpQ@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-On Thu, Dec 03, 2026 at 02:01:19PM +0100, Miguel Ojeda wrote:
-> On Thu, Dec 3, 2026 at 1:26 PM Andy Shevchenko
-> <andriy.shevchenko@intel.com> wrote:
-> >
-> > I don't. To me odd Link tags give no such a connection you have.
-> > As an independent reader I can't see it at all.
+
+> Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
 > 
-> The connection between Reported-by and Closes/Link is documented -- in
-> fact, it is a "should", not just a suggestion:
+>  
+> kernfs_add_one() and __kernfs_remove() update the parent's ctime and
+> mtime under kernfs_iattr_rwsem for writing, inside kernfs_rwsem.  This
+> is where cgroup mkdirs block on Meta fleet: the writer waits for every
+> path walk's permission check while it holds kernfs_rwsem and
+> cgroup_mutex.
 > 
->   The tag should be
->   followed by a Closes: tag pointing to the report, unless the report is not
->   available on the web. The Link: tag can be used instead of Closes:
-> if the patch
->   fixes a part of the issue(s) being reported.
+> The lock keeps the times stable for getattr, now their only reader, and
+> a timespec64 is too wide for a single store.  Give the three times a
+> seqlock instead.  setattr takes it in addition to kernfs_iattr_rwsem,
+> adding or removing an entry takes only the seqlock, and getattr retries
+> if a write was in progress.  Adding or removing an entry reads the clock
+> with the seqlock held, so updates store their times in the order they
+> happen.  A racing stat() can see the new link count with the old times,
+> or the reverse.
 > 
-> The Suggested-by one isn't documented -- we could add that explicitly
-> to clarify; I am happy to send a patch for that one.
+> A directory without iattrs still skips the update.
 
-Please! We really need to clarify more to avoid such time-consuming
-discussions.
+I know this is not a change in behavior, but what is the reason we start
+to care about the a/c/mtime only after we have done a setattr. I understand
+that kernfs wants to be very stingy on memory use, but why not leave it out
+all together then? Is there anything that needs those times only when the
+attrs are not default?
 
-> Please note that the "followed" implies the order of tags is
-> important, which is why I was saying they should be swapped in the
-> case of this patch so that they are not "unreferred" anymore, as you
-> say.
-
-Yes, it's fine, but Closes + Reported-by are distinct even if in a wrong order.
-(and even if there are 2+ of those pairs, but yes, order helps to connect).
-
-Link is broader tag. And when unreferred it's really hard to see. Even in the
-above citation the Link is only allowed when the issue is fixed *partially*
-which means to me that the commit message should probably mention that
-explicitly and use _referred_ Link tag.
-
-> > Doesn't matter. Link tag is often added by `b4` in order to find the mail in
-> > the archives. That kind of Link is unreferred (as it refers to the message
-> > itself) and I understand all of those as this one. Which becomes especially
-> > confusing when there are more than a single odd Link tag...
-> 
-> As Mark says, those links that Linus was complaining about should use
-> msgid (that was the agreement that was reached), which already
-> disambiguates.
-
-Right, but even though the (unreferred) Link is too broad to make connections
-with anything.
-
-> > Strange. If you, for example, create a patch based on my mail and add my
-> > Suggestion it's kinda common sense that I may or may not Ack this, right?
-> > So, unacknowledged Suggested-by:s are meaningless.
-> 
-> No, the point of the tag is to give credit to the suggester, not to
-> make the suggester a gatekeeper of that change or to force them to
-> review (if that is what you mean). And nobody should blame a suggester
-> if someone implemented it wrongly or if they misunderstood the idea...
-
-No, the point is to have the same (or close enough) idea to be implemented.
-If the suggestion was a doctored record, how can we rely on it? It has to
-be acknowledged. Or at least it should need an acknowledgement.
-
-> That is why "unacknowledged Suggested-by:s" are useful (and common) --
-> it is to give credit so that people will send more ideas:
-> 
->   A Suggested-by: tag indicates that the patch idea is suggested by the person
->   named and ensures credit to the person for the idea: if we diligently credit
->   our idea reporters, they will, hopefully, be inspired to help us again in the
->   future. Note, this is one of only three tags you might be able to use without
->   explicit permission of the person named (see 'Tagging people requires
->   permission' below for details).
-
-Yes, if anybody uses *my* name for something, I really wanna check that.
-There were several cases when I explicitly mentioned that Suggested-by
-with my name was a mistake. And that's why it needs the acknowledgement.
-
-We need to clarify this in the documentation as well.
-
-> For instance, I give plenty of suggestions in the list, and I don't
-> expect people (maintainers or authors) to wait on me to use them -- at
-> all.
-> 
-> There are plenty of commits in the log with such tags...
-> 
-> I hope that clarifies.
-
-Not really, documentation is vague about the protocol (what tags require what
-kind of response and so on).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Best,
+Jori.
