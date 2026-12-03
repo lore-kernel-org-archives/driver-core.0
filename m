@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324624;
-	b=tFUMD5b7BQ2Ium0P6I1Cvo6dymL2hk+dB/qCk2eZbSqvff8TGKKGKWxuIJJa5pGju1ma
-	 JcClcbT5SHgNIEyzPesJrRsuLF9SO2NvAlrYKzvVzpxFwO9Qe8mSNTaDjpgN+X2LWBh7a
-	 O0lDeHUHNpAbCzPLPjwiU5HU76GasxIHXgOKN1YM+qKQOjNXPDSL1eqkuk03Fe7jYA/GB
-	 ScZa8S7lLRpk+IKV0e7qJVOHrsI+e4RULmLRaaLLKN3JXjIuL2sXg/j6oBGMENTux/OSI
-	 I02xQwHM9vsoMNnXv2NFUHvWUmGwQw6pYQqFiW4BJnduwH31AkCG6ndx8nQ/JW+i77g==
+	t=1796325233;
+	b=u/slySYh6bzB59TW3HslHlFbdiDSPgUw/ALVnYBJUx0dWHKj6IEpZ+fMHq6917BDnvvI
+	 49l5mkqvAstpAqbqyUyMKban7NlQ7T+8Y5SvzbKemZzh0WtdEnmpA5/7Ia0tYZ/LtHCYx
+	 gxJ7ttZseKzp9378WW/rZibTq+DuGBnV1xA/eJ7B637NXz84vZsIxoJHDvmxRHwKWWno6
+	 1jSYIE7SAJPCNg7v/Io2HvendmTA1t+HC4Ydvq5ayUNaH70W+nh+6JkCbBe8Yy1+lWozO
+	 LKTK1kGQhU5m055/MRlxQcb2CDVZyhVtAsrOkxyVTOuRXMh+4Hc3AvQf4TG2skhYbqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325233;
 	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=onXa7Hju63L6pdFlg3ASIDf2isoBOY+OLI7vExEUyTs=;
-	b=il2OJEBwRvRLpXWKNm/DKiWgaGTYboRWBtWMqBdLggLHlCrnGQddOifxQa9ohjm2VQRT
-	 4idoAiU96n7+FVNnTCCqk0ZFxHTe4qQN+Ob9mefHJLg5X7HVyiN+iJwtoWKFNBb2JK7u3
-	 eZ//tvfhehLypRBd2cRxp8HVSksr5fsAW+/ZDVjYSN7rW9GEXM3VOx3StXwcI9sH01BhT
-	 uzwH9AuX7b0srXncELNr+N+186xyJ9tIiXKQFVAHlRl9ADEPU+bMcHT7BTRcTuDm+GdGE
-	 X15Jmtb7pj/Um8C0cDNS7YaB7+2Mad8kuSO1+vmz6oPWmy8qyxU7dT1oO8QQvmwMyhA==
+	bh=WR1t4eL05q962/rhFStENF3s/M3WxV15iXVOK4NpylQ=;
+	b=AQGaAY72YUWu++oFIl9l90MBsN42YHPUUS2Bi51ijiIe8kbtUQdXWAr6l0+WwzGCRqZT
+	 Oipbf1uX/LQl3Qos2FHRlJUo/HDDlw9EU3pjq0pNB5+1D5pLE3yS+E7oZ6LxticapoLdI
+	 oY4lPmDDi3ScaxjWbC57+7/r4Pw1pATyJ1YBrssjullkAoQm5DX92ADXGj6Wjt/Z5SiJp
+	 4X25jTijMa+6rSkenplEit8FdfoegtzPqEFIgM+h3E0vAy/hbnvK8jXTDtFNH0YnoNEwo
+	 MbhOdxtwz20DSsoRcFSWBCiOwVlWJNmoZQmbgfQMaO+TbBFSSjRRvdrcM10a1/v5YNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aueUOc7n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wbikk6mP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E02B9606A322;
-	Thu,  3 Dec 2026 19:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5286C606A322;
+	Thu,  3 Dec 2026 19:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aueUOc7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1151B1F000C2;
-	Thu,  3 Dec 2026 19:03:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wbikk6mP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72BF1F000C2;
+	Thu,  3 Dec 2026 19:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324623;
-	bh=onXa7Hju63L6pdFlg3ASIDf2isoBOY+OLI7vExEUyTs=;
+	s=k20260515; t=1796325233;
+	bh=WR1t4eL05q962/rhFStENF3s/M3WxV15iXVOK4NpylQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aueUOc7nEz1ZCUlaHFsCXI/p8f+a8t7c/ajIwXBrjrxY2BiQWKws2lTKjqBR8Uf16
-	 8baknzeJglP5OBRchJMojHDvcJBFf61ISfnSWR/85Uy5w6M+pTGHlcw0EojPrBlVIb
-	 GuOPKehmZCH/TCe8H6SP3vTeRxVq8PR4JSe65K2GK8LYBjRskLVTjMeERXjG5hocBi
-	 2+MJOaY26jGVJM5nJYZpHXilq2sCjoGf1Pzm4gQOiFg0JHrSB+go7ppQ4kFOlL4v3l
-	 KnzVjkOb1Thhlyi8EdfSCA56nsmMwe6bQP/aK7gzuC6rmdGjlzCGAiwXaRuLOg6D6P
-	 Y9GyAbnyEyOJg==
-Date: Thu, 03 Dec 2026 09:03:42 -1000
-Message-ID: <1347ee3f0a83e14e2ef5db37147e3966@kernel.org>
+	b=Wbikk6mP1cZrTOIIPAaE9oPIbRFbMmw1Ik6m22AQqpYV/yADqueoCnQKts8I54YyO
+	 uqO5sC05kDdqidnfIlDGsXjxTZhTCCBSP19yZm6g+TcjBlDgcx2p66BgIk/7st4Fpz
+	 NAm39MzorkrbHFWkjNw3q93yZF7DzOlqjLFFtd17gCJ6uY6OMICdiHK4KRoP+fXhq3
+	 r3XuQjffZOKTLlVrk6DojtkUCXAC9dyjY0VsV02RxTuLwZacDufaassNoCeprVA+B9
+	 ND181AUMMsu56YaUkDtRbCG/tzgcUVbvFqxyD2umcWwddlIW3B4ijztG/aNPM8aC2t
+	 UzvIWK5tWRaig==
+Date: Thu, 03 Dec 2026 09:13:52 -1000
+Message-ID: <760de4526e0b26bde176bf952ed3360c@kernel.org>
 From: Tejun Heo <tj@kernel.org>
 To: Josef Bacik <josef@bacik.io>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kernfs: refresh the inode before changing attributes
-In-Reply-To: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
-References: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
+Subject: Re: [PATCH] kernfs: don't take a failed id allocation for a wrap
+In-Reply-To: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
+References: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -60,35 +60,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 10:51:06AM -0500, Josef Bacik wrote:
-> The owner and mode of a node are kept in the kernfs_node. An inode only
-> has a copy, which ->permission() and ->getattr() bring up to date.
-> kernfs_iop_setattr() does not, so setattr_prepare() can go by old values
-> and, for one, fail a chmod by the owner of the node with EPERM.
+On Wed, Dec 02, 2026 at 02:40:46PM -0500, Josef Bacik wrote:
+> After one failed id allocation every new node of that kernfs root gets an
+> inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
+> getdents() fail on it with EOVERFLOW until the root goes away.
 >
-> Refresh the inode first. notify_change() has looked at the copy as well
-> by then, so compute the mode for ATTR_KILL_S[UG]ID and check ATTR_TOUCH
-> again.
+> __kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
+> last_id_lowbits even when it is an errno. The next id is below that
+> value, so id_highbits is incremented as if the low bits had wrapped.
 >
-> Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory support.")
+> Reproduced with failslab on radix_tree_node while making cgroups, the
+> inode number of the first cgroup made after the ENOMEM:
+>
+>     before: 0x1000002c0
+>     after:  0x2c0
+>
+> Getting the last id once more is a wrap as well, and the stored errno
+> covered for that after an ENOSPC.
+>
+> Fix by only recording ids that were allocated, and by counting an id
+> equal to the last one as a wrap.
+>
+> Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
 > Signed-off-by: Josef Bacik <josef@bacik.io>
 
 Acked-by: Tejun Heo <tj@kernel.org>
-
-> +	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
-> +		iattr->ia_mode = inode->i_mode;
-> +		if (ia_valid & ATTR_KILL_SUID)
-> +			iattr->ia_mode &= ~S_ISUID;
-> +		if (ia_valid & ATTR_KILL_SGID)
-> +			iattr->ia_mode &= ~S_ISGID;
-> +	}
-
-notify_change() also decides whether to set ATTR_MODE from the old i_mode
-and that part isn't redone. If the cached mode has no setuid bit and the
-node has one, a chown leaves the bit in place. The other way around,
-ATTR_MODE stays set and the chown fails with -EPERM for a caller without
-CAP_FOWNER. Both behave the same without the patch, so a follow-up is fine.
-Maybe clear ATTR_MODE here and set it again from the refreshed mode?
 
 Thanks.
 
