@@ -1,70 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298009;
-	b=iHJJ5Z0W1Jqw2M3xZCQaFfRiqw4kMOMDcX2Q5WH2i4Fy31vgaSFmqJv/s80OuoWbsoYq
-	 ltfxYJZtGW6nC9NIz1mAkr4WBblpc5xiq4uPIa8vUwQ1ngy/Vs53D5FSXutmL6NKwmv7i
-	 5zLs3DeaATVp9bp16tw5h8+kaVURgMOKDXtgiyaEd7yhy85PylwCi2ULVX+SSGgJ17E1E
-	 cKpOkvZmhrqn2xm/xnn/vreLY/WLJlpg2AEy4wVHQ72jL6eZGYjaPxsxMwdrD4Nn9Lx48
-	 KjfnMg86+mO8niNRb635Z3ulHOwH2CDjD27xVIcxoY6O0B4/r9vNyfoYTF5iavI9w6A==
+	t=1796298160;
+	b=GIdQzrnUWk4PltnAqAhGvxT+Ii70oFqcmsQsm/94cOA31WKiZDc37pJqUC+jfuVHznZF
+	 rRdvybMnqc+NEh0WnT8G/CYObipwxr0g75Oq6QmVkvisBpkAN7G1iTJBjSNzBhyPIIYLd
+	 ItMqIzxpXJC578moQj/fodzYx6cDP5n13qWOFPpYxjvC5uGpBe4BoPy49izIvRVSYqF+E
+	 BZwM6noRikRz7gKjv3bw5BRNhyjXhaDc63Y2HR4vKpUxUifqSwdR0cbvSSkVJKyXt0CuH
+	 Y190wHDZdKwuTbQRV4HkBQjod1zsXMWUIgbmf5c+dkactIWzdAYsXFg52IKiUwrvZOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298009;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NIaHN/raNe8gaHdkRaoMX3PIP3mFftt2N/75nvsCiBI=;
-	b=xr3jDVTeKQSK6vLtgJU+ApNIavSQ6u92/C5I4oZ6a9M4x452G/wmC1qjpsrxMSkFuSHP
-	 7jyoaFEBzU6jikMB754dj2R/P7qYfWd0DKoAbvMmhWDHX8tZpxDunvYBHHaS5Ik6wnnOS
-	 7s75MrdG6mG2BsKbK/klCSWgwYRSLgr5ogwTKeEhjheMgEd5xUIBfF+ofosl5biu2FLTp
-	 T6f81NE7qljKxEVLmxVGIz+q+MPoZrHcwBj8I1vLwNLkNT4cSFzSow6NC7XjpFbQ6WD8M
-	 a3kY2apQ/JDtehhup/aBAwkoBfOHYEzvbJS/HqLSVV7igLD6P1NJNkGCXOGIoVcthSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298160;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=TLCftCRWWeliQF750+4bCuxcLxRwIIFyEovmsix+5Kg=;
+	b=QaKw+1BsnMRVf6iRq8ewuewmU+K5hm216zvxY3pbgmiNzDJcxNZ7W0ooJQFjlMozKmle
+	 1L328LGtRnOZKhefSCYJTF/19dCfGR9diTNYqvQfUSWK1ok3VCdM4tBhyeqeWO4tc148c
+	 xj0wbbP1A8Wt2tC6AZJPyLEYedCDizEILMBJ4tnjzk/tn5BGFtPALAaZvGbqVH7p//5xm
+	 wecAt43BzT0DhDo/ljl47ft8J9/fVmEoGrH55FbVO+augXCW+JfbnRuc8yslhuAeTafp2
+	 /W19jksFpN6d1AVshptC7vdP5S44WUOpmowJKZFePra94RD6Nk5BM5wLjyrVNAu79Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I;
-	arc=none smtp.remote-ip=95.215.58.170
-Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jGQuuDdd;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26EC606A32F
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 11:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26EC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6AB606A33C
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 11:42:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6AB606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I
-X-Envelope-To: driver-core@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Zm44x1fiMSwF3qzRVtIECe+IcN3V0rNCF5TUlAPAoMQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796298005; v=1; x=1796902805;
- b=M1pzcO3ItopswceANW2lRSC9M7fqiSYrTAuhHvtpNXKPwDlcVxD/w8f0aTfpDDR9MB0tbugT
- 2u7vGK88wxzUSnMS3do7/4DfMzo7TGPxdnOGZenYGlXQbPxBk7wPbHIZqvU0IgvANMKTtePpeNF
- qHhMBZ83ebgQvzK6a5pBb0Hc=
-X-Envelope-To: driver-core@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 0c950e4e4666c455;
-	Thu, 03 Dec 2026 11:40:02 +0000
-X-Mizu-Trace-ID: 0c950e4e4666c455
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Christian Brauner <brauner@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jGQuuDdd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796298160; x=1827834160;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=TLCftCRWWeliQF750+4bCuxcLxRwIIFyEovmsix+5Kg=;
+  b=jGQuuDddD0qbWBopS7+8q/V6n82VUZChj2siAb6nPeFPmGbsGcJNfnlb
+   47Xu7bZBb2LAZUmFD+4XCBchZYxGlfaXkCTB5Ex34bVvNm1YlcR2axrma
+   TPmGCRm/v99tVSy974t5qZGaC1GzCFodOb40tf2s8GPwAsmcOgW8h2PY3
+   e/RcDC6hXSGTinChqMKF33Xl62Q1x2o+F2VNKGuuRlUTRCojYuBQT3ESE
+   av4PDoqZPCBs9HT7yKjD9thTTxC91ahyIHikvohWcmsEj7k7DBoZ+nkcS
+   6fA6SXZJqU0CmLZVHwTmLdDeTZbMRVMb8NBIFXudH8OtaM6j9Q+A7ksvf
+   Q==;
+X-CSE-ConnectionGUID: /E/pdfW1RZSSUBXMwEXOyQ==
+X-CSE-MsgGUID: WWQSV9+OTemYR2fLTAGQ8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5270685"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5270685"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:42:39 -0800
+X-CSE-ConnectionGUID: IXxXyWmDTg+aq5K6PTKjGw==
+X-CSE-MsgGUID: 6aCAlpbhQRS4xdjE01ALyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13994941"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:42:38 -0800
+Date: Thu, 3 Dec 2026 13:42:35 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Chengming Zhou <zhouchengming@bytedance.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Babu Moger <babu.moger@amd.com>,
-	driver-core@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	stable@vger.kernel.org
-Subject: [PATCH] kernfs: check the active count only before a node's first activation
-Date: Thu,  3 Dec 2026 03:39:49 -0800
-Message-ID: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] devres: update node debug info on in-place
+ devm_krealloc()
+Message-ID: <axFVq1Fy8RH4T9wt@ashevche-desk.local>
+References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -74,92 +82,48 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-and shows them again with kernfs_show(). If a PSI trigger is written to
-one of these files at the same time, the show can hit this warning:
+On Thu, Dec 03, 2026 at 08:57:04AM +0800, Eric Yun Lin Chiang wrote:
+> When the new size still fits in the existing allocation,
+> devm_krealloc() returns the old pointer without touching the node's
+> debug info, so the node keeps the size of the original request.
+> devres_log() and the devres_log tracepoint then report a stale size
+> for the resource: a buffer grown in place from 1000 to 1500 bytes, or
+> shrunk to 600 bytes, is still reported as 1000 bytes.
 
-  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
-  Call Trace:
-   kernfs_show+0xa8/0xe0
-   cgroup_pressure_write+0x17c/0x220
-   cgroup_file_write+0x17f/0x440
-   kernfs_fop_write_iter+0x20c/0x2d0
+Do we really support shrinking for realloc() in kernel?
+I am under the impression that we don't, so in such a case info should
+not be updated. Please, check this and confirm.
 
-The trigger writer breaks its active protection in cgroup_kn_lock_live()
-and waits for cgroup_mutex. The hide cannot wait for the writer, because
-it holds cgroup_mutex. The writer then takes its reference back with
-kernfs_unbreak_active_protection(), so the hidden node has one active
-reference. If the show runs before the writer drops it,
-kernfs_activate_one() warns. The count is still correct: the writer
-drops the reference when it finishes.
+> Commit f813ec9e84b4 ("devres: fix missing node debug info in
+> devm_krealloc()") added the debug info for nodes newly allocated by
+> devm_krealloc(); do the same on the in-place path, so the recorded
+> size always matches the size the caller asked for.
 
-Nothing can hold an active reference before a node's first activation,
-so check the count only then, before the early return, which also
-covers a node that is hidden at that point. resctrl can hit the same
-warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
-use-after-free in info file handlers"): its info file handlers break
-active protection on files it hides and shows. Commit 071d8e4c2a3b
-("kernfs: Relax constraint in draining guard") relaxed the same check in
-kernfs_should_drain_open_files().
+...
 
-Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
-after acquiring the active reference") applied, which fixes a separate
-crash in the same test. Six threads write PSI triggers while another
-thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
-change the warning fired in all 8 runs, also when an unprivileged user
-does all of it in a delegated cgroup. With it, there was no warning in
-11 runs, though a debug counter showed the show still found the extra
-reference. The kernfs and cgroup selftests pass.
+>  	/*
+>  	 * If new size is smaller or equal to the actual number of bytes
+> -	 * allocated previously - just return the same pointer.
+> +	 * allocated previously - just update the node's debug info and
+> +	 * return the same pointer.
+>  	 */
+> -	if (total_new_size <= total_old_size)
+> +	if (total_new_size <= total_old_size) {
+> +		devres_set_node_dbginfo(&container_of(ptr, struct devres, data)->node,
+> +					"devm_krealloc_release", new_size);
+>  		return ptr;
+> +	}
 
-Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- fs/kernfs/dir.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+If I'm right, this patch is bogus.
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 4cb505242acb..970cc1cd58e4 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1471,13 +1471,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
- {
- 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
- 
--	kn->flags |= KERNFS_ACTIVATED;
-+	/*
-+	 * Before the first activation nothing can hold an active reference,
-+	 * even on a hidden node.  A node that kernfs_show() shows again can
-+	 * still hold one, taken back by kernfs_unbreak_active_protection().
-+	 */
-+	if (!(kn->flags & KERNFS_ACTIVATED)) {
-+		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
-+		kn->flags |= KERNFS_ACTIVATED;
-+	}
- 
- 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
- 		return;
- 
- 	WARN_ON_ONCE(rcu_access_pointer(kn->__parent) && RB_EMPTY_NODE(&kn->rb));
--	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
- 
- 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
- }
-@@ -1710,8 +1717,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
- 	 * finishes and this temporary bump can't break anything.  If @kn
- 	 * is alive, nothing changes.  If @kn is being deactivated, the
- 	 * soon-to-follow put will either finish deactivation or restore
--	 * deactivated state.  If @kn is already removed, the temporary
--	 * bump is guaranteed to be gone before @kn is released.
-+	 * deactivated state.  If kernfs_show() hides and shows @kn again
-+	 * before the put, the put still drops the bump.  If @kn is already
-+	 * removed, the temporary bump is guaranteed to be gone before @kn
-+	 * is released.
- 	 */
- 	atomic_inc(&kn->active);
- 	if (kernfs_lockdep(kn))
 -- 
-2.53.1-Meta
+With Best Regards,
+Andy Shevchenko
+
 
