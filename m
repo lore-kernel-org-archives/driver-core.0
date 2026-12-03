@@ -1,96 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259467;
-	b=aYuUwUYZEsrXOHQRMjT7LSWn8jAGw6Mk7IRLa7hNGdQKdfbhZxihT4dyfitoRg0OsioB
-	 s1nxQ+AkyGqsQTi9D4dUytWIKwsVZ3CEL7wuHwRruIm32k0GiHmxWIZLwvCfiOatlaZet
-	 dZr44HYw+RNe/ZLnxvWu3xYryk7XLCeJnwSOAuPjIsoWf6TLJcTvqHBG0VYtCrqSIOD+r
-	 BoF4QiPRiYH4OdEhVIjUN6j2avheprVOv6lkCTL7sFF2/YmsmKnshgqimUoUYHxrROs9T
-	 dQ51ZqFHMIC9G8FQeVE2GaJeMBRg5IhXvmxT5P1yKr2GfvGO3TF4tY1jYwnFs4DNKcQ==
+	t=1796261745;
+	b=Ry4rbsobRomIQiEDzjpS79M6OmbNX7Ug/gEB5uJn5Qp9be2fiMysk3g5OxcLaz6Mxq2/
+	 AcobaSdtS1OzOwCEutlzMX1jbjwjj+6khvD5V6QcEWrAhDRtTpcrsJFouBxSUWUgypBv+
+	 rIG9jdo4gY6wkAJryt7nC4MRKpKwcJwRMhg8fcSwy4XXYzFUsCsYXKzCHkCojL23tpdR2
+	 dfieFO99TQlmOF9WVDn+bxdc+497GNbqHsk14/hbBvw+d+t3ZVhqrPbnlaeo3U+5tgLiD
+	 DqN4zgbt6Skc+EHgKqM5sqYSPWiu1ap6OJ6cVf6Max5phhc2hrB7cQEscTER43GJyFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-	b=DJUCWWpB79S2CmplijOZgJxIam7ohrV7ukO47gY7otoM0Ety4PdACYUKaEZt1In/vikS
-	 PQdj2rD4wnnMTyd5GFqBTsnPi5HDA7xSKa4habzUFx8+Bec3+Nn9271vnFjenJCnTrKe4
-	 tg9u/T0ooWhQey+P6MCZMOnEldV6S2n6km/UGVXzyK4GQojxDuBzewVrhJtsiE+VOCp3M
-	 51hNraJ0/0d8mx/R9tKPFHZajOMqAB9EAGLPr3CmLL7yYbVXWRrmg1XRkQRRbcl5F7qhM
-	 na0GZn9SNS7XShHcTmaGBv7A5i7+VkIKcBBfMuVM/WRa7OKbl1QISrXBBzH6NaQOM7Q==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+	b=lg/GjqmoOEreIcc08LMzIhvf/1BhdkF/1PQI8LIka7nogf+PF6ymlvWlyGCv4wsjDcyN
+	 uhsg0x9UeGUmc5vpuRBGsBCDWML8kHYApXFyvkD1jpc90fwPWlL+tyOatgvjd7M9/1wWH
+	 5QW+0tJG2ehxi86GyZgr5JAeD66kuQNwrheIhGBZ0BLfxfu2nWW78CrPFWHl+w3Cgx168
+	 YrQ1SshRiEhS4GqxrjlbQbgSGcyaf5ClQjoMwXu71JqUe0+Y/mq6ujDYYLlcJaHesf5iO
+	 gKWH+oBOO/h/JqVS5HsdiBk9v0nN2LzPoxEfXcuclmc+L9HFDK2C9oEqYfXdkol2X0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQEVroZj;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0YaHHmw;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B37606A32C
-	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 00:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B37606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BF1606A322
+	for <driver-core@lists.linux.dev>; Thu,  3 Dec 2026 01:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BF1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQEVroZj
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso6826489a91.2
-        for <driver-core@lists.linux.dev>; Wed, 02 Dec 2026 16:57:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0YaHHmw
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c71feeeaso11773404eec.0
+        for <driver-core@lists.linux.dev>; Wed, 02 Dec 2026 17:35:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796259466; x=1796864266; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-        b=FQEVroZjuqrTdFAjUM479aPPiocIrkr3Tz85gVusqzKlZbBdlDcXbGnlusdMmfTx6W
-         VllIgC+I/9x3wsP3P3hE6PPoS5oRUq43fOMqtXOFxD358AVdQJmZAr+toRLZPaq9d99d
-         FqVAocby/JjYiJHxAfIDYHU/7HuBTGYy/Qk8OpQFg7GXUvxiOTW6oByZTZF8qnPEYy+6
-         9U6cBi9M+3riZLFoCxnxRb50x0IIZ13/TVptXlUxultdGGBS2xQ6VEWjz3mu7CzSwkQi
-         f5hd9IlytZkd104exNLT90s+5Q8dVP9GP1v7Yl9wdILlKhTibz0by+/omrC2PuCkHsJD
-         /jPA==
+        d=gmail.com; s=20260707; t=1796261743; x=1796866543; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+        b=N0YaHHmwu88D8dwCYiEsHbBQk8z8RxSm3A8O1Ou5iaX8PbMiM7SRwVQzvJ4M6TB1Ge
+         H44qhvMQ4wbBch7t1yW6JmuRioPDQI16hmPQtX1VTMYM07bJn3DSzWngpSRDev+ZiG66
+         F/u+kBPBYFcAl02q82gRE/3Kr3GSZ/pRtl6qWX753gdG7x6iBxzPuxIezAC2GYwIIX3b
+         DrDoTMtc2X7S5JDrb+sXidEFyMjDw/pj7XJQM0Qcms48OzB9LOIVeGfBy2l0saZxIuFN
+         AwpaGgWDcgR4QNbPYpvxRcs6rgrF2oUAHWczLvH6kUqmcRcEtiNdEq85EdU2vzLnYv9F
+         qhKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796259466; x=1796864266;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0qr3Mo1yJfO99dnvSpyOGPrwt4tLZUvmZU5hF6uBUig=;
-        b=zOjtVwf6cRCw7WvFKFbYC66H0HJhvdxgFsPBWRDczBLPQvbDSQKEmMr1O9Oz066ltS
-         r/qI65jn/A7at9f7L7GSe4y+IZ6tzjtwWo4tJsh7P6Vm/kq3DNPrJn25QJ4GDqFvvGdK
-         /mzs8Z4Dh5Q+FkWKxLS/WkIViZmz0+/WTel+dkNQWDoU+JAcuZU8RhG7NzDUgDMzAtLa
-         oVXIZX/YqHE1t7wtAhR1hHjrS/x18mirejuX2s2tqNaBILfETIX04UHbRm013uA2I2gk
-         os9yBGLiJA+PAQEfSesPAkKj7JISAuVZ/NNOX8jE4+JSe18HllnNH6rRrs1IztQMG03J
-         gpag==
-X-Forwarded-Encrypted: i=1; AL+hErE/1HY7wjKVSP8ljQLBCdjj2HnPIhpNwMJM09WPr3Vxls+rK4e9g0XSjcKkentITd3i1ih5ZLiEeaSGLA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/oJ0H2E3f3Twl2PfmKNJjUQ5W8yNXp2GVoKFFwC9WM2RYjwHnz
-	cFLQrd9rcaEKi4FOB8jZhPfxazO4fVUyFAh6zngvprPbiWrhOmMVhnfT
-X-Gm-Gg: AZFdTZeVNFaIHBB+qqOlvHwUfFXfTx3x0aGjRecQDaXx/4DqIluKIYxHPROPKZYJC62
-	9mmNqDbYlJtHA7mf1vTwYWYCAd1fg/jaBrmgBjPeZcOTPU39NmcpH+fHFiVIUjYojBMtXvtJgEp
-	blnCXm3cTayLZzc0eMpCYm+z+I0feVS1PCfW21mwknoz9BWDQuvq8Bp4uQLyRDJWZJI95XEQd8m
-	XfKc0rY1pF2ohnZ9YvdyLQI1Zmwsq6uD84wahB6mutY5D0IdAWn/EEtZBXN9+ujCoIdyrxc/2nD
-	tDby1ic6XynqZAfoh+Tefh2FfxyfKcu/CtRSI2z1e4gZSTYn1Z5mbJ70l6VzUdc96lil3nmFbpL
-	T+zOeeB3PzoFDO8JJkZ26fAGZnxfWQM91zY1a4lPhRtlHIVYLcSlOmz6qNzi98QI9GvEBMAS1pc
-	hPpHTFDJHnF8RjiNbKG7RyMLWteMkUVNk+HgTEmgTqZz+ObaTZhIejQI+fprA+o3VoNkzihHvTQ
-	9VNxm8vObfaeNEwNvtAFhf/963pEPDLHBkvnMHAOVWbBcbAf66SG8t6tD6NF6hT35RX+D0mGt3B
-	FumSvgGJ7Zc6LOGGkqBt6pYc5bml+VITTx432smX/MZNDWM8guP5OdkibijpQE/P3m6FxQ==
-X-Received: by 2002:a17:90b:5109:b0:3ac:97bc:4c98 with SMTP id 98e67ed59e1d1-3b41c9bc501mr40325554a91.64.1796259465998;
-        Wed, 02 Dec 2026 16:57:45 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78561fesm1556196a91.8.2026.12.02.16.57.43
+        d=1e100.net; s=20260707; t=1796261743; x=1796866543;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+        b=OQ8GaCGVD3/ZNElkvPDxItoJlXTIekEYNX+XWPulzh4JcSfPDM6lQfI1YH9JH1+tz7
+         UKOzphQ87J91lxWKEzulyozPHj44BLk5BSO6LmLTeu6czEDBQw58/+GDfcKPwKKnWh8r
+         zBCtx1INLV3wao6+vzUE64f7EJiwUjJEs3EhJmsp5WRj1G1orRQak/WuKitgpQ7RW8Te
+         mTR8LNX/OcejD27NqqEkyf5nJ8/EZi0m8ubJJ8Dn+GHp3/SWLqckILfXb9Q/8FJiVW9e
+         emcFnY0Pr0nKeSyoehi6Cqokxp71NMhFc0NhNqMWxrcQb7HhQimMMBtDtl1V1q5cxTto
+         uSmQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/Hpv5HB8ghTpCf4FrD6fE+ognJtGNOm3jOTEi5j5nybBWo7eyIX7YbbXK4zXkfwAqQQFVXDGua1jbHA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9V3xW9QLG8jrexKtmChKsSxdlLHHI43GJG6xAd3c36TVWZE1Wh
+	LkXDJr8je7QHjigqpO9iZekcJxaDiA7Bjey6NFkNscQ8W/DizNC2C/YD
+X-Gm-Gg: AZFdTZeLWgdFmVh0dae5HP1UsrKMt5ds6lsWQzY3qs9RGK9xGXKRLEmGpKIYWdqqrQY
+	rzUkaRxo/pYgzyZR6MSq223Diir8hgg5sCxWl5627IxkbUazYnnpFsXTTpu0CT1380ZlVDKXlfM
+	a/E7OLY6bHXy5UFrPPos6NMGpX/jXxGvBxLeC0PuP3h6tBLEmtofl6JJQD9O8nZyosZ2bAP8z8B
+	+jybiZUYwR2SSDzYShO/5ZAATziuffelDoGJkb/hwRKRD8no9BcB8VBQ0wYI7KGZ4uNxULvoEvD
+	uKdcwTm4Z5hu0MhDJIq5UFaxJssHGdP3P9WftZG3owf6//KGkUyGlEZYJ4YcG3UW3qFL4oHzzGA
+	5OiY0xK/FIHNZW6EeqVl7MI1oiZdCrlEu1uNJy548MsYzYs/1fwldx8ZrM5Stv4HW5P61mSDZPE
+	XdLLrGKqLMVK4KZ8nVzKVsNayfdMAMmjMf7Y5ZtlfUtq5y1mfocNqTEg9Y/A5p7EvhMR2wmQJ0k
+	ilvTLHCAoOxaIEXt5+/c16mFC6hzTr+UtZOqTdZ+vdxrK6d4z21V5eTjUvpTX8FuUSA9ncq8L0t
+	TPuV9VBgEWrI8Ohzw3S3pclxLFB2RL6Tj3uMZLRsBLzcanJFVfY9K8/jKmr0S4iQqV6d5I8ASWJ
+	LdKVXQlLUi0NnaXXr
+X-Received: by 2002:a05:693c:41c3:20b0:387:cb1:2214 with SMTP id 5a478bee46e88-3870cb12290mr12098851eec.22.1796261743175;
+        Wed, 02 Dec 2026 17:35:43 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm155432860eec.11.2026.12.02.17.35.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:57:45 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Subject: [PATCH] devres: update node debug info on in-place devm_krealloc()
-Date: Thu,  3 Dec 2026 08:57:04 +0800
-Message-ID: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Wed, 02 Dec 2026 17:35:42 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 0/3] driver core: swnode: fix release with shared primary
+ fwnode
+Date: Wed, 02 Dec 2026 17:34:48 -0800
+Message-Id: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -100,79 +93,92 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADnHEGsC/yXMQQ6CQAyF4auQrm3CjCNEr2JYVKZITRxIC4Ih3
+ N1Rl99L3r+BsQobXIoNlF9iMqQMdyig7SndGSVmgy995Xzp0JY0REbrSTniqPIkfWMnKxIFd+q
+ OIdC5hvwflfP8a1+bv22+PbidvkHY9w9PbgONfQAAAA==
+X-Change-ID: 20261201-swnode-shared-primary-fix-aa415f344a97
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Daniel Scally <djrscally@gmail.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev, 
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-When the new size still fits in the existing allocation,
-devm_krealloc() returns the old pointer without touching the node's
-debug info, so the node keeps the size of the original request.
-devres_log() and the devres_log tracepoint then report a stale size
-for the resource: a buffer grown in place from 1000 to 1500 bytes, or
-shrunk to 600 bytes, is still reported as 1000 bytes.
+This series fixes secondary software node reference count corruption
+and premature detachment when a child device shares its parent's
+primary firmware node that has a secondary software node attached,
+causing reference count underflow and use-after-free in the ACPI case
+or early detachment and a leaked reference and sysfs link in the
+non-ACPI case.
 
-Commit f813ec9e84b4 ("devres: fix missing node debug info in
-devm_krealloc()") added the debug info for nodes newly allocated by
-devm_krealloc(); do the same on the in-place path, so the recorded
-size always matches the size the caller asked for.
+The issue came up while converting Windows ACPI GPIO lookups in
+drivers/mfd/arizona-spi.c to a secondary software node, and also
+affects existing ACPI MFD parents sharing their companion fwnode with
+child platform devices such as
+drivers/platform/x86/x86-android-tablets/lenovo.c.
 
-Fixes: f82485722e5d ("devres: provide devm_krealloc()")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+When an ACPI-shared primary firmware node is detached from a child via
+set_primary_fwnode(..., NULL), the child's firmware node pointer is
+still left pointing to the parent's secondary software node, and
+platform_device_release() drops an extra reference per child via
+device_remove_software_node() or fwnode_handle_put(). When a non-ACPI
+shared primary node stays attached through release,
+device_remove_software_node() unconditionally clears the shared
+secondary link and drops one of the parent's references, leaving the
+other reference and sysfs link leaked.
+
+The first patch adds a per-device flag tracking whether the device
+attached a secondary software node, uses it in set_primary_fwnode() to
+avoid leaving a shared primary node's secondary node on the child or
+modifying the secondary link unless owned by the device, and gates
+secondary software node removal and managed creation reference release
+on that flag.
+
+The second patch replaces the un-refcounted owner pointer in struct
+swnode with a managed bitfield now that per-device ownership is tracked
+via the new device flag.
+
+The third patch adds KUnit regression tests covering shared primary
+fwnodes with unmanaged and managed secondary software nodes, detachment
+before release, child-owned secondary nodes on shared primary fwnodes,
+release of unregistered devices with managed software nodes, and
+device_remove_software_node() on a registered managed device.
+
+This series is intentionally kept minimal for stable backporting.
+Storing the secondary pointer directly on the shared struct
+fwnode_handle still leaves broader limitations unaddressed:
+set_primary_fwnode() only detects direct parent sharing (not grandparent
+or sibling sharing), parent and child or sibling devices sharing a
+primary node still contend for a single secondary slot, and cross-device
+lookups of fwnode->secondary are not synchronized against concurrent
+removal. A separate follow-up (such as an immutable composite
+fwnode_handle) would be needed to address those cleanly.
+
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
+Dmitry Torokhov (3):
+      driver core: swnode: only release owned secondary software nodes
+      software node: replace owner pointer with managed bitfield
+      driver core: platform: tests: add shared primary fwnode swnode tests
 
-Notes (not for the changelog):
+ drivers/base/core.c                      |  15 +-
+ drivers/base/swnode.c                    |  19 +-
+ drivers/base/test/platform-device-test.c | 328 +++++++++++++++++++++++++++++++
+ include/linux/device.h                   |   7 +
+ 4 files changed, 358 insertions(+), 11 deletions(-)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261201-swnode-shared-primary-fix-aa415f344a97
 
-- Tool use: the problem was found, and this change and its test
-  drafted, with the help of an AI coding assistant (Claude).
+Thanks.
 
-- Reproducer and test (UML, KUnit test written for this purpose and not
-  part of this patch; base commit below):
-    devm_kzalloc(dev, 1000) -> devm_krealloc(1500) in place
-    -> devm_krealloc(600) in place -> devm_krealloc(3000) new node
-  node size read back after each step:
-    without this patch: 1000, 1000, 3000  (test fails)
-    with this patch:    1500,  600, 3000  (test passes)
-  Data in [0, 600) is preserved across the final copy in both cases.
-  W=1 build of drivers/base/devres.o: no new warnings.
-  Not tested on real hardware.
-
-- Locking: the node's debug info is updated without taking
-  dev->devres_lock and without find_dr(), matching how this path
-  already trusts @ptr for the ksize() call above.  If preferred, the
-  update can be done under devres_lock after find_dr(), like the
-  new-node path does.
-
-- Stable: before v7.1 the helper is still called set_node_dbginfo()
-  (renamed by ba424bc2c7bb ("devres: rename and export
-  set_node_dbginfo()")).  On 6.18.66 the change applies cleanly but
-  needs that rename to build; with it, the same KUnit test gives node
-  sizes 1000, 1000, 3000 without the change and 1500, 600, 3000 with
-  it (UML).  Older trees not checked.  Happy to send the backport.
-
- drivers/base/devres.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/base/devres.c b/drivers/base/devres.c
-index 9d9842fc5a19..d1baf7c44435 100644
---- a/drivers/base/devres.c
-+++ b/drivers/base/devres.c
-@@ -1010,10 +1010,14 @@ void *devm_krealloc(struct device *dev, void *ptr, size_t new_size, gfp_t gfp)
- 
- 	/*
- 	 * If new size is smaller or equal to the actual number of bytes
--	 * allocated previously - just return the same pointer.
-+	 * allocated previously - just update the node's debug info and
-+	 * return the same pointer.
- 	 */
--	if (total_new_size <= total_old_size)
-+	if (total_new_size <= total_old_size) {
-+		devres_set_node_dbginfo(&container_of(ptr, struct devres, data)->node,
-+					"devm_krealloc_release", new_size);
- 		return ptr;
-+	}
- 
- 	/*
- 	 * Otherwise: allocate new, larger chunk. We need to allocate before
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
 -- 
-2.43.0
+Dmitry
 
