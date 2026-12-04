@@ -1,69 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375436;
-	b=gp+0RePDWDq5kVtr6Q8hn+mkk3al29RihotKwH97sDXrgm/5Ecif7exgYLEgocr8Tpmh
-	 Q6AAZL2HYHUjjUKlNCMS61GjKqryY5OjvgzMmQxSwjzWpmHk6uiqOG0BRpimUKIiVC2bj
-	 xGUC9El3Q88pZXRhc6Yft4Zt7/r7KwHzTZV43YDma7SXxbkV7cCO2sJQ/zf5DM92ftsWs
-	 z+IDMcykQA69nc0SjcKAhzNBXQ4iHdYVEeKwaQpUF5NUGdbfsH+QhopyQEBcBwNxuTQ1A
-	 eNB/PTz9GrXNVWm1alRbsJJPNsRyj3NSi8SxLiDG42o6QCAIg2prW1tH+wOhXOtbYeA==
+	t=1796375613;
+	b=ZE3hfE3MrdWgnSMKqtgXtLv8GF7GfscqiFWJrxBifOrj/Okks7NzzXhjSZHp7Do0obje
+	 nmKB2DYXwfLJlxp+6ovp8oiEX4Rdqjy/fea0sozZfxyNg1HxWNRfhWovSIlnFlyX/uqiO
+	 gFa2royLRtS2VDO6fcxdRTuvSsHSJ10h48PyN0EGylr6tMHWl1GazV7Z4bNCgC+uXXEWS
+	 WFTjpVq9PzBITjghDpLyjZva6MNP6QMZxqjhb2CMMomp4egIw7rbOoXPICkQ9Lh85x7Fj
+	 s7PQ9esVVtoZU0V24XciTGOorxAgNv9tHavJqBdQwTwltFWxOVFt66/GsJ27T5MqWvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375436;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	b=lTvWnWeI9O8Fn0RzCvuNbJCifU49UajyvN51xMU4WYNTXerNMKJZvUb/6HhOWu27vyS1
-	 FGiIMMVg1HqfGgjQNPzJlsncgqqY8jkhXFNuu4tOK8adujN0h2HjMDHqQIb5D8jcigw/0
-	 ngPCiYflXnvBdCURAYCizmCpDaOVD0BZzhi51US+F74hx+tP3+B3fixvrHg8bl+2LmKJ0
-	 Iw9usUjDxbJQXmPERYuW2RidcNXD1oL2mTq385kXG322gBJcHLQs7atecaCtrWlI42jde
-	 AtGRO6leibgJII+nP5oISCCldZZ8BIItixv3XPf45s3O+88r/KZzHBvcJmzZoqR2yAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375613;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
+	b=2oYjHyLY5DS2SZBGpetHcFNxHS/gdBybJu02Mjv3kaNJH0HqPx2i7PvXUbz8JgW0jpxw
+	 kzwjHFT0qM5Bjt6cbVF/eo/r1JrDm5h2KNM7/77/6mnogdSO8X7v28GOfWhiwvQaSxmQT
+	 ZoPqrhcad6r6r5I2R4ZjoAr14mI3aK3kcl3YjfrgSafADR4y9DAOJew9xZOBKMKsn4ooF
+	 HsSV65WGyMBmLBihX26ECc8QqlihZAr/7NtYH2wbXXackf6TojVOYV/03l6Tv7INgLv0h
+	 rfjmLBl7fvdoX2oyFz+pJGle3RiqtbhANJsr5t8mnJF5GEO67I/YksKuHwQpOyJ4WSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B79D606A322;
-	Fri,  4 Dec 2026 09:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA49606A339
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 09:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA49606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSD6uPJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D909B1F000CE;
-	Fri,  4 Dec 2026 09:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375435;
-	bh=fZOpEq0hVCZApD02WjQ6NBwhSTS1rEO2abRrPlG3cIE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VSD6uPJzXEAc5sWmn2RhzVe55dx1dCStZX+mdjkM7FlxQWfP1RhZVYKPa9KSJsTlO
-	 Xe2AXCT+SEJcU6Xqd4L60rzOFMZiX/vO8Dz98gol6/dJ6BSQD1ro3b+lmtCey8LRum
-	 i4ovhXKxSU98KRQLzwy5Iw265uoEEo7Tn0RKRNjiDgt5wH1Jf5xVAgx04BTsWpz0e7
-	 uqG0gKgHwaQ8p06NWphaXXNZKYuB82TZfys3mNpFcBsAmkrD/nybidnkG0RNPPxRrN
-	 tczCg5rg4RILa0HRy78bxvU9pBFfao+ZmyXutlkdE0571vbVKNOnkka7qwM3GKmIvo
-	 9sLL6K+VPBYRQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZPJJ-000000061yN-1VFx;
-	Fri, 04 Dec 2026 10:10:33 +0100
-Date: Fri, 4 Dec 2026 10:10:33 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Armin Wolf <W_Armin@gmx.de>, Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/10] driver core: Disable driver overriding by
- default
-Message-ID: <axKDieUR7UdhfNgo@hovoldconsulting.com>
-References: <cover.1795171088.git.u.kleine-koenig@baylibre.com>
- <f7b5c6319203d288a166e6f811c6ea07e12d5f4f.1795171088.git.u.kleine-koenig@baylibre.com>
- <20261120185909.GB1133597@ziepe.ca>
- <axJ9BQQnDju68qws@monoceros>
- <axKBltZ7bl4w_HID@hovoldconsulting.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796375613; x=1827911613;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
+  b=KolNPkJUmfAz6CTzDMTjCB+n9HaucXCihBqDE42BWK1XFq2o09fajSwq
+   qGD/R6DcU75hRCptg4Y0bQE3ebdNbtnCRwdzkjeFLaBjL2mmo0TjeMqX8
+   hhOYUI8XWm2kbmjXitNhx2SI2HcpqLrdKf4PoNnLc7ipdW5OEK6Pk4JFF
+   rXh0dzDQbjK+qUjEz7uHEZu0Tj93MJs+BtXYVTpRLvhKnEFti3FWwrbYm
+   k8F2UCe1ps/28CKf8trLvaU2IyKnWbngVO9IMzGccGlFg1tya1IhouPfN
+   24v6HxjYPQY13/SP7maiA+1W7QnTeMY0cII8BZTSE6StjbalLZaPEGcAT
+   A==;
+X-CSE-ConnectionGUID: Z89IBgEAQq2Ep5ydG/dFPQ==
+X-CSE-MsgGUID: 9hAtb1QbRiCP0oNgZbcF6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5236715"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5236715"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:33 -0800
+X-CSE-ConnectionGUID: wKLBip4HTa6vD17p6OlyTg==
+X-CSE-MsgGUID: UMveAFQ+RHmCISTaP8Ob8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14609270"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:31 -0800
+Date: Fri, 4 Dec 2026 11:13:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] devres: update node debug info on in-place
+ devm_krealloc()
+Message-ID: <axKEOJQmHug5dS3I@ashevche-desk.local>
+References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
+ <axFVq1Fy8RH4T9wt@ashevche-desk.local>
+ <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -73,64 +84,38 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="reKRXBi5LqOqvQxM"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axKBltZ7bl4w_HID@hovoldconsulting.com>
+In-Reply-To: <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
+> On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
+> > Do we really support shrinking for realloc() in kernel?
+> > I am under the impression that we don't, so in such a case info should
+> > not be updated. Please, check this and confirm.
+> 
+> devm_krealloc() accepts a smaller size and returns the same pointer,
+> like krealloc() does, but no memory is given back. My changelog said
+> "shrunk", which made it sound otherwise.
+> 
+> The patch only changes the size recorded in the node's debug info, so
+> on its own it only changes debug output, which is not much of a reason.
+> I wrote it as groundwork for letting KASAN check devres allocations
+> against the requested size rather than the rounded-up bucket, and I
+> should not have sent it without that context. Please consider this one
+> withdrawn. I will come back with the KASAN part as one RFC series,
+> together with a concrete case it catches.
+
+Doesn't matter. We should not lie to the users of the traces. If size was not
+shrunk, it is not changed based on what the caller of krealloc() asked for.
+If you want to add that to the trace, it should be an additional field or
+so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
+but I have no idea what will be a perception of any of these approaches.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---reKRXBi5LqOqvQxM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, Dec 04, 2026 at 10:02:14AM +0100, Johan Hovold wrote:
-> On Fri, Dec 04, 2026 at 09:44:29AM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > On Fri, Nov 20, 2026 at 02:59:09PM -0400, Jason Gunthorpe wrote:
-> > > On Fri, Nov 20, 2026 at 12:11:02PM +0100, Uwe Kleine-K=C3=B6nig wrote:
-> > >=20
-> > > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docu=
-mentation/admin-guide/kernel-parameters.txt
-> > > > index 8228c9acc530..ed505e362b1d 100644
-> > > > --- a/Documentation/admin-guide/kernel-parameters.txt
-> > > > +++ b/Documentation/admin-guide/kernel-parameters.txt
-> > > > @@ -424,6 +424,12 @@ Kernel parameters
-> > > >  			do not want to use tracing_snapshot_alloc() as it needs
-> > > >  			to be done where GFP_KERNEL allocations are allowed.
-> > > > =20
-> > > > +	allow_driver_override
-> > > > +			Allow matching drivers without
-> > > > +			.support_driver_override =3D true to devices using
-> > > > +			driver_override. This is a dangerous operation in
-> > > > +			general allowing root to oops the kernel.
-> > > > +
-> > >=20
-> > > I feel like this is more appropriate as a lockdown level than a kernel
-> > > command line?
-> >=20
-> > Not sure what a lockdown level is, but I think a kernel parameter is
-> > appropriate as a shortliving workaround for a driver that lacks the
-> > required flag to be allowed to use driver_override without a taint. So
-> > I'm keeping that mechanism.
->=20
-> But it's just a taint. Dropping panic_on_taint seems like a better
-> temporary workaround if ever needed.
-
-I see now that you are disallowing driver override as well, I
-misremembered and thought you were just suppressing the taint.
-
-Johan
-
---reKRXBi5LqOqvQxM
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iJEEABYKADkWIQQHbPq+cpGvN/peuzMLxc3C7H1lCAUCaxKDhRsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwyLDIACgkQC8XNwux9ZQhA4QD+KTcFXHc2p0Tl2rNPDVG5
-IEJS4BVXAJ8JbAIfn2bD7QsA/RnUFNs7HYL2DgUBfMf+k27Vw6K6rxzI8btP4WhE
-7PsF
-=KwEp
------END PGP SIGNATURE-----
-
---reKRXBi5LqOqvQxM--
