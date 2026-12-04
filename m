@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370414;
-	b=qBt5f0y0kviv5YMpfmWrIBIRxfwsIZ93SymMh2C7xhuDXLql3cUTw2PUsfmarZMqXhEH
-	 Cv5PO8IB0C0oWc869TpVGddkhFwu2Eg88b9F5OK51q9c3yiRlZ6pRD+C/tJx3klR+x/Xv
-	 e6fLjWGiK4WhWMK2yAc9ScPUcHfC4lzsyDBr5fqaoyl3sw0Ie+9b6IqHmFBNM9L6y6F6V
-	 pa97gC0JVexno39BEbwOEby2KJ/6EX2Dz8YZCb7ZStKny5GGY5+C4xWbsrJcEmVP8tht4
-	 wXfZe0NJZMdXrRfXR9dpvx6QMLIQpF/7/UCw64hSC1U+lMKJipqjcc+w3st5ryrOS5A==
+	t=1796373482;
+	b=J8FU4Yzsqrh0abeKiptnpGUPSyej/lKwPwe1WjVUBCQRENfbvvSlaB7thfBTg0sxbvOu
+	 qBD9dhy9e7qoAnuPAhSepsg0R4lz2paXDgvO+k8slMNRm3v8fH1tXRG8cH0enXhVkqmnd
+	 acvU3RAZWnAFOcZEVAhbSTs4iCISq/MsoMon//6H0mGjYbTXYVbGRmPD+H/hwyZgkt75k
+	 eq7WIk+64gQkRN2Aic7LNGC72tLPJK+X3B+H5WM9A/4RDtXxh9IOWweP1/MEMkIKeugNJ
+	 19httuh3Ch7HCXUjbfrMzoypw0ND602+xChoXA35/zYHNMX0H09AneUMo6tVE/l5kvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370414;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373482;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	b=kDJ53kZ7jThVrjxZXSOWry/1jsHhuNWp9vM6RC/6Vb0fxGeIdsuYFkOfPZV6zUI8QhvR
-	 n//c+w5AnnZBB9ZNwblS3cAAJeVUcmcGBadZGH+EUDF1nwxDki+da6GKLtrDv6Zl4b4Ne
-	 hxqGLvApqPvjHkxX+sOfovUVM8JJaS1LzAfJNtDUOFVrr3wet1KJSVfWCz++0wU0Qbx9N
-	 5A/JLpRqYQZitdpWNT4Fjqp9nxwAMI7wTb9n0GSEF+WdliUTRgSW3zLHmrPx99zNOSf/3
-	 hvaJmZXCbZwMv2oNZIKVPySOre4u5U1ccGWKjiwFo0gM/LCkCWuTaPvOofkncUnuRqw==
+	 Subject:To:Cc:Content-Type;
+	bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
+	b=E80Pohkn5j84hKwCvHDqkiC26tLOCf4dWqJSzl69g+GUA4SgMTj6u3TiP21fPbgg9koO
+	 3L9u4hA+dRlShQY5OR7WIg6rPmoOwSn09j5dykYPrAh8mATr5cWtwhNu46gcJS00Ogbig
+	 /1evOgNSgtbSGKnhJhOeUnLd14hL9r4B0eTGPIfbmU40qPfg9TvGn3TJXYNLmhbdQ6j6o
+	 QV5Opn9+PslKZjk/LVbNThYvWMEH0dEDJEchLWYycy2+DteI4G7hDYiIIEn9pL0gMv7cu
+	 uOczuJKgyKN57hakSGivUcPdxBdHvEPR5lz0Q/mQdvpr8EDqmYyPI6KNvyY0nX4TKkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83EB606A32C
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7280D1F00931
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370414;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=coh9OXVcSwgci+VWCo+LlRB19R0kw1/VWJrNAtYtTJeNKPoVAeSFDi/bCN7Dt5UcX
-	 aNx6feDUc02Zf81/4Lw5tIG892kiE0h0DAdas4Ka0nOvOBR/08Fais0uhYJhbhtT8L
-	 gyhzXuXq3iLlPgjju0mYCW46vkhmIGIGZ71xeF7pejXlx53CuUnCSzBam3q3V14nBZ
-	 qA6nJ85uJCSJnpchsIUCs0Y+pzo86inAmOL8FcD8o4zESoUued9T8dIUIHzvP8I1HY
-	 V4v47FA2Fbz3p6E6gUk5aKgXcFLKBqD1/hdMlPaA8hmsb7GX/MDBdfmuAS/NTvVBQJ
-	 YYJ7BnIiceUvg==
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso669571a12.1
-        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 23:46:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEdQICzrmvm3ctcTH/mgkFWSKHgnMkqa8zr+0f5RBzeL6OxuvSxv8UqwUIMmZUos/48VGq4Szy43BnDkg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/uf7iDDXBEobOdX0/Qmz0LbdyNefkRJEA+8VJBK5RnGz8nCBSs
-	TS9WPxJRygM+QWo4yEtN1Wx8HBbY344oRWq9zounrbYbcEdoA62bVXVU6+i7+cqCm3Plbf+mL2Y
-	bo6+IfnMP75YUnzZk5TnlfMawMQFy7rQ=
-X-Received: by 2002:a05:6402:4598:b0:6bc:a904:b39f with SMTP id
- 4fb4d7f45d1cf-6bcbf046dc1mr630215a12.0.1796370413360; Thu, 03 Dec 2026
- 23:46:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F23606A684
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 08:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F23606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso6011655e9.0
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 00:38:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796373480; x=1796978280;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
+        b=XbdfazJbsFh4IdVfRLQb9IKdVDnESLKuqYocbOmU+oG/tfi1mReKeEAx7xibAlgqYX
+         3HtxdyXIvWsFbewHcHcfyG/2kFTNHbe3uOukQGSw4RbgwVvuPn6PZy6zA3kNexuGjANy
+         NCkZJqo+PomzExAnh067fGFaKtJFrnmqnp6yu69D284b6HIsBwi6AVyDvT+KUcmSU7XH
+         TSI3Gt1cfaqzcp1fGhIm0QBL9zEaeKsHNactoHrkaX+QVoMlzXwayDx/4+leyqpehTjT
+         dPzWYjI4juWY7reOhmZuHQoh9d2tzNY8FlvMfky8rDh2QtPVzS6eT8PWrFDFvMbrwXED
+         5SEA==
+X-Forwarded-Encrypted: i=1; AL+hErFShqqAn3+7F8CjnGmUzNSvC1hAYoR34NT123f/BCkK9B4cGk9EyARrCjfLv+rfJxRWjNSs8gal6L1R3A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9pID3fQBZZ8Mnzte3dSeDKHUUDDXSvRzDp3ahwFcTdu6k3h2tW
+	d+yWT4+2EaEoPye74Ee58yXYE3uEN40A6WuF812WrctWTPR/tNT7XDpr5MHojglGonk=
+X-Gm-Gg: AZFdTZeZn9dU9XaCp7UPG7IrmxFcDFPRlkPjWVZGLe2ckkvND8TxTKKSzKKQsimIbeW
+	GtYWGatN1ju/sEbcftilo40rtM0fx1m4qeWh4osU+tRyrXFnK4fI6CJEAhzp6lIh8HZ7qn1nDIO
+	COcdTfp0r/aQs5bHqMp6Pg73yRPi20i8l5u2wG6vPD5Gz81DOftsNR/x9pMQCn2HflV6PSaTHVM
+	62cMrvnAKQE6ae0Gf4wCX1k8ba5JbKQdr/L8pICeiuphiyZ+1P0CtwSN7dn+eqSNmHelCLBoUGG
+	WwJUZ2ZgAxOTQqbdsIRY66MgKi8F8Yxakqfn43ZccIzGw7n4xHPpdW+OUwd+x/mPYZVGxK8io25
+	wQrYi2t7y+EWQvvil2LQV0aHGOslwuV8LGyfYdoI+S6vbdZQ/Jr4QuAyIv+dnHj8kxRJPw2Y9aO
+	rge0lWcRqMMMMVLF8rGZgUSfmSLQsOWJt9tvkr8W8y0Rcy7fC2Gssd83oCJDJmMr4cDm8Yh0unL
+	Co8+GqI0+/lhDU7fL8zizwVVXJ/hlSqV/yW7tAgUO6eBSrKCb0IVOkYtZEN/6ror8wlhbMRP4C4
+	D4jjqGIM1fuvy9uWnnD5f8VZHnc5AGBQbfQAV/RvuCbcDA+wfqd7feDfqwX0MzXj5Q==
+X-Received: by 2002:a05:600c:3103:b0:4a1:777b:8a12 with SMTP id 5b1f17b1804b1-4bbeb8a2ef1mr23673915e9.14.1796373480213;
+        Fri, 04 Dec 2026 00:38:00 -0800 (PST)
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com. [209.85.208.41])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6b5fdesm20056355e9.2.2026.12.04.00.37.54
+        for <driver-core@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso797509a12.1
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 00:37:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGglE4/B8S1OG3UKIIjH1lXtOUgchSpuZ9k8fG6XrN+jNAMMXcIo+2pHmNynRE/0/J2VTzPyjLJv3OCtQ==@lists.linux.dev
+X-Received: by 2002:a05:6402:5d0:b0:6b7:b12e:1638 with SMTP id
+ 4fb4d7f45d1cf-6bcc1141f15mr721560a12.37.1796373473756; Fri, 04 Dec 2026
+ 00:37:53 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -59,219 +80,91 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-From: Saravana Kannan <saravanak@kernel.org>
-Date: Thu, 3 Dec 2026 23:46:42 -0800
-X-Gmail-Original-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-X-Gm-Features: Aa3M54oi7V8b4yH40XbHnNrVX_O2ze0n5HAVZPe6XXOiSCHd1_5pQHhgvJk1Lqg
-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
- deferred_sync list
+References: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Fri, 4 Dec 2026 09:37:39 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
+X-Gm-Features: Aa3M54pMPzzqhLh_FSsEcRHh0M4NjR5zzN-GrgS7tapIVB9BDYwlR4AGFe88JJA
+Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
+Subject: Re: [PATCH] driver core: fw_devlink: Print supplier's OF node for a
+ pending sync_state
 To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
 Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
 	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
 	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+	linux-kernel@vger.kernel.org, 
+	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 8:51=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualcom=
-m.com> wrote:
+On Thu, 3 Dec 2026 at 18:06, Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
+> The current message that is printed when a supplier is waiting for a
+> pending consumer may in some cases be misleading. More precisely, when a
+> supplier represents multiple providers that share the same OF node, one
+> expects that it's the provider's device name that is printed, rather than
+> the supplier's device name.
 >
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
+> Unfortunately fixing this accordingly isn't straightforward, as we don't
+> have access to the provider's device at this point. Instead, let's improve
+> the situation by printing the name and the unit address for the supplier's
+> OF node, as it's a better indication for where the consumer belongs to.
 >
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Note that, the put_device() calls are done outside device_links_lock to
-> prevent a potential deadlock, in case it triggers the release path to run
-> for the device.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
 > Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->
-> Changes in v2:
->         - Move the calls to put_device() outside of device_links_lock. Sa=
-shiko.
 
-Can't we just delete the device from the deferred_sync list in
-device_del()? Wouldn't that be a much simpler change?
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
--Saravana
+E.g. on Salvator-XS with R-Car H3 ES2.0:
 
->
-> ---
->  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
->  include/linux/device.h |  2 ++
->  2 files changed, 31 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..1c394714d6b1 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
->
->  void device_links_supplier_sync_state_resume(void)
->  {
-> -       struct device *dev, *tmp;
-> +       struct device *dev;
->         LIST_HEAD(sync_list);
->
->         device_links_write_lock();
-> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
-)
->                 goto out;
->         }
->         defer_sync_state_count--;
-> -       if (defer_sync_state_count)
-> -               goto out;
->
-> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
-> +        /* Stop if sync_state got paused while unlocked. */
-> +       while (!defer_sync_state_count) {
-> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
-evice,
-> +                                              links.defer_sync);
-> +               if (!dev)
-> +                       break;
-> +
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +
-> +               device_links_write_unlock();
-> +               put_device(dev);
-> +               device_links_write_lock();
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
->  void device_links_driver_cleanup(struct device *dev)
->  {
->         struct device_link *link, *ln;
-> +       bool put =3D false;
->
->         device_links_write_lock();
->
-> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
-ev)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put =3D true;
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> +
-> +       if (put)
-> +               put_device(dev);
->  }
->
->  /**
-> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
+-genpd_provider ca57-cpu0: sync_state() pending due to ee000000.usb
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to ee000000.usb
+-genpd_provider ca57-cpu0: sync_state() pending due to fe000000.pcie
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to fe000000.pcie
+-genpd_provider ca57-cpu0: sync_state() pending due to ee800000.pcie
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to ee800000.pcie
+-genpd_provider ca57-cpu0: sync_state() pending due to fe860000.imr-lx4
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to fe860000.imr-lx4
+-genpd_provider ca57-cpu0: sync_state() pending due to fe870000.imr-lx4
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to fe870000.imr-lx4
+-genpd_provider ca57-cpu0: sync_state() pending due to fe880000.imr-lx4
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to fe880000.imr-lx4
+-genpd_provider ca57-cpu0: sync_state() pending due to fe890000.imr-lx4
+-renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
+to fe890000.imr-lx4
++system-controller@e6180000: sync_state() pending due to ee000000.usb
++clock-controller@e6150000: sync_state() pending due to ee000000.usb
++system-controller@e6180000: sync_state() pending due to fe000000.pcie
++clock-controller@e6150000: sync_state() pending due to fe000000.pcie
++system-controller@e6180000: sync_state() pending due to ee800000.pcie
++clock-controller@e6150000: sync_state() pending due to ee800000.pcie
++system-controller@e6180000: sync_state() pending due to fe860000.imr-lx4
++clock-controller@e6150000: sync_state() pending due to fe860000.imr-lx4
++system-controller@e6180000: sync_state() pending due to fe870000.imr-lx4
++clock-controller@e6150000: sync_state() pending due to fe870000.imr-lx4
++system-controller@e6180000: sync_state() pending due to fe880000.imr-lx4
++clock-controller@e6150000: sync_state() pending due to fe880000.imr-lx4
++system-controller@e6180000: sync_state() pending due to fe890000.imr-lx4
++clock-controller@e6150000: sync_state() pending due to fe890000.imr-lx4
+
+which looks much better, as the Cortex-A57 CPU nodes don't have anything
+to do with this, thus confusing the user.
+
+Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
