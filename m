@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377118;
-	b=sfICA/+Z4X4NXQDB4Bwl2B9Ix+xgHXmtb+HisK37oK9dQwfpryA4E6xzedKISMn2v428
-	 Fs3K7JhSvs9JIQn9QZanrrmZvLnhfCYDSTHyF7BKQktHcyTy6sXxgAI2aJqh1OrO7W0xy
-	 9gsGYlzA/AGhPH5p8cSTbH31j6jRJpGt4q9llJ83mFj4ep7z2YhBNG/MEkOUqomE7GQ9W
-	 8umG+4GpSpONk1zyvxK06wFhPPV3XTrIMM72EJ//Zxq/Kx3H8OMvJqGTpl6q9TEjfit1a
-	 zU47M4GRMfA/GnJQFoKhDTgl/lA841tMET5gwPUfPeX50e1LiiWNcEPUzAiwfI6RTRA==
+	t=1796377362;
+	b=XuFC67MGl6ZSuWvW11w4NJORpB2JRzt99mo7IUSR61sECY5Apu1qe5yWCY2HiEewlD72
+	 zug9adR8C9CDT3j1H/4LQOPTaRF1JnYSLh53H9eX5Z/vaEC8Hy1XiYJMNaKixqdhR3i17
+	 yvrVP4+NChG/lLNDAoaNW4uW94KgeOvN6QLyPXBoNgjIuHQoqoad4rzp+d3RMxRfTrpcw
+	 FqFp5GHL0txRbpPhk4zUVo4AjOWUU5ElofbwaRArnq2Q0Q8JkuNTQBLBw5I/HnKmB08em
+	 MhGQs1pNgNJAMT8NKk3etAQGnSE+M1EmclRk99Aa/ONLlXb+fynnHnVCvnJgMve6ytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377362;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-	b=KUHLs2JEgiIiD/tZ5fY+p5EG1d6JhRfGtWZB+TuvOXkDF7BpVjQraG/FovBjc51WlAL0
-	 XCJnHpaX3USKYJX5yfGn4iZEnNu2IqwBA/NNwMGp4up7weDBXEkbsYG3dCMPwrJGOy6YP
-	 Nvc+GkYl2hPbeamysvRcix2EuHStyOjtY9YKY1G1tELuG4dBubk2L1ZfiC01FWF+F5HAV
-	 qvp/MUo+ZBwnNtoj2BxCjuiq3t/rkpcgr5ZngagLrtpDsPW9itAcMmZVetvwxLw4mcVAc
-	 ozPGOch5NTt3EkjH7kserjACuPIze67w7XK8O1NXIcC6NItAsNyi05y2wH1f61BxkcQ==
+	bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
+	b=qwzv5CDhFLAiU5AXZK9at4aHrWknHNnXHuCmTP13go4kcAqIxR9EDMj3K0ESibuQE9o4
+	 CtNOvD5JjFG+H8r5qnO1Bj/pRZ/nBOr6HTc17IObS3VHZsVNJcObpXx2sax2EAB10YdCe
+	 A6qrc0fzM6CPufzjIB60paCKWlNA8jGCvpu4fHhsUYgDmXZi3TTPb0QOmMycYfUuDtJCz
+	 icCwc70ao6IW5+NBBbBPrNMWuP+UaEZJITe/IyKUkFvTX+GbozrHCdYZ7UIEDGD2J5MLP
+	 i1tIi/9Iqk1HJBluh4OmXXfFF/WhZzDtkDTR0Ylu5KhYDe7f3X/UoeoOOCPNDQd5uXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=amutable.com;
 	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VOLwUp7R;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dmeW6rqP;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C2C606A32C
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 09:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C2C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB297606A333
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 09:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB297606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=VOLwUp7R
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5235be7be9so112369366b.2
-        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 01:38:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=dmeW6rqP
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so4526795e9.3
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 01:42:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796377116; x=1796981916; darn=lists.linux.dev;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796377360; x=1796982160; darn=lists.linux.dev;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-        b=VOLwUp7R5LNUqe6tKavxJFrBXJLz9NVD7rQLMHE2EfsZI4kQ9CbTXXyhBookxyJLat
-         ycJgXoF7nybKa7RhMzQVDfUhFGehJz3j6zNhcq98h+C0bDUg8cZIE2IEKt9HmrOZp3K/
-         V+s/RRWQGPF4F+tiy9cNjQb9ZZQZ2tDUIpwrODQ9OCL60Mtdb74mwjq4Euh3I3onMJSV
-         X7LZ1o59K1wUDaBgynLHSjiNufcs3jebLN37hbnRnCZJJUMW6efLJYh0qyKL82rocY6X
-         tEqcA4YYBYFXkjZz4x/l/4mvyh1+IOpyFJbiIme0WnGceGSW/y7yuV1s6novK/0fDQiW
-         8rbw==
+        bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
+        b=dmeW6rqPYX88nhMJNrvFY1LWMk8zgr3BiaKGuwH5QV1b4sipNpcmuX7VNtYfilgVyL
+         NHxl71necq5RrsmnZzKNq8F9B8O5pHzaI892XzRjmAMJKmlqH9OrrJ/bcBB8CMpQ0Ja6
+         Ob7FNBmTS1lE+tAoDhVokftWBFdncuKoNCqmJx+h3KdOxyLGNOKoof7cQzWdG7t/5il7
+         s35cN8Z/UeMvuvXf4Xq4VXenjrW0kME8BH+/UoVDB3DJay3mMR/Jf4YoY2WED5vQFqKX
+         MsF/GybJtvFn6kZh2XarIGh+pMU8y1gjEwh7nPQU2pQNIgZBVjGHCwQsC79sRLRRoPcH
+         upmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377116; x=1796981916;
+        d=1e100.net; s=20260707; t=1796377360; x=1796982160;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m1edWOCkPeKda3wb9wwi/bS6rkMwg0txGRVV7AwIh9k=;
-        b=m+tpIVQKZl7gH8m3InQpTCUoVFeHz32Lcm2aHkBy+sgFszd6bfCuH57URNdP3Al6en
-         6gZm9l7WWnBn1gEwmhpHpRFzBW1X5GyIyqXc3HptFXmyRS91vs5tZ0+2NssHIu6iMVva
-         xjgGMIOfIpaX8wT6LUspbOIGYvsyHaKnoglj+5032Ci/ItrnPggl+nkq34PQka6l6k2v
-         nEDt1qub7dVVJv6b+EGGR0MEcUUHzebfX8A/BI16C3Xg0TBGT8RHtDWRiwLBwPkFctW+
-         oyQlYIsaLFKYJ2w4p8lzFoYaflNPUNiNguVL+MpZiX0wxZfCvc2vm6vCyaImHPw+gM12
-         3MAA==
-X-Forwarded-Encrypted: i=1; AL+hErHrx3SybJCmEHyMs/DoW40AE97su1sTfXAOfwjRByEZwolIaIImznio7wHbSLytHfo2NA/v0ZhpmcZU4A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/REoNtwae41Of8fuOumCjMjwsWzgrTdOOAC5EAsOKGOxGgTCwm
-	2lBVAwxSfNsEW1ffrl1HvnxgSV5JmCymZUm/5G06p/hwkUrrNY8D3DrFv7KEPfMfJDYv
-X-Gm-Gg: AZFdTZdR/ScUNK0792HssmsRVf0FbsEqDNRZrhqPaNMVBqAPH3vYKaoxj8Sg3dJ5D3a
-	Q2ZxxYJKd8qgsUDMKFQze28/z9/Im4SBDsmGey09/swEu4IPcd9zkIwA4kYcdVdYIjWq3UTdLy2
-	iUzJlbHguBmPYBDOk2/Dc79iyr36jPEOLhe6XjqRSl3fQvsB/+CvddbRywu+DEVrmxLCKaB+zeN
-	FpKA/NotamyvU4iVfiMF/aTLlVnsC1tjZo9nes61KniTlNhpqz+0CZ2m45AB8sl584YO7+WJKtM
-	C2s7d2Yg002tF0EAq72TuqrkEBmspKaeFG3KYV9x5Claz8GdyGuF+bpkWhQGEAoQ0JtF5oxVYZ8
-	DQfFRCWPd4N2yDtpzc5cfN+Nu+1zv85VewWqKVrAYxjYe0IwcPNCy9B+St/8+4hrPvnEqrrGFen
-	neParWCC1QcwJT6bZHtMPjmPQ5vYQ8c2JCZviYz+f1Swa40TXLvvz21aLFmS5jiPoC3gXtwsows
-	sxAZ/ZxaWvkfSwZmUcVjGNqPUHdtgI7cKX+MPU5AOPixU+m2FP/SkPuvuN3P+wXOtEPZx0rAm0W
-	1D/3LxrWev1ka1vmUzsZJguPLQarkEzxVsfBs6H/GmKEeJr2JroXXynBPVsa83wW0w==
-X-Received: by 2002:a17:907:d1e:b0:c4c:b545:f29d with SMTP id a640c23a62f3a-c5262525393mr95940966b.36.1796377116086;
-        Fri, 04 Dec 2026 01:38:36 -0800 (PST)
+        bh=m9eWW33gUqn9seUvts83w/BAVeuwMTEN0IqkIc6ke/Y=;
+        b=mq4mpp8MM0XQxpe4ONoeXcBV5f4PqVe8ebSR6VtS5CB5OtPjxF49G4MqxfoWSsTuwY
+         4Z1TvOC7iZPhEXH99I4iqpnpxCXer5nvYKWI0Z0wmzKUc0RQb0pgr42z6kKQHsO+sQMe
+         KXPciaik8CZLv5oHNNgW/TGGEvMwXRAq3a/sitin34UJWN0mEC9BvkwNNEPCPHOlhc5I
+         Xl/1qyVIa6xnUgqSdAOOr2zE3Tg+qIJ8cmyvrBCvF9ZOTy8wCjY0d2mn/3G54Sp+N4RW
+         mSW/19mY0Mr+9iYCjYY2PNtS6FU5CQxrp21yT5NoX/bod1oPb0ziYqmVIDaFL6HHmEAg
+         xl5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGoHnMnk5OE0Bbnu/w0c/hReZSfe49oVGrvR8sb77dD+qF9MOT5Im5hpI1vJOJ9RNJJdE8FBQbe9XAYsg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+g4zQmj7owQyyn/WR2u7svkBpAGv5cDLxx0Rc6UQiVa1wqxGQ1
+	1SNmz1mzKDJ1E2EZxHK0Se2FTWT9ED7CLIYfmbMI/VVmBABARMyAppW05dWmLRcJmhKxCA7BwFc
+	DEkeRqjzy
+X-Gm-Gg: AZFdTZfwQsueGc9C0vHIxd8ecJtcEHKGSSRrGtgeT/A6k8hZOQ6IC1VlSRoHQa/X+NY
+	qyEanGTnFbqlFbWoUT2yj10pye6Lhlp2OCqwOCksAoVA4+MxPJQCwakLOry/5i1twRBRagOEvuN
+	hw5xr5H+2ji5uTkqX9awCmjtWOLDnESIEjDcW2KTolym11/etTO1lLyneKkLhYHL8ljecpID14g
+	qGc/Sof0eM3lzwuGu32Qa1JPAEn3fQJrVmjYqtuVDxOctIXKK/TCXGFCXRV75g9wnMmvC143drx
+	8sUtnz4CJ2GZZT3xFZvVBaiPaZWKiGD+u+1777R+gvLVBdHBf41sX9I9WJ02GtpzoR36qBcCXRp
+	1kFgXeSXXhTUujNjSLlpvX6uajvFWkyfiq1WBhwvRNj3olk54Xf5manp7nXwMM4CMDxRi0VcNbu
+	No70ewZ9BUA3iGjTzCLXZ7xyQOtPtIrU2/VOIJmAo1vEXiiTB4inWP+qfqEnrPIP/SC9h5CUwHT
+	wQM3ltJGuGEzeSQvt4PEgCHZ1om+NPui/3kMeu8rO4HSVtNr6KIQ32ZWhX3RWvnd+IIndp+7Ct5
+	rGVbgYHTFgh8tPTovAFdzXBnF0xV7mJFStdw3oHlX1rk0wunQi7FFgX617rMQqcRYQ==
+X-Received: by 2002:a05:600c:4595:b0:4bb:6a5a:783d with SMTP id 5b1f17b1804b1-4bbeb8e9c5emr22752955e9.18.1796377360326;
+        Fri, 04 Dec 2026 01:42:40 -0800 (PST)
 Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b91a1sm94078866b.8.2026.12.04.01.38.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a089sm78648935e9.1.2026.12.04.01.42.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:38:35 -0800 (PST)
-Message-ID: <0592ebcfff28c908d72b8be856d37b46b1a2398d.camel@amutable.com>
-Subject: Re: [PATCH] kernfs: refresh the inode before changing attributes
+        Fri, 04 Dec 2026 01:42:39 -0800 (PST)
+Message-ID: <af5baefa121be4291ed1ae39f3d10118da7fab70.camel@amutable.com>
+Subject: Re: [PATCH] kernfs: don't take a failed id allocation for a wrap
 From: Alexander Mikhalitsyn <alex@amutable.com>
 To: Josef Bacik <josef@bacik.io>, Greg Kroah-Hartman
 	 <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
 Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev, 
 	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 10:38:34 +0100
-In-Reply-To: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
-References: <20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io>
+Date: Fri, 04 Dec 2026 10:42:38 +0100
+In-Reply-To: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
+References: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -102,91 +103,65 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-03 at 10:51 -0500, Josef Bacik wrote:
-> The owner and mode of a node are kept in the kernfs_node. An inode
-> only
-> has a copy, which ->permission() and ->getattr() bring up to date.
-> kernfs_iop_setattr() does not, so setattr_prepare() can go by old
-> values
-> and, for one, fail a chmod by the owner of the node with EPERM.
+On Wed, 2026-12-02 at 14:40 -0500, Josef Bacik wrote:
+> After one failed id allocation every new node of that kernfs root
+> gets an
+> inode number above 32 bits on a 64 bit kernel, and the 32 bit stat()
+> and
+> getdents() fail on it with EOVERFLOW until the root goes away.
 >=20
-> Refresh the inode first. notify_change() has looked at the copy as
-> well
-> by then, so compute the mode for ATTR_KILL_S[UG]ID and check
-> ATTR_TOUCH
-> again.
+> __kernfs_new_node() stores the result of idr_alloc_cyclic() in the
+> u32
+> last_id_lowbits even when it is an errno. The next id is below that
+> value, so id_highbits is incremented as if the low bits had wrapped.
 >=20
-> Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory
-> support.")
+> Reproduced with failslab on radix_tree_node while making cgroups, the
+> inode number of the first cgroup made after the ENOMEM:
+>=20
+> =C2=A0=C2=A0=C2=A0 before: 0x1000002c0
+> =C2=A0=C2=A0=C2=A0 after:=C2=A0 0x2c0
+>=20
+> Getting the last id once more is a wrap as well, and the stored errno
+> covered for that after an ENOSPC.
+>=20
+> Fix by only recording ids that were allocated, and by counting an id
+> equal to the last one as a wrap.
+>=20
+> Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
 > Signed-off-by: Josef Bacik <josef@bacik.io>
 
 LGTM
 
-Please feel free to add:
+Please, feel free to add:
 
 Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-Kind regards,
-Alex
-
 > ---
-> =C2=A0fs/kernfs/inode.c | 29 +++++++++++++++++++++++++++++
-> =C2=A01 file changed, 29 insertions(+)
+> =C2=A0fs/kernfs/dir.c | 8 +++++---
+> =C2=A01 file changed, 5 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 6630b29d7c078..88d0c0c875184 100644
-> --- a/fs/kernfs/inode.c
-> +++ b/fs/kernfs/inode.c
-> @@ -107,6 +107,31 @@ int kernfs_setattr(struct kernfs_node *kn, const
-> struct iattr *iattr)
-> =C2=A0	return ret;
-> =C2=A0}
-> =C2=A0
-> +static void kernfs_refresh_inode(struct kernfs_node *kn, struct
-> inode *inode);
-> +
-> +/* Redo what notify_change() decided by the inode as it was cached.
-> */
-> +static int kernfs_setattr_refresh(struct kernfs_node *kn, struct
-> inode *inode,
-> +				=C2=A0 struct iattr *iattr)
-> +{
-> +	unsigned int ia_valid =3D iattr->ia_valid;
-> +
-> +	kernfs_refresh_inode(kn, inode);
-> +
-> +	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
-> +		iattr->ia_mode =3D inode->i_mode;
-> +		if (ia_valid & ATTR_KILL_SUID)
-> +			iattr->ia_mode &=3D ~S_ISUID;
-> +		if (ia_valid & ATTR_KILL_SGID)
-> +			iattr->ia_mode &=3D ~S_ISGID;
+> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+> index 800af10d9511e..95563c73aed78 100644
+> --- a/fs/kernfs/dir.c
+> +++ b/fs/kernfs/dir.c
+> @@ -671,10 +671,12 @@ static struct kernfs_node
+> *__kernfs_new_node(struct kernfs_root *root,
+> =C2=A0	idr_preload(GFP_KERNEL);
+> =C2=A0	spin_lock(&root->kernfs_idr_lock);
+> =C2=A0	ret =3D idr_alloc_cyclic(&root->ino_idr, kn, 1, 0,
+> GFP_ATOMIC);
+> -	if (ret >=3D 0 && ret < root->last_id_lowbits)
+> -		root->id_highbits++;
+> +	if (ret >=3D 0) {
+> +		if (ret <=3D root->last_id_lowbits)
+> +			root->id_highbits++;
+> +		root->last_id_lowbits =3D ret;
 > +	}
-> +
-> +	/* may_setattr() would take kernfs_iattr_rwsem again */
-> +	if ((ia_valid & ATTR_TOUCH) &&
-> +	=C2=A0=C2=A0=C2=A0 !inode_owner_or_capable(&nop_mnt_idmap, inode))
-> +		return generic_permission(&nop_mnt_idmap, inode,
-> MAY_WRITE);
-> +	return 0;
-> +}
-> +
-> =C2=A0int kernfs_iop_setattr(const struct mnt_idmap *idmap, struct dentry
-> *dentry,
-> =C2=A0		=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct iattr *iattr)
-> =C2=A0{
-> @@ -120,6 +145,10 @@ int kernfs_iop_setattr(const struct mnt_idmap
-> *idmap, struct dentry *dentry,
-> =C2=A0
-> =C2=A0	root =3D kernfs_root(kn);
-> =C2=A0	down_write(&root->kernfs_iattr_rwsem);
-> +	error =3D kernfs_setattr_refresh(kn, inode, iattr);
-> +	if (error)
-> +		goto out;
-> +
-> =C2=A0	error =3D setattr_prepare(&nop_mnt_idmap, dentry, iattr);
-> =C2=A0	if (error)
-> =C2=A0		goto out;
+> =C2=A0	id_highbits =3D root->id_highbits;
+> -	root->last_id_lowbits =3D ret;
+> =C2=A0	spin_unlock(&root->kernfs_idr_lock);
+> =C2=A0	idr_preload_end();
+> =C2=A0	if (ret < 0)
 > ---
 > base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-> change-id: 20261203-b4-kernfs-setattr-refresh-b66a2529427e
+> change-id: 20261202-b4-kernfs-id-wrap-99d9a77c1300
