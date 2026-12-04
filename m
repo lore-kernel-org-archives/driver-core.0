@@ -1,80 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375613;
-	b=ZE3hfE3MrdWgnSMKqtgXtLv8GF7GfscqiFWJrxBifOrj/Okks7NzzXhjSZHp7Do0obje
-	 nmKB2DYXwfLJlxp+6ovp8oiEX4Rdqjy/fea0sozZfxyNg1HxWNRfhWovSIlnFlyX/uqiO
-	 gFa2royLRtS2VDO6fcxdRTuvSsHSJ10h48PyN0EGylr6tMHWl1GazV7Z4bNCgC+uXXEWS
-	 WFTjpVq9PzBITjghDpLyjZva6MNP6QMZxqjhb2CMMomp4egIw7rbOoXPICkQ9Lh85x7Fj
-	 s7PQ9esVVtoZU0V24XciTGOorxAgNv9tHavJqBdQwTwltFWxOVFt66/GsJ27T5MqWvQ==
+	t=1796376529;
+	b=qZ9getFXM0ZuzMVKQh+fdTyFBeM0BZli+9OMd5HWtdl9feLwCBHNtoSoagprpVAwikel
+	 67G1JV6Vk6+WIfC7xmnFSB1WDYqpPRZ1/Y1KkemE3+1BtnWfywhiRLNAhSoMdaihr9JEL
+	 VBHSu6AsYhhoZWInz/gEfJu3yKSO2QwCKT6RMBtRbEwtKoHrBlNtYcbQZpRdqoMhmHW2c
+	 lBdBo6qSryjA8dqo3OsAAu2Jzh2XwrJeR2IdNYMwDcvYTz/BU34Ji5e21WpubTNwQAalU
+	 ED3DaYwLc6soAoKdLOpPFeMpvVa2kAHShSvIl6eySLInhjUtMtykT8fHewQvHJgSPZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375613;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
-	b=2oYjHyLY5DS2SZBGpetHcFNxHS/gdBybJu02Mjv3kaNJH0HqPx2i7PvXUbz8JgW0jpxw
-	 kzwjHFT0qM5Bjt6cbVF/eo/r1JrDm5h2KNM7/77/6mnogdSO8X7v28GOfWhiwvQaSxmQT
-	 ZoPqrhcad6r6r5I2R4ZjoAr14mI3aK3kcl3YjfrgSafADR4y9DAOJew9xZOBKMKsn4ooF
-	 HsSV65WGyMBmLBihX26ECc8QqlihZAr/7NtYH2wbXXackf6TojVOYV/03l6Tv7INgLv0h
-	 rfjmLBl7fvdoX2oyFz+pJGle3RiqtbhANJsr5t8mnJF5GEO67I/YksKuHwQpOyJ4WSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376529;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ey8rUkuz1/HiSdpsW4lf12PrbQb3gcpUuMzfs+ADv/g=;
+	b=fvxHB1Ez1ywzcKYlxsZAbe0a2ce58C8z2i2DHK6qD2z0lfZstqM812tiEI/XmPHxZlc0
+	 1r2ChrVMoeFrP5JJqktv1eAu0RVWKF04y6yf+BLbswxVwCeedZr24HDFTVZvhkFzw3Bib
+	 t6Agk+pWfPNyIA68LpbWoYBwfNsSZwLSJUg7CuzCW8KYla4yqWcD2GkZLaDNvTE0+7W2D
+	 scIooXPR+yax/QfWsSxEoyOFavxeRIqvtGwVEfgVO46Mk3vUv8s9cF5Nsm6ZwARyJeCYB
+	 7zqRpvOk+ttCx4Mf00oy9RKtRBhVYejG7b9SbHIxzENzq5LWpW40RVO4gL0jSsB5bVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F90DMxV1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA49606A339
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 09:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BA49606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079BE606A322;
+	Fri,  4 Dec 2026 09:28:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KolNPkJU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796375613; x=1827911613;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OZPl45lJbfkvra+GgcU9bcH0wGxppHdCb1C83WsB+TY=;
-  b=KolNPkJUmfAz6CTzDMTjCB+n9HaucXCihBqDE42BWK1XFq2o09fajSwq
-   qGD/R6DcU75hRCptg4Y0bQE3ebdNbtnCRwdzkjeFLaBjL2mmo0TjeMqX8
-   hhOYUI8XWm2kbmjXitNhx2SI2HcpqLrdKf4PoNnLc7ipdW5OEK6Pk4JFF
-   rXh0dzDQbjK+qUjEz7uHEZu0Tj93MJs+BtXYVTpRLvhKnEFti3FWwrbYm
-   k8F2UCe1ps/28CKf8trLvaU2IyKnWbngVO9IMzGccGlFg1tya1IhouPfN
-   24v6HxjYPQY13/SP7maiA+1W7QnTeMY0cII8BZTSE6StjbalLZaPEGcAT
-   A==;
-X-CSE-ConnectionGUID: Z89IBgEAQq2Ep5ydG/dFPQ==
-X-CSE-MsgGUID: 9hAtb1QbRiCP0oNgZbcF6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5236715"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5236715"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:33 -0800
-X-CSE-ConnectionGUID: wKLBip4HTa6vD17p6OlyTg==
-X-CSE-MsgGUID: UMveAFQ+RHmCISTaP8Ob8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14609270"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:13:31 -0800
-Date: Fri, 4 Dec 2026 11:13:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F90DMxV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9B81F000C2;
+	Fri,  4 Dec 2026 09:28:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796376528;
+	bh=ey8rUkuz1/HiSdpsW4lf12PrbQb3gcpUuMzfs+ADv/g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F90DMxV1XlccvVOd7OMjQN5V/scgcVXFONrQ+n0YicLsQMAM/up0AepY57PWknrn+
+	 BrVMqxwDPZOhtJCM6bJQgYXtMuG13VOoyK9dnI1PevmzCtyiEGj5VjbjzmRSQgzWwx
+	 cC5ePk+IFC9MhfFHBciKDuDf2Hcub5p0+/RRWwMZ0K/WYgLSMsF3ui9DK4HPwAXo9U
+	 DcOAEBj/DiRz4GkzFxfjI39sziVUEDRhg3sFzAcXD5ph3jD7idfTc41+TiOtEXZpdW
+	 KQ8B35+BhxqsVVmzcSW/WFWKmAwbslaYrgLwuvnvU0mOVrqeJng24rQ4YYMtY244tX
+	 LpO2PM2Hlh26Q==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xZPaw-000000062Re-0Cq0;
+	Fri, 04 Dec 2026 10:28:46 +0100
+Date: Fri, 4 Dec 2026 10:28:46 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] devres: update node debug info on in-place
  devm_krealloc()
-Message-ID: <axKEOJQmHug5dS3I@ashevche-desk.local>
+Message-ID: <axKHziVVY2-pWpoH@hovoldconsulting.com>
 References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
  <axFVq1Fy8RH4T9wt@ashevche-desk.local>
  <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
+ <axKEOJQmHug5dS3I@ashevche-desk.local>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,36 +70,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <axKEOJQmHug5dS3I@ashevche-desk.local>
 
-On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
-> On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
-> > Do we really support shrinking for realloc() in kernel?
-> > I am under the impression that we don't, so in such a case info should
-> > not be updated. Please, check this and confirm.
+On Fri, Dec 04, 2026 at 11:13:28AM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:39:19AM +0800, Eric Yun Lin Chiang wrote:
+> > On Thu, Dec 03, 2026 at 01:42:35PM +0200, Andy Shevchenko wrote:
+> > > Do we really support shrinking for realloc() in kernel?
+> > > I am under the impression that we don't, so in such a case info should
+> > > not be updated. Please, check this and confirm.
+> > 
+> > devm_krealloc() accepts a smaller size and returns the same pointer,
+> > like krealloc() does, but no memory is given back. My changelog said
+> > "shrunk", which made it sound otherwise.
+> > 
+> > The patch only changes the size recorded in the node's debug info, so
+> > on its own it only changes debug output, which is not much of a reason.
+> > I wrote it as groundwork for letting KASAN check devres allocations
+> > against the requested size rather than the rounded-up bucket, and I
+> > should not have sent it without that context. Please consider this one
+> > withdrawn. I will come back with the KASAN part as one RFC series,
+> > together with a concrete case it catches.
 > 
-> devm_krealloc() accepts a smaller size and returns the same pointer,
-> like krealloc() does, but no memory is given back. My changelog said
-> "shrunk", which made it sound otherwise.
-> 
-> The patch only changes the size recorded in the node's debug info, so
-> on its own it only changes debug output, which is not much of a reason.
-> I wrote it as groundwork for letting KASAN check devres allocations
-> against the requested size rather than the rounded-up bucket, and I
-> should not have sent it without that context. Please consider this one
-> withdrawn. I will come back with the KASAN part as one RFC series,
-> together with a concrete case it catches.
+> Doesn't matter. We should not lie to the users of the traces. If size was not
+> shrunk, it is not changed based on what the caller of krealloc() asked for.
+> If you want to add that to the trace, it should be an additional field or
+> so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
+> but I have no idea what will be a perception of any of these approaches.
 
-Doesn't matter. We should not lie to the users of the traces. If size was not
-shrunk, it is not changed based on what the caller of krealloc() asked for.
-If you want to add that to the trace, it should be an additional field or
-so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
-but I have no idea what will be a perception of any of these approaches.
+I believe krealloc() can shrink, unlike devm_krealloc().
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Johan
