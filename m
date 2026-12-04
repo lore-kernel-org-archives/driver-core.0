@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403504;
-	b=oWy04fxu+qRvu7L5rAnjV9Fj79x8M1zMUusiJV9GdJ6bbMvjQDuxl/tfgSoIWzy36txZ
-	 7Wae2jdICjIs09pTGtgLDMzgpeXGC1DGaSiohOiNxdCHlEKcv+SIEc3b3OOyNlWZW2Ro2
-	 FHFDQDfO8TwFNDoNxCX9bejiph1/v/v8gnyBn/YRszmisqs0H4Fnpj4FZkdcu/KdhoigG
-	 n0pdM+H0TPo1LU2ZAAHccII1yOoqc4r+Qw9AoT7gugsK3tTkmQVDh1kfS19OIr4WLEPA0
-	 mGynbf/YspNKvUsWEuty3dMRPkceFFsWF+H+V6PuqL3QAG7TfdCnViz2h3u1vSIIMHg==
+	t=1796403506;
+	b=orkYtdOzDwaKTi2hbaSLvJTYaSemws7cwOx8H0ksWbNVVZXJIXuGRUQlSyFb9xoU50ds
+	 YHy0eXRGFMmWRGpyv6K9Y3fL9hxbaMvbzmxa08dY1UcNSq+hNN1pPeM5/6907zFxoGlG/
+	 W8nUXmcs0zJjl2hyZfM27dP4Vzxl+56afbUmSbgw0QSIdaK3hDH9UlQ1zV9k8ItoIyOaS
+	 zTQV+IxTnzUruYHg1ApIbob+M6lhRYTt4v7HyfiYUhZwhWGTLd6luBTngQAc244QyOpAZ
+	 GkU8hJxfIxQdEfyS3CPCJU2dy3g5g63FojS2EJWvR4ySL8wDS5ySjdt2LJgntAGGM+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403504;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:
-	 X-Developer-Signature:X-Developer-Key:Autocrypt:OpenPGP;
-	bh=kxecdDp3PfhDpGpw8ngISk6m+/PxtFJkwfa3eZq2w8c=;
-	b=ezjrxIqVVpbcr6ZYebuMGikz39nT2U57ytMWWzoUFRIbd5AIP/pAHlhtdQu1cIM0khrG
-	 qu098IawL8bzYLlRW1hFY6EGJkbMmlkljIQm9qf/4kmT2cxpLDu2RMVMSV0T05OyyvCKu
-	 QhZeBO1acZTQ8wZ9xlUGvQK6HWxSrG+cSAbtRIz0tlfc/VkAf00p9ASZkKXxugjc4wFxx
-	 I/mpeJ4yijApwHNWa8Hg6jRkpEV3TAuSVjiszLheN9mxpC85zatUnj7VkDjiKJ31xHTYx
-	 ISOjJrpW5OF77MX9CBTbhoFviZDa+uQ1qA17kTR9y7C2cB5vneqlGdwKjKHZl3Ulg9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403506;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 Autocrypt:OpenPGP;
+	bh=IYJJYKSjYrP0RZi62K5VPZIlTsOxwDzjSTyNjhgSgv8=;
+	b=1376393oQzeXi9fNH6eQy7knG743oQm7G1SmrpXJW9QU1tWD+tB9/+uzS16zvpNc10nj
+	 jJYU8SWtqnvVvnvKTkwRdiyX9Xd4Rq9aXvHqyJ+jL2bQsGuvSQq6WzXe/mCZVWI9KiXei
+	 /4LGi2lI3wjErPUOYWnKIpEQ4ZjunKTrLegqTHyJtXmnk5SYXaSxNCjABuaN7XTb0cT6g
+	 gKMG8X7ghyAoeHcOZGa/y0EaZEu4G4gH+zpJtpbEYhZYuWYenNcZDrO+avNqq39tJnUl2
+	 lPx7aNRa195fsnfW8tEka84Z65wgz7NUOmeM4MUJPzDNIt/rJ1t9zNV0afJXCM9vZtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=aVXnDD8s;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=i5MNmsmZ;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B14A606A32C
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 16:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B14A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C29606A337
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 16:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C29606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=aVXnDD8s
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=i5MNmsmZ
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 04DDA240104
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 17:58:22 +0100 (CET)
+	by mout01.posteo.de (Postfix) with ESMTPS id EA028240027
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 17:58:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403502;
-	bh=kxecdDp3PfhDpGpw8ngISk6m+/PxtFJkwfa3eZq2w8c=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
-	b=aVXnDD8sybPXWpdGpdRuyMWw1nTf0pHO2Kb1N0hwqSQWIzB/MkJEWaebOrD63ddCu
-	 caauR/if4MB45ioAYIOnXbeweTbRYzcCIDhps0Y4Zi1J0DP46/X7by/Vlu4YSe10Vy
-	 1tGcUtFWyZKPQOK6THUpdflal34Ttz1iOXk7IgMOXDV4qE1HWm7hm4LVarM1n9gdYa
-	 hlgdQhYsCLk2NW+2qlR86H2hBPWJvXmvDqNE99cS+XKdddrG+GDnE9TaBUUCODj5Zc
-	 rIBwzX3f5jusiEQfVF07N0YlOlLEwI+DADiE9rKJdiMEaFG7M03TOm45Kl5mtcZfvR
-	 eQfO+4BU4jBoA==
+	s=1984.8680eb; t=1796403503;
+	bh=IYJJYKSjYrP0RZi62K5VPZIlTsOxwDzjSTyNjhgSgv8=;
+	h=From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
+	b=i5MNmsmZZkXY7NE3Z07D2NGHDW2aBbWln6dMasRAByyGho66o4jzmnnFqC0R3cdrv
+	 THTzw8+6/4cMm9uXRQulvtCBLi1XA+R+hpyOrwL3FaHAZes/DTAGmV8f11YoCZA56e
+	 Ld1Zi3AaKcagebKALJHjSMGashnQvHrwx4kYNt/zW+QkA1W9VL8bKZabVsKB4nAoJx
+	 lT5srNfXa98a9FM2chKIKDVQ5CgGldNM8uCPdAJh8n3BjuidrZKjCpjckK6vS0V+xC
+	 Y85LjIuJO60Aa2+AMtSLULWct4zYQTUl6jXjr6h5cD3efiMxq+vTJgpZgnt0ZzyOPC
+	 8hRz0HDnJIKqQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyP64gnDz6v4T;
-	Fri,  4 Dec 2026 17:58:18 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgyP90Hmhz6v4F;
+	Fri,  4 Dec 2026 17:58:21 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Subject: [PATCH RESEND v6 0/4] rust: serdev: Refactor
-Date: Fri, 04 Dec 2026 16:58:20 +0000
-Message-Id: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
+Date: Fri, 04 Dec 2026 16:58:22 +0000
+Subject: [PATCH RESEND v6 1/4] tty: serdev: Add mutex lock
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -65,6 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-rust_serdev_probe_refactor-v6-1-0e12b6e6853b@posteo.de>
+References: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
+In-Reply-To: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>, 
  Alex Elder <elder@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -84,23 +87,22 @@ To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>,
  Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>
 Cc: greybus-dev@lists.linaro.org, linux-serial@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>, 
- Sashiko Bot <sashiko-bot@kernel.org>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3181;
+ driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5493;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=ZH/v6n8fGQnwHz3NY31dyu8fAX+5wtgcVbtiIrkx/mk=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEpq7oia4yBPszo7abQLRnzTy8nyJbaZi9MR
- xaB7YXntR6JAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L9JQ/7BA0J8wKV7Sf8apaVrnaS5dvqceeHGi1
- w8plm4Asa2Tzn0TQndxipu7YFPDP4sv118Am1JEiiac68Orkrcih5MhRIHEoavKZwhWvkLcSy1x
- wFe6ClujP9cLRw1hrjsEqBSVygHAzELUg3nTud7rgZqMxOdiYuw29CEG/Vw1YIA9VyfrbWG5aaf
- 8lDKy0FG7XS7v4BsOFUdHs1dCUuWSBleUYxVuJIfz7dUx2H1//g9S4l3qaVTOp/R6Idcr3q14jq
- JNOvMyW7fwpWZtcfP6AAPta6vuaxMhdX3kx2hz7wwFpYWxQvtIm2IPJRzEW//68WyOSGeZmebSI
- VMNRKILUa3pXfGjZb6vk1QwM20ljhyW4fFq0knYS9ldcuDV0Ee5LVfNDNQ3mnihw3mms8HcOeN2
- 6TP/PUnN75qt/RmnjMQK4SD+1HmBj2lZt9XdF1KYUdR8nZ+RUPaGR9rUzU/Msv1sgEVxHprNi6m
- 7Cf60mVq6O6vseV6zcGIMEa/Ksp0OTr91Jn+Mh4KVet0I8L1asXazEQNUVDngtZLDl0FMVy0ZWk
- YJus4ZBzOHpexkjzgedm6JsyV8A3GISTnj8tiJ6ysdvNsXbnuZIQgTXUxAgfDnGQpv743d7QflF
- nFFsIOI6TDwXgq9fsnRufooVQfY4MKefDKD3kARk1PTcj7SlOWrw=
+ bh=nlroOpwgoIkgLKv6whLds/yWA7a+Z/hs3CfwInm5QJo=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEp5blzRzejTOlKMvXC6aenby3QWCCk0yK/N
+ eYt6te25SuJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Iq/w/7BS+JMshTrdlVOsElk7PTpEuEENcHLU4
+ uPpXHrVGkMGFAzdhLrYTmKpK1GV8tsSDiLWOYP7zGDcbLWsh9aD3xjPibt8/HDgUoDEuNQ0EiNQ
+ vLMwjUW18vdYWVQwrVMGB9lmocZ/utt6h6C3WLbN9YNS9y0dhpimjU5xU1uBKWWKPPawnHni/nJ
+ oMt5jI6uvOz7nMuxjezvy7/sW5vJJstmGS/YhXkS9ugHtxLQnRaqw4uuqNtvr2HqwacWDFfDNqv
+ us28LTww/wQEp/Bg1VccL8EKrYvNwhE8LT97WJB8zy+8TdKV5bg88DKhxFeqFuvcz6H5qMt8vLX
+ HnI/JhR3pDi9jHiqHZrFsGj0Z5UiusQctryr4+NjL7wy2UcsOP5RUETw/R5bBVPy9NfHXOo94Dm
+ xl/n+HBRW2nESrJ1SeAFB8/WRgqj9z7936hMgpYg/JK5CzGgVI2AewiUf/oCutXCDtlKXfrkmbg
+ hZsH3mbVmmZVEAr4oxsXG8C52x59vPxQAPruanQhjNPhxkQ64rIx49wjWQBcDSYZTR7WCQgtLsm
+ Iq2QueCzOti88GgkhSYomovu8dM9JXbly7kae9PaAp58YBBaRUKMac91ko5QaNLlj476Ei+P3fm
+ 0q7dEUxa5t4/PrgV91sajfJ70oAB191VFdXClBMl9fRT62D92SM8=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -146,77 +148,180 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-The following has been changed:
-- introduce mutex to C serdev tty port controller
-- introduce a new C serdev API to fix race conditions and simplify rust
-  code. Should also be useful on the C side.
-- fix race conditions
-- simplify rust code
+Besides more predictable behaviour, this allows for several hardened
+behaviour changes:
+
+Return -EALREADY in `serdev_device_open` if the device is already open
+instead of causing undefined behaviour.
+
+Allow calling `serdev_device_close`, even if the device is already
+closed instead of causing a null pointer dereference.
+
+If the device is left open by the driver after remove, close it and warn
+instead of leaving it in a invalid state.
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
-Changes in v6:
-- fix issues reported by Sashiko:
-  - fix compile error on 3. patch
-- rebase onto v7.4-rc2
-- use dev_WARN instead of WARN_ON (WARN intentionally kept)
-- Link to v5: https://patch.msgid.link/20261022-rust_serdev_probe_refactor-v5-0-a27d862a415a@posteo.de
+ drivers/tty/serdev/core.c           | 12 +++++++---
+ drivers/tty/serdev/serdev-ttyport.c | 44 +++++++++++++++++++++++++++++++------
+ include/linux/serdev.h              |  2 +-
+ 3 files changed, 47 insertions(+), 11 deletions(-)
 
-Changes in v5:
-- fix issues reported by Sashiko:
-  - fix access to serport->tty outside of locked mutex
-- only lock receive_lock in ttyport_open for set_bit
-- Link to v4: https://patch.msgid.link/20261016-rust_serdev_probe_refactor-v4-0-46832e034757@posteo.de
+diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
+index 7500efcdfc21..86d9cf8215ed 100644
+--- a/drivers/tty/serdev/core.c
++++ b/drivers/tty/serdev/core.c
+@@ -142,6 +142,13 @@ void serdev_device_remove(struct serdev_device *serdev)
+ 	struct serdev_controller *ctrl = serdev->ctrl;
+ 
+ 	device_unregister(&serdev->dev);
++
++	/* Warn if driver did not close the serial device. */
++	if (ctrl->ops->close && ctrl->ops->close(ctrl)) {
++		dev_WARN(&ctrl->dev, "Child driver did not close the serial device");
++		pm_runtime_put(&ctrl->dev);
++	}
++
+ 	ctrl->serdev = NULL;
+ }
+ EXPORT_SYMBOL_GPL(serdev_device_remove);
+@@ -181,9 +188,8 @@ void serdev_device_close(struct serdev_device *serdev)
+ 	if (!ctrl || !ctrl->ops->close)
+ 		return;
+ 
+-	pm_runtime_put(&ctrl->dev);
+-
+-	ctrl->ops->close(ctrl);
++	if (ctrl->ops->close(ctrl))
++		pm_runtime_put(&ctrl->dev);
+ }
+ EXPORT_SYMBOL_GPL(serdev_device_close);
+ 
+diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/serdev-ttyport.c
+index b6638f9f40d2..17c18d4b0cb8 100644
+--- a/drivers/tty/serdev/serdev-ttyport.c
++++ b/drivers/tty/serdev/serdev-ttyport.c
+@@ -16,6 +16,8 @@ struct serport {
+ 	struct tty_driver *tty_drv;
+ 	int tty_idx;
+ 	unsigned long flags;
++	struct mutex lock; /* lock preventing modification of flags */
++	struct mutex receive_lock; /* lock preventing execution of serdev_controller_receive_buf */
+ };
+ 
+ /*
+@@ -29,6 +31,8 @@ static size_t ttyport_receive_buf(struct tty_port *port, const u8 *cp,
+ 	struct serport *serport = serdev_controller_get_drvdata(ctrl);
+ 	size_t ret;
+ 
++	guard(mutex)(&serport->receive_lock);
++
+ 	if (!test_bit(SERPORT_ACTIVE, &serport->flags))
+ 		return 0;
+ 
+@@ -99,14 +103,23 @@ static int ttyport_open(struct serdev_controller *ctrl)
+ 	struct ktermios ktermios;
+ 	int ret;
+ 
++	mutex_lock(&serport->lock);
++
++	if (test_bit(SERPORT_ACTIVE, &serport->flags)) {
++		ret = -EALREADY;
++		goto err_flags_unlock;
++	}
++
+ 	tty = tty_init_dev(serport->tty_drv, serport->tty_idx);
+-	if (IS_ERR(tty))
+-		return PTR_ERR(tty);
++	if (IS_ERR(tty)) {
++		ret = PTR_ERR(tty);
++		goto err_flags_unlock;
++	}
+ 	serport->tty = tty;
+ 
+ 	if (!tty->ops->open || !tty->ops->close) {
+ 		ret = -ENODEV;
+-		goto err_unlock;
++		goto err_tty_unlock;
+ 	}
+ 
+ 	ret = tty->ops->open(serport->tty, NULL);
+@@ -128,26 +141,38 @@ static int ttyport_open(struct serdev_controller *ctrl)
+ 	ktermios.c_cflag |= CLOCAL;
+ 	tty_set_termios(tty, &ktermios);
+ 
++	mutex_lock(&serport->receive_lock);
+ 	set_bit(SERPORT_ACTIVE, &serport->flags);
++	mutex_unlock(&serport->receive_lock);
++
++	mutex_unlock(&serport->lock);
+ 
+ 	return 0;
+ 
+ err_close:
+ 	tty->ops->close(tty, NULL);
+-err_unlock:
++err_tty_unlock:
+ 	tty_unlock(tty);
+ 	tty_release_struct(tty, serport->tty_idx);
+ 	serport->tty = NULL;
++err_flags_unlock:
++	mutex_unlock(&serport->lock);
+ 
+ 	return ret;
+ }
+ 
+-static void ttyport_close(struct serdev_controller *ctrl)
++static bool ttyport_close(struct serdev_controller *ctrl)
+ {
+ 	struct serport *serport = serdev_controller_get_drvdata(ctrl);
+-	struct tty_struct *tty = serport->tty;
++	struct tty_struct *tty;
++
++	guard(mutex)(&serport->lock);
+ 
+-	clear_bit(SERPORT_ACTIVE, &serport->flags);
++	tty = serport->tty;
++
++	scoped_guard(mutex, &serport->receive_lock)
++		if (!__test_and_clear_bit(SERPORT_ACTIVE, &serport->flags))
++			return false;
+ 
+ 	tty_lock(tty);
+ 	if (tty->ops->close)
+@@ -156,6 +181,8 @@ static void ttyport_close(struct serdev_controller *ctrl)
+ 
+ 	tty_release_struct(tty, serport->tty_idx);
+ 	serport->tty = NULL;
++
++	return true;
+ }
+ 
+ static unsigned int ttyport_set_baudrate(struct serdev_controller *ctrl, unsigned int speed)
+@@ -290,6 +317,9 @@ struct device *serdev_tty_port_register(struct tty_port *port,
+ 	port->client_ops = &client_ops;
+ 	port->client_data = ctrl;
+ 
++	mutex_init(&serport->lock);
++	mutex_init(&serport->receive_lock);
++
+ 	ret = serdev_controller_add(ctrl);
+ 	if (ret)
+ 		goto err_reset_data;
+diff --git a/include/linux/serdev.h b/include/linux/serdev.h
+index b6c3d957ec15..0f4e81c0950d 100644
+--- a/include/linux/serdev.h
++++ b/include/linux/serdev.h
+@@ -81,7 +81,7 @@ struct serdev_controller_ops {
+ 	ssize_t (*write_buf)(struct serdev_controller *, const u8 *, size_t);
+ 	void (*write_flush)(struct serdev_controller *);
+ 	int (*open)(struct serdev_controller *);
+-	void (*close)(struct serdev_controller *);
++	bool (*close)(struct serdev_controller *);
+ 	void (*set_flow_control)(struct serdev_controller *, bool);
+ 	int (*set_parity)(struct serdev_controller *, enum serdev_parity);
+ 	unsigned int (*set_baudrate)(struct serdev_controller *, unsigned int);
 
-Changes in v4:
-- fix issues reported by Sashiko:
-  - add receive_lock to prevent deadlocks
-- Link to v3: https://patch.msgid.link/20260930-rust_serdev_probe_refactor-v3-0-d1b6e77135e0@posteo.de
-
-Changes in v3:
-- add mutex
-- Link to v2: https://patch.msgid.link/20260920-rust_serdev_probe_refactor-v2-0-43b855162f5d@posteo.de
-
-Changes in v2:
-- fix missing memory barriers in serdev apis
-- use `tty_buffer_restart_work` instead of `tty_flip_buffer_push`
-- use `tty_buffer_flush_work` instead of exclusively locking the mutex
-- add `#[inline]` to `PrivateData::driver_data`
-- remove patches for mutable references
-- Link to v1: https://patch.msgid.link/20260906-rust_serdev_probe_refactor-v1-0-69cdae0074ec@posteo.de
-
----
-Markus Probst (4):
-      tty: serdev: Add mutex lock
-      tty: serdev: Export functions to pause receive_buf callback calls
-      rust: serdev: Replace `active` mutex with receive pause
-      rust: serdev: Simplify callbacks
-
- drivers/tty/serdev/core.c           |  56 +++++++++++-
- drivers/tty/serdev/serdev-ttyport.c |  80 +++++++++++++++--
- include/linux/serdev.h              |   8 +-
- rust/kernel/serdev.rs               | 167 ++++++++++++------------------------
- 4 files changed, 186 insertions(+), 125 deletions(-)
----
-base-commit: fd9230005e85472b81c1c7c16afe93dd878996b1
-change-id: 20260905-rust_serdev_probe_refactor-0e2b044354a7
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmr1964bFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSTjcP/0JUJpxBfi4xWI8m2J9z
-yBYBAgoD2ePHJ40IeQBlIOQhIrj7+Y86G6ex78GybRK3bobR+PGek7XlJtfbWY6t
-ACkgiI7CXyB5XfEQdNFF9wXxDCPGCnBUc7UUT7LJFDCqtn4rLueMcvgOxvDnnUx0
-KdiRX75Rc+BGo9+/3IqttFvzXfwCAq/B45o1jScq4owclH7lXzy7UpBhxq1tLcpv
-evyGBhWzjHW5H35NnI5uqPhqMUAS0QcByYcNDJLSjDZcnMURnpGZ5K5evmJQXue9
-SoIJsFhBopV+hnbqeu6dAdVrclrNTtFG71xp8sjsZrrWfUxLZ+Iv9BsliLJ8NnKr
-SeYuHFZvUJv//uXmK9/x0bxEVOgeV09sWRjfTEfd7D3itjscZ1b0yKmtp+jjWyAO
-/CYEq/g+6Dvy0NDYiYPxg3sbXcNFJNQNiH+SqQx7GgewQ96Uv8MfZgD3Klt/KRxu
-cXL1EdM0ILrqUkiK5C3M2DLUpa+59e7QEZz1lkv50SxiYyLN12xG8d95Ax7y5NwK
-IAd6o6+LvgEMmxz3euopeKeOPolNdn5+eZ+LdB+EEyhyvBBHQONgdMGVPdAnI6NK
-4VsnkSgWY6gKxSsO53O/bWihMzC+kVYbBLJppC4JZwV2oqnSgJf8ufRtqIFXUioL
-B8Ev8Cb3L0yZqBqfbymZ7Jrg
-=SI2b
------END PGP SIGNATURE-----
 -- 
-Markus Probst <markus.probst@posteo.de>
+2.56.1
 
