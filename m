@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408410;
-	b=VRvlUFiPMuGcNfWX5gnj64IEeRn5YCQ/x2gS7MlFCwyK439bMemClGBiZmwZhs4o2qUl
-	 CUpHyQQdgcQmJ7adzOKSre/w4uZZRPXlVx0mTM6i7LG9tjP3LFch19If1zqPcKBOrpCDH
-	 0uX4LoB9K74IWZ3pxHszMXuZIrPGiegwX3Y1qCHx72K63J1kncvofOEwoTqfEDx9QCHOR
-	 mLA5FM9LTe44hjQ0vcCNnjbH6LxIe1zanysTP3UBt0C696mHVVLCOwXOgLuHw0gORtMpu
-	 XnLU536L8tvmfWNHXOYk62Y+RqwXsYrsvMKjAUpLgiZMpSvBsifRRLL9F0fs0UkVnXA==
+	t=1796408482;
+	b=GfKC6oZv2GmlLvkSEG3kUgyGeyXnTGaPKmOK1xxbZH2dDy3/fyBzABiquooF/A67xlDR
+	 ft5dEJxk628DeFCmydxugrFOii+ul8Ni+jM/sizSAoY1TSd0BX7tg+Yfe1RxJ/IfG98dQ
+	 BRieyCct7rIm7PSpQfrERVtk+YvdLnEEtixMlFZZawbUmAcIknc/Iaw5qFnE2A9ShlBOb
+	 9ImVQRZyM2GKeEd3AZ/7xFMU2nlcFKSKsyPgISGgd3zRk5kGWMo9RZbexkmwcUxWVTMcq
+	 bZ8cK4IEA9SafAzw7Ig4nCzGrddATjy8ukG3txfMroVmkgoHTA+8ks5x+cr/SOVj+NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408410;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=3CiJNyisqRFg9h86YrW0krGcB+qiL9Yywwk+5saikk8=;
-	b=S/YssMLOfmTn2UR9eT75gYenHZQd5gJFJe2OU0Ktbit1jWlIDSsoAZNj+5HAaGsH4nwP
-	 qFyKAxjoMzahPn98v9G/SLEpTa2/pFsLW0O6qFbZTbdanCtAHgVqti5zhaNS+Ig7uHS5n
-	 5S/HX9YSYQ4MrfsgyGqsZ7hbZrIYpxilGLBMihLI7Jt5ZTs7jR1OU93tWnm2Vga/Gh1QI
-	 hLfkhilCW/ms4p8wjPM/YX4QvT32oIsRC0K5fm8bw+xEfrmOtQBRBL9vNx3DnHcd7W4OV
-	 MNMgbMky4T7H5qcViCWjDTvTr8TvnH/VCZnRtidg+XBE6GrONF6LEfyF5aQbDK2HIDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408482;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GGUuAtCj63fkQKT3eSdH8qEmwNRy8o9aMzG+3sFJhCA=;
+	b=goW+aZFeHpIConreIRixgkwMkWa/BmySr+WjWqd7cJRyTkYsIC6NR2QnVd91DYBsd7OB
+	 F0cHlSm5VHDdpVY5DnU5tQDD2huIZvZNVdaJd7zsPi4Qc7vfvaC+mvHo6gpmlNfRWBQPL
+	 WZOiXE6tyjdebwMSqkeqfj7exiDZpyXE+/S4VrH3hfgKQLrK+JQf6kvfhLTZ6kR8kF7VI
+	 Q3cw7f11HirdVW8z8z4FkPMZhLo6JTcfcviPWFWlqXPQShwmM74/B1FGDBE0OP5Kj5ccb
+	 7rOjrb3jWe8SOjENWGYQjCDlh/PzZ16SbWtvYfN9ICb1LYPnzxADE20ilh03Gwl4log==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ukc2kNQK;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMlvw1na;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27499606A32D
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 18:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27499606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB6C606A322
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 18:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ukc2kNQK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796408409; x=1827944409;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3CiJNyisqRFg9h86YrW0krGcB+qiL9Yywwk+5saikk8=;
-  b=Ukc2kNQKw82qzxpOpFExMTYd1/7SYe3ggfr9urHmTZxFiRObY0ZKmNM9
-   PxtHerlkTH5ungJjRNY1fi8ozy5VUaQzVWrg9XuEbRez3g8YhYq4olKQJ
-   KqU183Uil1nzjYoHM2or+DuB1h5zAwOS6THhKjZpafz9uuCOl3FQ2AQMY
-   vaiHpB985hAAFLxvvLhT3OdaNLIxDCg6aBbmTCr5VKyT0n69E1/KJKQ1T
-   vKe5cdDQph9mqVEgTiz10crGsy9B73+vJIsgdcZSE5/yevxEK/Qo+49ph
-   dNg7aA3JtKwTJbOHphr/sZKo1jRiFi5m4aJkTTB04S5RW0fhpTI3DnnWT
-   w==;
-X-CSE-ConnectionGUID: EWpk/AXHRL6vHLV5SJJlWw==
-X-CSE-MsgGUID: ZbkRabewTemfJdZNLOWK1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5320865"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5320865"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:20:08 -0800
-X-CSE-ConnectionGUID: 1RgKIpmnRVWA5nuZdA+r6Q==
-X-CSE-MsgGUID: o5qV5jMKQOmwR2Tyd2EkbQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14137243"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:20:04 -0800
-Date: Fri, 4 Dec 2026 20:19:56 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
- deferral for static table devices
-Message-ID: <axMETGgCJy3ivXda@ashevche-desk.local>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMlvw1na
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B142B1F0093B
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 18:21:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796408481;
+	bh=GGUuAtCj63fkQKT3eSdH8qEmwNRy8o9aMzG+3sFJhCA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CMlvw1na171Gfo22tjhvEQnfp807YeRxkSprOmTE4GHHV0IgDDUpTm8a9SS81jSgK
+	 bdAd36mnd1t5rSJgF0c2wR0yLlOQcqp5DNqSAiyckeBuyHfAhUtZtTrdxisa42Yvmo
+	 UML6zvWhcfX+XX4kwrEGRDBGmp07xSwdp+aXWV5b7X+UcUnZIphJH0zE6gN9gqQnPh
+	 ovAA5lOkeMwculm3+DFFCBBZya3aoKD58MLlthlW2IwkZVv2CMct/JMKBJkO2mnbb8
+	 avPrkFa8f8szSDGEbKPN/ZGAf7lL5HbOZN05TdLZIdtVYWng+Gyz+6ivpwiaJ4s9mQ
+	 il8V7FQvpIvLw==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b00cf8f411so1590261fa.0
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 10:21:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHbq+UwiyR8ajww7ihjZnPwPglGdG0L+M26LOawjlUxtYsEMRdN/LajiJgMcPVC6fM/Ge87Zfvq7uX2pA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9AdUwllZ1nRKKqJ/Y9gbT9kP7HixjHeJdU8W3npeJCOx4c4BfW
+	7QnLygryWTwlt6UXg8HKm5OeX5U70kPmMgdh2I94iyvkqTvE8lOd6YrCgdPdVPRLwz5/NkQa0J1
+	q50QcNKg5y8cCL4GA0tG6zW3IB3swCwU=
+X-Received: by 2002:a05:6512:2381:b0:5c0:a67:e7d1 with SMTP id
+ 2adb3069b0e04-5c38616c10emr769918e87.12.1796408480077; Fri, 04 Dec 2026
+ 10:21:20 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -91,92 +59,102 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org> <axMB-AftnQYL0-e6@ashevche-desk.local>
+In-Reply-To: <axMB-AftnQYL0-e6@ashevche-desk.local>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 19:21:05 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gF8kUmdECNfvQNqr0sy3i=+rvEXr14LQz4eC=n-PLZYg@mail.gmail.com>
+X-Gm-Features: Aa3M54p_CcAnzU_8Gsh-Qp8uGnP-FiOO83MSom43VUdz8t-kBxlRPUWN4r-9oX8
+Message-ID: <CAJZ5v0gF8kUmdECNfvQNqr0sy3i=+rvEXr14LQz4eC=n-PLZYg@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Hanjun Guo <guohanjun@huawei.com>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 09:54:32AM +0100, Lorenzo Pieralisi wrote:
-> On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) are
-> created when the respective static ACPI table (GTDT, IORT, MPAM) entries
-> are parsed and the platform device resources, inclusive of their
-> IRQ number are stashed in the platform device resources to be used by
-> device drivers at probe time to retrieve the resource values.
-> 
-> For IRQs, this works well as long as interrupt controller drivers
-> managing IRQs for those devices are probed before the code creating
-> the  IRQ mapping out of static table GSI numbers is run, in that the
-> interrupt controller drivers create the IRQ domain that allow the actual
-> IRQ mappings.
-> 
-> So far, that's always been the case on ACPI ARM64 systems given that
-> IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
-> and those controllers drivers probe earlier than any code creating
-> GSI mappings out of static ACPI table entries.
-> 
-> With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
-> to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
-> is created when the IWB driver probes - that might be later than
-> the device drivers for platform devices created out of static ACPI tables
-> probe, resulting in failures to map the IRQs because the IRQ domain is not
-> registered yet so the IRQ mapping cannot be resolved.
-> 
-> This RFC series aims at solving this issue and should be used as
-> a starting point to build a solution and hopefully get some feedback.
-> 
-> PATCH 4 is a fixlet, I included with the series since I noticed
-> while updating the arch MEM MMIO timer driver.
-> 
-> Herein below, some technical details behind the patchset decisions
-> and questions to be addressed.
-> 
-> ================
-> Misc design info
-> ================
-> 
-> The main idea behind the patchset relies in augmenting the ACPI
-> static fwnode with a structure backing to stash GSI number,
-> trigger and polarity (and possibly its "name") so that the device drivers
-> can retrieve their values in a uniform manner when the device drivers
-> probe, the same way it is done on OF.
-> 
-> I converted IORT table platform devices to provide an example of
-> what it looks like and check whether that's the right direction of travel.
-> 
-> A question I have about this approach is that resources for a given
-> device are stored in separate data, struct resource for MMIO address
-> space and ACPI static fwnode for GSI data.
-> 
-> I decided to handle the arch MMIO timer conversion differently as
-> a point solution. Converting the arch MMIO timer to ACPI static fwnodes
-> would require creating an ACPI static fwnode per-frame and would
-> complicate things for not much. Instead, I just stash the GSI
-> number and properties in static data per frame (that exists already,
-> struct arch_timer_mem_frame) at GTDT parse time that can be
-> used by the driver later to map the GSI when the MMIO timer driver
-> probes.
-> 
-> acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
-> a missing IRQ domain and therefore enabling probe deferral.
-> 
-> The fwnode API was augmented as well so that device drivers can actually
-> retrieve IRQ numbers using standard platform device APIs:
-> 
-> platform_get_irq*()
-> 
-> when the fwnode itself is an ACPI static fwnode value.
-> 
-> I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
-> IRQs to an IWB and checking that IRQ mappings and probe deferral work.
-> 
-> Feedback more than welcome.
+On Fri, Dec 4, 2026 at 7:10=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Mon, Nov 30, 2026 at 09:54:34AM +0100, Lorenzo Pieralisi wrote:
+> > To describe and map GSIs for firmware nodes created out of ACPI static
+> > table entries in a uniform way later than at static tables parsing time=
+,
+> > it is required to store GSI data (number, trigger/polarity and name) in
+> > the ACPI static fwnode for late retrieval.
+> >
+> > Define an ACPI static fwnode structure and add to it data that can stor=
+e
+> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+> > and implement irq_get()/property_read_string_array() callbacks for stat=
+ic
+> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwn=
+odes
+> > in standard manner.
+>
+> ...
+>
+> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_ha=
+ndle *fwnode,
+> > +                                             const char *propname,
+> > +                                             const char **val, size_t =
+nval)
+> > +{
+> > +     const struct acpi_static_fwnode *node =3D container_of(fwnode,
+> > +                                             struct acpi_static_fwnode=
+, fwnode);
+>
+> I find the following style slightly better to follow
+>
+>         const struct acpi_static_fwnode *node =3D
+>                 container_of(fwnode, struct acpi_static_fwnode, fwnode);
+>
+> > +     unsigned int i;
+>
+> > +     if (strcmp(propname, "interrupt-names") || !node->irq_count || !n=
+ode->irqs[0].name)
+> > +             return -EINVAL;
+>
+> Okay, so it's stricly limited to IRQs for now.
+>
+> > +     if (!val)
+> > +             return node->irq_count;
+> > +
+> > +     nval =3D min_t(size_t, nval, node->irq_count);
+>
+> Can we avoid _t variant of min() please?
+>
+> > +     for (i =3D 0; i < nval; i++)
+>
+>         for (size_t i =3D 0; i < nval; i++)
+>
+> > +             val[i] =3D node->irqs[i].name;
+> > +
+> > +     return nval;
+> > +}
+>
+> ...
+>
+> > +struct acpi_static_irq {
+> > +     u32 gsi;
+> > +     u8 trigger;
+> > +     u8 polarity;
+> > +     const char *name;
+> > +};
+>
+> I see a big potential of reusing this data type elsewhere in the kernel. =
+Can we
+> have it somewhere in acpi.h or close enough and name like struct acpi_gsi=
+?
 
-It doesn't look awful in my opinion. But claiming them ACPI static nodes seems
-too premature. These are for IRQ so far, perhaps name them accordingly?
+It is defined in acpi.h AFAICS.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+I like your suggestion for the name change though.
