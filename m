@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418658;
-	b=XFra0yCc2osfez0Se+YccB5/lt0KBo6k3kALJ0WT/bvp1elZNjPcjvxU8ock4bUsZSD6
-	 0hfZ8kFeoPbUaD/jykLQDOFpjSm5w6WI8D8GU3Q/iLxBGow5/qOtWptdWboYyvMPbcW2k
-	 L85da5KKWdMv0vbhzkqH7z3hAiFeF8S76fl37NSJ9LAWywEnXjgLzQXd1m0V8euZtYA9S
-	 RXSKNjPcw/i9FpDy0KYbZCjPQcu4OBoRc+ngs21ZPmGa+9TJbt1gOkTziyNlfK/nxn7Lr
-	 plLSRcuBiAKR7mTbjQScME/lOJetbIqPv1w6PtAMYOufSjlmN3l/V1tHgib7+Ae+5Aw==
+	t=1796418664;
+	b=p5XrtSFD1vjsEUlfBt3TjMQUTzJwl6xmrFB+w8IqYps6S8Fu0uZr4T3VMz7n1Rd6B1sz
+	 msEJQ84pQhOErHJjS0ekiH6NF+MMUCd5bPpttLeE9uFpVYjYPvtPOKh/xrhc6cZRtMwUk
+	 YMQ+ojoiIrpc7s18ADcINOKHzcsw7Tmj1rcLNKEmp2SXZjqaV5kdBbRsv4yZRHyQ6jMoH
+	 /sWr2vJGgnlK9FVhUeSAH0BsI9DQsFFgEhAbZ/nG/09462mDcmXNUVbI238ZEm+DAxdI6
+	 cosK749eoMCtgPls6/tQizIeKpxV9LwfTi1sFkkiO7zeesBT22HoWXuGMO81Wg4EYAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418664;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wTZLeh05KuDwM98tN/i/yxMJOKRMnUQ8FJE37PxiOmA=;
-	b=EFnRwL31K8ft7oUsgJmMvXrP17vBnLGHbbziDevvuHqw5GwE6djbMZ0Isvg3fhALQ3rP
-	 r0C5nDTaKeBrpcwwCTf5EnAuElk+/pz5fdRC9GGVL3a7a5vR+dTakBSNl9QdG4r1SWlxJ
-	 fFpawgowsoaMjGI+Ed6RcXAgWLNswtqIx7QBAtRXSDgHNRuWZDM5RClTNV0Y1Fuj30nZ1
-	 uqmtWcMMn80qZmNrQ9MVEihiyUZK0XM9/TMKfMCPODQlMeSzVusqFrBbgGvaSZUlp5PGW
-	 U0BHW/uPQ+MydLzcFgshzmPb1GDtcJIg5wrDoWwswepWL3QWl+PgZ9LGQM8HSgEMt9A==
+	bh=nSPZOCIP+xA63jcJizIrw4ZzxHvXRsdxKhzm+RBbG+A=;
+	b=GmVjGubvhwV0ExBiuwQVQxAQahuUwe3uQp1AJv2xZ8v6zknnowoGV/JFwsazIRaq6Ga7
+	 l1lQ8LfHWB/Fq6LC1WL/3VQbP9Q0y4C0WB2PTPCfoogCSq7PbFwGN41XeEmUyHphKDGzh
+	 +X30KzeTTJfWvX3rne5DS3mEsiI+B5v8VHoBCfsRHVjXJa1Zeoi/b/Uovz7R8Fcpp3IWm
+	 Zq7Kce2WHSL4n/jd90p5fx+M0XCQvAKFCUw/qu8J+IFpdUJPULaD+RvMVZXVw529UPpS1
+	 vFJnBjNl4v8NPsGSsrwpYT2gPcvCKEOzBu1ukZxRjTWLN7y7i4NBvS6JACPTcCYPWvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vak8H2gO;
-	arc=none smtp.remote-ip=91.218.175.53
-Received: from mta0.migadu.com (out-53.mta0.migadu.com [91.218.175.53])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u1WBc+bC;
+	arc=none smtp.remote-ip=95.215.58.233
+Received: from mta1.migadu.com (out-233.mta1.migadu.com [95.215.58.233])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC94606A32C
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 21:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC94606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EAA606A322
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 21:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69EAA606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vak8H2gO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u1WBc+bC
 X-Envelope-To: driver-core@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=qj/6hneNWsInoGW2mgznmJXSGdY9wE/c1nhUM5fG74w=;
+DKIM-Signature: a=rsa-sha256; bh=DpgA0N7+POIzPl8/ZnBWnaXytV8111zbW8QsYhDJ+Lk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796418656; v=1; x=1797023456;
- b=Vak8H2gOXUnHTe8grj97mje1MRZkbZjtD8SSwbuXlc4zz6WuPH2ES0UopVoZ6qGEM3y7WAnw
- uVcQnxtW+ImwdZdBoNaTG0EaXXpN6FgvjSRdMUWpF9dKZRWWy2yv6aFxhB7jO8wwnZOxzrLOP3f
- X7vt9jfcZzZrIBRmMbQs3GUs=
+ t=1796418661; v=1; x=1797023461;
+ b=u1WBc+bCYpQJ/SWAu/3cBw3eDTJPEt9T6dQTwu7WlXRP7EBAZ7iqgO0bfUZaXpVo90KyyH42
+ 5d6+9MxirJNtIRJ2gKz+Dfgocq1zzm4okjGuziAjvazzNSTy+H0DOSY5/fj/Yg7kgmXtcHeX/ul
+ RT53r+LC6kxymWjOl4l0ao2o=
 X-Envelope-To: driver-core@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 986d3277379ae4c1;
-	Fri, 04 Dec 2026 21:10:53 +0000
-X-Mizu-Trace-ID: 986d3277379ae4c1
+Received: by smtp.migadu.com with ESMTPS id 0d6fe80d27854596;
+	Fri, 04 Dec 2026 21:10:58 +0000
+X-Mizu-Trace-ID: 0d6fe80d27854596
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Christian Brauner <brauner@kernel.org>
@@ -60,9 +60,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-fsdevel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] kernfs: don't look for open files of directories when draining
-Date: Fri,  4 Dec 2026 13:10:30 -0800
-Message-ID: <20261204211034.3436390-2-shakeel.butt@linux.dev>
+Subject: [PATCH 2/3] kernfs: add a sequence count to directories
+Date: Fri,  4 Dec 2026 13:10:31 -0800
+Message-ID: <20261204211034.3436390-3-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261204211034.3436390-1-shakeel.butt@linux.dev>
 References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
@@ -77,40 +77,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-kernfs_drain() calls kernfs_should_drain_open_files() for every node it
-removes, directories and symlinks included, and that reads
-kn->attr.open from the node's union.  For a directory, the field
-overlaps dir.children.rb_node, which is NULL by the time a directory is
-drained, as its children are removed first.  So it works, but only
-because of how kernfs_elem_dir is laid out.  The next patch adds a
-sequence count to it, and with lockdep, attr.open then overlaps data
-that is not zero.
+To let readers walk a directory's children without kernfs_rwsem, give
+each directory a sequence count that is bumped around every change to
+its children rbtree.  kernfs_rwsem, held for writing, already
+serializes the writers.  The write section disables preemption, so a
+reader never spins on a preempted writer.
 
-Only files have open nodes.  Check the type first.
+New children are published with rb_link_node_rcu(), and the rbtree's
+own stores are WRITE_ONCE(), so a reader walking down the tree under
+RCU always ends on a valid node, and the sequence count tells it when
+to retry.  Rename writes kn->hash with WRITE_ONCE(), and
+kernfs_name_compare() reads it and kn->ns with READ_ONCE().
+
+subdirs becomes an unsigned int, so that without lockdep the new field
+does not make kernfs_node bigger.  kernfs.h only needs the type, from
+seqlock_types.h.
+
+No functional change.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- fs/kernfs/file.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/kernfs/dir.c             | 22 ++++++++++++++--------
+ fs/kernfs/kernfs-internal.h | 27 +++++++++++++++++++++++++++
+ include/linux/kernfs.h      |  9 ++++++++-
+ 3 files changed, 49 insertions(+), 9 deletions(-)
 
-diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
-index 08c29eb3f435..b141c09aadbe 100644
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -837,6 +837,13 @@ bool kernfs_should_drain_open_files(struct kernfs_node *kn)
- 	struct kernfs_open_node *on;
- 	bool ret;
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 4cb505242acb..9acefb8713fd 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -348,12 +348,14 @@ static unsigned int kernfs_name_hash(const char *name,
+ static int kernfs_name_compare(unsigned int hash, const char *name,
+ 			       const struct ns_common *ns, const struct kernfs_node *kn)
+ {
++	/* readers without kernfs_rwsem can race with a rename */
++	unsigned int kn_hash = READ_ONCE(kn->hash);
+ 	u64 ns_id = kernfs_ns_id(ns);
+-	u64 kn_ns_id = kernfs_ns_id(kn->ns);
++	u64 kn_ns_id = kernfs_ns_id(READ_ONCE(kn->ns));
  
-+	/*
-+	 * Only files have open nodes.  For a directory or a symlink,
-+	 * @kn->attr.open would read another member of the union.
-+	 */
-+	if (kernfs_type(kn) != KERNFS_FILE)
-+		return false;
+-	if (hash < kn->hash)
++	if (hash < kn_hash)
+ 		return -1;
+-	if (hash > kn->hash)
++	if (hash > kn_hash)
+ 		return 1;
+ 	if (ns_id < kn_ns_id)
+ 		return -1;
+@@ -408,13 +410,15 @@ static int kernfs_link_sibling(struct kernfs_node *kn)
+ 	}
+ 
+ 	/* add new node and rebalance the tree */
+-	rb_link_node(&kn->rb, parent, node);
++	kernfs_dir_write_begin(kn_parent);
++	rb_link_node_rcu(&kn->rb, parent, node);
+ 	rb_insert_color(&kn->rb, &kn_parent->dir.children);
+ 
+ 	/* successfully added, account subdir number */
+ 	if (kernfs_type(kn) == KERNFS_DIR)
+ 		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs + 1);
+ 	kernfs_inc_rev(kn_parent);
++	kernfs_dir_write_end(kn_parent);
+ 
+ 	return 0;
+ }
+@@ -442,12 +446,14 @@ static bool kernfs_unlink_sibling(struct kernfs_node *kn)
+ 		return false;
+ 
+ 	kn_parent = kernfs_parent(kn);
++	kernfs_dir_write_begin(kn_parent);
+ 	if (kernfs_type(kn) == KERNFS_DIR)
+ 		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs - 1);
+ 	kernfs_inc_rev(kn_parent);
+ 
+ 	rb_erase(&kn->rb, &kn_parent->dir.children);
+ 	RB_CLEAR_NODE(&kn->rb);
++	kernfs_dir_write_end(kn_parent);
+ 	return true;
+ }
+ 
+@@ -1056,7 +1062,7 @@ struct kernfs_root *kernfs_create_root(struct kernfs_syscall_ops *scops,
+ 	}
+ 
+ 	kn->priv = priv;
+-	kn->dir.root = root;
++	kernfs_init_dir(kn, root);
+ 
+ 	root->syscall_ops = scops;
+ 	root->flags = flags;
+@@ -1125,7 +1131,7 @@ struct kernfs_node *kernfs_create_dir_ns(struct kernfs_node *parent,
+ 	if (!kn)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	kn->dir.root = parent->dir.root;
++	kernfs_init_dir(kn, parent->dir.root);
+ 	kn->ns = ns;
+ 	kn->priv = priv;
+ 
+@@ -1158,7 +1164,7 @@ struct kernfs_node *kernfs_create_empty_dir(struct kernfs_node *parent,
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	kn->flags |= KERNFS_EMPTY_DIR;
+-	kn->dir.root = parent->dir.root;
++	kernfs_init_dir(kn, parent->dir.root);
+ 	kn->ns = NULL;
+ 	kn->priv = NULL;
+ 
+@@ -1936,7 +1942,7 @@ int kernfs_rename_ns(struct kernfs_node *kn, struct kernfs_node *new_parent,
+ 	if (reparent)
+ 		kernfs_put(old_parent);
+ 
+-	kn->hash = kernfs_name_hash(new_name ?: old_name, kn->ns);
++	WRITE_ONCE(kn->hash, kernfs_name_hash(new_name ?: old_name, kn->ns));
+ 	kernfs_link_sibling(kn);
+ 
+ 	if (new_name && !is_kernel_rodata((unsigned long)old_name))
+diff --git a/fs/kernfs/kernfs-internal.h b/fs/kernfs/kernfs-internal.h
+index 9bba1fc8acfd..00e57f3c1397 100644
+--- a/fs/kernfs/kernfs-internal.h
++++ b/fs/kernfs/kernfs-internal.h
+@@ -17,6 +17,7 @@
+ #include <linux/xattr.h>
+ 
+ #include <linux/kernfs.h>
++#include <linux/seqlock.h>
+ #include <linux/fs_context.h>
+ 
+ struct kernfs_iattrs {
+@@ -170,6 +171,32 @@ static inline bool kernfs_dir_changed(struct kernfs_node *parent,
+ 	return READ_ONCE(parent->dir.rev) != READ_ONCE(dentry->d_time);
+ }
+ 
++static inline void kernfs_init_dir(struct kernfs_node *kn,
++				   struct kernfs_root *root)
++{
++	kn->dir.root = root;
++	seqcount_init(&kn->dir.seq);
++}
 +
- 	/*
- 	 * @kn being deactivated guarantees that @kn->attr.open can't change
- 	 * beneath us making the lockless test below safe.
++/*
++ * Bracket a change to @dir's children, so that readers walking them without
++ * kernfs_rwsem retry.  kernfs_rwsem serializes the writers.  The section
++ * must not be preempted, or those readers would spin until the writer runs
++ * again.
++ */
++static inline void kernfs_dir_write_begin(struct kernfs_node *dir)
++{
++	lockdep_assert_held_write(&dir->dir.root->kernfs_rwsem);
++	preempt_disable();
++	write_seqcount_begin(&dir->dir.seq);
++}
++
++static inline void kernfs_dir_write_end(struct kernfs_node *dir)
++{
++	write_seqcount_end(&dir->dir.seq);
++	preempt_enable();
++}
++
+ extern const struct super_operations kernfs_sops;
+ extern struct kmem_cache *kernfs_node_cache, *kernfs_iattrs_cache;
+ 
+diff --git a/include/linux/kernfs.h b/include/linux/kernfs.h
+index 803294a67e47..5d0c1122cb8d 100644
+--- a/include/linux/kernfs.h
++++ b/include/linux/kernfs.h
+@@ -18,6 +18,7 @@
+ #include <linux/uidgid.h>
+ #include <linux/wait.h>
+ #include <linux/rwsem.h>
++#include <linux/seqlock_types.h>
+ #include <linux/cache.h>
+ 
+ struct file;
+@@ -160,7 +161,13 @@ enum kernfs_root_flag {
+ 
+ /* type-specific structures for kernfs_node union members */
+ struct kernfs_elem_dir {
+-	unsigned long		subdirs;
++	unsigned int		subdirs;
++	/*
++	 * Changes to @children are made with kernfs_rwsem held for writing
++	 * and inside a write section of @seq, so that readers without the
++	 * lock can walk @children under RCU and retry if it changed.
++	 */
++	seqcount_t		seq;
+ 	/* children rbtree starts here and goes through kn->rb */
+ 	struct rb_root		children;
+ 
 -- 
 2.53.1-Meta
 
