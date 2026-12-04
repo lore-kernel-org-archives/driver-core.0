@@ -1,86 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394287;
-	b=lDb8lpL6cL3A52BzDxjt5eE8jGb3Uu3vzbcWS9bi9nd26X2HAFCgdem/Y16sK8hGHqE1
-	 g1zvmw71UJW81Q87hOvvsV8gT1N2aARwDhGsrxUEMjf8LlnxNAl3LWRqm+Bs9CXDwi6fz
-	 2qkIVAxq4ubDPG370w8L7rn379qj3t8e5WUCsrQnXQ1sl9MSdggxODMKQch3ZvIq/00SN
-	 p6gTJ5VHczt5nEb6xy5CVzy8i6idz2v1y1DzaFtCxBk/riwQ3rA/KVZxDsRGBpuFpSK7q
-	 SPMqpyalsPvu37sFMXD7VRAsVfmFff9USLOMP8bsJjC0zeTvxSiejxuTNyLbcYSpCGg==
+	t=1796398539;
+	b=wfwJ28HwWK5V9k2qGHIgVrXehZkmmsZ4KxqIzLH/E4Faam7plfTCYswPNsND9Xjq0WKH
+	 SmwumWz9du+VJp4wk49+//+GN0131k6Q1q6MK+kH6BdxZa1mWsRxY3SLUta3oQY0IUQlQ
+	 LuSgA6VEYuQjXHBO6J+jQxALMRllqIfQSKf1FYoGy7WIGCGmtQdyMdOzig862fiH4nvSM
+	 fUvk3lYRVmNnMKjHv9YXcy0zTpqDRB2e8tMUtl+IcFKVHvzmam0Y5ryYbmsCBFVN0zQQX
+	 skPyqLNJnNor/2P/QIEQ6E8bAJRZ6n9SNSDA+vqVHVBgcCvkTENjT7lpiqcudaf/1qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394287;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=3xHVGlssRFbqIfxPzdW80lv8vUthbLPrQP4ewR+CA0k=;
-	b=KjUc37PvdPHRkR9gGwE54xkE0GGQ5lL+3WttupbTjJtKvhXgsG7h6kofk+DxdTERhrCQ
-	 b+Hxg8biEdrHTusvkRebTbQC/1BC7Xmpv7ejZvhtocrfdwbdmtEi0yc+/VYu32jqLENa1
-	 u1XbL+FirXsc94gfakb+YpJHlbz6DMP1fS6amaN1ZkPN8gnSl+8uA2O2cbUA+KQmp/OW8
-	 ntpjPasyuw4y6e5en4vzpNVytw5ZSahGale+IMydLnsOcXPRYc88dDTyGiSjWxYRShWru
-	 Wnxw8VfDVZPRuHSHpihu1qMNdRCVDVKwf/Nla1lDHy6Z9K/EVseSUtKyx+qsPx+gfBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398539;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1dUM6wPL35PlQBP+zP7RfQqgcvetqSMX2sgI9rsglsw=;
+	b=yFd3jF24ZYG2NPudRa2zp+2yFSgwK82b3Gz5uFoMeEwoYhF1zORiNcCexRnN6eWbnX+/
+	 6zJ2sCM45NrKYgB1KaCvxvDHKBBsogsunSdK60+RTa9gdxM82LCyxFpuvH8ye04tU0weg
+	 IRFx+Zu9QlnreoJaNI0KgNoFaFyrJxqPm3NcdRFch1b4bskwmz0oKXOuJ7Xrt2zgzdYAP
+	 NtomV+j+GaGcDah42I50TVCgU8jebLmnYOW74PGxyjQWytgS7vjXtgw0DmbSI8/0KNY83
+	 d5H7G3lnQECCI9/HIPtn4LWEfjBhxTbzg6fy8nlUAH6fKPo0dxvqiVel/QWhbYf5MGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UBsxACv5;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=o8vfyUyz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DP2wm9Ij;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76747606A322
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 14:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76747606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF55D606A32D
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 15:35:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF55D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UBsxACv5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796394287; x=1827930287;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+64EeNmW63Q5YatPNatsB0J9S0WI/5NfbD3Fzk7mrA8=;
-  b=UBsxACv5XpvV/5ot3n58+uq6WpVY7zzUnn0ma2ODb1EQ26guDreVe6aI
-   woOXc9pcH2CQqD/sb7bi3epRYUKcmlGjt0EgiTcFNKKtZICbfDHJKhqte
-   Dmnh3IAaxs4WE3hiD1g96MWArhpUZ7vUi7Iifo7/OEKGJOxMkl/2fLQWQ
-   uJ/PAqrfF2uLqz2VNVzNw2T+ey6FLD7Zs2enHbjVI0J70bSxNtA9cus1k
-   Q/8Z3Vlh79Z0Wv/aycy+Ydj29PRr7jG7XtDNtN9ZzwWLrfft4hnif5Y7b
-   YtTNiGrx7GT2rSlcoEjwjnkn2EBfo32McWo+d02LSi+Oxs+mHYjnUwDkH
-   w==;
-X-CSE-ConnectionGUID: tKAf/ChTRL6VEFgBQIJZiw==
-X-CSE-MsgGUID: kM/TUAQrToe2Mmb+lm63yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="131047"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="131047"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:24:45 -0800
-X-CSE-ConnectionGUID: BYuwJ4b5SO+fA0iEVW6cLQ==
-X-CSE-MsgGUID: mAGARILnSoGtWGH2v8yUQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14255311"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:24:43 -0800
-Date: Fri, 4 Dec 2026 16:24:41 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] devres: update node debug info on in-place
- devm_krealloc()
-Message-ID: <axLNKbIEJ5Hj8q1Y@ashevche-desk.local>
-References: <20261203005704.3066960-1-ericyunlinchiang@gmail.com>
- <axFVq1Fy8RH4T9wt@ashevche-desk.local>
- <20261204003919.2280818-1-ericyunlinchiang@gmail.com>
- <axKEOJQmHug5dS3I@ashevche-desk.local>
- <axKHziVVY2-pWpoH@hovoldconsulting.com>
- <axKfToclbs9z5hb7@ashevche-desk.local>
- <axKhbvNS0lyuM6oN@ashevche-desk.local>
- <axK3MOd2_xpJeyMt@hovoldconsulting.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=o8vfyUyz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=DP2wm9Ij
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id F20A61300379
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 10:35:36 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 04 Dec 2026 10:35:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796398536; x=1796402136; bh=1d
+	UM6wPL35PlQBP+zP7RfQqgcvetqSMX2sgI9rsglsw=; b=o8vfyUyz+LgB46hRUH
+	FfnXEtzophLi/ws0tbmQQ7cgrhqQhJwa4GqYA84wtwrbVIbTY+TPIybXbbm06IiP
+	nFjH18DndfZ87HYiWLg3SJPcO5sANyd7dpj9e0wmiMolLw1y9n/MIc2KiC+zTRIL
+	NrYJn8EcunE5zVWY2T6LT83MsF0sRFleH1vl705Qm5T9D/Ad7xicOUfJ+dOP7/fu
+	tDANqrY2qRX8h6P+BBn6Yg2kAjIAuXT19eIalNcvJvEdwFXvhtPeIkbduAJsgT+/
+	UyqA1iG46sy4GJx15Hg0p/5w4dob6c3alsPzHXtJFtNDwZp8Ld4VA1ANLV5s5bZL
+	IYBQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796398536; x=1796402136; bh=1dUM6wPL35PlQBP+zP7RfQqgcvet
+	qSMX2sgI9rsglsw=; b=DP2wm9IjQw9K/SJXAefOvrZ7qzVVvxK6JzUuroKdSE6g
+	Ac9JIO3/XMe6lMNdxIF2p6ajRgy4mLpFHx8lQOCCTzlgNYUWAxl4xpqfDxhUYYgy
+	VXlSC3zkrasLo1+8bq+dGDdUNOKag8ox7WTpL6L9l1tiGBuc4JYJNzl7HbGYipFv
+	9mTPlYkdpZFv5yZoLLZCLdo3Xt6lM5Xx1O7gge1fCr40hx9g5Ahvt2Fa/pWt71Op
+	j/ja+3dc+mbh5UtlOoQSbvsOoSlGXHAim/3qSgAc2mZJFJfUoHJBrjxrmj5pf9wO
+	sp/EcNa46WwBi/AfBdWUSWQaYMcZRW1h9cUEZyReLA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796398536; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGRyaXZlci1jb3JlQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm1:rsa-sha256:aIOP76nHDHTcfsl2Vky3FzKVeNXvDJEnTWn+o3HXpXKnhyD
+	o1JeTmc0mXXyzU9JWb+NyWD4gXe28W70bIaJGBwVpVe1Kt9/3IxoJbSmf8uraaJf
+	aNVkOEE9HDHgSa2OF/jMlFgtDfg1US+OtbL2+aqsA2QtVg1orJrpP8lDPF0htgEe
+	aiDaOd9DdiCfBxcxudO4gtvkCKVfACc9hJnYcyJ2CDhRLPCveME8NsB2f2fou94n
+	JCDVU8TgQMm6qB2YvXpc8PGYlsUVQElKDz2RyPGD0UVxzlKNeCuXNJ46W3q8XbUz
+	RjSeV7OaEMc4IHHS1mIBzy+IdoMcOSQQ5ZqUVog==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:htK2WQ2WQdYpk9MydmMSz6L32xFxudBAk1+BsyQPXJc=:+hZ9+Hxrgu6LMTXlwdL2ZccBeOmpURnGH5MyEqv4/bo=;
+X-ME-Sender: <xms:yN0Sa1ISBTQh6HjdFWTMroZPbbC9PckF3iB5ErueyG557dqtzISzHA>
+    <xme:yN0Sa79MxY_wBAcvulVPtyWHTNyK831a_0xNPToUffX3zd5LsVYhjE3c3hsf3zavz
+    Rfp_8UvIehkZ2W5Lfzr47t3zCWhB6kUyUiX2WUexv6h7tzaW-_fJMMK>
+X-ME-Proxy-Cause: dmFkZTEXWTk3vbfO2ZPJvU99Mi3EHh0qp/LrbZlRCtzVEB6IikEHluPmnnjLESor+Bqj2T
+    o9tVIH1va+jMW5KAYiwxknu8F2ZFFzc0gpfs9azIje+hpUdF4vWJgtD/NMaEu8JTSlVMBn
+    WNxopAfMXu4CAOcgOmc9WWpFaV/BwdzjzAKcKeZZ6H1mcm5ZX5jImoVlrma7Ort8DICWBW
+    vn5MS+cVYbxyHWTgR6woYXP3ttBeJBrw0E++QxBRQ4PRNzpi75zNdZgSbmFBgQla5okEaA
+    6hIX2Mw72lAJ3r5dDdxp6HptHz9g3t3Nh8PnKffeTlU6NiYQ3Q+O8Nd2FuMBuXiutZl9mN
+    mudJ58u8932zg8NgWpXGrqBVYlmZYnBiS15RyQc5sZnMdrDLA1/v0OnnXPrlqoKgrW2XuR
+    oYaXg1jE3e9Lg2h/JpQxq/d9bVPejrTteD/Ngg9uQ1WveMrrsfeKQB3xe0D3ZgFRS07Il6
+    brMyNU9KWagSNpnsPg9X5lqOmn4ZKkxmPUxbH76vWKroNSTYPKGVCbiaV4DbpnI8IxFFbd
+    4xWE7pTqftKgY2uUpshI1b+X2IXCODpZ77JafS2FYZ49V3deXKocFv/2OKGyV/9GpEKxZZ
+    MypfPsQ8y6sCgKYrsVal7ewGKA8ME3B7b8tTkKuLQUF6pcB8maInuZgqpm/w
+X-ME-Proxy: <xmx:yN0Sa2tWx704IrZteLcA0b8cb82fJt3N-fYyyShkNTmdURSHUD8A0w>
+    <xmx:yN0Sa5DJa0XZhjE4z91f2iMz-gJMOkyPDoMk_akaJwBNisNj70Ne1w>
+    <xmx:yN0Sa4Oga6XHanxAye21pyHct-imqLI4liNuKi8jJF6QDzx-KOkpyA>
+    <xmx:yN0SayzegfsWgkIgHq2-AZvCtdvxvldoMLQ8DG9hFKLHw49aFP2PyA>
+    <xmx:yN0Sa2g9p_qHdDlZSsoYbuA2IZfj3vvmAAHyjkQiUXAcKxUy7H_veJCc>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 00A9AB6006E; Fri,  4 Dec 2026 10:35:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -90,49 +114,76 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axK3MOd2_xpJeyMt@hovoldconsulting.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-ThreadId: AnOZWMQir22N
+Date: Fri, 04 Dec 2026 10:35:15 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Tejun Heo" <tj@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261203-b4-kernfs-chown-mode-v1-1-8dfef37010fb@bacik.io>
+Subject: [PATCH] kernfs: use the refreshed mode to drop setid on chown
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 01:50:56PM +0100, Johan Hovold wrote:
-> On Fri, Dec 04, 2026 at 01:18:06PM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 04, 2026 at 01:09:07PM +0200, Andy Shevchenko wrote:
-> > > On Fri, Dec 04, 2026 at 10:28:46AM +0100, Johan Hovold wrote:
-> > > > On Fri, Dec 04, 2026 at 11:13:28AM +0200, Andy Shevchenko wrote:
+A chown through an inode with an old copy of the mode can leave setuid
+or setgid set on the node, drop a setgid bit that should stay, or fail
+with EPERM for a caller that neither owns the node nor has CAP_FOWNER.
+All three reproduce with sysfs mounted in two network namespaces, a
+chmod through one mount and the chown through the other.
 
-...
+notify_change() sets ATTR_MODE only if the copy has a bit to drop, and
+chown_common() goes by the copy for ATTR_KILL_SGID. "kernfs: refresh
+the inode before changing attributes", which this builds on, computes
+the mode again but keeps both decisions.
 
-> > > > > Doesn't matter. We should not lie to the users of the traces. If size was not
-> > > > > shrunk, it is not changed based on what the caller of krealloc() asked for.
-> > > > > If you want to add that to the trace, it should be an additional field or
-> > > > > so, not the lie. OTOH you can introduce memory shrinking support to krealloc()
-> > > > > but I have no idea what will be a perception of any of these approaches.
+Fix by making both decisions again from the refreshed inode, which also
+means EPERM for such a caller where only the node has a bit to drop, as
+with a current copy.
 
-> > > > I believe krealloc() can shrink, unlike devm_krealloc().
-> > > 
-> > > Do we have a test case for that? Because as I read the __do_krealloc()
-> > > I see that *sometimes* (if some conditions happen)it might allocate a new
-> > > buffer with a smaller size.  kasan_krealloc() in all three cases returns
-> > > the same address back without any reallocation done.
-> > > 
-> > > Where am I wrong?
-> > 
-> > So, for krealloc() required alignment is hard coded to 1, so the only way to
-> > shrink is to use __GFP_THISNODE, but node is also hardcoded to NUMA_NO_NODE,
-> > so no, there is no way to shrink memory with krealloc().
-> > 
-> > Please, correct me, if I'm wrong.
-> 
-> You're right about reallocation, but it seems devm_krealloc() do fail to
-> honour __GFP_ZERO when shrinking.
+Fixes: 3ff195b011d7 ("sysfs: Implement sysfs tagged directory support.")
+Reported-by: Tejun Heo <tj@kernel.org>
+Closes: https://lore.kernel.org/all/1347ee3f0a83e14e2ef5db37147e3966@kernel.org/
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+Applies on top of
+https://lore.kernel.org/all/20261203-b4-kernfs-setattr-refresh-v1-1-b66a2529427e@bacik.io/
 
-It might be true. Bart, who is the author of devm variant, if I'm not mistaken,
-is already in the Cc list to comment.
+ fs/kernfs/inode.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
+index 88d0c0c875184..ef0c0093e1c50 100644
+--- a/fs/kernfs/inode.c
++++ b/fs/kernfs/inode.c
+@@ -117,12 +117,25 @@ static int kernfs_setattr_refresh(struct kernfs_node *kn, struct inode *inode,
+ 
+ 	kernfs_refresh_inode(kn, inode);
+ 
++	/*
++	 * ATTR_KILL_SUID without ATTR_FORCE is a chown, which picked
++	 * ATTR_KILL_SGID by the cached inode too.
++	 */
++	if ((ia_valid & (ATTR_KILL_SUID | ATTR_FORCE)) == ATTR_KILL_SUID) {
++		ia_valid &= ~ATTR_KILL_SGID;
++		ia_valid |= setattr_should_drop_sgid(&nop_mnt_idmap, inode);
++	}
++
+ 	if (ia_valid & (ATTR_KILL_SUID | ATTR_KILL_SGID)) {
+ 		iattr->ia_mode = inode->i_mode;
+ 		if (ia_valid & ATTR_KILL_SUID)
+ 			iattr->ia_mode &= ~S_ISUID;
+ 		if (ia_valid & ATTR_KILL_SGID)
+ 			iattr->ia_mode &= ~S_ISGID;
++
++		iattr->ia_valid &= ~ATTR_MODE;
++		if (iattr->ia_mode != inode->i_mode)
++			iattr->ia_valid |= ATTR_MODE;
+ 	}
+ 
+ 	/* may_setattr() would take kernfs_iattr_rwsem again */
+---
+base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
+change-id: 20261203-b4-kernfs-chown-mode-8dfef37010fb
+prerequisite-change-id: 20261203-b4-kernfs-setattr-refresh-b66a2529427e:v1
+prerequisite-patch-id: bccd06fdcc285b16afbaea74d74e5a7e77c2518d
