@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386925;
-	b=VDf1Jyo+wK4Cp3X1Br7GB1ULppxCF4G3Fr71XssjXNgEw7diAGreXaffx0HQsyD2sNHi
-	 zySN2M/NfFmt6/tlyJnH7liovkF9W5GLgOiBMWdlEi0wf1iVYvJPMjHuFxHLQ+n/SL1fY
-	 LvI/j4/DZz+qwe2Wwrheenftl0HstsSlg4bx+7nqr+7oG0W7kAXpFTndatMo/KQMI+woF
-	 67rSJj0xlnnlGdpH0ujv/q8Ccvs+fSDpmJA71tEH0LEJ1Lj8Nst1Sfeptbty+6jyLhixU
-	 oAH5lBDOSd/Ib+/Y/Iw3eaggNJB178r5EoCLF2MSjuKaDnETUIbF3wyRFXjBCj/SQ0w==
+	t=1796387355;
+	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
+	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
+	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
+	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
+	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386925;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=WbqgW2dNVeGiidiWTMXg6h7mcrf0P2gWmwxJ4iFlmAM=;
-	b=SUd8W8NHqi8GZWRvyeP158agDv7X6zzodxR2pU8zB3gVaZmWLo/kDQvlHkduMvq5QCRB
-	 F7rlGTxGcqGiWsWVMM0ltn45iiDcZ/x9wTHNQTv/AH7kzQDiBope/Go7ENONOjEziGfyZ
-	 awhCL7A8hSialLaetDrwnFcOw0EhFlwGC8/oAippqSOQlpcoLMwWQ6C+onC06C1kLdaOV
-	 DKRRwi76JLkRZTxwrNqGnq7lCOK6O86Rjpa5rAHLkR18rGnevPqpzj4QLW6WwxUDzstSb
-	 xufn/tnyvZGlEqlsLQfbicg7l5pH/bgcLi6wUTDxHa+4c7Qq2i/fmS1S+Y0A0TF0pCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
+	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
+	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
+	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
+	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
+	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K5lzYTR+;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2045B606A687
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 12:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2045B606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
+	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K5lzYTR+
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 76D22240101
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 13:21:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796386917;
-	bh=WbqgW2dNVeGiidiWTMXg6h7mcrf0P2gWmwxJ4iFlmAM=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=K5lzYTR+73YWMdjVQVKFbwoQvBKnpQwmv5QKGS50JWJjkq+lp3ox1NAnFG4i1wJbK
-	 /9p3ynK9rhGOg4HkCJJCxLHX2GwuJ+x5JonrGVI/S0AA1z1FDmCP5xOfqdomGLHZq7
-	 w0X2ZfWbNpIg5clCR9Ecsrd2V4gOevWe5iMi2Mp7q2NuF/cLMlO3kVPu17SzfOU9i2
-	 0SJNFTxRa93LyEoJS9UyBv3Mi/TnaSg9Ss/DERhc3QbNXgxPwUGFhGS3EZwCDqflZb
-	 JCZ3ptVf3tglw7SV0VBLCUcU8QVwtCEtP59drEBkZ2tQH5EnN57o7uVSSvrLk6URFE
-	 zXQjGr3s55HQQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrGB3kRQz9rxG;
-	Fri,  4 Dec 2026 13:21:54 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:21:56 +0000
-Subject: [PATCH v2 2/4] rust: io: Add `RegisterArrayLoc::index`
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
+	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387355;
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
+	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
+	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
+	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
+	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
+	 LMOl7pylXgEsQ==
+Date: Fri, 4 Dec 2026 13:29:07 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -63,111 +70,229 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_disk_leds-v2-2-12815785ff8b@posteo.de>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
-In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
- driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=669;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=+AMWy+2YP2FMNDqXreBRoIdF+XFQir6T4hnTmM7WejM=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBdWcBqG7eyZCfdi50+bMjB1PHarWTK0CDYg
- ftWIg8tCzqJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9IiKhAAsx+/ApScmUS0nWWrZ0t0tWnh2W9tyk/
- 1JtZnJdfz3kz1l6YvX6bff9i9oLTtiEvuHXQSoNnNlSMwnrCAayog6SjIDhs1Br9Z5luXCOy2iW
- qPgiBxWcw+BTR0ydzo27LwPYX5rJIMKoX3G3jvhBIOdqVIPhBVR4dJnj7V+6567iV0mtPT0njCF
- zPWJy0uwoOnUTv4gYOszN2aPaI8GZaba1bO6G5ZYlmNWWC1nzAIqPw0MRoZY3i/s13PCkgvN52q
- nwjqmJlyql21mbMfR99K5K+cGztrfUnYZcUGYvapc/2tRJpZ97e8b2WJokR/cLcgXNa7d6enJVT
- QmcQW/3kz31TZrS71w3dSICcihLwEcS/nd5gOzQQOJsfDBmXC4ble0M9hy0GzoORATKIo0TctkM
- UElQO+YNB0mnlEhZRD1Mpk2vQCBbsgHh45riyvnwwBtxEMiC0rOWqb89FUofblyXCdnhOpSUVfc
- xM0WE91OF8PBhRDv4N8KAsk49xUOjm3MBHq22paZuzsOiDCaBHqReFrpTJ/JTOHyoVLZnMD8qgT
- Ft6HCFFgavQwKgM19t2AUzAGxg+ikZ6CQ4YIxgWmaDAP6JB49s/naC9XDMQPe8IAi8XVtxqdybs
- 3MwtEPWcqLvBMrEpYz3QP1vzY4+h69QpECZBolCeNuXARDaaxOfA=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
+Content-Disposition: inline
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
-Add function to access index of `RegisterArrayLoc`.
 
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
- rust/kernel/io/register.rs | 5 +++++
- 1 file changed, 5 insertions(+)
+--rix3gpwvwznkhjfj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
-diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-index b6513fa0f412..c4f7be770dcb 100644
---- a/rust/kernel/io/register.rs
-+++ b/rust/kernel/io/register.rs
-@@ -192,6 +192,11 @@ pub fn try_new(idx: usize) -> Option<Self> {
-             None
-         }
-     }
-+
-+    /// Returns the array position.
-+    pub const fn index(self) -> usize {
-+        self.0
-+    }
- }
- 
- impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
+Hi,
 
--- 
-2.56.1
+Here's a gentle ping on this patch set.
 
+
+Have a lovely day!
+Alex
+
+> Date: 2026-11-26 13:17:12+0100
+> From: Alejandro Colomar <alx@kernel.org>
+>
+> Hi!
+>=20
+> str_has_prefix() is based on sizes and lengths, which means it must
+> overload the valid length 0 to mean not found.  This is a typical
+> consequence of choosing to design an API around sizes and lengths, and
+> vanishes when moving to pointer-based similar APIs.
+>=20
+> According to its author (Steven R.), str_has_prefix() was never meant to
+> accept an empty prefix, but that's not documented, and there's no
+> obvious reason why that would be acceptable for a generic string
+> function (as opposed to a function very specific to its original use).
+> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
+> such uses, and also added documentation stating this limitation.
+>=20
+> If the function had been named something like strprefix_len(), that
+> design would have made sense, but being called str_has_prefix(), the
+> obvious way to call it will result in bugs, because the name contradicts
+> its intended use.
+>=20
+> Users of strings need a function whose behavior extends naturally to the
+> empty string, and we can do better, by returning a pointer.  And indeed,
+> users have ended up using str_has_prefix() with empty prefix, expecting
+> it to work (as is natural of a generic string API with that name).
+>=20
+> This patch set adds strprefix(), and uses strprefix() in one place to
+> fix a bug reported by Bartosz.
+>=20
+> It also adds streq(3), just because it simplifies the tests, and is also
+> a nice interface.
+>=20
+> This patch set doesn't include the sibling strsuffix(), and also doesn't
+> replace any other cases which would benefit from strprefix(), to allow
+> merging it quickly.  I'll work on a follow-up patch, including the
+> patches from v6 that have been dropped in this v7, after this has been
+> applied.
+>=20
+>=20
+> Have a lovely day!
+> Alex
+>=20
+>=20
+> Changes in v8
+> ~~~~~~~~~~~~~
+>=20
+> -  [*/4]
+>    -  Add Tested-by and Reviewed-by tags.
+> -  [4/4]
+>    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
+>=20
+> See the range-diff and interdiff below.
+>=20
+> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
+nel.org/>
+> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
+nel.org/>
+> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
+nel.org/>
+> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
+nel.org/>
+> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
+nel.org/>
+> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
+nel.org/>
+> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
+nel.org/>
+>=20
+> Testing
+> ~~~~~~~
+>=20
+> Since there are no code changes since v7, I haven't tested again.
+> See the link for v7 above to see the testing of v7.  Bartosz also
+> tested v7.
+>=20
+>=20
+> Alejandro Colomar (4):
+>   string: Add streq()
+>   string: Add strprefix()
+>   string: Document corner-case misbehavior in str_has_prefix() for empty
+>     prefix
+>   device property: Fix fwnode_name_eq() for empty node names
+>=20
+>  drivers/base/property.c            |  5 +---
+>  drivers/clk/socfpga/clk-gate-a10.c |  2 --
+>  drivers/clk/socfpga/clk.h          |  1 -
+>  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
+>  lib/tests/string_kunit.c           | 22 ++++++++++++++++
+>  5 files changed, 61 insertions(+), 11 deletions(-)
+>=20
+> Interdiff against v7:
+> Range-diff against v7:
+> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
+>     @@ Commit message
+>     =20
+>          This removes some driver-specific definitions of streq(3).
+>     =20
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/clk/socfpga/clk-gate-a10.c ##
+> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
+ior in str_has_prefix() for empty prefix
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
+ for empty node names
+>     @@ Commit message
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+>     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
+>          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/base/property.c ##
+> --=20
+> 2.55.0
+>=20
+
+
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--rix3gpwvwznkhjfj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
+wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
+x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
+tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
+G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
+V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
+g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
+shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
+eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
+zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
+aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
+UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
+=flwD
+-----END PGP SIGNATURE-----
+
+--rix3gpwvwznkhjfj--
