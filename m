@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415580;
-	b=NU6km84aR+xPdFbgstzjAJr2aU+d5mlg3Z+DUoflBick22lZF7BVvSolgAfS41H+2/H6
-	 L3FvdAWnUloBbJ0CxOxfcuY0buVTHN+CzHAPSjrGL+R+aT6oGTXtVlCEr3Cz7dAeYmSsV
-	 KISrJZrufG0a3IS/ZVbX7vRrKco3VK24OZSdidFjDVUd2dl17/3aniP/IsJR/M8uejTtF
-	 JHh03m70+AKlrnQtenpn41rQrtoYq7ef2CqIgh0WzEooa9wD8nIZBPUK26NpUNDz854eU
-	 w7EG6/qZ7Fob1pHRDAUubXtl2EGfxjNe1y2rQP8rf00Y32S0UYnTvHC7GyrROJUuDaA==
+	t=1796415602;
+	b=caH/H7kRqzpgBEQYEEgPpoNqOSTSmx1ZLiW82L1z50tl9yVzpPwDArwunJ+9cq1dD88+
+	 3SaCdJTlD4QNGFlm3Oz9g4KJxCpavUPBkBkcuuC+PGBqH5euYVlmQM93kk0Oi699SfH1E
+	 R1E6U0TiXP3DxuphfXDwfZpgIPexcOrgJf8lKlJ5KPjN3TATuch8KzHnEuUxFzPj88+4O
+	 zpaiu6YyD4mlfgaTDYZbdLE3aHMKcr3jQgZ7BXaYFaPIyvhbi/s35dN7ZSNlD7dx+ICD6
+	 AN7OALHfqCY5s+3loBah8s+NjnuXLlQAQVZ1yQoTgviJhYxlUbE7KdHTfKgiSkEWwgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415580;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
-	b=CsOAhS/6ruRvhQc/Ql21ZmY12QMmN6l8d/yuWd4XQpEWen/4VUEGFUtMZexW2HItpPR5
-	 m4rABGdx4sHsNIDNB7m9tv26O/dE99owVc1QFCm4RacCyvEJJOv0jPJqD/YwIOxjJf4dB
-	 VBgzc/WjDfNPGKrjeb0Y9MZNeAXcSaAbEeH912YjLvfRfGY3oErxzyQzpRFdfc2ANNbO8
-	 VyxgHF1heQGxVVMeu83SQEadgJrlVZgolQ+nGWPlEHEHs18LeM32j7s+4nqnTbHiKXMOl
-	 KwYq0gnfV+toilbh2YLlHVeocheO8pxblX1vGCI/omKTPaqRAVNL2Hk0NhsuH4tc7Ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415602;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 DKIM-Signature:Received:X-SMTP-Authentication:X-SMTP-Authentication:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Transfer-Encoding;
+	bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
+	b=aq8RZAzoesfcBWsMfaH7nL1xwJUL4EvgMSX5CkK5o3XviGg0YH/4DexYuxXH/xCPm2WC
+	 xt9yNz6D8gRh2QuyzAw47w8AazY5drukV1tqgJtZ1VBtNGDgt7fpVBnGmTZeQwREJmEwI
+	 pbEGy2+W7Cnqz65NSUUx1UqhpeMqsOL99i8H3etRw80vJ9dTK45tBMJ/JT0Q1rNTnSWCo
+	 mM8esuB8zQQ078oCvlMBz13jcf4HsJc18CXLu5nZ+1K/HR7VZphydwO4oeaZJKPpvjq26
+	 jdkJjxTXoVXmq+NM9ZgaGZwTKLiM3Vzhro1AzW2VCw4/c8yRtioGG+NbWdIfyznx+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=arista.com;
+	spf=pass smtp.mailfrom=arista.com;
+	dkim=pass header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=Arista-A header.b=BMezjAGQ;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2833E606A330
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049B4606A32D
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049B4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arista.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arista.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B3C1F00A13
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415579;
-	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=I8puep25k58pCj5Nn1Wqc0o2UZZ04yPlfO47b8lEnjzY90M/xnp6IRklPDWcl23c2
-	 1qbSixLVlnqCtZ9HPvKghWvRVNx3ZpI812jMM5/pd8y49YN17XpnnkCliAW7G6GVVe
-	 d3Xhzeb0pSBLCEetLpm9s1+RuZ5hL8Rh78vZicaG4BgOMOvkakn/s3zK1sLXquxZm+
-	 Ps5+YvbHVVUk5O4FsUZ33i03zS3mr0IGn3Q2MiSp2X/8pamyreZdMf5uqReN86iG16
-	 kUHlz8ePxm58yjCih2R9OsZfkvp53V19p1pT+nISBIdrV2NlhoxQTDrnB7LzNMHnwD
-	 webTwfJjN8v6Q==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so796292e87.2
-        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 12:19:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFj9cPDC9m1AVBUub3Q42Kwqlh4ySuw6Ss+PleJSZvztnZLeG/HI3HGva/4fu9dHqKy3aU7SglEAPbvfQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z963xt3HoZQOsBB+RNOiKMTIb4T66JuIhWE+4m2eFuo2Eh15d12
-	VO2gca5efFaMIn2CWoNvnhSZKmw4TWfFmKhZ3lhghBTQjFT2hezqqTLFoQ46pM+DQVtbnqYarf7
-	Y/d9HfIogeArJSve037fT12oCyHsd+DA=
-X-Received: by 2002:a05:6512:3e1c:b0:5c1:a403:60f with SMTP id
- 2adb3069b0e04-5c38620222amr846742e87.39.1796415578092; Fri, 04 Dec 2026
- 12:19:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=Arista-A header.b=BMezjAGQ
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f06ff94acfso9659405ad.0
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 12:20:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796415601; x=1797020401;
+        h=content-transfer-encoding:message-id:date:subject:cc:to:from
+         :dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
+        b=WR3/Iz1Df/+XZ1TuWPRSF8WwGwXRryiifO7j9cr7p53rmyG4KYOTWozPzsqklL/mSo
+         VQ0Z+m/xQNMrXeKZNiu0Gqa/C9q3YllkeI6sM57Z0TNUOuGGGChw82YINTG4waK+whR0
+         qroeJzLYaF3mOLFGgMjYtQWa+qf+HiobBOE+djUqmCFwoXNKL73upUsyc6OBTI6JfAG0
+         f0KKPbLiE1oeDmeWtSSgL1CRqHdzTILgR342rwtIOgA7j48AcBXnStIZ2yztlVSmaPWp
+         g20ZkdbIgO5ULxa+07IZrZqaSzNgVqoLmYGSYTWPdp69/OR8XabPZ/DHGSVB88OksYe6
+         GTxw==
+X-Forwarded-Encrypted: i=1; AL+hErHJgyY/8kL1gxrqasa5wnyWLHmLCZ4gHQQuMy7dT6zdqALSIOlTODeZiDMfs3gXafizuWUMypGT21k1WA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHqezh5H5HTB1/KW8gg3YCwN3jaXahSHvULFwJTu8eCV3YzZMfe
+	5Y/kMCpdyde/HpYxL2LClH2to5JEmsBA6Sl2tzPIUQq8ofFGxbTdbS+gN7iKGfziycQqULoECYk
+	tpM6p+UoXUUnv0OTnFlpdeoklm6ZXvLuQSg==
+X-Gm-Gg: AZFdTZdACPaco8fSzt+n4n4xpy928OcychnsX/Y4SAukEIg/afsVnypvPbIytyvtxkx
+	V6URZ7++UnpLDt6PgPbuQCewfDolmWjotdIzHSBbjzNANXVkq1z1FGfv1QYAi9hjXgpuPyDeUAp
+	yITfe2fY0hLJp98IRkNnjasM2JPFn1isNAC0+psXmV6mpTJaLpyn1Ok4ob+RjFPd5xf/dLWxJgo
+	+SNyOPRhOInsAfIufiWPFIR3FFtOGYDzD55XE1Zb61+fCUNYN3AgO3wwqMgBKCT2J2E8MUj1my/
+	0PrC/CgQ4Ghb+HoQlpSdbOnz4Z2FvOqIG0S3m80Qxt/G13lRf7ylGxvvg5kbg87pOUtxi5GeRdN
+	uBZXznYpvjfg/citxnol45fT57xNj4yocfw==
+X-Received: by 2002:a17:90b:3c06:b0:3ae:521e:767f with SMTP id 98e67ed59e1d1-3b5e066a4acmr2363690a91.36.1796415601115;
+        Fri, 04 Dec 2026 12:20:01 -0800 (PST)
+Received: from smtp.aristanetworks.com (mx1.aristanetworks.com. [74.123.28.25])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7cdc65asm4343999a91.7.2026.12.04.12.20.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:20:01 -0800 (PST)
+X-Relaying-Domain: arista.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arista.com;
+	s=Arista-A; t=1796415600;
+	bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=BMezjAGQCbKmsHSpPQ5CUr3wOGOeFb+ufBSmh8dn9z/p9XdICmW8emtIAdrKbKG6m
+	 A6WOt8P3CBkz4QIL8OK/xYbY0fTrZEWtXjh4BEWSlpE4kqTosFtAKuHU4hj8lEI8OB
+	 ZN8U+jFCwJpIwcjG39AhbZwy7fBjfoO+jDkC7zZku2IUmff2URrM/OQgCJ1cQlcllF
+	 Lj/3e9CvFdzc1J6VZ+5VMJD5L9Tw0DgW2yi47XpwhtGmoXQZyJ2/GPzvGQMtlIm4fh
+	 L+mxkxb53N+s1Qpt8UyQmAUFkk9AorLseY8IMdY2Rox0RVxoLLsCLNUl1DGvMivxKN
+	 zaYzKgrbbQGrQ==
+Received: from kevmitch-g-eos-trunk-kernel7-2026-11-23.sjc.aristanetworks.com (dhcp-244-138-19.sjc.aristanetworks.com [10.244.138.19])
+	by smtp.aristanetworks.com (Postfix) with ESMTP id 5CE48100523;
+	Fri,  4 Dec 2026 20:20:00 +0000 (UTC)
+X-SMTP-Authentication: Allow-List-permitted
+X-SMTP-Authentication: Allow-List-permitted
+From: Kevin Mitchell <kevmitch@arista.com>
+To: Tejun Heo <tj@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Chengming Zhou <zhouchengming@bytedance.com>,
+	Kevin Mitchell <kevmitch@arista.com>,
+	stable@vger.kernel.org,
+	driver-core@lists.linux.dev (open list:KERNFS),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v3 RESEND] kernfs: fix race to increment for nr_mmapped in kernfs_fop_mmap()
+Date: Fri,  4 Dec 2026 12:18:19 -0800
+Message-ID: <20261204201816.236782-4-kevmitch@arista.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -58,69 +100,63 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
-In-Reply-To: <axMWoYeF52j6xcP_@google.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:19:25 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
-X-Gm-Features: Aa3M54pPhHx4pXHHmozvIjweKyK-W2HZ4wIhgJng76PbUPTQ_iP61VpbCeGGqfA
-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
-Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@chromium.o=
-rg> wrote:
->
-> On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > If the device link's rpm_active refcount becomes saturated or
-> > underflows, the loop in pm_runtime_release_supplier() will continue
-> > until the supplier's usage_count goes down to 0, but that may allow
-> > the supplier to suspend when it is in use for reasons other than the
-> > consumer dependency.
-> >
-> > To avoid that, check the refcount value, expected to always be greater
-> > than 0 when read as an int, and break out of the loop immediately when
-> > it becomes invalid, instead of checking the supplier's usage counter.
->
-> So, erring on the side of "hold reference forever", instead of premature
-> drop? Seems OK, especially for something that should be extremely
-> difficult to hit.
->
-> Reviewed-by: Brian Norris <briannorris@chromium.org>
+Counts of files to be released (nr_to_release) and mmapped (nr_mmapped)
+files were added to kernfs_open_node in commit bdb2fd7fc56e ("kernfs:
+Skip kernfs_drain_open_files() more aggressively") to optimize
+kernfs_drain_open_files(). A WARN_ON_ONCE sanity check was also added in
+kernfs_drain_open_files() to ensure that these counters were brought to
+zero once all files had been drained.
 
-Thanks!
+Modifications to these counters were protected by kernfs_open_file_mutex
+everywhere except for in kernfs_fop_mmap(). This caused a race condition
+where some nr_mmapped increments could get overwritten even while the
+correct number of kernfs_open_files with mmapped == true were present in
+the kernfs_open_node's files list. Consequently, the iteration in
+kernfs_drain_open_files() would underflow nr_mmapped and the WARNING
+would fire.
 
-> BTW, I still think all this rpm_active logic is very strange. We
-> shouldn't ever need to increase the rpm_active refcount larger than a
-> small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
-> links are created with the same consumer/supplier pair), but...
+To fix this, acquire kernfs_open_file_mutex around nr_mmapped updates in
+kernfs_fop_mmap.
 
-True (I actually had to recall what the original problem addressed by it wa=
-s).
+The nesting of->mutex -> kernfs_open_file_mutex is safe as
+kernfs_open_file_mutex is acquired last avoiding the possible cycles
+highlighted in commit f83f3c515654 ("kernfs: fix locking around
+kernfs_ops->release() callback").
 
-> ...we actually can dynamically increase rpm_active forever simply by
-> calling pm_runtime_set_active() repeatedly.
+Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kevin Mitchell <kevmitch@arista.com>
+---
+Resending rebased on driver-core linus at v7.4-rc3 and no functional changes.
+- Link to v3: https://lore.kernel.org/all/20260731190850.235909-2-kevmitch@arista.com
 
-If anyone does that, they will get what they deserve.
+Changes in v3:
+- Remove stray linebreak and cc stable.
+- Link to v1: https://lore.kernel.org/all/20251119191758.612694-2-kevmitch@arista.com
+- Link to v2: https://lore.kernel.org/all/20260731010914.233067-2-kevmitch@arista.com
+ fs/kernfs/file.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-> This feels less like a refcount and more like a bandaid over poor code
-> structure.
+diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
+index cca9f83fc..bba59d4e7 100644
+--- a/fs/kernfs/file.c
++++ b/fs/kernfs/file.c
+@@ -495,8 +495,11 @@ static int kernfs_fop_mmap(struct file *file, struct vm_area_struct *vma)
+ 
+ 	rc = 0;
+ 	if (!of->mmapped) {
+-		of->mmapped = true;
++		struct mutex *mutex = kernfs_open_file_mutex_lock(of->kn);
++
+ 		of_on(of)->nr_mmapped++;
++		mutex_unlock(mutex);
++		of->mmapped = true;
+ 		of->vm_ops = vma->vm_ops;
+ 	}
+ 	vma->vm_ops = &kernfs_vm_ops;
 
-So in theory, __pm_runtime_set_status() could somehow avoid calling
-rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
-but I had not found a good way to ensure that it would not be racy, so
-I gave up.
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.51.0
 
-OTOH, I'm now thinking that it might be better to combine
-__pm_runtime_set_status() with pm_runtime_enable(), so there would be
-two "stateful" variants of the latter, pm_runtime_enable_active() and
-pm_runtime_enable_suspended(), but then there needs to be a separate
-way to clear runtime_error (if set) and system suspend/resume enable
-and disable runtime PM.
