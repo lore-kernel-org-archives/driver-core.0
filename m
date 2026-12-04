@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415602;
-	b=caH/H7kRqzpgBEQYEEgPpoNqOSTSmx1ZLiW82L1z50tl9yVzpPwDArwunJ+9cq1dD88+
-	 3SaCdJTlD4QNGFlm3Oz9g4KJxCpavUPBkBkcuuC+PGBqH5euYVlmQM93kk0Oi699SfH1E
-	 R1E6U0TiXP3DxuphfXDwfZpgIPexcOrgJf8lKlJ5KPjN3TATuch8KzHnEuUxFzPj88+4O
-	 zpaiu6YyD4mlfgaTDYZbdLE3aHMKcr3jQgZ7BXaYFaPIyvhbi/s35dN7ZSNlD7dx+ICD6
-	 AN7OALHfqCY5s+3loBah8s+NjnuXLlQAQVZ1yQoTgviJhYxlUbE7KdHTfKgiSkEWwgg==
+	t=1796416459;
+	b=hCtVBp2sgLTPFbqB6i7rWnb1dYRHg1veeY1tNIjVdN6BdAH0nBxBkBtnF7kcx5F/YFMa
+	 9/4pPqG0tVzLAN6jzlYkdF4NfUBmbdSBp+dxKRE0XAFokLlqQ6BkKLKix2x66mYiNtCeq
+	 X+CIs1f3BKFd62y43LcaTpcoNi5nOBPGwfUpZoIRUoEW/wegdYire6Dc027pmTXHDG3bP
+	 pXqsVWiUdaStF7zKhc61J/bTGTtS5o8wJcCefAIGF5EaFLPQlnXDzPzbP4jDTAwEQL0Df
+	 dBsKuMe2DLpbpdu3DBlztd7UZvirNfLkB+j+ngmD27uKlcjsmM5gB3t89PVfgo00wjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415602;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 DKIM-Signature:Received:X-SMTP-Authentication:X-SMTP-Authentication:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Transfer-Encoding;
-	bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
-	b=aq8RZAzoesfcBWsMfaH7nL1xwJUL4EvgMSX5CkK5o3XviGg0YH/4DexYuxXH/xCPm2WC
-	 xt9yNz6D8gRh2QuyzAw47w8AazY5drukV1tqgJtZ1VBtNGDgt7fpVBnGmTZeQwREJmEwI
-	 pbEGy2+W7Cnqz65NSUUx1UqhpeMqsOL99i8H3etRw80vJ9dTK45tBMJ/JT0Q1rNTnSWCo
-	 mM8esuB8zQQ078oCvlMBz13jcf4HsJc18CXLu5nZ+1K/HR7VZphydwO4oeaZJKPpvjq26
-	 jdkJjxTXoVXmq+NM9ZgaGZwTKLiM3Vzhro1AzW2VCw4/c8yRtioGG+NbWdIfyznx+wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416459;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8d1ZxnYAR2ghzydCsREk/je5bSQWOIWEi3rIS4x2ya0=;
+	b=Rql2UvDXJbpV2Sop6RqxDHxQWvnztX9YgdKvu3kVkDLOa7pm8EhKzp0loy8aakwrFw7R
+	 hcCV1uHtrvfg+YvWhL40fJTDMZFvvTnNEv4yf7Kf8deEWm7k7Uud1cpLD4HwWXuZe69n7
+	 5L4k/M8T7uJysHzs07iML4Xu+wn8Z3p2AQRwbVc7jusVjgph5/fZCGzsv/OjGYFS7KVQi
+	 azKrV/Pm80qyZPa+KS5wTW1RiVZwjcxlzjogi7kJPnB3/0zCJlfHdTTPEwLKO0XOE+wPW
+	 1TNKOIw5I+7H70yqJhYin1yjKAX0iPMLcwYilbltvtY7Xzrk4398Eu3SIm2MQ2nc7xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arista.com;
-	spf=pass smtp.mailfrom=arista.com;
-	dkim=pass header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=Arista-A header.b=BMezjAGQ;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpN9UFxo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049B4606A32D
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049B4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arista.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arista.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC889606A322;
+	Fri,  4 Dec 2026 20:34:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arista.com header.i=@arista.com header.a=rsa-sha256 header.s=Arista-A header.b=BMezjAGQ
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f06ff94acfso9659405ad.0
-        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 12:20:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796415601; x=1797020401;
-        h=content-transfer-encoding:message-id:date:subject:cc:to:from
-         :dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
-        b=WR3/Iz1Df/+XZ1TuWPRSF8WwGwXRryiifO7j9cr7p53rmyG4KYOTWozPzsqklL/mSo
-         VQ0Z+m/xQNMrXeKZNiu0Gqa/C9q3YllkeI6sM57Z0TNUOuGGGChw82YINTG4waK+whR0
-         qroeJzLYaF3mOLFGgMjYtQWa+qf+HiobBOE+djUqmCFwoXNKL73upUsyc6OBTI6JfAG0
-         f0KKPbLiE1oeDmeWtSSgL1CRqHdzTILgR342rwtIOgA7j48AcBXnStIZ2yztlVSmaPWp
-         g20ZkdbIgO5ULxa+07IZrZqaSzNgVqoLmYGSYTWPdp69/OR8XabPZ/DHGSVB88OksYe6
-         GTxw==
-X-Forwarded-Encrypted: i=1; AL+hErHJgyY/8kL1gxrqasa5wnyWLHmLCZ4gHQQuMy7dT6zdqALSIOlTODeZiDMfs3gXafizuWUMypGT21k1WA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqezh5H5HTB1/KW8gg3YCwN3jaXahSHvULFwJTu8eCV3YzZMfe
-	5Y/kMCpdyde/HpYxL2LClH2to5JEmsBA6Sl2tzPIUQq8ofFGxbTdbS+gN7iKGfziycQqULoECYk
-	tpM6p+UoXUUnv0OTnFlpdeoklm6ZXvLuQSg==
-X-Gm-Gg: AZFdTZdACPaco8fSzt+n4n4xpy928OcychnsX/Y4SAukEIg/afsVnypvPbIytyvtxkx
-	V6URZ7++UnpLDt6PgPbuQCewfDolmWjotdIzHSBbjzNANXVkq1z1FGfv1QYAi9hjXgpuPyDeUAp
-	yITfe2fY0hLJp98IRkNnjasM2JPFn1isNAC0+psXmV6mpTJaLpyn1Ok4ob+RjFPd5xf/dLWxJgo
-	+SNyOPRhOInsAfIufiWPFIR3FFtOGYDzD55XE1Zb61+fCUNYN3AgO3wwqMgBKCT2J2E8MUj1my/
-	0PrC/CgQ4Ghb+HoQlpSdbOnz4Z2FvOqIG0S3m80Qxt/G13lRf7ylGxvvg5kbg87pOUtxi5GeRdN
-	uBZXznYpvjfg/citxnol45fT57xNj4yocfw==
-X-Received: by 2002:a17:90b:3c06:b0:3ae:521e:767f with SMTP id 98e67ed59e1d1-3b5e066a4acmr2363690a91.36.1796415601115;
-        Fri, 04 Dec 2026 12:20:01 -0800 (PST)
-Received: from smtp.aristanetworks.com (mx1.aristanetworks.com. [74.123.28.25])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7cdc65asm4343999a91.7.2026.12.04.12.20.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:20:01 -0800 (PST)
-X-Relaying-Domain: arista.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arista.com;
-	s=Arista-A; t=1796415600;
-	bh=fgjG+mUPq+LKv0mzib/YoaeGTfcj0baaolyX+M6Pffs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=BMezjAGQCbKmsHSpPQ5CUr3wOGOeFb+ufBSmh8dn9z/p9XdICmW8emtIAdrKbKG6m
-	 A6WOt8P3CBkz4QIL8OK/xYbY0fTrZEWtXjh4BEWSlpE4kqTosFtAKuHU4hj8lEI8OB
-	 ZN8U+jFCwJpIwcjG39AhbZwy7fBjfoO+jDkC7zZku2IUmff2URrM/OQgCJ1cQlcllF
-	 Lj/3e9CvFdzc1J6VZ+5VMJD5L9Tw0DgW2yi47XpwhtGmoXQZyJ2/GPzvGQMtlIm4fh
-	 L+mxkxb53N+s1Qpt8UyQmAUFkk9AorLseY8IMdY2Rox0RVxoLLsCLNUl1DGvMivxKN
-	 zaYzKgrbbQGrQ==
-Received: from kevmitch-g-eos-trunk-kernel7-2026-11-23.sjc.aristanetworks.com (dhcp-244-138-19.sjc.aristanetworks.com [10.244.138.19])
-	by smtp.aristanetworks.com (Postfix) with ESMTP id 5CE48100523;
-	Fri,  4 Dec 2026 20:20:00 +0000 (UTC)
-X-SMTP-Authentication: Allow-List-permitted
-X-SMTP-Authentication: Allow-List-permitted
-From: Kevin Mitchell <kevmitch@arista.com>
-To: Tejun Heo <tj@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Chengming Zhou <zhouchengming@bytedance.com>,
-	Kevin Mitchell <kevmitch@arista.com>,
-	stable@vger.kernel.org,
-	driver-core@lists.linux.dev (open list:KERNFS),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v3 RESEND] kernfs: fix race to increment for nr_mmapped in kernfs_fop_mmap()
-Date: Fri,  4 Dec 2026 12:18:19 -0800
-Message-ID: <20261204201816.236782-4-kevmitch@arista.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpN9UFxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4DD1F00A20;
+	Fri,  4 Dec 2026 20:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796416458;
+	bh=8d1ZxnYAR2ghzydCsREk/je5bSQWOIWEi3rIS4x2ya0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OpN9UFxoofDsBK+cbGQogLZQckqu5j49OzQ2u3+z8oalamejdk8eJLD84DVcS0MCW
+	 74qESQyJPvci4iyv8Ja6fAm+/af3dmm75mkKIcpn2B+NQH/SFBsh30MNMqtU/WS5N1
+	 3lxbiCu3jfS1yAtuPmwcgxW4PppOTZNMeFqsV1+E=
+Date: Sat, 5 Dec 2026 05:34:13 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <2026120528-unsigned-carnage-fa75@gregkh>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -100,63 +96,35 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 
-Counts of files to be released (nr_to_release) and mmapped (nr_mmapped)
-files were added to kernfs_open_node in commit bdb2fd7fc56e ("kernfs:
-Skip kernfs_drain_open_files() more aggressively") to optimize
-kernfs_drain_open_files(). A WARN_ON_ONCE sanity check was also added in
-kernfs_drain_open_files() to ensure that these counters were brought to
-zero once all files had been drained.
+On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> Device trust policies need to precede driver setup, including manual
+> attachment, so userspace can authorize devices before they operate.
+> 
+> This series introduces device trust policy, authorization, and lifetime
+> commitment. Authorization does not reconfigure ATS capabilities or replace
+> IOMMU domains selected during discovery and further ATS and IOMMU integration
+> will follow in a separate series.
+> 
+> The table below tries to summarize the possible kernel command line
+> options and system behavior after that:
 
-Modifications to these counters were protected by kernfs_open_file_mutex
-everywhere except for in kernfs_fop_mmap(). This caused a race condition
-where some nr_mmapped increments could get overwritten even while the
-correct number of kernfs_open_files with mmapped == true were present in
-the kernfs_open_node's files list. Consequently, the iteration in
-kernfs_drain_open_files() would underflow nr_mmapped and the WARNING
-would fire.
+<snip>
 
-To fix this, acquire kernfs_open_file_mutex around nr_mmapped updates in
-kernfs_fop_mmap.
+As many/most of these patches (or at least the start of the series),
+deal with USB locking issues, let me go take those patches now, through
+the USB tree, so that you can build on top of them for later releases.
+That way we can get this work into 7.5-rc1 and then we can go and argue
+policy and naming and the like for the rest of the series, and you
+aren't having to juggle USB stuff around.
 
-The nesting of->mutex -> kernfs_open_file_mutex is safe as
-kernfs_open_file_mutex is acquired last avoiding the possible cycles
-highlighted in commit f83f3c515654 ("kernfs: fix locking around
-kernfs_ops->release() callback").
+Sound good?  I can make you a named/tagged branch for this as well
+(which I probably should anyway...)
 
-Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kevin Mitchell <kevmitch@arista.com>
----
-Resending rebased on driver-core linus at v7.4-rc3 and no functional changes.
-- Link to v3: https://lore.kernel.org/all/20260731190850.235909-2-kevmitch@arista.com
+thanks,
 
-Changes in v3:
-- Remove stray linebreak and cc stable.
-- Link to v1: https://lore.kernel.org/all/20251119191758.612694-2-kevmitch@arista.com
-- Link to v2: https://lore.kernel.org/all/20260731010914.233067-2-kevmitch@arista.com
- fs/kernfs/file.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
-index cca9f83fc..bba59d4e7 100644
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -495,8 +495,11 @@ static int kernfs_fop_mmap(struct file *file, struct vm_area_struct *vma)
- 
- 	rc = 0;
- 	if (!of->mmapped) {
--		of->mmapped = true;
-+		struct mutex *mutex = kernfs_open_file_mutex_lock(of->kn);
-+
- 		of_on(of)->nr_mmapped++;
-+		mutex_unlock(mutex);
-+		of->mmapped = true;
- 		of->vm_ops = vma->vm_ops;
- 	}
- 	vma->vm_ops = &kernfs_vm_ops;
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.51.0
-
+greg k-h
