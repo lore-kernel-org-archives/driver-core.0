@@ -1,70 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369344;
-	b=rl+dzfeTZqkeZShqJgIh+p0pqiCQJh71lu3pQ3bOEtT9yEPt3QeS9CjScuJ5LS5B/h5K
-	 EP97JDWxSxL7RnFyJ+FEhk2GruS1Da1pbk8g5pMk8/wfze0ol6K0QGn9NLBsdST32cilW
-	 ftMm8xjl9xTlVggAnNrYOHWHEZubhkzVDHRIr/DHgiXmOE9SAHZFby9jJpEkJIFvn4PBk
-	 6haw+POpph9tBOl76M3DGvNzQOE0Gqeiq2F+3gVv6N5lldAH3qMrXhGuaTfd7ZG0oy00y
-	 zu2cx3K7DCUMU7kYFEb6a6ZUBDVVmARV/ht1duX6p13UJ4koezH5mawe4zh68PbrC5A==
+	t=1796369965;
+	b=EcYGALVxf9HJC+4PdBGj05k5HhYLA0JIpYosfxHyCmHdRTDPRaaX9m7akKuIoXR7OHvU
+	 ToES/yVJNdLzM9r73+NL9db+YRnlt2LNqBemxJs3iie9eg3aOTzFi5istQZo4jKF4Um+F
+	 15TEG2gVrmfpWgQtvHIIlxoNvN2BL7kL/PMpEVkI7d7xoK4b/SBzA5rNTgI/YMXS1xHct
+	 RS3+Nd6N9UPmKCD2Buu7lVBdH4o8T9sH74sAWKlGY66Kzs7eVD3racHzXWi9yZZ6+c5mK
+	 hQZ8kmeHRtvZQiE5LPVC+17a9Nd3fcc7uHEiY2XBalUiaaTHa2QFskJSpXhrSsdV4mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369344;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=X3853IXlMcZei9bW5oXwVSXs/RWixEDu0HGbGk1Olbs=;
-	b=1rDu8fwjR/psqW4tJInW3k61YfnS/lci7kmLrkqojeSfkV9ptqoJD5YOBw1rAL8DCxSL
-	 qsncKSPuVjhdSxTUsUlCF1jTIHpCeHu3MJxowiWrAq6tPt9xeh6gCcgknvaf8rVTpYWp0
-	 m0OcvtMvkwxJDOF3SVXxaMlZuyN6QnrL5NqsN5mq2H8AyGoi4BDJHrSSiSWpyIR+otSeD
-	 m7sVNuC8VvFYcX09US39xtG5kGPjwYt0xGx5JVePEwo9CW2q8lbhn0rYmLG7VergxbPwF
-	 QcxYx7TIFqw/0cxRhjONHeSXD5RQRRlHtBypp19BCzEfgkNDvSCZ2UuOt+5HVlotVtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369965;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5Y9rnHahapqeXytgd75tFY/ImRHr8YeFOFIUu8q1AKc=;
+	b=dWfezIQcPFguKKJxcXV3m8FbenUk+Fgbipofl0150MVpzkHOHZ4wl3wLiV+CpB6fW5wI
+	 /dayYz839AvqI6nd2gM7pIl+pdUHhYwzy6BkmCjOheUab6TivY/l9iN+IQY6klhjOEwEX
+	 y7YKcGOqqtTucNljT9+UtnoMDfzxKO1p9ftgzbt133wpMQsByua17ozU7/ykT8MT9YGRP
+	 f7S3eWQUlE50PS/u1cMq8wzyLlHNZ4WmM7+TZxon1AGaqzv1wAQSz8w4r2Czrl0697MUY
+	 /cG3Z37NjAAPJfy7FrLIeWX1eP9JMaHSozd+fELwZmqATLSegIvhjS1tZecuuhpmOtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhpqDo77;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmp8DYd4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DD1606A322;
-	Fri,  4 Dec 2026 07:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F52606A322
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 07:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhpqDo77
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954641F000CE;
-	Fri,  4 Dec 2026 07:29:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmp8DYd4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502B51F00937
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 07:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796369343;
-	bh=X3853IXlMcZei9bW5oXwVSXs/RWixEDu0HGbGk1Olbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZhpqDo77whcEk+pWNbsfbDGsuiE0fMz9k2m3hxEyDtryvmykTEHysxNXAMFrVu7kI
-	 LefkZgOa13v3CJ0/QP8iGiY5y4oD/ROpm4p4ci/+vE+cnr9HEw8+TZJvpvIadk35J+
-	 GMSBOdAN2O37eLyr+ywK053L8kD4YeEhE4DNhRnQl81+MhEneT78frktV8IsQeUYYL
-	 wY4A/r7O99hvq36vVHKZcCRUoDbKE3M6mzPr+C67hV2dxgE2Tr4RBaoK7vBhn1imvZ
-	 +HTa9N/phopAGnXWyxBdiapt1MY4hwU3NKcawEK5IhhDlJSJkoNvlOotYJsRMPxvje
-	 I7oJ+tL1RRu2g==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZNj2-00000005uiQ-3Ukh;
-	Fri, 04 Dec 2026 08:29:00 +0100
-Date: Fri, 4 Dec 2026 08:29:00 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] driver core: Require explicit initialization of
- class and bus_type name
-Message-ID: <axJrvJVn9aWv6zNn@hovoldconsulting.com>
-References: <20261130225340.96859-1-irogers@google.com>
- <20261130225340.96859-2-irogers@google.com>
- <aw6Esz54Cx2dG5JE@hovoldconsulting.com>
- <CAP-5=fW5r08PAHJxiVKe6=CqdhxB-95p7Ukakx3ow6yOt=UB-Q@mail.gmail.com>
- <axE8lZ5r-p3VX0ff@hovoldconsulting.com>
- <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+	s=k20260515; t=1796369965;
+	bh=5Y9rnHahapqeXytgd75tFY/ImRHr8YeFOFIUu8q1AKc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cmp8DYd4IT1lfsBZWFC7vit7Gc4k0mrO7zlij4L2W6oh+kDWsN10BB3ntzPImZJXv
+	 ERJcXgfeHE+cqYzfu+ljH3b60rnchYXBgpvcZKcOh94GL8xbZ33YonZYmF/RrTbWY1
+	 Rv82uuUNrFO/gCHxKMY6wetG1NoftPVWk2nNVGZYCREksBnSWvL8l8NgMkzELCK0TX
+	 E3Fgfq5CqAQmbZWuXrVJ/QsyihyY/iC780UeT3T1feJBtgjFYRa+tMMazapOTXUEeH
+	 PTUyIyteV+980bv4vVUPctMMr5Z3xdb/w6icxUgGNFDUf/MExN+cBl0dyVi42gg0ps
+	 7crq2iqqBvdHA==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso664433a12.1
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 23:39:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFGo7Kkth2YunLWz5CamTQzZs8hCzAJRso64uzemPEjtr5kwfK72iwIHYo7JcsAoxUW5x89MiByvmGmag==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8CmMOHCdTRtYOizUOsSCaMi3h0Vd5ZcbJA4wL2ZSFGMXeS5Bcm
+	SZmCRjnOlggIFTsUiIF1sPdyh6iUTdRH9uxhbEmix81JTDQal2eBybfZGXP2Oidy+fQ7F7S81wX
+	3VRl6NSN1qVZ3vx/8ejfClsw1qmAxRWU=
+X-Received: by 2002:a05:6402:1ec8:b0:6b4:86e1:cc67 with SMTP id
+ 4fb4d7f45d1cf-6bcc1c0cd66mr601674a12.27.1796369964135; Thu, 03 Dec 2026
+ 23:39:24 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -74,21 +59,77 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fVOXVc-52NT3DDZZsKxEyQt8v1YqhL8_S0WABS_ru55RA@mail.gmail.com>
+References: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
+From: Saravana Kannan <saravanak@kernel.org>
+Date: Thu, 3 Dec 2026 23:39:12 -0800
+X-Gmail-Original-Message-ID: <CACRMN=d7x2jO28Z+96jxtNkB_MGA2-76=C+XUPDi=X3zJhJvJA@mail.gmail.com>
+X-Gm-Features: Aa3M54q9qqImRXPdO6jA6_E32YAFimJ5AZrSLN9k4_puGJqnYoHfZcv3IQ8yJF0
+Message-ID: <CACRMN=d7x2jO28Z+96jxtNkB_MGA2-76=C+XUPDi=X3zJhJvJA@mail.gmail.com>
+Subject: Re: [PATCH] driver core: fw_devlink: Print supplier's OF node for a
+ pending sync_state
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	Geert Uytterhoeven <geert@kernel.org>, linux-pm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 09:09:36AM -0800, Ian Rogers wrote:
+On Thu, Dec 3, 2026 at 9:04=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
+>
+> The current message that is printed when a supplier is waiting for a
+> pending consumer may in some cases be misleading. More precisely, when a
+> supplier represents multiple providers that share the same OF node, one
+> expects that it's the provider's device name that is printed, rather than
+> the supplier's device name.
+>
+> Unfortunately fixing this accordingly isn't straightforward, as we don't
+> have access to the provider's device at this point. Instead, let's improv=
+e
+> the situation by printing the name and the unit address for the supplier'=
+s
+> OF node, as it's a better indication for where the consumer belongs to.
+>
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>  drivers/base/core.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..4737a6b2de86 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1856,8 +1856,12 @@ static int fw_devlink_dev_sync_state(struct device=
+ *dev, void *data)
+>                 return 0;
+>
+>         if (fw_devlink_sync_state =3D=3D FW_DEVLINK_SYNC_STATE_STRICT) {
+> -               dev_info(sup, "sync_state() pending due to %s\n",
+> -                        dev_name(link->consumer));
+> +               if (sup->of_node)
+> +                       pr_info("%pOFP: sync_state() pending due to %s\n"=
+,
+> +                               sup->of_node, dev_name(link->consumer));
 
-> For this 3-patch series, I'm happy either way if you/Greg/Danilo
-> prefer to drop patches 1–2 and only consider patch 3 (fw_upload_ops,
-> where cancel/poll_complete aren't necessarily exercised on basic
-> probe), or take them as-is.
+Can you please check for fwnode instead and use the corresponding %p
+printk format?
 
-I've applied all three to driver-core-testing now (while removing one
-newline in struct fw_upload_ops).
+Once that's fixed:
+Reviewed-by: Saravana Kannan <saravanak@kernel.org>
 
-Thanks!
+Thanks,
+Saravana
 
-Johan
+
+> +               else
+> +                       dev_info(sup, "sync_state() pending due to %s\n",
+> +                                dev_name(link->consumer));
+>                 return 0;
+>         }
+>
+> --
+> 2.43.0
+>
