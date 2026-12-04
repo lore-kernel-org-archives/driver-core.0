@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414634;
-	b=yvQU+82lUqi/DJf4tD/Dx1Rw5z9WuqVQsb9NHUK5LgejRYfL8m1HxTWVQZfQbEYzBU2d
-	 3lZFGBWEliO7JfXMc55AJs07KJFdOhAjcsNJcNoMmecBxdAHCTxJE8bBg/pdV7kpohh0q
-	 4gLKPm025ohsIpwQohflR4rOO3LlgZGTVdMXxke2MTHT/kYcF1Fw7n0NMKxUj9BmwD6PU
-	 ue8Yo8/fOzPHfFPuJKnOVLqxlpNn0m8O5fg5pIYFY4oRAen0rvQ2j5GNR8ExUTCS9bkAG
-	 ybYDglSbdZBUUqlhT+Fjrs4KGx/CXhSvGRoIdQRexKfwINEEPpwNo06wtfR64CFKHkw==
+	t=1796415580;
+	b=NU6km84aR+xPdFbgstzjAJr2aU+d5mlg3Z+DUoflBick22lZF7BVvSolgAfS41H+2/H6
+	 L3FvdAWnUloBbJ0CxOxfcuY0buVTHN+CzHAPSjrGL+R+aT6oGTXtVlCEr3Cz7dAeYmSsV
+	 KISrJZrufG0a3IS/ZVbX7vRrKco3VK24OZSdidFjDVUd2dl17/3aniP/IsJR/M8uejTtF
+	 JHh03m70+AKlrnQtenpn41rQrtoYq7ef2CqIgh0WzEooa9wD8nIZBPUK26NpUNDz854eU
+	 w7EG6/qZ7Fob1pHRDAUubXtl2EGfxjNe1y2rQP8rf00Y32S0UYnTvHC7GyrROJUuDaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414634;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
-	b=tqk0PD8qUaFK+xkP7OMDRZiUv12HDcZGbu0iJbJi6EhgL0+nyItjqfdFgvYuWYWvA9d7
-	 Y1M7+VYVRBYY0GlV/ot0Y82Ew3OyWfFWaE6Pov4iLGJfVq3n4zOBUrohNKQCZcUYZpIDY
-	 gPnD09ti7sqRWIa3dWLpjwbySRHT7Aok5RIURhxAkjJMZQxwqr/w2YXaHyphYAZR9XVw/
-	 JOv9/f9Duy7GCKBMguBkzBlBXB6tUJ+KxxcTUL+l6R4pc5SGKJtEY3x5KaaBHGSvp6x5P
-	 Q4MNRlUwMQOQMgRXiMiPtp+Y89iAeGPlNrDlgNyWhNSil7QgPkm+F9xW2EOrvLDVg4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415580;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
+	b=CsOAhS/6ruRvhQc/Ql21ZmY12QMmN6l8d/yuWd4XQpEWen/4VUEGFUtMZexW2HItpPR5
+	 m4rABGdx4sHsNIDNB7m9tv26O/dE99owVc1QFCm4RacCyvEJJOv0jPJqD/YwIOxjJf4dB
+	 VBgzc/WjDfNPGKrjeb0Y9MZNeAXcSaAbEeH912YjLvfRfGY3oErxzyQzpRFdfc2ANNbO8
+	 VyxgHF1heQGxVVMeu83SQEadgJrlVZgolQ+nGWPlEHEHs18LeM32j7s+4nqnTbHiKXMOl
+	 KwYq0gnfV+toilbh2YLlHVeocheO8pxblX1vGCI/omKTPaqRAVNL2Hk0NhsuH4tc7Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDBF606A32D;
-	Fri,  4 Dec 2026 20:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2833E606A330
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AFD1F0093B;
-	Fri,  4 Dec 2026 20:03:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B3C1F00A13
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414634;
-	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MnMPLosEvjIbde8NLOjm7+Z6ls+u42m6BWv4tEj94SOvGkAaZ6ofAkLF6NUuxmEId
-	 WJHU3ZyjgK2laU4738cbwtKQZjV/OmjH9pyR5cIxwxvPNrGHdIrDJXyrQ8sy3bmyra
-	 Zq5+pmxmNrTLozxjXdmQovUWOv2e/rTuqerisTGPRUgUcxKQEsFDFij3CH3bVYWklz
-	 VKxRNECNg6CrHjWWETRnQytnO0Qfy6UiCUHkhr2HhFP+LdX1bpFBqSGpmzh/FjrmZu
-	 4XybU09+NWr5fx6wLp6/YduKKTgRJnQpCqPlWj4Rafpkr/XGlXMU423B2Q33qFalit
-	 ZNcI/4Gz3tq9g==
-Date: Fri, 4 Dec 2026 20:03:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Miguel Ojeda
- <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich
- <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, Alice Ryhl
- <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, Mark
- Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu
- <847807867@qq.com>, linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
- rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
- AS5600
-Message-ID: <20261204200344.0d979b1d@jic23-hlaptop>
-In-Reply-To: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
-	<d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
-	<CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
-	<877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796415579;
+	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=I8puep25k58pCj5Nn1Wqc0o2UZZ04yPlfO47b8lEnjzY90M/xnp6IRklPDWcl23c2
+	 1qbSixLVlnqCtZ9HPvKghWvRVNx3ZpI812jMM5/pd8y49YN17XpnnkCliAW7G6GVVe
+	 d3Xhzeb0pSBLCEetLpm9s1+RuZ5hL8Rh78vZicaG4BgOMOvkakn/s3zK1sLXquxZm+
+	 Ps5+YvbHVVUk5O4FsUZ33i03zS3mr0IGn3Q2MiSp2X/8pamyreZdMf5uqReN86iG16
+	 kUHlz8ePxm58yjCih2R9OsZfkvp53V19p1pT+nISBIdrV2NlhoxQTDrnB7LzNMHnwD
+	 webTwfJjN8v6Q==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so796292e87.2
+        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 12:19:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFj9cPDC9m1AVBUub3Q42Kwqlh4ySuw6Ss+PleJSZvztnZLeG/HI3HGva/4fu9dHqKy3aU7SglEAPbvfQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z963xt3HoZQOsBB+RNOiKMTIb4T66JuIhWE+4m2eFuo2Eh15d12
+	VO2gca5efFaMIn2CWoNvnhSZKmw4TWfFmKhZ3lhghBTQjFT2hezqqTLFoQ46pM+DQVtbnqYarf7
+	Y/d9HfIogeArJSve037fT12oCyHsd+DA=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:a403:60f with SMTP id
+ 2adb3069b0e04-5c38620222amr846742e87.39.1796415578092; Fri, 04 Dec 2026
+ 12:19:38 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -69,63 +59,68 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
+In-Reply-To: <axMWoYeF52j6xcP_@google.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:19:25 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+X-Gm-Features: Aa3M54pPhHx4pXHHmozvIjweKyK-W2HZ4wIhgJng76PbUPTQ_iP61VpbCeGGqfA
+Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
+To: Brian Norris <briannorris@chromium.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 4 Dec 2026 11:01:21 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@chromium.o=
+rg> wrote:
+>
+> On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
+> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> >
+> > If the device link's rpm_active refcount becomes saturated or
+> > underflows, the loop in pm_runtime_release_supplier() will continue
+> > until the supplier's usage_count goes down to 0, but that may allow
+> > the supplier to suspend when it is in use for reasons other than the
+> > consumer dependency.
+> >
+> > To avoid that, check the refcount value, expected to always be greater
+> > than 0 when read as an int, and break out of the loop immediately when
+> > it becomes invalid, instead of checking the supplier's usage counter.
+>
+> So, erring on the side of "hold reference forever", instead of premature
+> drop? Seems OK, especially for something that should be extremely
+> difficult to hit.
+>
+> Reviewed-by: Brian Norris <briannorris@chromium.org>
 
-> On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
-> > On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:  
-> >>
-> >> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:  
-> >> >  create mode 100644 drivers/iio/position/as5600.rs
-> >> >  create mode 100644 rust/kernel/iio.rs  
-> >>
-> >> How about adding entries to MAINTAINERS for the driver and for the abstraction?
-> >> Would be good for you to get Cc'd on Rust related stuff for IIO.  
-> > 
-> > Hi Joshua,
-> > 
-> > That sounds interesting, and I am available to maintain the Rust IIO
-> > abstractions and the AS5600 driver, though I am not sure where to add
-> > them in MAINTAINERS.
-> > 
-> > What do the other IIO maintainers think? Maybe they could give some
-> > guidance on whether these entries should go under the existing IIO entry
-> > or a separate [RUST] section, and whether I should list myself as M: or
-> > R:.  
-> 
-> For the bindings and Rust drivers I'd do something like (only a suggestion):
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 02015eaec312..9f4f09dff554 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12983,6 +12983,12 @@ S:     Maintained
->  F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
->  F:     drivers/iio/multiplexer/iio-mux.c
-> 
-> +IIO RUST SUPPORT
-> +M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-> +S:     Maintained
-> +F:     drivers/iio/*/*.rs
-> +F:     rust/kernel/iio.rs
-> +
->  IIO SCMI BASED DRIVER
->  M:     Jyoti Bhayana <jbhayana@google.com>
->  L:     linux-iio@vger.kernel.org
-> @@ -13007,6 +13013,7 @@ F:      drivers/iio/
->  F:     drivers/staging/iio/
->  F:     include/dt-bindings/iio/
->  F:     include/linux/iio/
-> +F:     rust/kernel/iio.rs
->  F:     tools/iio/
-> 
-> Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
-> 
-The suggested changes look good to me.
+Thanks!
 
-Jonathan
+> BTW, I still think all this rpm_active logic is very strange. We
+> shouldn't ever need to increase the rpm_active refcount larger than a
+> small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
+> links are created with the same consumer/supplier pair), but...
 
+True (I actually had to recall what the original problem addressed by it wa=
+s).
 
+> ...we actually can dynamically increase rpm_active forever simply by
+> calling pm_runtime_set_active() repeatedly.
+
+If anyone does that, they will get what they deserve.
+
+> This feels less like a refcount and more like a bandaid over poor code
+> structure.
+
+So in theory, __pm_runtime_set_status() could somehow avoid calling
+rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
+but I had not found a good way to ensure that it would not be racy, so
+I gave up.
+
+OTOH, I'm now thinking that it might be better to combine
+__pm_runtime_set_status() with pm_runtime_enable(), so there would be
+two "stateful" variants of the latter, pm_runtime_enable_active() and
+pm_runtime_enable_suspended(), but then there needs to be a separate
+way to clear runtime_error (if set) and system suspend/resume enable
+and disable runtime PM.
