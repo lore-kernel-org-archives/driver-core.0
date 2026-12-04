@@ -1,45 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406030;
-	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
-	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
-	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
-	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
-	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+	t=1796407808;
+	b=syj626AqIYo9xvnDe0XOZnA93vZ27DGaLuumd+hu+35a6gPOwxkqtFV+AZft+oKCUCVg
+	 wTVhB3fkHFg/laLOjfK1r+xW2tNSrdhUgllvy5f5zE8CGOwKqpveYtLFmEeRoqrQpMjZI
+	 s09ASFJyr0gFPVhK9LSqZCIeWSKlCVYeEv8Vwhgk2iUpy0sgZNdg33eiZQ60Uw/GwElcr
+	 6EB7eg83zCt0gxBg9GD2HroV8OR31LNsu0Nyb1n1PezImAePOqjNcs4pPvBheA81OEbFh
+	 EJmPRka+An9k+AbW0r8SK33ov+EdOVpI9A9n0i827vkK3E13s4Ah/iTrRr9kh3IhBaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
-	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
-	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
-	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
-	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407808;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=vJvIalezEB0ojCM8EAKSJhJ/dhMm9bPFioILTHkZuHg=;
+	b=HtUxonJbD0ofZQ7jTWUaxF+VOup0WEr3l51AUBCMPd5zUJoy/g9F5FrKdyN0j6xq2MKG
+	 ZI6LqJh28U/E1KH+C+omY9wxN+v4W+u8XbUOK6wqeJyf4seYcIDUAkcEgI/GXmGujjuHj
+	 08oBbL0lqzlnInqune+nrYQW4OoG1eU/1Ytna1ZySlSl+H6/LQuJXgUWNxPr3YHwoAIlS
+	 Q2BFovsCsH+TBUcK+pDbm7Nfb5iA+qCcAKBFhOwW2jm5f4DYU94Ud4CZVO0BDqbKpsoJe
+	 JNDjiEd7UxYhfILaWDAWxhY7oQuiAbjLSKfcp+UwtKghGwwumFnettpiDPF/mLPm2Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YN8zKQFf;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
-	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7C0606A330
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 18:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7C0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
-	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406030;
-	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
-	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
-	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
-	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
-	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
-	 c12A3oehcgwOA==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YN8zKQFf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796407809; x=1827943809;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=vJvIalezEB0ojCM8EAKSJhJ/dhMm9bPFioILTHkZuHg=;
+  b=YN8zKQFfyiLFBpdITjfj9bGgRDvTDwjerHQOm/kBfTc+ZspEjcQAssgk
+   DUBg/YCgkydJuRYhAxLzkz7Vew6d+vN5M5XbNVP8ik2LASqGbb1hryS5q
+   nj53IkZvqooyBVxB5YuFTmw8lx4Ieps3xk0/uB103EEuDDMSUpkTmGqab
+   0TfIsDPNPuEu6nFFOt4KARTzxZcdkkuDHJ+rtyLD+mrrfN6Tnl4+9msdv
+   NhrFlzCEspZ4SK+/c8YMDiHSTXv8i6Hirdm5fnYJvd/id9x5k9Du8pMKc
+   jRcvYn0Kx76zOLJVa/tc5ukFoTNGSXVjqFr/+YBvhmQNjHxZ2otFrw+Ws
+   Q==;
+X-CSE-ConnectionGUID: /bLzt5kGTqSlFeNvapBlng==
+X-CSE-MsgGUID: NzcdbQamT4SV1m9N/21wZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5282992"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5282992"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:10:08 -0800
+X-CSE-ConnectionGUID: ZDh7khEfTMu//kfjRY8OJA==
+X-CSE-MsgGUID: ptkRERa9SA28nQKhpUGRPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13959942"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:10:03 -0800
+Date: Fri, 4 Dec 2026 20:10:00 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
+Message-ID: <axMB-AftnQYL0-e6@ashevche-desk.local>
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,148 +90,76 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:40:13 +0100
-Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
- default
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
- <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
- Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
- <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
- <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
- <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
- <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
- Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
- <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
- <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
- "Mathieu Poirier" <mathieu.poirier@linaro.org>,
- <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
- "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
- <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
- Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
- <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
- <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
- Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
- "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
- <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
- <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
- <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
- Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
- "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
- <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
- Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
- "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
- =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
- Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
- "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, <qat-linux@intel.com>,
- <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
- "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
- "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
- <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
- <s.nawrocki@samsung.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
-> Danilo Krummrich wrote that he expects a stable branch won't be needed
-> and just taking the whole patch set via driver-core should be fine. I'd
-> give him the responsibility to judge if the patches without maintainer
-> feedback should be picked, too. If you're such a maintainer, an ack
-> would be helpful for sure. That would be:
+On Mon, Nov 30, 2026 at 09:54:34AM +0100, Lorenzo Pieralisi wrote:
+> To describe and map GSIs for firmware nodes created out of ACPI static
+> table entries in a uniform way later than at static tables parsing time,
+> it is required to store GSI data (number, trigger/polarity and name) in
+> the ACPI static fwnode for late retrieval.
+> 
+> Define an ACPI static fwnode structure and add to it data that can store
+> GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+> and implement irq_get()/property_read_string_array() callbacks for static
+> fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
+> in standard manner.
 
-On this point, I think it makes sense to provide some general context.
+...
 
-For a treewide series that is a consequence of a subsystem API change, and =
-given
-that the changes are sufficiently trivial or purely mechanical, it should
-usually be fine if not all of the patches have explicit ACKs (and as always=
- this
-is also a case by case consideration).
+> +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
+> +						const char *propname,
+> +						const char **val, size_t nval)
+> +{
+> +	const struct acpi_static_fwnode *node = container_of(fwnode,
+> +						struct acpi_static_fwnode, fwnode);
 
-In my opinion it is more important to make sure the underlying change (whic=
-h is
-often the more interesting one) has enough visibility to the other affected
-subsystems and drivers and that people have enough time to have the chance =
-to
-chime in.
+I find the following style slightly better to follow
 
-IOW, the interesting part is not necessarily the one that touches another
-subsystem's files. This patch series is a great example of this: It is the =
-first
-patch of the series which touches driver-core code that is a change for eve=
-ry
-bus that uses the driver-core's driver_override feature, whereas the other =
-10
-patches are purely mechanical to preserve the existing behavior in some pla=
-ces.
+	const struct acpi_static_fwnode *node =
+		container_of(fwnode, struct acpi_static_fwnode, fwnode);
 
-That said, I do of course prefer to gather as many explicit ACKs as possibl=
-e and
-I usually send a few reminders before picking up treewide series (which the
-driver-core has regularly).
+> +	unsigned int i;
 
-(For this series, you already did this in your cover letters; thanks for do=
-ing
-this!)
+> +	if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
+> +		return -EINVAL;
 
-With regards to routing, my experience has been that (most) people consider=
- it
-unnecessary noise to have to pick up trivial or mechanical changes that
-originate from another subsystem changing its API (contract).
+Okay, so it's stricly limited to IRQs for now.
 
-When I generalized the subsystem-specific driver_override implementations i=
-n the
-driver core, I offered to route the conversions through the corresponding
-subsystem trees, since some were not entirely trivial.
+> +	if (!val)
+> +		return node->irq_count;
+> +
+> +	nval = min_t(size_t, nval, node->irq_count);
 
-I remember that Linus questioned whether splitting them across those trees =
-had
-any advantage, given that they were adaptations to a driver-core interface
-change, and indeed, nobody seemed interested in picking them up themselves.
+Can we avoid _t variant of min() please?
 
-> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
->   Bjorn Helgaas <bhelgaas@google.com>
->
-> - patch #7: vfio: Allow untainted use of driver_override
->   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
->   given he is the author of the patch)
->
-> - patch #8: uio: Allow untainted use of driver_override
->   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->
-> - patch #9: clk: imx: scu: Allow untainted use of driver_override
->   Stephen Boyd <sboyd@kernel.org>
->   Brian Masney <bmasney+clk@redhat.com>
->   Jerome Brunet <jbrunet+clk@baylibre.com>
->
-> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
-de
->   Srinivas Kandagatla <srini@kernel.org>
->
-> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
->   Liam Girdwood <lgirdwood@gmail.com>
->   Mark Brown <broonie@kernel.org>
->   Jaroslav Kysela <perex@perex.cz> (?)
->   Takashi Iwai <tiwai@suse.com> (?)
+> +	for (i = 0; i < nval; i++)
 
-I'll pick this up soon and give it a few more days in driver-core-testing w=
-ith
-ACKs (and of course objections) still welcome.
+	for (size_t i = 0; i < nval; i++)
 
-Thanks,
-Danilo
+> +		val[i] = node->irqs[i].name;
+> +
+> +	return nval;
+> +}
+
+...
+
+> +struct acpi_static_irq {
+> +	u32 gsi;
+> +	u8 trigger;
+> +	u8 polarity;
+> +	const char *name;
+> +};
+
+I see a big potential of reusing this data type elsewhere in the kernel. Can we
+have it somewhere in acpi.h or close enough and name like struct acpi_gsi?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
