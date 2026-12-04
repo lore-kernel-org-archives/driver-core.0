@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386922;
-	b=jSOA1FACpF0Qz38IZlw00x3rgsMWtZPE+d5HztsIghGqKUCti9QgwxczWw/HFeFwVRC7
-	 Pz3sU+K7oigKMNJW+EvfcaJ8QuSGc6wT8g4BzRzQLDwJMDMU7FZT2RD4/d513uiWlVNx8
-	 en3vJIo4CYjSt5GAPwYaoUwNe/bqEsRaFVtCj5+CZnfo12fTRHf9RGNMyYJxICa5FHXPg
-	 OOCMc8oCN/fiGcmola9c0yb0gQZdYLZBHqAxj86TWIzZFtlFz9uS59SuDHZp9/Jdqcu3k
-	 kOj6oP6qf7vx8QTb3k1+fmHCOFo5/mXvWel5IQxUdshldJHAXRWUvwXX5qrZxzRTVXA==
+	t=1796386923;
+	b=frWwqJRzXxjB8wHDE3gRmoawKAjNFdJXaD2B4SfXu2VIfK/MVEdYl1N+qmVQsJ/YJ8Qd
+	 MqQWgxBFy0w3L1AvSP5iO+a+2rganY2on6w6pKbAli2iTvWHakj8qfOfKut94ZFswZ2uk
+	 AD53frflxSl+4+dPeSN5PiDE6PMVTBSEXHTKW8o7fqvddEpYvYvfEgy+yEEyFrQ5xvA+q
+	 sF0BeCw40HPRhX0xtbJ0VXUriq4UBvujD98LkrjfGNTpbugludubXfLy4x0vXSjzE3AyG
+	 +C2Q8pM/sLEbQGPw3CLbqIuM7Ts5B7h4nlQnrKDC/j7R8OeiM6g/zsfDaI7028ahZbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386923;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
-	b=Na0sxDA+xK/khIC49R4YbRdynLb8Z9eMpIWds7asgr0uqQhYTdsQpGUWNvP+MRRWQ2pF
-	 oHTFuMHeH/KnuLDyp9Rl+2H5ivG2UcsRU3gGHS7mlL5ssHMtjJimGDC9SD2P3rNq+2zsZ
-	 O2outeMt/lyt7YdFecIntsadRvkiLLdtW1nGPXddYdl/S7wxm79sZ68UetU5n3AiBdq8r
-	 uZj/XtD6qbNUh5p2gLct565nTVdWEZw9k4Wsu66zHxJ0swAC/0+IeZk9bCZtYGB10JjVI
-	 m7r9Wwt8mwHX1G9LvWYGc4dJ7ZBanpXUlQVaeQY46zEdESyg4Vj2YThXoCUq/MsCu4A==
+	bh=9gFtoiTyiRI7Ahfj5i1vk573yP3HgDuOsNmksTO51jg=;
+	b=G8U7R8Ck6734pdiFQxVhvsL4f5PWvjs4B6VGvi9/kgb4XtRq0NVNCANWbu8Cx7qcc4+b
+	 qBQHD2qZqLxKzVgBuqIwjQNnqZrswRwrxUIJT+6QkuLKsF5cd4JUx/zHGHnCiD5niQprx
+	 soB7xTeXOKLk4QQE35jfEH6opRmN/Dp466Q9i03JTVKjQJ0PUsrB9u3LIQXgX1T8aaXMr
+	 lzf32tUnPizMSMXy4hCIcLL1CuOwu10qC/gUABiWyB5VfPijY3mKv49qKqI54InPowx21
+	 2cRBfdrUSJKrWZcx37Ok4UuJ1n1CgIjtrYJBPQh6OzJOiHeewMI6yL5Z4bemxSvPndg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=frlwHidj;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6479606A32F
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 12:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6479606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B50606A684
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 12:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25B50606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=frlwHidj
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 871D724010B
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 13:21:59 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 8F766240106
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 13:21:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796386919;
-	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
+	s=1984.8680eb; t=1796386915;
+	bh=9gFtoiTyiRI7Ahfj5i1vk573yP3HgDuOsNmksTO51jg=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=lB7JIZbBXsOKW5/voSY9EOs/8t0dOszUpE0g1OktNZnrkB6TVtRb1yA1Bl1pAIxKb
-	 8P28yKX+52f94mGNiA2qFdzxEU6dUizZQT+rCjvs4OVmF9QXwtgVUpy4tRC/Ya+TTO
-	 meu4s806G2hBGNEFXlu5pk5W/JKOy9dFp55XfMkjSL8tU9dSXCBFU0/aue6TjPv0f9
-	 Dtb6oHyeAMVYn0IEDcxDaK3gZMVhvRI1yCM3J2E/wDKxhqz3hUIK5fZA0FkZ2qFEOI
-	 H+PEIxDfo4bN1RXms8Xb7oQatXse1XpFkNdgeLitVzuulq47p3yN3nXhNusZBd3Mkn
-	 Bim9okm9Mk+OQ==
+	b=frlwHidjKcbfXB11FJOD41MmofS1TarSr+t8sm825W+w0CQykYyttwX/Ze3yS2Dli
+	 gLLMx2BTUJcculdha2j8HToxboVTXp5mdc2mqow8rsBv/Zu1BuwkGO1ELiCdmZTAF7
+	 UiQ1wYQwtdrbunq+kFS4Ckflps7wq8+s855OdhPqXAfqtDTTqJSPCmdBy7mxVij9OW
+	 PN4RkYE0Yh9ussRc1LcpxrbHmAsGE1LsBMUkT7731Drt6N0JdalDKUP9qMiyq1zXAy
+	 lKNTH8LDEwB5j2yUSOGX/XPjSmu66vjHImu052Br8oFQ5tWCB5GAcntDBq2+s6me6m
+	 izkMfk4vzt2zw==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrGD3lNsz9rxK;
-	Fri,  4 Dec 2026 13:21:56 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgrG82TTqz9rxD;
+	Fri,  4 Dec 2026 13:21:52 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:21:58 +0000
-Subject: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
+Date: Fri, 04 Dec 2026 12:21:54 +0000
+Subject: [PATCH v2 1/4] dt-bindings: leds: Add synology disk led controller
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+Message-Id: <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
 References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -84,21 +84,21 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=909;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4612;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=pGGGHzJ0epFt24AQPdeG+LRse3iHCTfOSljzu+QcY1M=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBd9gFS3PAaLSXIkMSiVaBx3NPG++r0utq64
- aUrL/T0YICJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9K6aA//c+jrwSuC77bzNKfrvtoHlNfJ2iJ9G9A
- WGbu3zWWhTVLYniquxcVmUvtJTLDpcY+ZC9sj202v35Y9HBHUKTvYmgZYfgcdDeKummF6bU9qMG
- 0Lvo5qNBBN63hc8ruG46KQ3Mjp5lbP0DVDv8Quh00azjiS3in+yAWCp1CGwHflxutssVRUe1sLV
- yl+/GWLHE6J5uMhbdFZl19tWFO77YDpjpj4xrENXZvk8r6L2SqqcSn8abpY4Zg2DtrUuxSfmFPt
- ANGmJlNpJKkoJsRUYOG5Bpa10PB1Jqtx91zP994aaY8Vuh69xldgSV2wA+UraWvZ9rQaTvtWDDI
- cNSkZb373g5eQ7w3l7Yil8HKdsH7OIxV7CmqXB/vy16xuiN/8wvaaiDSw8P3bUcCYluOylio8t6
- Z1NwjhDwSLHMhBI4SeJQnqWEXjM+24JB3ceXD2+9zaE7o33HIiHfPn/jLq4IJ3KE+hhUcr609hI
- 7GBdHlpbIvSnlXRQ9v9ScNfVf8IZH9/edB6MFjWlOqjtu4NP9y3T5j/g5zglzI83CewOxsN66yB
- UHkWPHr4ilvHwlr6OxHtQoueaRWuTMSInRoLQ0mPPaPPXBDHIZv2e6mfZ9HRPhWST/KnqoQU8DO
- kmk3A3PU9VKt9YptHS/gzAoCGOD5ZTuPWM0UTiPr6e9UU/8H6lW8=
+ bh=VZN2qVI6ut3LvVIvuKC/Jxy00DtGjIDifcAuBvV9ZCA=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBcMtyfzz68CFyA6EuBpeSrTLJBt0J8m3f8I
+ tGQTf+fHg+JAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9JElhAArrRMdJ/TtLYtps4CFfDoHa1p5AEw20M
+ ukeNaWt8Dy8aqNUYWTsxiHBtGmRCbCQ7Wx+rcVEo0gkCrPa96TTMqFBOqEpDBplPYOTKvv4kX5C
+ jmX1dVW4YZNTRRmw0yvHspLxZL+8VQ9dlZhJhOwIqR5OIadeNxYEsqlOKBWyAnWvpVMbUZxZEsL
+ Xy/Y/pNRUwvnb63jMbrpeqT+ABa+NfyXnr1xXSLwxE2gTqSX4srbv1lBlZAT52q8DkMSzDNOkZz
+ G4k/mtmznCa8/Ulfu6pPhbNAKndnA33eQGchU7SiDrmSFd+lruYT6QTY0CiUB7jFLWT6eX4dF+J
+ 6V12VOfP1zEmI7xWPtgw/YUOrRlLO0Az2nAQMriqVJrBaAPjMEwIcJb0ruKC4T4tIEtQuJWoHA9
+ 2eyRIxbQHwNMEOz5OevPr3x7eCmnIDwDawHhO0TgQLJLHGguJYl9qx9Z2BbcvayWiny1wxRDEDf
+ 2PYf11u4uJlT+9rCn6dgAHrn1yL8Hmbc+XdXYsTiXSDH7C/ekaHAHcFJj1Zjg9M6gmZ/tRy6LWT
+ PrWOBubZrBsboUBOydNKGBp9RcKNo30STtzv5RBUqJx+8C2HroLOkgBZuLtfUnwKrQMelQuVy5T
+ hRa4u01v1QryLW62AfNsXrUhoKI62yaoSFsIlg+PcxirMIAWRWy8=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -144,35 +144,175 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-This allows storing `RegisterArrayLoc` and using it multiple times.
+Add devicetree bindings for the synology disk led controller. It uses
+the Atmega1608 microcontroller with I2C interface.
 
-Derive is not possible, as it would introduce the unnecessary `T: Copy`
-bound.
+The led controller supports up to 24 leds. It is common that multiple leds
+in Synology devices share the same slot and thus are grouped as multicolor
+led.
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- rust/kernel/io/register.rs | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../bindings/leds/synology,disk-leds.yaml          | 151 +++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
 
-diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-index c4f7be770dcb..6381c52bd397 100644
---- a/rust/kernel/io/register.rs
-+++ b/rust/kernel/io/register.rs
-@@ -209,6 +209,14 @@ fn offset(self) -> usize {
-     }
- }
- 
-+impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
+diff --git a/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+new file mode 100644
+index 000000000000..2c2e1e35c265
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+@@ -0,0 +1,151 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/synology,disk-leds.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
-+    fn clone(&self) -> Self {
-+        *self
-+    }
-+}
++title: Synology disk led controller
 +
- /// Trait providing location builders for [`RegisterArray`]s.
- pub trait Array {
-     /// Returns the location of the register at position `idx`, with build-time validation.
++maintainers:
++  - Markus Probst <markus.probst@posteo.de>
++
++description: |
++  Led controller used for disk leds in Synology devices. It uses the
++  Atmega1608 microcontroller with I2C interface.
++
++properties:
++  compatible:
++    const: synology,disk-leds
++
++  reg:
++    maxItems: 1
++
++patternProperties:
++  "^disk-[0-9]+$":
++    type: object
++    $ref: leds-class-multicolor.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[0-9a-f]+$":
++        type: object
++        additionalProperties: false
++
++        properties:
++          reg:
++            description: Index of the LED.
++            minimum: 0
++            maximum: 23
++
++          color:
++            description: Color of the LED.
++            $ref: /schemas/types.yaml#/definitions/uint32
++            minimum: 0
++            maximum: 14
++
++        required:
++          - reg
++          - color
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        led-controller@60 {
++            compatible = "synology,disk-leds";
++            reg = <0x60>;
++
++            disk-1 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <1>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@0 {
++                    reg = <0>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@1 {
++                    reg = <1>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-2 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <2>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@2 {
++                    reg = <2>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@3 {
++                    reg = <3>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-3 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <3>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@4 {
++                    reg = <4>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@5 {
++                    reg = <5>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++
++            disk-4 {
++                function = LED_FUNCTION_DISK;
++                function-enumerator = <4>;
++                color = <LED_COLOR_ID_MULTI>;
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@6 {
++                    reg = <6>;
++                    color = <LED_COLOR_ID_GREEN>;
++                };
++
++                led@7 {
++                    reg = <7>;
++                    color = <LED_COLOR_ID_AMBER>;
++                };
++            };
++        };
++    };
 
 -- 
 2.56.1
