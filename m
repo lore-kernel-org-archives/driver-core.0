@@ -1,105 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796391525;
-	b=inNnAt2vTbI1uP31r4QNzuVxTxAQjAMmyj2QSPHDt+SwRO/H68vGTNdeGiTnC6n9vhAv
-	 6Z0tZYF5zv/vexL/nylWFA/2KspU7/D1lU880paptVl2fO/2cWr8QgbCdueDQMMjxem0j
-	 tzViE1emWfQSSqq4q0XmHdzfRzKGx+qSaD8sgwP1M66qy3XydjIMqkxd39O/rTvka2PEo
-	 bPZt1eGfugCjNBwL+sE3GyYhhNWBSgNFsewOLjKNbQPpL39FfoRxHTrQcJDFm/CChLF18
-	 jqaKgUpd6T8DQmAS9M8C7Q/mjqVht/PfumJTi3J6vsZfy1nJr8BBcTiSslhgPROafEA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391525;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
-	b=hN4X3JmiQeI4uouWc+t19WaT9Vi6jwRHTXdCiniYs1oblg7vkrmvB6jNXb+/yzTbJyBe
-	 nHU+IU/n5gIGWZhmXO0QIeUoMozNnkm1AhFQA8QADzJ2BLYffIdt9BKrv/t7SvNeLzrIz
-	 HYBDCzbCihnsfjVGo2uXxhhGWXGGa7LzWJGp2wtKsXpRJUfEt/mrEEWPryyTR1IcJ+e54
-	 BRueOxiGBktAIEv7rytROnfteF8OB/6rLVLLsquEZdtqLI92CiAROry4lG7fPGuKp+VOj
-	 yWALgXHIBBJbaZJzqeUHOTMVnjTE1uScBV84AcNhpT5eDf9pStMacpVr6VdT+8vjipQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.134
-Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022134.outbound.protection.outlook.com [52.101.96.134])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796391771;
+	b=n6B3DvuNyWeVlBs0XIs9J2oMWon0RrK0nmAa91uKXPnIKXyMmCRwgw8X644QZ958Octq
+	 E9lplU6FJNxKWgj6CBw0TMJFza932mfig9juQvJef3Q2ZObeiIYyn7qwNGp37lOYewR78
+	 FKnyH6cgNn9Skp9u52z3K+cehp5esNXEXImsAq7vrr5xHQUP07ZP+bL4+CzjUGbDSYV/3
+	 bQZtkcS53cEhHNfSQS/wl0XVHew8OSmT3T4/jOF7vYLjJtkMU06DshCuyMTZzB6jbhte2
+	 huLVBEl+IVmi7Eh6PSFDettW6Wbsxp5ECRE4HFr7ZwDETMQ1nelGU8XM3KF2ycyGElg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391771;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
+	b=dhdZQhWzbRX0oN0CTMfVzYb+ERZNdIKqWqqReaDjuS39YNxc33r0ZT3270i/gj6LiZrf
+	 cxu/9JS+qc9XDeOO4dit7yZ4gye/5fYIcEqVx7u5khvbC3hQfx9HVtsa0/LddH7a2Jbaw
+	 i7RUOIr7WXQpVvtnv8Wet71QcfemLl4dP0sCL+vW63Du/nphsfQmOZ17/NcgjgnYGRJkq
+	 Zlmx9QZ0DFmI63R08Aqp16eS+Ce9Tp6OO9sgguYrxPvSvSglUnKQ4/0a1oOHQlZBs8tLW
+	 SQi5uPRTBWK20GZTWDNm1HqRIBQSnpKguzNbQUH9+AGoJzADo6cCfbPe+E2bi4YmCeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7121A606A322
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 13:38:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7121A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96040606A32F
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 13:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96040606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LX0zUXXVNYpLVVN0gpb4GsCIqaNKWemtEgBso2q6QjU5tFDf+v4REcP9eEWj72fOFOGwercUbsHc2jUa54d80E5/7WmXfiO40TiyX9VVrOBuNF2ieoeBd8iwYJJxS0A+0+T/GCiqk+6KfsMfoGXJDIbbTlU9p+7xt9U93pXekkj+VyaA7nzL+PP1igJ7Sl5Q3bcQ0OoSKDBSi4RxfOdPiQFZaWTp8hU9wUI7FP+FuM2kuDGzu0pY6QrOMP1STZ21k97PLCcF4M9E3lJNt/90HyeTYcH3XMetZNxfMUvseiLipD9SLcrOntA0rJ1xNoakPNw91zuYKhJ5mfb4yDEY/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
- b=LdORwNTYlc4dk3AAI9eVJqGBwOr19WcQePPQH97vlprAmfrf3CxRPtAJJSc87i/hPF8ws4fAV5mhke5eyxDqTGpDyjElSFgzqmTzWCZLYTB9BOQ3jWvYpm7PwF9SMTjDUGZciCkyga1Q39p2mexP6N23YgtTtPd0XZ5mPLpJU03kxCHH9wqdXkTU0LEWYX4ArvT3HdWE5PLDG/fRA7G9tyggaQwW9YJfmitP+4K7rsQKQg+PMfvLGAhVN2et8eNH9I2I5YaPfYwRhAUnBBCvQq8T/V+RUDlbTM3Ytvf9/PBaUCasSmfkFZTVaccKfGwzlwK7sF+oqT1P7cSzD2g/OA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
- b=oEp5wdt3BDii6eyPTVC6HhHPa+JOO3M5RIi9j04Jxd8upxQD4E/Jw+upnaocHmcKNNX2kkNf338vxcRLnakZl0tIYNbvJ6c3OK+gRf9PAffFK/NmPH12bfXR4vlwsKp2v8RHq28IACFlJEUj313r2J9oNb53z9fYJol9SWHJSik=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB6135.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:187::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 13:38:38 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 13:38:38 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:38:37 +0000
-Message-Id: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id BE300240028
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 14:42:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796391768;
+	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=C3C8UMAF4IAqt6aqDT+kDbpTRWFRjHr09dj7gF7WoKOWHBSBT9Z9QuMlcbpAU4vBz
+	 oV+26tZd/NvPXliYHzZd30TK80Y9wqQoJs13y9ZJHEWkGsR2Hx5RD+pbmyo73F5PPy
+	 7iVFedk98XaBkp1VGvWJkjcghkIq+Ak11XUjTBtmojVnzWL1uMnPTaZqf5XI4oBWty
+	 xaIVd4eWhJCs/tGOr3sPMh1IJNrteIXp1WiAhgE2C7RHRzG1tiCxV1WS5CQRpTqOFK
+	 OfositKQlzu5NQHI7eO0SnjSBzKWU/ROlxycKO86vOOfzcDYPlVNFrVehPMYMYozNX
+	 6cNghCK7+w7aA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgt3T1Xvbz6twP;
+	Fri,  4 Dec 2026 14:42:45 +0100 (CET)
+Message-ID: <f5071a8c84dc809d69f40de9d89aa53bc1b62982.camel@posteo.de>
 Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
-From: "Gary Guo" <gary@garyguo.net>
-To: "Markus Probst" <markus.probst@posteo.de>, "Lee Jones" <lee@kernel.org>,
- "Pavel Machek" <pavel@kernel.org>, "Griffin Kroah-Hartman"
- <griffin@kroah.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <driver-core@lists.linux.dev>
-X-Mailer: aerc 0.22.0
+From: Markus Probst <markus.probst@posteo.de>
+To: Gary Guo <gary@garyguo.net>, Lee Jones <lee@kernel.org>, Pavel Machek	
+ <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng	
+ <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
+ Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross	 <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Date: Fri, 04 Dec 2026 13:42:47 +0000
+In-Reply-To: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
 References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-In-Reply-To: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-X-ClientProxiedBy: LO4P123CA0059.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:153::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	 <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+	 <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-WVlb4opRq7kJnddc2PNU"
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -109,106 +127,52 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB6135:EE_
-X-MS-Office365-Filtering-Correlation-Id: f944d22b-441f-471e-3439-08df520be6b6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|921020|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	nV/BoeuioQ4xly7m24eOhmytamBwPDkagFUYTIGo+UFsM9LodUmcQw6fMYKxcaQqcYwOooEXA9Wl7dlKpLG5lanVKnHbb0kmzNZZ2uB39rhO4korJOLJwqFly6oNGWeC+TWVOGGMaFZVVQCd5XCVa9P2fnHWm3UA/CHyltmWw8gxpAonrlRZuIgqSE7S+YTIeoprMp18qHqVBDZd1UDZv7u2KUJak6pQERud3Qv/LY632xEcCwUEOYHc+Bu8mizjhEkNVFItMwz/AS6UgZypfRwifcixZh3fF0CdOrmWgNZFuQRBfWx30Bv3wnzm52opvyFs4Y/RXdAscaCDsdny7ox13YvM1gUBJ4DgWMliEz6I4KiaJrc+65fJN7tZnq+glNu8G0XwJZUDTCFFZ6aMCA7YPtpbkdYLRFPYZvAygncu5zZOw3a70A50izNeAn5hph8iKFUc/qVfq0OIsr3okIywhPxpFCi1JzCcmhvWBxhfc7y/o0IVjF3rs+/+gJwvbJFNGU6AnqG8vuL1RAl6mqtmSSqJiAWRzeOHS6g9BGdn8G5fJBxXZb6zbIl1VdBxLtsYQEJcm26Cx3/AYosGSbMCgAHkYxCvtttDhGDQ/cc07bxZylMEZxgSx142jn3D+375jeRzX+9ULYL9gIDMq25GX4azSTUEd0WcpXcsq3MZYv74FNQGx/mMKFvQ7r4aEmJF+HFO6JypsyMAsW5k6w==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SlY0bVBGZFdURFlYZ21RNElWbTFsalJpa0s1ZE1kMi94aGlreXNxSFJZMVNS?=
- =?utf-8?B?RDJZUHd5WTFPSC9SVm82L0liaDBvcEU4S2hIV1RSaTRKMFNBMHRUaEN5K1Zw?=
- =?utf-8?B?UWw5STR0bVM2UTBMajhVY3ExN21meHEzelY3Yk1Cb1BBQUhSUDM0VTFEeEpi?=
- =?utf-8?B?TGdSN29Ka0ZzZjRSSU90a002cENleXNQWnp6SGhPaW1YTXF5UWxHbVJCK1BB?=
- =?utf-8?B?UzhqK1FjOUl5RHpiSDBURlh0R3U0bVZYalYvSGhUOFRmL3prQXE4UU95b2p4?=
- =?utf-8?B?ODZtcVZSL1Bsa2ltaXlWbHN1a1RmajRoNkNydlM4QmNLMVFhTm5lVUNrSThW?=
- =?utf-8?B?bzIwNG9zSmJRa0R4NUVTdjZBVGRlUFF3SmdsNkd2NW9BYzkzcmx1bDhtY0VP?=
- =?utf-8?B?YTk0MTAyUmlHcm1CZFNIVE5jWEN2UDY4QnJTaGE3VTZROEEvV2Z1NXFRa3FS?=
- =?utf-8?B?VUxtbWxCTktoV0haN29YYSszRS9KYVlZRVQzaXRrYnB0bnB2czI0TitkVFh4?=
- =?utf-8?B?Z0FwUlgxYTZIdXVpM0tCWHVaR3BjcVk0MUt0bm0yYUhhZ0ZrUnNjVXgrOVJT?=
- =?utf-8?B?cklnK1ZKSityQTdxWUkxRkJybGdoMEZtOXJXU1MvcFhkQmFMcDVBREE1QldU?=
- =?utf-8?B?emY0Ym5STGtHRENGWjRYZDlRWFVDNm9QNjlIWTQyODRBNVNxb204MWFyQ1Ja?=
- =?utf-8?B?MVZRNHZLMTUwUUdsb0NacTFHaUFqUTJSVzNFdFdFbnBvS1IzYkYxaEpPMmU0?=
- =?utf-8?B?czYwakhBeU1lSE9STXYrYXJEVWEvcmg3MUtCNURlV3FTK1ZUK05HS2FFR2Fo?=
- =?utf-8?B?dkEwbUNERjFSSmF0WjNqdkNBSUQ4c2I1Q3drU3NZTElwWXdWcGRGUmdaWUhZ?=
- =?utf-8?B?UkRjcnYrWnIzVmxkZnAzc09EWEFSaXdSTldNR0pCMGl2UWo2ZUJXT3BXL3h1?=
- =?utf-8?B?T2VWbnNUMHdPdWlCTTFaWHhlVDJCVDN5aldLek1DWmV6d0lqS0hDWWZHQVNy?=
- =?utf-8?B?QWRXYzgvS0daeUdRdW1ZTnJpaURSVjRjVHJITjNMU0NNd1NMNjZMWG9kV3k4?=
- =?utf-8?B?YWNNODVaREdLVUVQbk1haXpNK3dERWpVK2xlWHZDcDVLbUVkUHplT3IrbjBD?=
- =?utf-8?B?M3F5dmlpcFhrZ0kvMEd2WjZSb0l3by9MaDdweExDMVY2NDQ3bnloeWVlZERO?=
- =?utf-8?B?OGdXM3VKbnhPVmtqNHlFSXRia0ovbXE4K0crNUZ6ZGNCMzlQYVorUHU1SUdw?=
- =?utf-8?B?b3ZELzhvckdpcWsxRHdBTkpHZ1dDZklzckRneUt3UkFnK29lS1RoUEdVY3I4?=
- =?utf-8?B?YWc4Y2VqcEd2KzBGWEdVeXBxMWZocDBUZXlWNTljVngxM1FDckFRYjhiODh2?=
- =?utf-8?B?MzN4N2JFbUlmQTl4Nm0xcENxMjIwV2NGdmxKblhBcmx3MFBMSGlQVjhKT2Uz?=
- =?utf-8?B?eXFHSGdWUUVaOUN0YzIzZGtVSlNVTUtnN0ZmOVVmZ0w2M0xhcHNxS1k0bWt1?=
- =?utf-8?B?Z3c5Q2lNTXFuSGpkYzM3eUJiZ05WeGVFbzJHWU4rbjlkWllRL3k0Rk92V2Nh?=
- =?utf-8?B?c3JOb2NjK1REM3FDdHdYWXJoeGJCTnZ1TXIvbXU4WVJaVVcwdC9hQ1RjMXFB?=
- =?utf-8?B?eXFCaTJFSHhPQXhJMTdIWlN3djBQdm1RcWN1Z0RwVjJBRDJKdzk3bnJOa3A1?=
- =?utf-8?B?bm5tYU9VaFcxcXpCYTdEd3A5eHdOK0l0MlF6djhNNHVsKzJzTXFFN09QcXZR?=
- =?utf-8?B?K1ljK200SUVRV1JOOVlQS3JpUTN0Tjh6S3djcWdyRWhnU3BvdVpISkRpenhX?=
- =?utf-8?B?M2NJTVlIcVhPUzd5WDJFc2h5bVErNXp4VXF6N3BOaG56ZWZrdzhSMW1KUWxS?=
- =?utf-8?B?Sm0wU3JIVXdUMEQ2eUJieDJGb2cwZEd3d2pxT0dDeXZrNFE3M2hRMVVaZHVi?=
- =?utf-8?B?bWY2RmlsejFqVFdieHlvU3MrRGFzWmd3TUVWVmtWY3NabFVQdmFTZWlXR1dR?=
- =?utf-8?B?QjFlQU8yV2ttN1BDSjRqMjdRWGtuVUdVUDd2Y3phdDRQay9lTzhaUUlRSStr?=
- =?utf-8?B?M1J0d3JCdXpMSGl2Tm1qMU81dVFMdi9CUFN1QXJZUkRFVDlwMXRDTDQyZHhN?=
- =?utf-8?B?N0pYNXpvbEttb1VQT2pSNlFDeVFSLyt3MFYzQVJ5VmlTU1Q2MFk5TUJBc2ta?=
- =?utf-8?B?LzFtMEhWWDZySmNIN0tiU2M5N1Yzamk1K1hyWWlZOGowemVQNE5XY0xSZmJi?=
- =?utf-8?B?djJBOElvOWs0MVRyV0JxenZnbEl3cFRYRVNVcXZSUWQ3VkVjZmh6Ylpad0dE?=
- =?utf-8?B?aXBIY3FJN0p3Y0c2RU9vMGttTG9TRFFtbWxNYW1xcmxlS0RXQnRWdz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: f944d22b-441f-471e-3439-08df520be6b6
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:38:37.9967
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zeQvC1t94ym1S6I89c9TSpDXQkZ8zQjH48E4O06lIKZ6YXkt1KSlCyyojzLmM1tiUxNgeBLaVxOuE37sZ/O5/g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB6135
-
-On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
-> This allows storing `RegisterArrayLoc` and using it multiple times.
->
-> Derive is not possible, as it would introduce the unnecessary `T: Copy`
-> bound.
->
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
-
-It's already in linux-next but I think it's via drm-rust-next tree.
-
-Best,
-Gary
-
-> ---
->  rust/kernel/io/register.rs | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-> index c4f7be770dcb..6381c52bd397 100644
-> --- a/rust/kernel/io/register.rs
-> +++ b/rust/kernel/io/register.rs
-> @@ -209,6 +209,14 @@ fn offset(self) -> usize {
->      }
->  }
-> =20
-> +impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
-> +
-> +impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
-> +    fn clone(&self) -> Self {
-> +        *self
-> +    }
-> +}
-> +
->  /// Trait providing location builders for [`RegisterArray`]s.
->  pub trait Array {
->      /// Returns the location of the register at position `idx`, with bui=
-ld-time validation.
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
 
+--=-WVlb4opRq7kJnddc2PNU
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Fri, 2026-12-04 at 13:38 +0000, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
+> > This allows storing `RegisterArrayLoc` and using it multiple times.
+> >=20
+> > Derive is not possible, as it would introduce the unnecessary `T: Copy`
+> > bound.
+> >=20
+> > Signed-off-by: Markus Probst <markus.probst@posteo.de>
+>=20
+> It's already in linux-next but I think it's via drm-rust-next tree.
+>=20
+> Best,
+> Gary
+Thanks for the info.
+I will drop the patch.
+
+Thanks
+- Markus Probst
+
+--=-WVlb4opRq7kJnddc2PNU
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsSw1QbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSKgQP/3Jt3goC4o/MBYVWOmuF
+jJrZRurhdYCcafo4fzDr6DbnkqQ0xGf9JIuFMlFwsBocW4CgFFMw5+MRdhLmbOQH
+hsVLVneO6n3M6GT/mWeX1F6z78X7I0A+VDCoWDtpVgnmIjCyfyNYpvxQ2hfnxnor
+TYIyDZ06kzRCdm/eoSM2KuWR28MyeowE/Bf7xdQo6EXzUfsLu5gs1Em/JLNyDVfD
+ZNI3rM9WUeP9MsRHhvxGawKHy/kFETudsazqg7mQP8w4wH2+6sTW2WFFVSPNrLkG
+9VZHB4mhUC9ScQxJaqQrPjcQYTK/d7RLmd7wKraszGFMDdO8yLWpP0l9XrzVugJw
+ELNf1TZrxXY8Llqp7ilhLWQeW2ABzoYRBp/HbfSR+7TjHD9KRUXle0kJE7Z8CFtG
+mMQxlJc2+iGepEYvJ6QsYQ7myoc+CkfZ2rN/X58aj3R/QVpOrF3zvlvzkYxSxUOD
+ri+QI4Rcj9Y5yo+vy6jCxEYlyIJG/S0Gp358qGnrwLOEn1xlk6X53L1tyLLB3A+S
+uthlonYMbcaWw20elzF5GcOMxDS5JrJJAgTVLo9ZIfR8uZHiNuVew6Umbjw8m7IE
+xuK5mdX/b4HwurHro8Dnb8+PaSNSYIjC3I5lsBbMSEsNgeJo5NL7l1nwPvoYK+cv
+QDIorlNMi7t2FFvV6VWd7tmF
+=s1WB
+-----END PGP SIGNATURE-----
+
+--=-WVlb4opRq7kJnddc2PNU--
