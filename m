@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413115;
-	b=dUv9k2g1PT3dnaSinCuK+eA6Itsv/0yPfH+fV/RYlYnwgZ/XWcIzYi0K08+b9oDyghvL
-	 W7qyPJ+AkehSzLr22u7PnFd8XUKP2W4jFtIPfY9g3DDA45k+ZKM3IRJ1xtyhxCma47wWd
-	 CLRa2GTA50igB4ewmJkb8ZyWNpXxqHDcsno6AAXRuX1aVLsY05PXctmcwzZB9kH2AAoZt
-	 MSgHHhVboyC+Pk6PEP4qs5ZF0EB2IlIfa9lw+BzmlTo2AftnLqECAh5EEKC+UddIuxsLw
-	 L5L4hVyKIy19JtsIpThHci3GX9SZewrlB238qkK75NtTRakNiw8vRyMCPItP4GHo6Lw==
+	t=1796413311;
+	b=HNzVnb4X50Qz7wS35qqcJryEmdPfJ+IEjUAw1Va7Afnjtlu+OeREjKW5a3uaKWINzrkf
+	 uLkpmJgxQsYNM0k2c3KVYJv8bDrHAwoKOKkGbyRbC66ERlhl8WdETmsTGFGxl02VwpTCB
+	 KDzADbU3vgZ/9LXcCQzzK5JKpdUvIlHt1HXA2ppTcNtZcobDSDrs9cMtZxYS/SOWtea3C
+	 W/PlesrAUcxMfop2Qr0rnOBZvZZBEWy4lvT/zSKr1qDZgIzeCgrDtRc1kLxCEFg+Swaz5
+	 MSzO/PUMIqXgDWHldPmfg5TgJ5kw+RbbRxLn6i4UL2RSppWd9B3jo8dKVIsx1Qu5BRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413115;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	b=aIpK8sEx9AZ9NhkS6MltXE2bxTSWChW1S2Im3SO4eGujJQLqgub3kNB+IG64+bHQGbTn
-	 Q+OCrroAKAvB0A9PEeBzZ+fK+XFrD45MwNz4VCpHtbGvSXXRg/SX7BeUCOK4z14ZwJccw
-	 gO4lpQ9UpVdDsk9rU29M5m0xueQDYGU5jS8DERlD+OeouiHl5GS2qvEajUC9DGGRA64kK
-	 2+Wk9NaQnYIaDJPPgVDUE5+l6qsQ2molth7xjq4fLI3t2DdtL0aeaMBWO1yjxsBDB/8Q4
-	 b+IlnB3IZ0++PN7NLszVx4OFw+A1PUi24P27tV17STGsXNc/bBMDHmBBxeS3aZifW2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413311;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SvY245d3SECscgS6GNlBwJGqVDqpb8JWNxnvfb3GMws=;
+	b=qs4lYkWf7ITlwLdwiAovEiQaPpKl133BzNGc2McCtPcCS9xthflY01KTu1mJ14Noamjg
+	 W6Wx6lTV9mdWJ2cNgMSG89B+OCsL5nVZ11Tz1dSy1Fi0yFmYjCgBsZ5nraOQkUIL2dYFd
+	 aQvQbTy1S3dlnTXwOyhekbXi9icjUjrgSAyJ0m92BbsOEE3WhDEQh5LefNA74mxRtF5y3
+	 b+NJdB8h1Cb7QWY2J+AvT8jqfymad4Mi8ccHAwb8H8qIojtZOuiMxTO6qAhUV/kJ2RtJK
+	 n40sci6ZdCegArAk+xtlUIUdfDvr9j85ebeHIkRqAWK4hc+tC8YBmj22wyYorlp2gvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L4/Z6FE+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB66606A322
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GTUreTJv;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EB4C606A6A6
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 19:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EB4C606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4/Z6FE+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28B731F00A11
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413115;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=L4/Z6FE+qrAArB1W+UdwYTcJDb5qvXtp+Zg9EjhJVJecbGKDdRtUeZBF2FRZLAL+l
-	 D+uuexQ7YX8X/IqhcZ/AEiZfyW3/kG6WlJkUpV5brLinZBQiTy+ElEYjmK0kaPxTu3
-	 LRiCNxPJIPjbe6XnQauQ0KvWQj9NfH1T16GyZxNmhnCGSXI/JCCkdywkoi/WuCeWSP
-	 p54rUL7HGoYPi7WQECf6Xt88qmlBWoOf85ug4XeuXSL7IqcfqE0b/rYpjTR8e8P20n
-	 jkycUgs/oyJrluzlGsCMX8BvWlqdI2ecTpyIa5lQpvpjBct0L0oL2XDhGMTaRugUqv
-	 dZKcxQVt7g88w==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso970538e87.0
-        for <driver-core@lists.linux.dev>; Fri, 04 Dec 2026 11:38:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFBcxDgzgUriqvLojoITbWJnB1TxXne9mjlQTCIdMMwEMidSgdseeMyEF81XrPjNgUo/iqfjZ7JDp4ewQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z91rp9E/rB2C/NE5H0QENV3LxQxQKploE35ac6uHdw/HrK/zqgv
-	yroY1n5entgY1cshBLg0qfKR9WElKzXKXzf4btGTn1USSmGc0H2W2yf+mio7oQcu5fAia+I849r
-	ojuLWYBpBrt44uLLtsfZ/zw0fiYiaj+I=
-X-Received: by 2002:a05:6512:2527:b0:5c0:cb8:cd61 with SMTP id
- 2adb3069b0e04-5c385ee890emr803502e87.0.1796413113553; Fri, 04 Dec 2026
- 11:38:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GTUreTJv
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 88B3714BF;
+	Fri,  4 Dec 2026 11:41:44 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 18B503F9AB;
+	Fri,  4 Dec 2026 11:41:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796413307; bh=nLK9o6fcXLLxTC3WRSp7JTzwcCmBeUrrPi5lIHQX7Sg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GTUreTJvUrzUzBkZ+i8+McaFlz9zYPCnR6WrR+wUjt8TFZg3IZZvisiDen6kJlXPQ
+	 PrgpJlBwiodeDZgSdj80wYSQ36R2Ay0TzfiSUuiWxkuZvAa1nA2itLwIUVCtX67SRC
+	 r5Wazwo/2UAsqT2A+d9n+lC+T85Pmm9jOMZaEszM=
+Message-ID: <8ba07015-aa6b-4d68-a455-f4695f520c8b@arm.com>
+Date: Fri, 4 Dec 2026 19:41:43 +0000
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -59,132 +53,219 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 20:38:19 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-X-Gm-Features: Aa3M54pnfZ5eamCM8qGfHRd3gqrfafNJOpBziia_chqkygmU8QwAkEBCutyS66M
-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
-To: Joshua Crofts <crofts@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Samuel Wu <wusamuel@google.com>, linux-pm@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 11:57=E2=80=AFAM Joshua Crofts <crofts@kernel.org> =
-wrote:
->
-> Add a new set additional PM runtime metrics to improve power management
-> debugging and reporting (these metrics may be useful to userspace utiliti=
-es
-> such as Powertop).
->
-> MOTIVATION:
-> The current implementation only measures the duration a device spends in
-> suspended or active mode, which is very limiting. We can't find out how m=
-any
-> times a device changed state or what its shortest suspend cycle was.
->
-> This overview would be useful for detecting power "thrashing" and tuning
-> autosuspend delays. Currently, sysfs only shows the total time a device s=
-pent
-> in active and suspended mode; from an energy standpoint, a continuous 50
-> second suspension is different from a device cycling 1000 times for 50ms =
-each
-> (these transitions can be pretty power-hungry). This could help userspace
-> utilities like PowerTOP to more effectively determine what is causing an
-> increased power consumption.
->
-> NEW FEATURES:
-> This series introduces the following new metrics:
-> - resume_count : number of successful transitions to active
-> - suspend_count: number of successful transitions to suspended
-> - last_suspended_time: duration of the most recent sleep cycle (ns)
-> - min_suspended_time / max_suspended_time: shortest and longest sleep
->   cycle durations to help detect power thrashing (ns)
->
-> By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
-> the following table describing the power stats of each device with
-> runtime PM enabled:
->
-> Device                           Status        Resumes Suspends   Active(=
-ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
-> -------------------------------------------------------------------------=
--------------------------------------------------
-> 0000:00:02.0                     active              1        0        45=
-688            0          0          0          0
-> 0000:00:1f.0                     active              1        0        45=
-687            0          0          0          0
-> 0000:00:1f.2                     active              1        0        45=
-686            0          0          0          0
-> 0000:00:1f.3                     suspended           1        1         1=
-658        44028          0          0          0
-> 00:03:0                          active             15       14        19=
-627        25899         42          5      14811
-> 00:03:0.0                        active             14       13        19=
-626        25900         42          5      14811
->
-> TESTING:
-> Tested with an x86_64 defconfig kernel and QEMU.
->
-> AI ASSISTANCE:
-> Gemini was used to prepare this series.
->
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
+> To describe and map GSIs for firmware nodes created out of ACPI static
+> table entries in a uniform way later than at static tables parsing time,
+> it is required to store GSI data (number, trigger/polarity and name) in
+> the ACPI static fwnode for late retrieval.
+> 
+> Define an ACPI static fwnode structure and add to it data that can store
+> GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+> and implement irq_get()/property_read_string_array() callbacks for static
+> fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
+> in standard manner.
+> 
+> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 > ---
-> Changes in v4:
-> - Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
->   add their stubs if debugfs isn't enabled (Rafael)
-> - Fix timestamp calculations as pointed out by Sashiko
-> - Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-8=
-1a966953a81@kernel.org
->
-> Changes in v3:
-> - Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
->   non-debugfs enabled systems (Rafael)
-> - Fix runtime status transition fixes flagged by Sashiko
-> - Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-=
-a3d8654baf8f@kernel.org
->
-> Changes in v2:
-> - Drop sysfs patch as it would have a non-negligible impact on boot times=
- and
->   the debugfs summary is enough (Samuel Wu)
-> - Expand cover letter
-> - Fix Sashiko findings - typo in commit message, race condition, duplicat=
-e
->   function call
-> - Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-=
-12ebf283db78@kernel.org
->
-> To: "Rafael J. Wysocki" <rafael@kernel.org>
-> To: Pavel Machek <pavel@kernel.org>
-> To: Len Brown <lenb@kernel.org>
-> To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> To: Danilo Krummrich <dakr@kernel.org>
-> To: Johan Hovold <johan@kernel.org>
-> Cc: linux-pm@vger.kernel.org
-> Cc: driver-core@lists.linux.dev
-> Cc: linux-kernel@vger.kernel.org
->
+> Cc: Bartosz Golaszewski <brgl@kernel.org>
+> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Cc: "Rafael J. Wysocki" <rafael@kernel.org>
 > ---
-> Joshua Crofts (2):
->       PM: runtime: add additional suspend/resume metrics
->       PM: runtime: add debugfs entry for pm_runtime_summary
->
->  drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++=
-++++++
->  include/linux/pm.h           |  18 +++++-
->  2 files changed, 168 insertions(+), 1 deletion(-)
-> ---
+>   drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
+>   include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
+>   2 files changed, 100 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
+> index 8ee5a1f0eb48..4df29c725e44 100644
+> --- a/drivers/acpi/property.c
+> +++ b/drivers/acpi/property.c
+> @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
+>   
+>   DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
+>   DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
+> -const struct fwnode_operations acpi_static_fwnode_ops;
+> +
+> +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
+> +						const char *propname,
+> +						const char **val, size_t nval)
+> +{
+> +	const struct acpi_static_fwnode *node = container_of(fwnode,
+> +						struct acpi_static_fwnode, fwnode);
 
-Please look at Sashiko's feedback on this series
+Perhaps a to_acpi_static_node() macro to save undue repetition?
 
-https://sashiko.dev/#/patchset/20261130-pm-runtime-summary-v4-0-154a4c079ea=
-7%40kernel.org
+> +	unsigned int i;
+> +
+> +	if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
+> +		return -EINVAL;
+> +
+> +	if (!val)
+> +		return node->irq_count;
+> +
+> +	nval = min_t(size_t, nval, node->irq_count);
+> +
+> +	for (i = 0; i < nval; i++)
+> +		val[i] = node->irqs[i].name;
+> +
+> +	return nval;
+> +}
+> +
+> +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
+> +{
+> +	const struct acpi_static_fwnode *node = container_of(fwnode,
+> +						struct acpi_static_fwnode, fwnode);
+> +	const struct acpi_static_irq *irq;
+> +
+> +	if (index >= node->irq_count)
+> +		return -ENXIO;
+> +
+> +	irq = &node->irqs[index];
+> +	return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
+> +}
+> +
+> +const struct fwnode_operations acpi_static_fwnode_ops = {
+> +	.property_read_string_array = acpi_static_fwnode_read_string_array,
+> +	.irq_get = acpi_static_fwnode_irq_get,
+> +};
+>   
+>   bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+>   {
+> diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+> index 9d3f039ebd94..8a4d218841c2 100644
+> --- a/include/linux/acpi.h
+> +++ b/include/linux/acpi.h
+> @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
+>   #define ACPI_HANDLE_FWNODE(fwnode)	\
+>   				acpi_device_handle(to_acpi_device_node(fwnode))
+>   
+> -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
+> -{
+> -	struct fwnode_handle *fwnode;
+>   
+> -	fwnode = kzalloc_obj(struct fwnode_handle);
+> -	if (!fwnode)
+> +struct acpi_static_irq {
+> +	u32 gsi;
+> +	u8 trigger;
+> +	u8 polarity;
+> +	const char *name;
+> +};
+> +
+> +struct acpi_static_fwnode {
+> +	struct fwnode_handle fwnode;
+> +	unsigned int irq_count;
+> +	unsigned int nr_irqs;
 
-and see what can be done to make it not complain.
+It took me a while to grasp why both of these and how they're 
+different... Might it be neater to just require callers to explicitly 
+pass an index to acpi_static_fwnode_add_irq()? Given that the 
+corresponding get_irq can equally look up by name or index, it's 
+arguably a bit weird that one is based purely on the data passed by the 
+provider, while the other is implicitly dependent on the order in which 
+they did so.
+
+In fact having a bit more determinism here could even be considered an 
+improvement, since currently if an IORT consumer thought they could look 
+up a particular SMMUv3 interrupt by index based on the clear order in 
+the node structure, they may well get a surprise.
+
+Thanks,
+Robin.
+
+> +	struct acpi_static_irq irqs[];
+> +};
+> +
+> +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
+> +			       unsigned int index);
+> +
+> +static inline struct fwnode_handle *acpi_alloc_fwnode_static_irqs(unsigned int nr_irqs)
+> +{
+> +	struct acpi_static_fwnode *node;
+> +
+> +	node = kzalloc(struct_size(node, irqs, nr_irqs), GFP_KERNEL);
+> +	if (!node)
+>   		return NULL;
+>   
+> -	fwnode_init(fwnode, &acpi_static_fwnode_ops);
+> +	fwnode_init(&node->fwnode, &acpi_static_fwnode_ops);
+> +	node->nr_irqs = nr_irqs;
+>   
+> -	return fwnode;
+> +	return &node->fwnode;
+> +}
+> +
+> +static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
+> +{
+> +	return acpi_alloc_fwnode_static_irqs(0);
+> +}
+> +
+> +static inline void acpi_static_fwnode_add_irq(struct fwnode_handle *fwnode,
+> +					      u32 gsi, u8 trigger, u8 polarity,
+> +					      const char *name)
+> +{
+> +	struct acpi_static_fwnode *node = container_of(fwnode,
+> +					  struct acpi_static_fwnode, fwnode);
+> +	struct acpi_static_irq *irq;
+> +
+> +	if (WARN_ON(node->irq_count >= node->nr_irqs))
+> +		return;
+> +	irq = &node->irqs[node->irq_count++];
+> +	irq->gsi = gsi;
+> +	irq->trigger = trigger;
+> +	irq->polarity = polarity;
+> +	irq->name = name;
+>   }
+>   
+>   static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
+> @@ -82,7 +123,7 @@ static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
+>   	if (WARN_ON(!is_acpi_static_node(fwnode)))
+>   		return;
+>   
+> -	kfree(fwnode);
+> +	kfree(container_of(fwnode, struct acpi_static_fwnode, fwnode));
+>   }
+>   
+>   static inline bool has_acpi_companion(struct device *dev)
+> @@ -890,6 +931,17 @@ static inline bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+>   	return false;
+>   }
+>   
+> +static inline bool is_acpi_static_node(const struct fwnode_handle *fwnode)
+> +{
+> +	return false;
+> +}
+> +
+> +static inline int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
+> +					     unsigned int index)
+> +{
+> +	return -ENXIO;
+> +}
+> +
+>   static inline struct acpi_device *to_acpi_device_node(const struct fwnode_handle *fwnode)
+>   {
+>   	return NULL;
+> 
+
