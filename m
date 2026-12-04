@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354626;
-	b=imjtrmzNHKb/6WjLQP8XZFfDIwdNHKX4C6wOWoqusebrZSYrUhKk210KtlVT4q00lsGC
-	 F+oY4/dVs11t1cKvBIu7VL2riQ4YMO+XFB2juybLDvNEbBIoHKfeluJytY040eD69KsF4
-	 Oc2sotJ18pHI74qzZS/CklYnbH6Gu75RorBbIYaTiZlcrM/ExWNLHqRcHFeeTR5EMHyw0
-	 n7ZZ4rNXux2rOTQzvy0BVQRCQU0YdFkdxVgjNa+dfgF4vMNFKyMwlKs1qh5sGAaXzwEDU
-	 VMlCZJuc9NuBOydbYexDxhML9JSua/J7ufig+b5iiwn++rjJ1+HqK7Bcc4d74BXM73g==
+	t=1796358822;
+	b=DvhtaVhRPXPj2wkhVdKczsLt8J1sJwpic3LEolgZZjT6oV2TRIKE10LXcRvDVVmA6k06
+	 fDTAkkU5CPNFQzcJNz+Pjy3B9qJeiIfMjFDiDRllq+2sm11IYpBAJOdZ2vcB99jL20PhK
+	 Jk+OTuc9qhMAvoAmye5xj82Kz2sLufuT2BQI63IUEag2mm4Mvo1cDvSvwsUURksuxdtYY
+	 PtUmhg4Mnj996HMG7e0zylisYKzN/t4okeeGsw4Ta4Ft/6fqZMuB/FcevNTpRtx2I9c4h
+	 I1utUhAXsrFoXqPH0bnmlW48kpnB8JALs0NhdWxPj4P/5Q+2Y5WarCcsK1m3/dB6gKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354626;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
-	b=jLO1B2QR1REAaNSt8SXxDF0mXaMLzMSoPnK2K9YvdpDUHP+WeUQddBBgkegQOik3SqBx
-	 Xx0PdP90zYukTXMruth++AjgbaSbSkNHAhVqmu5eeL5F+qlZNQsaYac4feHhgIP4w4eWA
-	 Hdv5WlRj5FmNchAThoRfBs3o1UC6HVyr/kRBbz5UC2aSsFjUkBCdcHzCXrEPm6neSCF+v
-	 AFewH7UIPVif+yZR5rHG/eyH3iGBmMTh7fkPSBjgOhDqwpKefqGiXs+u+fH4jQWseQUQ0
-	 ibTZh4j1uhH5gawyXeoc3nQfc7ch53d2Toyb8ea0VNrqp/rGrFJZ9AeSs9NDPAgCYBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358822;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=z1mnCB3n0F21IsQX/rcPfsjxoCK5SFk0x/JWgnV3MW4=;
+	b=b9cU0nPbcm8bVLmTwXR9BuoWsObv/hNYX7WxOYvIjIwIVUWMzw1JDn0c5Ij8w8XdaTTK
+	 vAW5gGaPlGVlcEKVetZxE7MwAJliceXQIrZmKLz+LuOJHD3+f5xugnDv7D26yJQJsCTkx
+	 vBeEdjEmsypVX6TRGg7sATY6JxZKPS0s2LaEZikuimdIDzXsVJFSew8/Ci8WfariTOVkZ
+	 WrsLq3u4diAo+SitUZ/SlDpLIkYB1rTMR35M8KBwHu8P9ycNLp/dWQiJRDr3zm1YeHXAj
+	 86qaVCiLBYk4DRxnE3AGm9+NW2z1dMSpLFndyVHPTx3cKczZr9sh2vcVdn5/wQlYi2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B603F606A336;
-	Fri,  4 Dec 2026 03:23:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778A81F00934;
-	Fri,  4 Dec 2026 03:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354626;
-	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E12h11OfzI19jqs+NG4Ra+OtbnoeZ19kGeXavz/R0TboSH29kKozPq2Q8L8cZbi+a
-	 nzM4KNYSQXqq28YMf4UFeMw6o+xem+EMOFJBM3uIWqNZYwxsh4SMbJ/WxPV4wNGbi9
-	 BoLe26GnS8knI+r83ihyOuoXBfn6hnAsLw219oBA=
-Date: Thu, 3 Dec 2026 18:56:57 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: rafael@kernel.org, johan@kernel.org, david.m.ertman@intel.com,
-	iweiny@kernel.org, leon@kernel.org, ojeda@kernel.org,
-	boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
-	lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
-	tmgross@umich.edu, daniel.almeida@collabora.com, tamird@kernel.org,
-	acourbot@nvidia.com, work@onurozkan.dev, igor.korotin@linux.dev,
-	bhelgaas@google.com, kwilczynski@kernel.org,
-	markus.probst@posteo.de, driver-core@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: Re: [PATCH 6/7] rust: usb: remove the disconnect() callback
-Message-ID: <2026120344-mongoose-preset-ee7b@gregkh>
-References: <20261112005455.1224352-1-dakr@kernel.org>
- <20261112005455.1224352-7-dakr@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E30606A6A2
+	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 04:33:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E30606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71be386bb06so539373eaf.1
+        for <driver-core@lists.linux.dev>; Thu, 03 Dec 2026 20:33:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796358821; x=1796963621;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z1mnCB3n0F21IsQX/rcPfsjxoCK5SFk0x/JWgnV3MW4=;
+        b=ofGOQbpJJa2Eemdx9nogZbnZaOUUjNdebRfRw+BOWEBzs07WwF+C6G8pRABLpA9FC1
+         yb04hxSf+tKLVfsoI1z0jvFsRGX+s3ScGAxyVsQxuMqRoBbKps1e7I/nyS6X0KQQM3HB
+         wrCX0djrIYDYp5nSaGF3MOyMQhCAczi0HXzztG1zmqbWaQC/rBLiRqCJbFJo+mgyFdUE
+         VytpnhKoyD9PCiTnrQnXSz3LHRHfFBpStBA+s9N0hsejSoCVvU7IDwFGtTYRu3BTHIvj
+         tQ19bcLIvcmQ4uhMn54iYOdSsR8diieL1LmQR/Wl+LepXbKRlRLl1XMtp+7G9MVFdCZz
+         b4Yw==
+X-Gm-Message-State: APuU4Z+AllHD8p6iAOb/0Z8BREve+0lQ+OLYXNVEDZjndYWisFubuioU
+	aEwcLsMz82bxfprW6SWz20tyIlS8akSinzh/zZ8DnzS/E7ncPrQpu6zUQmdPazTDcZYJtf2v7Uw
+	btvHJEpZ4L4BCHjuYTsZ5lFzU6KW3+9k9JmCn75duk+CtLTY1PBVlC9h7Q5o=
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -63,19 +57,52 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112005455.1224352-7-dakr@kernel.org>
+X-Received: by 2002:a05:6820:55d8:20b0:71a:cdb1:2fa with SMTP id
+ 006d021491bc7-71bf21b2b6fmr499678eaf.89.1796358821625; Thu, 03 Dec 2026
+ 20:33:41 -0800 (PST)
+Date: Thu, 03 Dec 2026 20:33:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1242a5.22b41460.29d412.0204.GAE@google.com>
+Subject: [syzbot] Monthly kernfs report (Dec 2026)
+From: syzbot <syzbot+lista59973b1487f7a65a7c1@syzkaller.appspotmail.com>
+To: driver-core@lists.linux.dev, gregkh@linuxfoundation.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Nov 12, 2026 at 01:53:00AM +0100, Danilo Krummrich wrote:
-> The driver model uses native Rust lifetimes to let driver data retain
-> device resources and an Interface<Bound> reference for the duration of
-> the binding. Both remain accessible from the destructor, so a separate
-> disconnect() callback is no longer needed.
-> 
-> Remove usb::Driver::disconnect() and document that device teardown
-> belongs in Drop or PinnedDrop.
-> 
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Hello kernfs maintainers/developers,
 
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+This is a 31-day syzbot report for the kernfs subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/kernfs
+
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 18 issues are still open and 31 have already been fixed.
+There are also 11 low-priority issues.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 6670    No    possible deadlock in kernfs_remove_by_name_ns (2)
+                  https://syzkaller.appspot.com/bug?extid=b50eba6bf6cd3f8ba7d0
+<2> 2479    Yes   possible deadlock in kernfs_remove
+                  https://syzkaller.appspot.com/bug?extid=2d7d0fbb5fb979113ff3
+<3> 106     Yes   INFO: task hung in kernfs_add_one
+                  https://syzkaller.appspot.com/bug?extid=e4804edf2708e8b7d2a5
+<4> 780     Yes   WARNING in kernfs_remove_by_name_ns (3)
+                  https://syzkaller.appspot.com/bug?extid=93cbdd0ab421adc5275d
+<5> 196     Yes   INFO: task hung in fdget_pos
+                  https://syzkaller.appspot.com/bug?extid=0ee1ef35cf7e70ce55d7
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
