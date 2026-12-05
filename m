@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418668;
-	b=aNDOwL489JkHL26YHhFXJpVSEVCNsYUI0lmmyZIHMUG+R6czpZDsUawzlhKAHWRW+paI
-	 /2N3uhUrofJSGKwo1q1Oa+SIZnQ+WbuBuMNg2UKLOCLEaQ0GQYDIwgOp77p9KPmlL6GoG
-	 5wgUwlidRRj1yUr1C1/p8mqRYWXhUsGEOoTzBcTvZ4Nw/qe367SUCLzxLeWyBG5FXd8KG
-	 uFxsQiRU6TeQ1PDlAJmOdyDYcy11Hkax98FAPR7eOP8tHrCSUgY5a8jYWMzWVT+hZ8tXI
-	 6zK5XJ+n1PsDEg7I9uMaXn2+O3oqayiOox6zKVaqRhL7rvisVP7FTLpxa5ca0lG/N3g==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418668;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z/9xlf+FuXYzyVwRSPA6XDWrN3BKi9hqOPEkwZqF2QA=;
-	b=HtUiF3o4Vnse2oDcISYJodATJCNUkye/B6+Wugp30wOBy1Hfa1c3GAWddhgtqhG+Y2Pe
-	 3a2fKPpApx1s3DEnveAUWS01IG2PvcJiA4r9FE8Y7WL6jgQFd3xPa9ALvRsxHJtfe7qdI
-	 wEgRW8c1CbbD81WJNr8oZmaRPZXrV1kY/85P6tMJUDokGTWp3xRbtYlTfr5d8hO3+/28y
-	 /ZagbBXn/mpc1pNAs07P2ZdHr9MLmPAD7l4UOjawHOB6EkNR4kggmLsFcTrWqdzXbplwl
-	 yGRwL56BjtOntFj6vZzGAebf+iEbwuGj75gvTWisl01JBZ4PwRMJpHGyS0Uvd6Z1NKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoRGF8k+;
-	arc=none smtp.remote-ip=91.218.175.62
-Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75809606A32F
-	for <driver-core@lists.linux.dev>; Fri,  4 Dec 2026 21:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75809606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoRGF8k+
-X-Envelope-To: driver-core@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=tE7I1RJx8AUcVglYG3fXM0+2CKga9rDIHo6OoV7iDOc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796418665; v=1; x=1797023465;
- b=hoRGF8k+e5boJNEZ0ZrjTqw7WtKCXjLkVOmldn1XCLeVRXXtEeCX/XLdA2FQu0fwoqvwj9LD
- C57yD3PuBh8xW9G162fjsSaxbLpAt7558lqLbZJ6yogzz5x6T4kJOpqSf7m9XzlaHdkHpV9AWdU
- AdpMnTs2KMvDHx5BhSj0W0CU=
-X-Envelope-To: driver-core@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 82a358d661c3695a;
-	Fri, 04 Dec 2026 21:11:02 +0000
-X-Mizu-Trace-ID: 82a358d661c3695a
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Ian Kent <raven@themaw.net>,
-	Jori Koolstra <jkoolstra@xs4all.nl>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] kernfs: list directories without kernfs_rwsem
-Date: Fri,  4 Dec 2026 13:10:32 -0800
-Message-ID: <20261204211034.3436390-4-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204211034.3436390-1-shakeel.butt@linux.dev>
-References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -75,386 +102,70 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-kernfs_fop_readdir() takes kernfs_rwsem for reading for each entry.
-There is one kernfs_rwsem for the whole hierarchy, so a listing of any
-cgroup directory waits whenever a writer anywhere in cgroupfs holds the
-lock or waits for it, for example a mkdir that is preempted with the
-lock held.  Monitors such as oomd and below list cgroup directories all
-the time.
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
+> 
+> <snip>
+> 
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
+> 
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
 
-List under RCU instead, retrying on the directory's sequence count:
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
 
- - Each step searches down the tree for the first visible entry after
-   the last one listed, and copies its name, ino, type and hash in the
-   same read section.  rb_next() is not used, as it follows parent
-   pointers, which are not safe to follow without the lock.
- - The cursor pinned when dir_emit() fails is used only if it is still
-   in the directory under its current key, which also shows that the
-   key was read consistently.
- - A found entry is pinned with atomic_inc_not_zero().  If its count is
-   already zero, it has been unlinked and is being freed, and the
-   listing goes on after it.
- - If the directory keeps changing, a step takes kernfs_rwsem after a
-   few attempts, so that a listing always makes progress.
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-The listing shows the same entries in the same order as before.
-Skipping k hidden entries, dying ones or other namespaces', now takes k
-searches, O(k log n) instead of O(k).
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
 
-A lockless listing may read an entry's namespace up to an RCU grace
-period after the entry is removed or renamed into another namespace.
-That is safe for network namespaces, the only namespaces kernfs has:
-cleanup_net() frees a namespace only in a later run, after the
-synchronize_rcu() in ops_undo_list().
+If it helps, I can prepare a proper PR for you.
 
-In a 16 CPU VM, 8 tasks listed cgroup directories of 36 entries while
-a mkdir and rmdir loop ran at SCHED_IDLE on a CPU shared with a busy
-loop, so that it was often preempted with the lock held.  The slowest
-listing went from 271 ms to 188 us, and listings per second from 51k to
-1.26M.  With 4 mkdir and rmdir loops at normal priority instead, the
-readers went from 97k to 1.26M listings per second, and the writers
-from 284 to 7440 mkdir and rmdir pairs per second.  Listing
-/sys/class/net in the root namespace, which skips 1000 devices in other
-namespaces, went from 20.5k to 29.6k listings per second.
+Thanks a lot.
 
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- fs/kernfs/dir.c | 282 +++++++++++++++++++++++++++++++-----------------
- 1 file changed, 186 insertions(+), 96 deletions(-)
-
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 9acefb8713fd..1cc5c10bead5 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1964,140 +1964,230 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
- }
- 
- /*
-- * Find where a listing left off.  @resumed says whether @pos is still that
-- * entry; if not, the search falls back to @hash, keyed by @name if given.
-+ * The walks below run under RCU, without kernfs_rwsem.  They only go down
-+ * the tree, which is safe during a change but may then miss an entry, so
-+ * the caller retries if @parent->dir.seq changed.
-  */
--static struct kernfs_node *kernfs_dir_pos(const struct ns_common *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
--	const char *name, bool *resumed)
-+
-+/* the child of @parent with the key (@hash, @ns, @name) */
-+static struct kernfs_node *kernfs_dir_find_key(struct kernfs_node *parent,
-+					       unsigned int hash,
-+					       const struct ns_common *ns,
-+					       const char *name)
- {
--	if (resumed)
--		*resumed = false;
--	if (pos) {
--		/*
--		 * A rename keeps the hash if the new name hashes the same, so
--		 * check @name too.  Otherwise the caller would step over the
--		 * entry now sitting where @pos used to be.
--		 */
--		int valid = kernfs_active(pos) &&
--			rcu_access_pointer(pos->__parent) == parent &&
--			hash == pos->hash &&
--			(!name || !strcmp(name, kernfs_rcu_name(pos)));
--		kernfs_put(pos);
--		if (!valid)
--			pos = NULL;
--		else if (resumed)
--			*resumed = true;
-+	struct rb_node *node = rcu_dereference_raw(parent->dir.children.rb_node);
-+
-+	while (node) {
-+		struct kernfs_node *kn = rb_to_kn(node);
-+		int result = kernfs_name_compare(hash, name, ns, kn);
-+
-+		if (result < 0)
-+			node = rcu_dereference_raw(node->rb_left);
-+		else if (result > 0)
-+			node = rcu_dereference_raw(node->rb_right);
-+		else
-+			return kn;
- 	}
--	if (!pos && (hash > 1) && (hash < INT_MAX)) {
--		struct rb_node *node = parent->dir.children.rb_node;
-+	return NULL;
-+}
- 
--		/*
--		 * Keep a node only on the way left, so the search ends on the
--		 * first entry after the key.  An empty @name sorts before all
--		 * entries sharing the hash, so it lands on the first of them.
--		 */
--		while (node) {
--			struct kernfs_node *kn = rb_to_kn(node);
--
--			if (kernfs_name_compare(hash, name ?: "", ns, kn) < 0) {
--				pos = kn;
--				node = node->rb_left;
--			} else {
--				node = node->rb_right;
--			}
-+/*
-+ * The first child of @parent whose key is greater than (@hash, @ns, @name).
-+ * An empty @name sorts before every name with the same hash and namespace.
-+ */
-+static struct kernfs_node *kernfs_dir_entry_after(struct kernfs_node *parent,
-+						  unsigned int hash,
-+						  const struct ns_common *ns,
-+						  const char *name)
-+{
-+	struct rb_node *node = rcu_dereference_raw(parent->dir.children.rb_node);
-+	struct kernfs_node *pos = NULL;
-+
-+	/* keep a node only on the way left, so the walk ends on the first one */
-+	while (node) {
-+		struct kernfs_node *kn = rb_to_kn(node);
-+
-+		if (kernfs_name_compare(hash, name, ns, kn) < 0) {
-+			pos = kn;
-+			node = rcu_dereference_raw(node->rb_left);
-+		} else {
-+			node = rcu_dereference_raw(node->rb_right);
- 		}
- 	}
--	/* Skip over entries which are dying/dead or in the wrong namespace */
--	while (pos && (!kernfs_active(pos) ||
--		       kernfs_ns_id(pos->ns) != kernfs_ns_id(ns))) {
--		struct rb_node *node = rb_next(&pos->rb);
--		if (!node)
--			pos = NULL;
--		else
--			pos = rb_to_kn(node);
--	}
- 	return pos;
- }
- 
--static struct kernfs_node *kernfs_dir_next_pos(const struct ns_common *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
--	const char *name)
-+/*
-+ * Like kernfs_dir_entry_after(), but skip the children that a listing in
-+ * namespace @ns does not show: dying or dead ones, and other namespaces'.
-+ * Gives up early if the tree changed since @seq; the caller retries then.
-+ */
-+static struct kernfs_node *kernfs_dir_visible_after(struct kernfs_node *parent,
-+						    const struct ns_common *ns,
-+						    unsigned int hash,
-+						    const char *name,
-+						    unsigned int seq)
- {
--	bool resumed;
--
--	pos = kernfs_dir_pos(ns, parent, hash, pos, name, &resumed);
--	/* Step over @pos only if it survived; @name finds the spot if not. */
--	if (pos && resumed) {
--		do {
--			struct rb_node *node = rb_next(&pos->rb);
--			if (!node)
--				pos = NULL;
--			else
--				pos = rb_to_kn(node);
--		} while (pos && (!kernfs_active(pos) ||
--			kernfs_ns_id(pos->ns) != kernfs_ns_id(ns)));
-+	struct kernfs_node *pos = kernfs_dir_entry_after(parent, hash, ns, name);
-+
-+	while (pos && (!__kernfs_active(pos) ||
-+		       kernfs_ns_id(READ_ONCE(pos->ns)) != kernfs_ns_id(ns))) {
-+		if (read_seqcount_retry(&parent->dir.seq, seq))
-+			return NULL;
-+		pos = kernfs_dir_entry_after(parent, READ_ONCE(pos->hash),
-+					     READ_ONCE(pos->ns),
-+					     kernfs_rcu_name(pos));
- 	}
- 	return pos;
- }
- 
-+/*
-+ * Whether @cursor, pinned when the previous call stopped, is still the entry
-+ * to list at position @hash: active, in namespace @ns, and still a child of
-+ * @parent under the key it has now.  Finding it under that key also shows
-+ * that the key was read consistently: a rename changes the key only while
-+ * the node is out of the tree, and putting it back changes @parent->dir.seq.
-+ * The namespace is compared first, so that only @ns is dereferenced: a
-+ * renamed cursor's namespace may be gone.
-+ */
-+static bool kernfs_dir_cursor_valid(struct kernfs_node *parent,
-+				    struct kernfs_node *cursor,
-+				    const struct ns_common *ns, loff_t hash)
-+{
-+	unsigned int cursor_hash = READ_ONCE(cursor->hash);
-+
-+	return __kernfs_active(cursor) && cursor_hash == hash &&
-+	       READ_ONCE(cursor->ns) == ns &&
-+	       kernfs_dir_find_key(parent, cursor_hash, ns,
-+				   kernfs_rcu_name(cursor)) == cursor;
-+}
-+
-+/*
-+ * Lockless attempts at a step before kernfs_fop_readdir() takes kernfs_rwsem
-+ * to stop the directory from changing.
-+ */
-+#define KERNFS_READDIR_TRIES	3
-+
- static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- {
-+	char *buf1 __free(kfree) = NULL;
-+	char *buf2 __free(kfree) = NULL;
- 	struct dentry *dentry = file->f_path.dentry;
- 	struct kernfs_node *parent = kernfs_dentry_node(dentry);
--	struct kernfs_node *pos = file->private_data;
--	char *name __free(kfree) = NULL;
--	struct kernfs_root *root;
-+	struct kernfs_node *cursor = file->private_data;
- 	const struct ns_common *ns = NULL;
-+	unsigned int key_hash = 0;
-+	char *name, *key = NULL;
- 
- 	if (!dir_emit_dots(file, ctx))
- 		return 0;
- 
- 	/*
--	 * One buffer for the call, holding the name of the entry the listing
--	 * is on.  PATH_MAX: kernfs bounds no single name.
-+	 * Two buffers: the name of the entry found, and the name of the entry
-+	 * before it, which is where the search resumes.  PATH_MAX: kernfs
-+	 * bounds no single name.
- 	 */
--	name = kmalloc(PATH_MAX, GFP_KERNEL);
--	if (!name)
-+	buf1 = kmalloc(PATH_MAX, GFP_KERNEL);
-+	buf2 = kmalloc(PATH_MAX, GFP_KERNEL);
-+	if (!buf1 || !buf2)
- 		return -ENOMEM;
-+	name = buf1;
- 
--	root = kernfs_root(parent);
--	down_read(&root->kernfs_rwsem);
--
--	if (kernfs_ns_enabled(parent))
-+	/*
-+	 * KERNFS_NS is set before @parent has children and never cleared.  The
-+	 * other bits in the word can change under us, as in
-+	 * kernfs_dop_revalidate().
-+	 */
-+	if (data_race(kernfs_ns_enabled(parent)))
- 		ns = kernfs_info(dentry->d_sb)->ns;
- 
--	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL, NULL);
--	     pos;
--	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos, name)) {
--		unsigned int type = fs_umode_to_dtype(pos->mode);
--		ino_t ino = kernfs_ino(pos);
--		int len;
-+	/* the cursor's reference belongs to this call now */
-+	file->private_data = NULL;
-+
-+	while (ctx->pos < INT_MAX) {
-+		unsigned int pos_hash = 0, type = 0, seq;
-+		struct kernfs_node *pos;
-+		ino_t ino = 0;
-+		bool pinned;
-+		int len = 0, tries;
- 
- 		/*
--		 * The copy is also the resume key, so a truncated name would
--		 * resume here again.  getname() caps a path, so only an
--		 * in-kernel caller can get here; end the listing instead.
-+		 * Find the entry and copy everything that is listed or resumed
-+		 * from in one read section, so that a rename in between cannot
-+		 * make the listing skip or repeat entries.  If the directory
-+		 * keeps changing, stop it with kernfs_rwsem, so that the listing
-+		 * makes progress.
- 		 */
--		len = strscpy(name, kernfs_rcu_name(pos), PATH_MAX);
--		if (WARN_ON_ONCE(len < 0))
--			break;
-+		rcu_read_lock();
-+		for (tries = 0; ; tries++) {
-+			if (tries == KERNFS_READDIR_TRIES) {
-+				rcu_read_unlock();
-+				down_read(&parent->dir.root->kernfs_rwsem);
-+				rcu_read_lock();
-+			}
-+			seq = read_seqcount_begin(&parent->dir.seq);
-+			if (cursor &&
-+			    kernfs_dir_cursor_valid(parent, cursor, ns, ctx->pos))
-+				pos = cursor;
-+			else if (key)
-+				pos = kernfs_dir_visible_after(parent, ns, key_hash,
-+							       key, seq);
-+			else
-+				pos = kernfs_dir_visible_after(parent, ns, ctx->pos,
-+							       "", seq);
-+			if (pos) {
-+				len = strscpy(name, kernfs_rcu_name(pos), PATH_MAX);
-+				ino = kernfs_ino(pos);
-+				type = fs_umode_to_dtype(READ_ONCE(pos->mode));
-+				pos_hash = READ_ONCE(pos->hash);
-+			}
-+			if (!read_seqcount_retry(&parent->dir.seq, seq))
-+				break;
-+		}
- 
--		ctx->pos = pos->hash;
--		file->private_data = pos;
--		kernfs_get(pos);
-+		/* a node whose count is zero is unlinked and being freed */
-+		pinned = pos && (pos == cursor || atomic_inc_not_zero(&pos->count));
-+		rcu_read_unlock();
-+		if (tries >= KERNFS_READDIR_TRIES)
-+			up_read(&parent->dir.root->kernfs_rwsem);
-+
-+		/* the cursor's reference is now @pos's, or no longer needed */
-+		if (cursor && pos != cursor)
-+			kernfs_put(cursor);
-+		cursor = NULL;
-+		if (!pos)
-+			break;
- 
- 		/*
--		 * dir_emit() can fault, so run it unlocked.  @pos is pinned
--		 * above and kernfs_dir_pos() rechecks it on the way back.
-+		 * The name is also where the next search resumes, so a truncated
-+		 * one would resume here again.  getname() caps a path, so only an
-+		 * in-kernel caller can get here; end the listing instead.
- 		 */
--		up_read(&root->kernfs_rwsem);
--		if (!dir_emit(ctx, name, len, ino, type))
-+		if (WARN_ON_ONCE(len < 0)) {
-+			if (pinned)
-+				kernfs_put(pos);
-+			break;
-+		}
-+
-+		/* resume after @pos, whose name is in @name */
-+		key = name;
-+		key_hash = pos_hash;
-+		name = name == buf1 ? buf2 : buf1;
-+
-+		/* @pos was removed meanwhile: go on after it */
-+		if (!pinned)
-+			continue;
-+
-+		/* dir_emit() can fault, so run it unlocked; @pos is pinned */
-+		ctx->pos = pos_hash;
-+		file->private_data = pos;
-+		if (!dir_emit(ctx, key, len, ino, type))
- 			return 0;
--		down_read(&root->kernfs_rwsem);
-+		file->private_data = NULL;
-+		kernfs_put(pos);
- 	}
--	up_read(&root->kernfs_rwsem);
--	file->private_data = NULL;
-+	/* the loop did not run if the position was already past the end */
-+	kernfs_put(cursor);
- 	ctx->pos = INT_MAX;
- 	return 0;
- }
--- 
-2.53.1-Meta
-
+> 
+> thanks,
+> 
+> greg k-h
