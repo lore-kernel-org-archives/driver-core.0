@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535155;
-	b=S22v7PLHhQcKDIxuuewBnAG3PS1wu6nOsUa8/fJWwvNGjEk4gtBDFuhsmEPxXUgEdREY
-	 zwyd7J7uDKp7lsgafW7ynlnHO1oXzMexgbwgN9lEXwNMeLuU+hiYwNOR/RNuknwBZVr7/
-	 lyr/moeABdNz4ERngI09Q/RHjbbLD4R1EQJteOV6hEsQ6br3cb9XBfyJB0LVCVGet619p
-	 rxXM3GbSbpM3T4Sq/9i0QnEy+WeB+LkuQkYJ58AwfD+5A4EDnU3piiEttxGBlWFiDAUn4
-	 ZMg2fKWWhiYiJDaEWb6x0B1nTjaFlFV5LboL6XjzVSYUVKrp3zV2t0SolfSRgWp7Gpg==
+	t=1796540877;
+	b=yRv0CoibL/5xq/P8APYP4SazHKaLRVp+TZ9Qd+M7c7BiaRn5lMDJ9Y7qZOvnJ46KFXrq
+	 ITIfyNP5XjKIav8bEFrQb6gyprqT+KKE8tra7+1ItEp/kwfQJs8R7XbjiTEjXU2jETSan
+	 7Mhhh4SnJ7hx1eFyJMvoTecX7ztDXxO+sv9uuCzatbhx35jq9AozceiHNP549dIaGRjqc
+	 4sqIvn46jVGk8/x5u/gVTSENdBLIsAY8v+FYQFS+Uh+S0ptfVY+0BwOgrEOZy5dvdfNU4
+	 CJUiCuF0+rhs4rKLm+klI09+TsTQ8F521p0AH6YmBpdGUJVo3MOvI2Jdl8oMn6NZzOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
-	b=PN5tj4pATMpPbpMNXpQ2KadmGCOKCiYe1S35EctBgN+qXamdm14DQFWXg2TLrQlDb722
-	 i1D37x3TddoqtyK9qi1vy5bPKFXUiNdMLyWPnYxoRewKfJrlcemxE4kXqRNl3j6e8pOqG
-	 7g3QVRFHIVDdrC4NEU+wARF/ptnWQL2KO0ahQeK9dWNYMRmEHXWn1m1Jk+4pNHdppqDBH
-	 cOV1s/5PB3Cv+ibS+AMRonlA8KwZ0BHRma4cfSiZyZ8WJeNWiRrZEj7BJVWtXn4nwHJqh
-	 GXLi63vhcWCTpBlRrJPHH+gMxerllnpWH0cm/OmUxKcOqdSQtBIoxLe/p5xpDbanm7g==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+	b=R6kiv6o8H2qzqviOFhQP+gcxjHPiAuHjftxhgrALCv0UBLN5p/7BGdvS7dYXZy6PKMcD
+	 YDjox0b22nzILxYxBHbcAxdf/kWdT6xL3LnWn2+zf2NXndsJi3j0qXTuxhGzL1A4Jntb3
+	 +aKi0zLAwBJhhaq3gi6UeFBmqQOGB1fTYNfrcb/NT94BaY6tfe7/EklsH+nvlPyGPgo7F
+	 0HjYFcQ0NcazmWC1PrS7ieEjZ+1JoHmJ+W2ygqFbjoj2hSk3+RdEDG01+v5yXmDT+TnHG
+	 T0EfIYvjagFhm1xi/5LTGgv+GmMHt2QRWj4xlffumcqQUPfCDCt9kahfX9ViVvNbw8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zE7+m1hw;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GCb6/JwO";
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C7C606A31F
-	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 05:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C7C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6DB606A322
+	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 07:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C6DB606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zE7+m1hw
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f04fab527eso21430245ad.0
-        for <driver-core@lists.linux.dev>; Sat, 05 Dec 2026 21:32:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GCb6/JwO
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3924531c88.1
+        for <driver-core@lists.linux.dev>; Sat, 05 Dec 2026 23:07:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796535154; x=1797139954; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
-        b=zE7+m1hwt1MZZLK2Afv3JU3S05CJHDMA6w3hgnn1LCr3pyNX5G3JdkVULG7ZRmlyI3
-         clGpxMeTOzXxVc5iowLIWMSmnbyjTErJ3da4SZitPnXC65jyZ3on24GaYT1qAw6KuusK
-         VT7KHNl/tkmiR0saS7DciDI9B/RmvfxjgwQ7QRUSBgApS90wBjaOESw9kgXvatTXU49N
-         yrwEbAVrijzFoorQ8Zj4EFzm/rk+lD+EyJgiiGs2x+vN9AAIlo2hyKXbLZyQoDoZez7z
-         P67YEu9f35r2EzKP1gkuOEeDwwGFXjgaIl93taq4QogxOd6JvRMsNV+/TbVczBq6jjIi
-         s/xg==
+        d=gmail.com; s=20260707; t=1796540876; x=1797145676; darn=lists.linux.dev;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+        b=GCb6/JwOhNaZdlINLlrOcE+bW5g+fkbFBjuGRNL2uX0Wrw6XLyK2g7ajWoXcjDZNqV
+         TVxJClgkPDyrUL1E5fsFaLLq3YDrwQzeDzjt8F6ZQxM0sBLd8biCNaJPYCHI2+gUm0MH
+         7Dz+k2qP2/A0sr5ttn8QSwQb+fo5rQ4YbNrEIDPqctQozY/yx2I/26GaI2ZeiV3OIHbD
+         IgMS0nk07yh3bfmeQtLd7uGYKA4ohrOVCPmICQduGbdCEUdMbB9DFGZNU3vyPGlwY58d
+         KiKMvNtmz/gcypggYvds7aoEcPREsGx/uakJP0AjxxDetcz/HT3TxXIMG21Y1GfFWE6j
+         eeCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796535154; x=1797139954;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l50nNNcQUIDEwBnbIYtOULdZbbYsfYrc+vrKlLpWWIk=;
-        b=HWZwoRrBgC89c5F76U8sXAMAuo0SJKPj0UskqX7Msprmjsu2V1Gxdk5AWQA0bj32FM
-         SseWKmR8cc2m5ZqtF4H6PcZYr5mFHWxUrHay4YMgoYwcgARrJHFb18tUmMMb0S6WSAmh
-         iU8kZzBdToH+9fiFaSCkB5qsjUqTEzESmmeRAOpCkK1GoTRC+xg5S8hEFH3oeua6Eb5s
-         9Sk7pNx323gt1eaFfbwKIgA8Ifv3LlsQFDL2fnAoFwlQX5tGwpgRJtdbu782a2t8jszG
-         OSkeYSOQPtKb/ZyOU7O9IgjVqwinHCdUNMnOB08jMsfrACAKrNBNuDOFnaQY6iRWf1Df
-         dI8g==
-X-Forwarded-Encrypted: i=1; AL+hErHAi791I28OOr4CcUEkwdVu1E6Eyo7RApx9VMuRLAOaO65ZlgWD8sT+V3cun933Tdjcd21E1zqQBlUotw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFi8U8YaP4DQ/e0GTx3uadQALSj9kk7QWnBb5ZH67tmjIGVmM3B
-	SlCP4IsnBmmClQHWkY5z2W07uFyzZjEzmBXsaqFEAhp0v6GHIMnB8I/j
-X-Gm-Gg: AZFdTZfcMSPaOGAUFcmzgRqm9bfTDO9keHCyo7gMajGBz0lGFGEQkks82b1BGrdH0G1
-	D7rd4VO8Yg9HCISQtkZINoEIlal1d/Ql6iFfbC7Iwz9Fxjf1u3pXb9udfPnJxKc9IK12pJGIov4
-	ovSvEPX3UX7LiFtr+T8qJeFkVvvfXJEijtAfD6EnG6sP23TdRovk/wkWuQbcdwHYOCTLV2KDWaF
-	Ti5w9L1bpK4EFxUztpAPrOAyWRgN9uj2lB+co3mlpGgHmFLKPaMhg14XMZZQT9Ppuf5EzkTmMDG
-	wN/v+UOIAClEHWr76ndIy+A9E4ln2fPkBsOCjLZXPbmFhmbNK8EWJ9YE4Za4jujXv+zUXzYMzmz
-	qjQPgSD80kRxmKJCmS2B4wlzcJftJ2M59T6eKcucVteNcbz1aFeFFBek64KNJ6bvuEovGSgHnQo
-	QNSBtcEQm6OCSN1jneW2I74VlfkInzhHMeLsrY4YfkGUF30E/x/pLuWRNsRmfLCIEmFCwvmy2Ye
-	LhxYrzTaCDMh+OBpUkvPSJcyKluGzARYtQ9dVtI8Z/Wm+juDRsfSXqBOR1cuJEuRfLsplN2eu7p
-	pLNTQBiVZYt3aKaxXP+tfvYj7E46K3SvCxlwaUKbO27xJlp86YlZCNHuSrZ2Ql6f/4NIje3iYaf
-	z8egHjwiVzPl+dFw5EbE=
-X-Received: by 2002:a17:903:2286:b0:2ed:3e3d:f0ea with SMTP id d9443c01a7336-2f1ba131ac2mr77760555ad.20.1796535154258;
-        Sat, 05 Dec 2026 21:32:34 -0800 (PST)
-Received: from LDYT9Q2G2M.fudan.edu.cn ([2a09:bac5:cad4:154b::21f:db])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm32811875ad.19.2026.12.05.21.32.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 21:32:33 -0800 (PST)
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
+        d=1e100.net; s=20260707; t=1796540876; x=1797145676;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+        b=gTA0g1ETIgFMx2q3urkFmAgoGZNUPbRjCFe6rF5vxF3ZtRNGhOAFiSXy6Mi0Hykic0
+         LxtkYId82ZNt7E/8BoyGGL+ioKPU2sCy7cQqEAene6O7n7hBmzb7qB7GFhCP9ZKShxpP
+         rB2CEoAkSIg/jnWsoPCUD+B/FvsxsNs2fX+jBfC12NS8Z044OdWQMtT01yJLPGRhmdHC
+         8htpqcQ9lve6Wt3sgcHRpoLJVxRBsF61uvemhbxeaEOREYE3w2hhQg5MQacMu8BWD4Ks
+         ahygFDlP6Yf7JxOHq+ei+8zmQutHFXVwgVc8E3QTupiqU/6LmHmfZgGYEFUU3YFZxTYr
+         O06A==
+X-Forwarded-Encrypted: i=1; AL+hErGYUhMdz3CqGiL3XdjOyKiacN+0hWCvdZsv2d2uwYnihHDHS/rlU7+6/zppJ6Z97xtfOHw0wsGtgK5Gpg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFC6uIDQQ7XFBkTvXS5ukmREL1pDNkdaN0bNezqGE5pGXaomDJA
+	0Se7r8PBesHDThtDxUxWziPDouEwXxCqZRFn0ITouHAwKx6rS9g1tDtR
+X-Gm-Gg: AZFdTZdr4Y6dcrURKWVfrP3Za+4c/GO8a9B0PYquzxJceA5h+UWMl7ktALCvJPe9Hue
+	cUZKYhaXegr1Xq8GXfsNtwL5bvyUl97PpdKQM1GGuFgIE/JYbc9Cxph1LO6r5ybBcUOxdEnFPcY
+	c7TUqkWyTBqfr3TVJLTD+c8vzM2AhT0ndRtaZAXFYdo+JOrCVMLKKu6PtGB196zIe9CqqlJF/Wx
+	6RNYNTKutrTOpZ7DOe5XWIleEgeVzOZ721oYHUJczFACduuLEivSvqiVNhniVTFASNYjqk+h6oR
+	efsmtrcuGwgNSby9TrauvwQrhUATzWH/Co91Z0qWt74W1Tf8N2clNGlFPEEMmiu0nF4tY+2F0uN
+	iFJ/VW+KS4BRLs4cVyHPr/lcukBFXBzeuRU+b8mT83oRCy0gUqdplRXl+PJfYJKTzk9/yastS7l
+	7Ad/Z98qJoTpLdoFm6DhXas0BTuYKrelR5w7G0ljtkIAwyKXdwD4uZ1k6F+e1B5m8+Tu9tbsrk8
+	iuvcCVcl1PRNNH/D8Mhl8Xhj6fEk+W+d6qhwLugsmmGCnt1PbSLn8X8ZyU6m+npXLsSsoh25E5F
+	DuAnzbH/rEwGiqIY66jBNUlUjmrg+euvUW1UdvKm/1FdV46WcqEYjzmxaUqs4oK4JcIeJw==
+X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr7297186eec.17.1796540876258;
+        Sat, 05 Dec 2026 23:07:56 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm30352912eec.11.2026.12.05.23.07.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 23:07:55 -0800 (PST)
+Date: Sat, 05 Dec 2026 23:07:54 -0800
+Message-ID: <052097db57228acd881b7684032e7eb0@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Johan Hovold <johan@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	dri-devel@lists.freedesktop.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	driver-core@lists.linux.dev,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] component: release match data on add failure
-Date: Sun,  6 Dec 2026 13:32:26 +0800
-Message-ID: <20261206025500.37999-1-zhiqizhangg@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261206024833.37825-2-zhiqizhangg@gmail.com>
-References: <20261206024833.37825-1-zhiqizhangg@gmail.com> <20261206024833.37825-2-zhiqizhangg@gmail.com>
+Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary software nodes
+In-Reply-To: <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com> <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com> <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -111,25 +108,218 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Thanks for the review.
+Hi Danilo,
 
-The double put would happen if the older per-codec match allocation
-patches were applied on top of this core change, but v3 supersedes those
-per-codec patches.  This v3 series is based on current master, where
-pm4125, wcd937x and wcd939x do not drop rxnode/txnode after
-component_match_add_release() failure.
+On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
+> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
+> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+> > index 44f79f427b6b..673dc5941019 100644
+> > --- a/drivers/base/core.c
+> > +++ b/drivers/base/core.c
+> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+> >  		dev->fwnode = fwnode;
+> >  	} else {
+> >  		if (fwnode_is_primary(fn)) {
+> > -			dev->fwnode = fn->secondary;
+> > -
+> > -			/* Skip nullifying fn->secondary if the primary is shared */
+> > -			if (parent && fn == parent->fwnode)
+> > +			/*
+> > +			 * If the primary fwnode is shared with the parent and
+> > +			 * this device did not attach the secondary node, clear
+> > +			 * dev->fwnode without leaving it pointing to the
+> > +			 * parent's secondary node or modifying fn->secondary.
+> > +			 */
+> > +			if (parent && fn == parent->fwnode &&
+> > +			    !dev_swnode_added(dev)) {
+> > +				dev->fwnode = NULL;
+> >  				return;
+> > +			}
+>
+> I think the Sashiko report [1] is valid (though it was present before this patch
+> as well).
+>
+> I think we need to preserve the borrowed secondary when detaching a non-shared
+> primary, and ensure device release drops only references the device actually
+> owns.
+>
+> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed%40gmail.com
 
-So the submitted v3 series does not introduce that double of_node_put().
-The old per-codec patches should not be applied together with this core
-fix.
+Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
+borrowed secondary when "fn != parent->fwnode", so the gap is in
+platform_device_release() and i2c_unregister_device(), which call
+fwnode_handle_put(dev_fwnode(dev)) assuming
+device_remove_software_node() cleared any secondary node first.
 
-I agree that documenting the ownership rule would make the contract
-clearer: once compare_data is passed with a release callback,
-component_match_add_release() owns releasing it even when adding the entry
-fails.  I can send a v4 with a kernel-doc clarification if preferred.
+Before I send v2, which direction do you prefer?
 
-Thanks,
-Zhiqi
+1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
+   add device_put_fwnode() in a prep patch (diff below, against the
+   series base). This also covers ipu-bridge.c and mipi-disco-img.c,
+   which write primary->secondary directly without ERR_PTR(-ENODEV).
+
+2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
+
+	device_remove_software_node(dev);
+	fwnode = dev_fwnode(dev);
+	if (fwnode_is_primary(fwnode))
+		fwnode_handle_put(fwnode);
+
+   Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
+   until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
+   DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
+   what keeps device_remove_software_node() from dropping their ref.
+
+I lean toward option 1 since it makes ownership explicit instead of
+relying on ERR_PTR(-ENODEV). Longer term it may be worth reworking how
+primary and secondary fwnodes are stacked and refcounted, though that is
+beyond a stable fix.
+
+Thanks.
+
+-- 
+Dmitry
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 44f79f427b6b..460dc2485160 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -5252,16 +5252,18 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+ 		if (fwnode_is_primary(fn)) {
+ 			dev->fwnode = fn->secondary;
+ 
+-			/* Skip nullifying fn->secondary if the primary is shared */
+-			if (parent && fn == parent->fwnode)
+-				return;
+-
+-			/* Set fn->secondary = NULL, so fn remains the primary fwnode */
+-			fn->secondary = NULL;
++			/*
++			 * Set fn->secondary = NULL so fn remains the primary
++			 * fwnode, unless the primary is shared with the parent.
++			 */
++			if (!(parent && fn == parent->fwnode))
++				fn->secondary = NULL;
+ 		} else {
+ 			dev->fwnode = NULL;
+ 		}
+ 	}
++
++	dev_assign_fwnode_borrowed(dev, dev->fwnode);
+ }
+ EXPORT_SYMBOL_GPL(set_primary_fwnode);
+ 
+@@ -5279,10 +5281,12 @@ void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+ 	if (fwnode)
+ 		fwnode->secondary = ERR_PTR(-ENODEV);
+ 
+-	if (fwnode_is_primary(dev->fwnode))
++	if (fwnode_is_primary(dev->fwnode)) {
+ 		dev->fwnode->secondary = fwnode;
+-	else
++	} else {
+ 		dev->fwnode = fwnode;
++		dev_assign_fwnode_borrowed(dev, fwnode);
++	}
+ }
+ EXPORT_SYMBOL_GPL(set_secondary_fwnode);
+ 
+@@ -5367,9 +5371,29 @@ void device_set_node(struct device *dev, struct fwnode_handle *fwnode)
+ {
+ 	dev->fwnode = fwnode;
+ 	dev->of_node = to_of_node(fwnode);
++	dev_clear_fwnode_borrowed(dev);
+ }
+ EXPORT_SYMBOL_GPL(device_set_node);
+ 
++/**
++ * device_put_fwnode - Drop the reference to a device's firmware node.
++ * @dev: Device whose firmware node reference is to be dropped.
++ *
++ * Release the firmware node reference held by @dev, matching the lookup
++ * precedence of dev_fwnode(): if an OF node is attached, drop its reference
++ * via of_node_put(); otherwise drop the reference to dev->fwnode unless it was
++ * assigned as a borrowed reference via set_primary_fwnode() or
++ * set_secondary_fwnode().
++ */
++void device_put_fwnode(struct device *dev)
++{
++	if (IS_ENABLED(CONFIG_OF) && dev->of_node)
++		of_node_put(dev->of_node);
++	else if (!dev_fwnode_borrowed(dev))
++		fwnode_handle_put(dev->fwnode);
++}
++EXPORT_SYMBOL_GPL(device_put_fwnode);
++
+ /**
+  * get_dev_from_fwnode - Obtain a reference count of the struct device the
+  * struct fwnode_handle is associated with.
+diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+index 9317bb2ece2a..b71c8149a553 100644
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -604,7 +604,7 @@ static void platform_device_release(struct device *dev)
+ 	 * Must be done after device_remove_software_node() which may have
+ 	 * freed a secondary firmware node and cleared the fwnode pointer.
+ 	 */
+-	fwnode_handle_put(dev_fwnode(dev));
++	device_put_fwnode(dev);
+ 
+ 	kfree(pa->pdev.dev.platform_data);
+ 	kfree(pa->pdev.mfd_cell);
+diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
+index 3f411a7ff592..55157e94e284 100644
+--- a/drivers/i2c/i2c-core-base.c
++++ b/drivers/i2c/i2c-core-base.c
+@@ -1071,7 +1071,7 @@ void i2c_unregister_device(struct i2c_client *client)
+ 	 * Must be done after device_remove_software_node() which may have
+ 	 * freed a secondary firmware node and cleared the fwnode pointer.
+ 	 */
+-	fwnode_handle_put(dev_fwnode(&client->dev));
++	device_put_fwnode(&client->dev);
+ 	device_unregister(&client->dev);
+ }
+ EXPORT_SYMBOL_GPL(i2c_unregister_device);
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 6b082c638d45..5edb70d638e6 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -608,6 +608,10 @@ struct device_physical_location {
+  *		device and took a reference to the device's software node.
+  *		Indicates to software_node_notify_remove() that it should drop
+  *		the reference.
++ * @DEV_FLAG_FWNODE_BORROWED: Set if dev->fwnode was assigned without taking a
++ *		reference via set_primary_fwnode() or set_secondary_fwnode().
++ *		Indicates to device_put_fwnode() that it should not drop a
++ *		reference to dev->fwnode.
+  * @DEV_FLAG_COUNT: Number of defined struct_device_flags.
+  */
+ enum struct_device_flags {
+@@ -622,6 +626,7 @@ enum struct_device_flags {
+ 	DEV_FLAG_OFFLINE_DISABLED = 8,
+ 	DEV_FLAG_OFFLINE = 9,
+ 	DEV_FLAG_SWNODE_NOTIFIED = 10,
++	DEV_FLAG_FWNODE_BORROWED = 11,
+ 
+ 	DEV_FLAG_COUNT
+ };
+@@ -844,6 +849,7 @@ __create_dev_flag_accessors(of_node_reused, DEV_FLAG_OF_NODE_REUSED);
+ __create_dev_flag_accessors(offline_disabled, DEV_FLAG_OFFLINE_DISABLED);
+ __create_dev_flag_accessors(offline, DEV_FLAG_OFFLINE);
+ __create_dev_flag_accessors(swnode_notified, DEV_FLAG_SWNODE_NOTIFIED);
++__create_dev_flag_accessors(fwnode_borrowed, DEV_FLAG_FWNODE_BORROWED);
+ 
+ #undef __create_dev_flag_accessors
+ 
+@@ -1283,6 +1289,7 @@ int device_online(struct device *dev);
+ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
+ void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
+ void device_set_node(struct device *dev, struct fwnode_handle *fwnode);
++void device_put_fwnode(struct device *dev);
+ int device_add_of_node(struct device *dev, struct device_node *of_node);
+ void device_remove_of_node(struct device *dev);
+ void device_set_of_node_from_dev(struct device *dev, const struct device *dev2);
