@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598823;
-	b=tYwDbd2oUJwUqjCE4o6Wu4J/y0dMSicuowN2pDPfvg5zAjNkb/xoS9xgbLXfl7y4+e6T
-	 IR3q+rCVQodoWb9FlHte2Sqk2VJrs+vy0x+agp1nYlqD2c/IGbi8p1rzeiSEr1eVI+O+U
-	 d97/I8NdeMoTA6d5L7jUwhEim8gWeXP5hp9oTWZrFB7ZJOzrBDid1SYI/6jrQGj5pp7vO
-	 +8pEu10ifOoVK95veDSx39l6QZ23U26br9zRc5i0vDpWfBTyc5pT1dPyz4bG4dzg7VQvy
-	 wgINGIXglgPApaaxNtunGrxQzRlBltkYt+AVFU7PrHLpsDHr9EUC2DSW0xC/KLcilIw==
+	t=1796600502;
+	b=jYrs5I+h/XnJxuHY6CKzp6ZJZYvi1dHtxJyDc6bWqUG9j5xoON0dkubCJRmC5pFhtKgW
+	 jV1BgJC9t1dc1jS79Q52HAZWTPy+gcVPUkD13kubSXl9hoVWA3yTduFI9dL9WU+yg9ZGx
+	 Da4XmGkxKZ+jT5L21s6anqMXRmqGOUWPQDEQwJEtZq5t97lPhznGym8FrDWdU9Mx5rtj7
+	 8JObsF5IoMf7UuGX0kfs5okXGrSupK96J2NFsz0LGovO5QmjuCRJKExhY/p0kv+yIzuIu
+	 /SIHouNQ/Km6ItfHsIZF1QUxtVOUYe11q5FBtchv4Dtgql+BGPgtvbWcwlKz6tVZghA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598823;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G/qDOGk+Lj1WKQRSILRQV3/90UG2rxVMNhr+dcOfbVc=;
-	b=qnJsXnhd0ysxDcAjrRVyyxmVFdwcelJ71YEln4zyq7FrqOBLu3N1g/Iwtcr2FBpKghMI
-	 9UmiwdYJRK1Gn7wrS1HFiSfkgwQbvAoqeZYkP5+zkbest2b2C5+luasw1ufqAkJmd6Yg7
-	 oLM4HwNFk1e9UpNPtOTOJOYvfTcU0aTD0ES4Nu95yw/iYBmVPJf7g3T8xRLyExMHnZCkx
-	 8gaWD3WrszwxeZ171iXewmEAakzjk2cVOMV42Rs7qoV1G6EzdGFXHIDrBO86ZbwZpeLJt
-	 W5rmoOcNLMhbfki7wdFsTeq8QCITUMJb8i54aZLdDzZic5Yzxy27F4SrwYGVg+y2BGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600502;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=2NZcJfu3i3w2gUqB63BbkYalSkshsZwIgp8bTzIuKYw=;
+	b=nteoUPHbLDJsWLJ4tF7DcHPaE/TWDP0Ht2yrqWsdG1/op8ne4FnHbD3HVv+n6fZGgo8m
+	 wE4j+uFKw7aYj+D2FZ3tiFI+iBnM3IGUhtz3PBTmA77stTYyIWZslGBauTgeDLmYC3FRn
+	 hOdUnG+NvdLCIfbO3+oDp6dHp4OzW6PIumD7NgYnEw0xhFo4knfU3XQ0RzkCsPBz32QJz
+	 vi2ftwaAZTcbdFV8vQC2zHwKp78lXLKTmIfSf86zC8e0A3GQjT1BSBMXqi2egcu7fa4kt
+	 awk+OL3M8T1Drbc1XVqbjWzCgoQ5y8W+z5T7XXiAMArPPcLyhMEMhlCavY5frovqwrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lx2uthxX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QlsDA/Rh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148FE606A322;
-	Sun,  6 Dec 2026 23:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80088606A31F;
+	Sun,  6 Dec 2026 23:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lx2uthxX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF091F0092B;
-	Sun,  6 Dec 2026 23:13:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796598822;
-	bh=G/qDOGk+Lj1WKQRSILRQV3/90UG2rxVMNhr+dcOfbVc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lx2uthxXX8IUthbkDq4pW/H2pHgUms50Imqa3ulxG790oIWXSYcJ47ljVyPcP0Ytk
-	 4YG8QGUoLX6sgrN+Io55SCt+94SqZfd4v8eh6QIoDYjMKcZvcU5QgroDUvy13ujDdv
-	 oYYibxjce6BIfJsxotZcqNN4BB9/eP2XZpSYYM6I=
-Date: Mon, 7 Dec 2026 08:13:37 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v16 1/4] revocable: Revocable resource management
-Message-ID: <2026120733-fancied-flop-4bbb@gregkh>
-References: <20261201130303.14530-1-tzungbi@kernel.org>
- <20261201130303.14530-2-tzungbi@kernel.org>
- <sashiko-outbox-243373@kernel.org>
- <axWCiOyPC5RcH8Gq@tzungbi-laptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlsDA/Rh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531B81F0093B;
+	Sun,  6 Dec 2026 23:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796600502;
+	bh=2NZcJfu3i3w2gUqB63BbkYalSkshsZwIgp8bTzIuKYw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=QlsDA/RhqXkV3fCg5uXJ7CBWbQLM3WbMG1VzJACwP/DLMQVrvYQLBJ5OsGinXZLR6
+	 imLkaXNOeTG9ghWyAh8zsxoEOCHiJljKYcsBAoiw4Re+ygY2um97uDz4wE+3cu4Nsz
+	 4ep01Mjpj1xgSUBgGf1TbJFl1EdcA9WB8TIcytB9Pw/eKp4DP0z0F+M5sLrxEvNrDh
+	 /lP/+G2yuBn00WCCJl5FO+JLMJCTpXchqeMheMY0YbIMW7iqldgCB7FynJppT29AH0
+	 JghDZYRpLV+DC1cifF3okROu6DyykyPtvn7jTNiyc8Se7sgn9P2s4K7c/2sslx1e+J
+	 E/NaG4KcmmL+w==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Edward Adam Davis <eadavis@sina.com>,
+ syzbot+667788430769ef9ddf25@syzkaller.appspotmail.com
+Cc: anna-maria@linutronix.de, frederic@kernel.org, richardcochran@gmail.com,
+ driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org, dakr@kernel.org,
+ syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] ptp: posix clock is available after it has been
+ successfully registered
+In-Reply-To: <20261116034957.40991-1-eadavis@sina.com>
+References: <6af9e1eb.920b2b3a.148c65.002f.GAE@google.com>
+ <20261116034957.40991-1-eadavis@sina.com>
+Date: Mon, 07 Dec 2026 00:41:38 +0100
+Message-ID: <875wx6kmdp.ffs@fw13>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -64,31 +62,14 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axWCiOyPC5RcH8Gq@tzungbi-laptop>
+Content-Type: text/plain
 
-On Sun, Dec 06, 2026 at 11:43:04PM +0800, Tzung-Bi Shih wrote:
-> On Tue, Dec 01, 2026 at 01:17:41PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Low] revocable: exclusive context lock annotations used for shared
-> >   srcu_struct
-> > - [Low] revocable: missing Return section in revocable_init() kernel-doc
-> >   comment
-> 
-> Verified that these are valid issues.  I don't plan to resend the series
-> just for these minor fixes, as I'm still waiting for a go/no-go signal
-> from the driver core maintainers.
+On Mon, Nov 16 2026 at 11:49, Edward Adam Davis wrote:
 
-Sorry for the delay, been busy with all of the fixes instead of looking
-at new stuff like this.
+   https://patch.msgid.link/20261116032853.825-1-26031212468@stu.xidian.edu.cn
 
-Yes, I still really want these patches, the idea is sound, and the fixes
-are good.  It should be used in many more places other than just these
-two examples, which is a good thing.  So if you could fix up these minor
-issues and respin this, maybe we can finally get it merged...
+should fix that problem, no?
 
-thanks,
+Thanks,
 
-greg k-h
+        tglx
