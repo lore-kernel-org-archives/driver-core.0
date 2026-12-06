@@ -1,64 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571870;
-	b=a18xHTQ2yuM+Nnqr5ok3HrfTQyXXxFw3lIpai6h5wrQyZeRlnPnjoLZoREhdAbRBoETU
-	 8yOiddFIu5We8st/1CTpEn8tHcxc8/3+dFr2cXYOypBH9hSnduJKKF9Pu1fVbbzn+wn0w
-	 +/h3boONtDwKaRnJ8sgCntPNspNDQ5sL9eJhlxprffy6PesuXTYulmeln8Zb6YM/cFjqo
-	 PPUcn1SXW17dKPmOEO1pCsJ+vdAA5BcttBEQkXNAhO+hrnIFJdB/fcpSxxX1Vg1wy8VI2
-	 sBY2M+FJbkSibEJVHZZUfG1Wwxg9HEOx5dHUWbkuWsQ63yZX/MsHnd7ekaQccRQeXvQ==
+	t=1796572254;
+	b=Jaj4mC49Dr+xSHRlWJSEeaYC9PJUl1TUadSrdpw1K5wiMXHS4qtlUd7zDQlt3KJVgD6Y
+	 gqH1dbkEB3CGGDYE7QlNfzirp3thCoD6OEtTsuvxcPAvhTMc9Zc+3hWmQb6agmQA09iKn
+	 FIbbgc2/nwk5KPdVMpo+3SkGDbiWmrJimCw99vRZeEh7xfsjlJGTD7x+8S3+Tuzbl53ED
+	 EgP2F2jmev8ZL9XQfbNAWojsjdpNOwrOErV8n19aG++rHy5/le9090ygSGxL/+d723587
+	 llaJ91sJ5+g2JMDmY+oi9BfZ/6tFqagE5XE8rbXnDRr79qylo5fpydmgcK62xCw8MJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
-	b=vFnrDxceb9gyI7nn4Z0XQ5+h6izDS1iHwW7u374vcNSgiDDjQzbutKtY2/qz13Og0RA5
-	 DQr5UxQDvbEMcUR8oqnwl7CGrfdIox+Dpj4qsTn4oq6omUkWpbgu4bMgvA4Vw9hPYg02N
-	 6Q/+s3jjte5Cu6LoKo12GJM8LJ27QAJ4JMBCzh5nAOBeYI3WFeq3VA2LqXBp1TowCKilH
-	 5VmoMGBeKzoT+mwO4FpsYX3D7MRQOm/ibstXt5P40lxVK+hdPbJs21XLQA/Fmyw4cmIbD
-	 0RmCU0/0G2I6SlWF9T7a0P2RMxATB+pKRHAmjA+mS/mvkisEdb+VjvpS2GIP+tfXn4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572254;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
+	b=4H6nKdxmCj27voXsPB2HQ43HkCrs6nvTBmaMSL+gS86XweCH3jJtXDOo37DmVTQK3x1f
+	 6FafSVF4R/Y5icnZhz/qd1UGU5G2yxQqKkB9tn/zA3w1fPJuvTolMbLXTbfz0+iXRfO28
+	 knvtA3EhK4Ca9U2hV9sszxvL6ABUq+J1HDcI9ct0BaIBm0i6lRYMh7nN7i5uabA/UVKgA
+	 yt0jQAdgtONkqdd2qlc1IyWYfG1F4SCSMRjsDhCepVGDRoQ8JNSvtS1lYk03hkjhg32fn
+	 3v6Apr92x3tI2Y/xUsvpTnZbvG+Ylol/s9iNL5Lhfp6p3iZdNOmeBVeZbycYkfnglcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBADD606A31F;
-	Sun,  6 Dec 2026 15:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC59606A31F;
+	Sun,  6 Dec 2026 15:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlxruFbo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF56B1F0092B;
-	Sun,  6 Dec 2026 15:44:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA121F0092B;
+	Sun,  6 Dec 2026 15:50:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796571870;
-	bh=dvCw+5V7QB8j1o5KRa/eTIyvq0BuYpWPXjm4ZpYUE/U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZlxruFbocOkPpdtPV8HdinveEq5rbvT71yAh09vB5MtlKn8YsDfsX9tQunKov7L3b
-	 Y3ytIHw5Mr8pLKWFbKkp8rglGO9S6ZADXVgL/JQFYO+K60wZUJs53i+tEaZ5ROTtCc
-	 aiDqOKALnaGizb1kzKc3YB7ZNjlGcwI87rG2bsjNatN2zwmk4XwYVPjkVao1azgft9
-	 ixJoXUoMXcSPqh+q8uMhAOGVzL1H6PbP2DoQNYb3CT1aF7ZPATUecX/3N775cM2LRD
-	 pkLyDIK+QxB5Qmm2xveC8Vnme7N4brDdhNMYN3nI/ZFrpkGDCLby7MSZulqVWwI+1a
-	 2dyhWbghH8MQw==
-Date: Sun, 6 Dec 2026 23:44:25 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	tzungbi@kernel.org
-Subject: Re: [PATCH v16 4/4] reset: Leverage revocable for accessing struct
- reset_controller_dev
-Message-ID: <axWC2agcFUrD573E@tzungbi-laptop>
-References: <20261201130303.14530-1-tzungbi@kernel.org>
- <20261201130303.14530-5-tzungbi@kernel.org>
- <sashiko-outbox-243364@kernel.org>
+	s=k20260515; t=1796572254;
+	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=SssNP3lprbuTz6yCTuHbwYuTQN1mMC39UaK+JH8zZli+UJfdvpqlT3Z9k4536zdTe
+	 thaqavro6ViYpOCcvirsKE8Q14b4Pcn+hRIhJo9N2LraJyFHprsxCrAWLVRm81Xp3w
+	 ex0uJCIHba8u2ydnfccfzdGf82ud3pOWKs2cGi5HL0nesDYTMwkP2bOR82NQNCtXWT
+	 W+0NOYasnfh1ouONs9Nt+8xJS1191kIM2zP4mzdd5n3Hgwu86wpFW8ny036yhjYDvF
+	 vfI7XQJ5dDSTEzDgkZPIagF0gOtejfju9Co6VzJeMG/jku4hdsVt5qHo2hSgkQ7kUL
+	 vukT7Xpqfy/wQ==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -67,75 +48,123 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-243364@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 16:50:50 +0100
+Message-Id: <DNDRPLVWFR5X.3UDRJJJLFMU5D@kernel.org>
+Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary
+ software nodes
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Andy Shevchenko"
+ <andriy.shevchenko@linux.intel.com>, "Daniel Scally" <djrscally@gmail.com>,
+ "Heikki Krogerus" <heikki.krogerus@linux.intel.com>, "Sakari Ailus"
+ <sakari.ailus@linux.intel.com>, "Bartosz Golaszewski" <brgl@kernel.org>,
+ <driver-core@lists.linux.dev>, <linux-acpi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
+ <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com>
+ <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+ <052097db57228acd881b7684032e7eb0@gmail.com>
+In-Reply-To: <052097db57228acd881b7684032e7eb0@gmail.com>
 
-On Tue, Dec 01, 2026 at 01:15:05PM +0000, sashiko-bot@kernel.org wrote:
-> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> > index 0bff49d9b5586..afc17a3c698af 100644
-> > --- a/drivers/reset/core.c
-> > +++ b/drivers/reset/core.c
-> [ ... ]
-> > @@ -197,27 +197,29 @@ void reset_controller_unregister(struct reset_controller_dev *rcdev)
-> >  		 * Numb but don't free the remaining reset control handles that are
-> >  		 * still held by consumers.
-> >  		 *
-> > -		 * Hold a temporary reference on rstc before clearing rstc->rcdev:
-> > -		 * once rstc->rcdev is NULL, a concurrent reset_control_put_internal()
-> > -		 * will not acquire rcdev->lock and could otherwise free rstc.
-> > +		 * Hold a temporary reference on rstc before revocable_revoke():
-> > +		 * once revocable_revoke() clears the resource pointer, a concurrent
-> > +		 * reset_control_put_internal() will not acquire rcdev->lock and
-> > +		 * could otherwise free rstc.
-> >  		 */
-> >  		list_for_each_entry_safe(rstc, pos, &rcdev->reset_control_head, list) {
-> >  			kref_get(&rstc->refcnt);
-> > -			rcu_assign_pointer(rstc->rcdev, NULL);
-> >  			list_move(&rstc->list, &reset_control_head);
-> >  		}
-> >  	}
-> >  
-> >  	/*
-> > -	 * Run synchronize_srcu() outside rcdev->lock to avoid a circular
-> > +	 * Run revocable_revoke() outside rcdev->lock to avoid a circular
-> >  	 * locking dependency with paths that acquire rcdev->lock inside
-> > -	 * the rstc->srcu read-side critical section.
-> > +	 * the revocable access critical section.
-> >  	 */
-> > +	revocable_revoke(rcdev->revocable);
-> > +	revocable_put(rcdev->revocable);
-> 
-> [Severity: Medium]
-> Can moving all handles off rcdev->reset_control_head before
-> revocable_revoke() allow a concurrent reset_control_acquire() to succeed
-> on an already-acquired exclusive reset line?
-> 
-> Previously, rcu_assign_pointer(rstc->rcdev, NULL) was executed under
-> rcdev->lock alongside list_move().  Now the resource pointer is not
-> cleared until revocable_revoke() runs after rcdev->lock is dropped:
-> 
-> CPU0                                  CPU1
-> reset_controller_unregister()         reset_control_acquire(rstc)
->                                         revocable_try_access_or_return()
->                                           // gets valid rcdev
->   lock(&rcdev->lock)
->   list_move(&rstc->list, ...)
->   unlock(&rcdev->lock)
->                                         lock(&rcdev->lock)
->                                         // rcdev->reset_control_head is empty
->                                         rstc->acquired = true;  <-- bypasses check
->                                         unlock(&rcdev->lock)
->   revocable_revoke(rcdev->revocable)
-> 
-> Because rcdev->reset_control_head has already been emptied,
-> reset_control_acquire() does not see the other exclusive handle with
-> rc->acquired == true and returns 0 instead of -EBUSY.  If the second
-> consumer then calls reset_control_reset(), reset_control_assert(), or
-> reset_control_deassert() before revocable_revoke() clears the pointer, it
-> can also manipulate the reset line while the first consumer still holds
-> exclusive control.
+On Sun Dec 6, 2026 at 8:07 AM CET, Dmitry Torokhov wrote:
+> Hi Danilo,
+>
+> On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
+>> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
+>> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+>> > index 44f79f427b6b..673dc5941019 100644
+>> > --- a/drivers/base/core.c
+>> > +++ b/drivers/base/core.c
+>> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, st=
+ruct fwnode_handle *fwnode)
+>> >  		dev->fwnode =3D fwnode;
+>> >  	} else {
+>> >  		if (fwnode_is_primary(fn)) {
+>> > -			dev->fwnode =3D fn->secondary;
+>> > -
+>> > -			/* Skip nullifying fn->secondary if the primary is shared */
+>> > -			if (parent && fn =3D=3D parent->fwnode)
+>> > +			/*
+>> > +			 * If the primary fwnode is shared with the parent and
+>> > +			 * this device did not attach the secondary node, clear
+>> > +			 * dev->fwnode without leaving it pointing to the
+>> > +			 * parent's secondary node or modifying fn->secondary.
+>> > +			 */
+>> > +			if (parent && fn =3D=3D parent->fwnode &&
+>> > +			    !dev_swnode_added(dev)) {
+>> > +				dev->fwnode =3D NULL;
+>> >  				return;
+>> > +			}
+>>
+>> I think the Sashiko report [1] is valid (though it was present before th=
+is patch
+>> as well).
+>>
+>> I think we need to preserve the borrowed secondary when detaching a non-=
+shared
+>> primary, and ensure device release drops only references the device actu=
+ally
+>> owns.
+>>
+>> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1=
+-0-7ff23caaa1ed%40gmail.com
+>
+> Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
+> borrowed secondary when "fn !=3D parent->fwnode", so the gap is in
+> platform_device_release() and i2c_unregister_device(), which call
+> fwnode_handle_put(dev_fwnode(dev)) assuming
+> device_remove_software_node() cleared any secondary node first.
+>
+> Before I send v2, which direction do you prefer?
+>
+> 1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
+>    add device_put_fwnode() in a prep patch (diff below, against the
+>    series base). This also covers ipu-bridge.c and mipi-disco-img.c,
+>    which write primary->secondary directly without ERR_PTR(-ENODEV).
+>
+> 2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
+>
+> 	device_remove_software_node(dev);
+> 	fwnode =3D dev_fwnode(dev);
+> 	if (fwnode_is_primary(fwnode))
+> 		fwnode_handle_put(fwnode);
+>
+>    Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
+>    until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
+>    DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
+>    what keeps device_remove_software_node() from dropping their ref.
+>
+> I lean toward option 1 since it makes ownership explicit instead of
+> relying on ERR_PTR(-ENODEV).
 
-Verified that this is a valid point.  Will fix it in the next version if
-there is one.
+Yes, I much prefer option 1. One thing to consider, IIUC a sequence of
+
+	platform_device_set_fwnode(pdev, fwnode);
+	set_primary_fwnode(&pdev->dev, fwnode);
+
+would leak the reference acquired by platform_device_set_fwnode() if fwnode=
+ is a
+primary software node.
+
+Obviously, it doesn't make sense to do that, but maybe there are cases wher=
+e
+this could still happen through common code paths, subsystem wrappers, etc.=
+?
+
+I think set_primary_fwnode() should explicitly document its borrowing seman=
+tics,
+including that it does not release any reference previously acquired by the
+caller or another layer.
+
+> Longer term it may be worth reworking how primary and secondary fwnodes a=
+re
+> stacked and refcounted, though that is beyond a stable fix.
+
+I think the relationship between primary and secondary could be improved.
+
+Otherwise, I think representing shared ownership, borrowing, and the
+corresponding lifetimes is simply difficult without help from the compiler.
