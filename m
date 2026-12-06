@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576994;
-	b=ZyFrQrhg7zyXm6RyuTav2vHasdaXhub7sgtmc+HjLH4piV4MdNz+WkHi4mnuN7EoCuSY
-	 WkdKPZCLs+KzvUg9Q1Pee8Oz3DdUwod5ce8ZlzuWDqEUsCxu+Wcq52OCWNpxiTaI6u1QF
-	 pB0VMh4Dq6F0A0Z0irCkUyTBfqutZ0JnIKNsqS6HIlkkLkCnvp7y3czoSukcFUmUPBynb
-	 Kti8I7u7iNbXn/+UuChApwFljJ+Y1N57He+/lG0eF09Mnc55GOK8iv/5Q/zVitgWEBTu2
-	 RbVR+xYEdbDU1/DXiCk6bJk0jxiH4Vnu88uOhzvIm5d+Cd7b4MbkOwNQ9dnRNTNI10w==
+	t=1796578208;
+	b=Xx+Jrb0wDXtM81r1JjCdzB+L3coR2o7PvxMWXp+cmeY1IIy2jvEwL8KQ0wqCbFfx1x2q
+	 gDhK6iaVdeo3tGdJ/LK7XdTWQCvuWDm50RvZslR24gcb/sqbZT32gTc6yT+tM60s6QIS+
+	 BWYDOxBnnUpcK6H77jv/WYgZAMV7ZCyf3+W+s1M3cp2Aqla6lL9eQFYjGLclq9pwOOGPM
+	 V5F3LcTcjsV8CChhE/npWBjV16C8vrjVWLH7z+zUyqSilVrY2qflZ7BzoYSmRBRW/gklM
+	 HVmAmQVm4JFniJnnmPf3lkgAfCrVzMnc/YcB5TqiV2J8DAUHLUnmBUuhiVYxZapjNyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576994;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=TOtz0Gm/2PH08dTLNOx4n7oJAr21TRg8hB8SpPsKXNg=;
-	b=J30soyKiJ+MzIA8A479pfKj0x1BO7A7T2TxC/3PqktsSOPVrEkjydnpKqr1Iv7aKzWdZ
-	 gNnsGKOGWYBawp5S8WiZNqYbbCaYVrhktw1wy3Bf9KonLzRmgn7RcuP/MlIBMOdWyYfK+
-	 QBE6gxrFE62BhampntcK74SUDtXgVWCiB7FhZxuZHJH7E88NiGeTjvhetHlGZRHkSQREx
-	 24u7Lz/dbq3l3hUrGcFyBWxKqVuyHo5SlMRGpSOCkAVgPgwbZ0G8eKlU5kMu+v0SJmIG9
-	 SQaTS162CDfTXQMVW0+gutAKRqwTa4EEwiCGwmcB/3jV2Wun6qJkGLPTEDd7GR9lJmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578208;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=Doyjs/mQH7IiiUo0/o1k9/9IQfhMrqD3/bBRAMal+TY=;
+	b=sRzqBwqgkTzzOjfqPvwXJnm3FIUVXF9yGSn3ct7VRqdiG9p1U+Cq0Ki2oti3+jehPEf1
+	 hLq9u8t4c/83sHctH6nnAeS8K5SDAABM1oWXw1ytdaXXT1M9QYT+oxDTASJdgn7408jWN
+	 d3bx9AnVUG2pjOREZmU2WJIFfdv6PzymMZpDxHEDfT1qGhhMoeFNyy68noW/BYcdplBts
+	 SOXkeDxt6IoFIQ0yfovBO76p/0xd+8lOyFJqYS0CPw5KP3uihXuw7YF2m74rs4jEgNM/1
+	 ubt7Ko2fA94YY1esTNNgsXXaxKivXgzzsWInvOWMrsFnmvqLlxYwrqK0Ulh/952Ym8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=agHICnbI;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IGUdUs/i";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D650E606A326
-	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 17:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D650E606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736A4606A321;
+	Sun,  6 Dec 2026 17:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=agHICnbI
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jjBYN6ZRgzMldw;
-	Sun, 06 Dec 2026 18:09:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796576984;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOtz0Gm/2PH08dTLNOx4n7oJAr21TRg8hB8SpPsKXNg=;
-	b=agHICnbILmj1svpHYOt1nTtPt+YlZ/0ycbv2nY64U5qdSBhwSRwCFxEz/TqMGexqRI2f00
-	p7xl4WJRK1N+YCGTAZ1zL6T5Zq/C4YVaj06Ubcu7/WA3hbKqYX03oqx+QeIUhP8IA6OHTZ
-	dbmlKx77QH/lV2je9BGi19sMjqqP12Ug/YCIcIQcsdGIRruwmRASL0y9ws7jmGdOfGKNBF
-	NzaqC5BI6G2t7X7N8ZLnxNgXksmszX2Uk7TtEiaGFbRCq1ZP6gvlhT2QEJwG/h6pIfzE7z
-	GKPgwfAo7zMpu1M7gj8LnsWeERVEAOokofhHxV5MlQtNfE+1SI9PUJbEj9nAJg==
-From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Sun, 06 Dec 2026 18:09:30 +0100
-Subject: [PATCH v2 4/4] rust: fs: kiocb: return file::Offset from ki_pos()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGUdUs/i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8AF1F0093B;
+	Sun,  6 Dec 2026 17:30:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796578208;
+	bh=Doyjs/mQH7IiiUo0/o1k9/9IQfhMrqD3/bBRAMal+TY=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=IGUdUs/iZJIhh/UBsE1u79l+6H7BQ+wKVzNFxPRH4ylQZ7uKiOFNsf3n6Ez8V+J4N
+	 ugx5Y9hXCWFkhc2fSbXOTg5ebon2oXOn/Zg9Sexr4NSoORF7OJqp0SPe8vLAKEZRaU
+	 +lKRC2mBLaS8bPMEhrY7aUJ0zRy3FtcyPU8TgEmFpOLGn/5EVfBdWze0Z5ewHbFHcN
+	 1Jg4MDQlOfDXrfSoFuyQ/AATr3E28RmTwTLDzW1Y05rUEiWc/Dw8/ubFfsj2gxfVLs
+	 neZ56DETiyWqSJ5+RSF7Bvd4llnz3E21N72VJdPfHzcEmoExxN00Fiv7olh0Dgf3Bl
+	 u44gk89Kpi6WQ==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -63,67 +48,36 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-file-offset-v2-4-dc74a8351f3d@mailbox.org>
-References: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
-In-Reply-To: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Abdiel Janulgue <abdiel.janulgue@gmail.com>, 
- Robin Murphy <robin.murphy@arm.com>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- Arnd Bergmann <arnd@arndb.de>
-Cc: driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Maurice Hieronymus <mhi@mailbox.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=984;
- i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=LjtLG2ze10C097cI4SztUvULdo9tuvT4hWna8gHvRqA=;
- b=p5JnuJZKlh/R6P3EZZXwRp/0hs5fmiFNsWyXvZs5cfwA6m/ccaQOkePJ0dcLNIR2bWY+E5utT
- QAHeLmaeMlUA9UxkzSd6BIwnaonyo1R1foO3CbQfACD3ZzFz72FN9ne
-X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
- pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: ufznyqsp9qxxfr9k5sqj9cgw8h1itxj8
-X-MBO-RS-ID: 29693b57a89426550e6
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 18:30:04 +0100
+Message-Id: <DNDTTLCZAWW6.23A3AE4VWDVI7@kernel.org>
+Cc: "Alex Deucher" <alexander.deucher@amd.com>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ <amd-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <driver-core@lists.linux.dev>
+To: "Ian Rogers" <irogers@google.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 0/2] drm/amdgpu: Wait for xcp and ualink sysfs kobject
+ release on teardown
+References: <20261206172242.3911853-1-irogers@google.com>
+In-Reply-To: <20261206172242.3911853-1-irogers@google.com>
 
-`ki_pos_mut()` already returns `file::Offset`, but `ki_pos()` still
-returns a raw `i64`. Make it return `file::Offset` as well so both
-accessors agree on the type.
+(Cc: driver-core)
 
-Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
----
- rust/kernel/fs/kiocb.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Sun Dec 6, 2026 at 6:22 PM CET, Ian Rogers wrote:
+> Routing note: Based on driver-core-next (commit 45eeed1f8094). Please
+> let us know whether you prefer to Ack these for driver-core-next ahead
+> of v7.5-rc1 or take them via drm-next after v7.5-rc1.
 
-diff --git a/rust/kernel/fs/kiocb.rs b/rust/kernel/fs/kiocb.rs
-index 3159b9ac2bf6..976b5ef4b76f 100644
---- a/rust/kernel/fs/kiocb.rs
-+++ b/rust/kernel/fs/kiocb.rs
-@@ -58,9 +58,9 @@ pub fn file(&self) -> <T as ForeignOwnable>::Borrowed<'a> {
-     }
- 
-     /// Gets the current value of `ki_pos`.
--    pub fn ki_pos(&self) -> i64 {
-+    pub fn ki_pos(&self) -> file::Offset {
-         // SAFETY: We have shared access to the kiocb, so we can read its `ki_pos` field.
--        unsafe { (*self.as_raw()).ki_pos }
-+        file::Offset::from(unsafe { (*self.as_raw()).ki_pos })
-     }
- 
-     /// Gets a mutable reference to the `ki_pos` field.
+(Since there is a series of patches of this kind, picking a random one.)
 
--- 
-2.54.0
+Except for the checkpatch.pl patch I think this should just wait for v7.5-r=
+c1,
+taking all of those through driver core may create unnecessary conflicts.
 
+Thanks,
+Danilo
