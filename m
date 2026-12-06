@@ -1,132 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796585533;
+	b=LVYG2Zc+opRIBbECxVtfNR97mTVMyJkIKjR9ZvJE5Jcr0CKnoXdz9chTe/VCyPRyE285
+	 YpiTk3CILdvjgVFpwvSAMtF2UY93kSxXA1wm/GSkVDH1+7VUDBLb0dhl8FjMyAx0Vp0Wz
+	 mSSfp/jE3qAk9qMSEpnFrnECjPGMVoJob/+zQcDSFF2qWayDU7dIm97mi2KZ3wFZn9ZIg
+	 C3Lu/NHzvhYb0HkmyEEAK7i9W+X/wYCSJFAGuBEWThUPQNj68eMIkHMaMeIzc8wSuq+SR
+	 bPnZA9/aGhiKhwUmeWdTUjEU+SziFuHk34BBm9MlMSQjHb7A+TPG2/6RNqTj2JgAL1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796585533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EA7eEcoxgI7V8ZLUkSgazW8/EHXP1Yw9xtZuLk2pWOM=;
+	b=W+5uwjxc5VZ8+jm2c37jhTlusVWZe1Kd8D8hZf+NFP82MKs0i/79goc7aYDrrwGOu56n
+	 oMdde0sKUfguwfrKw5kjxEcCgZSPGX+BuX20UHDwLpHDU7zWHaJUS9SHDERfxcQq7i/D/
+	 8AHKY6g+lDPZahOEwbIEzyEJqKzAsuyoluRrMJ9Bt9+KtqKJhxOq+ousvwxQoCpNGb3rY
+	 +Ay9zFBOk/zNQ4F/aoAaHTs1LB6HGV5ni2R6NKiFCIS6du7SC+8UYThgGb32JLSE/kmOo
+	 xrK0gXuXOwoE6jfOdsEHV9N7t+NVBr4GOGdDamer73pJkz18lIYUBCtyikYXHo38Pmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6dTBPB3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EEF606A31F;
+	Sun,  6 Dec 2026 19:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6dTBPB3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40781F0092B;
+	Sun,  6 Dec 2026 19:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
+	s=k20260515; t=1796585533;
+	bh=EA7eEcoxgI7V8ZLUkSgazW8/EHXP1Yw9xtZuLk2pWOM=;
+	h=From:To:Cc:Subject:Date;
+	b=K6dTBPB3UJQWYybDVQRaUq3kssh35a1YTnpRfcKuQbN74CPs3k6KzPG9wFKTyRA7k
+	 XEH0/jg2vjG5tTqTFmZ+NHJ+LXN8+h+mDbJDkuXT4kyWzObzBG+nu2zRVv/uXuZp0Q
+	 bEeGLaOpC4k9jntHd3gcp0rvidA/UXqs+ZSA3Omm2Y2iCsW6FIraPa+cwxiUeur2bh
+	 j5MbeOLrRFjjsoIQsXNTHlCDJg1f2NzPGIXwt+PuN+ePPCSGhleT0EVyj7D1yupgr9
+	 TfaMgj0vpNfVbDc5rLk06HdUUEjNb4uAlKkygD5981GHv1R6w7JA891CHCO0Axw8Bw
+	 HI/XoiLco6zOQ==
 From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
+To: dakr@kernel.org,
+	bhelgaas@google.com,
+	kwilczynski@kernel.org,
+	alex@shazbot.org,
+	xinmengs@nvidia.com,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev
+Cc: driver-core@lists.linux.dev,
 	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rust: pci: let drivers opt in to driver_override
+Date: Sun,  6 Dec 2026 20:31:03 +0100
+Message-ID: <20261206193147.618146-1-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -136,45 +74,51 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+Expose SUPPORT_DRIVER_OVERRIDE on pci::Driver, defaulting to false.
 
-Applied, thanks!
+Commit 9472d33e3998 ("driver core: Disable driver overriding by
+default") introduced the support_driver_override flag for drivers to opt
+in to matching through driver_override.
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Upcoming VFIO drivers such as nova-vgpu will need this support to bind
+PCI devices through driver_override.
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+---
+ rust/kernel/pci.rs | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 3fa6831fe34d..d2b1dbd578fb 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -104,6 +104,7 @@ unsafe fn register(
+             (*pdrv.get()).probe = Some(Self::probe_callback);
+             (*pdrv.get()).remove = Some(Self::remove_callback);
+             (*pdrv.get()).id_table = T::ID_TABLE.as_ptr();
++            (*pdrv.get()).driver.support_driver_override = T::SUPPORT_DRIVER_OVERRIDE;
+             (*pdrv.get()).driver_managed_dma = T::DRIVER_MANAGED_DMA.is_some();
+             if T::HAS_ERROR_DETECTED || T::HAS_RESET_PREPARE || T::HAS_RESET_DONE {
+                 (*pdrv.get()).err_handler = &Self::ERROR_HANDLERS;
+@@ -502,6 +503,14 @@ pub trait Driver {
+     /// The table of device ids supported by the driver.
+     const ID_TABLE: IdTable<Self::IdInfo>;
+ 
++    /// Allow matching this driver through the `driver_override` sysfs attribute.
++    ///
++    /// An override can select this driver even if no static or dynamic ID matches the device.
++    /// In that case, [`Self::probe`] receives `None` for `id_info`.
++    ///
++    /// Drivers should only enable this when strictly necessary, for example for VFIO drivers.
++    const SUPPORT_DRIVER_OVERRIDE: bool = false;
++
+     /// Set if the driver manages DMA ownership of its devices by itself, instead of using the
+     /// default DMA domain. Construct with [`DriverManagedDma::new`].
+     const DRIVER_MANAGED_DMA: Option<DriverManagedDma<Self>> = None;
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+base-commit: d2178d2b1be55d8cbb8f0acb1db8e69fdf437d84
+-- 
+2.56.1
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
