@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796560092;
-	b=ANmPXu6TJzePVGJ38Ri5jm0xYkBvBer66YRWGwAN3ArM3iJ0Q3qhrd+vwSjoqQ7bcwYp
-	 fB9+w1U6RMeONSKkxPIPWY10PNdu2B88qAXZn7HtBPjQchtnouR/BZOdUgLOa9VtX5CEh
-	 TCr+FSoBFl/Sp8L0i+53M+b7kRWJyPTCk+33+YcaSXIo/9PuXmNJBuiToKWe4MQhG3tif
-	 axMzEiSD5Bnrk0dI0A1IMybB96h7ntyf0B19IWsQkqfV5eaAsjcwv19ih/2wIeDUZWvSP
-	 KZlhnVX1xaxEfPjXTiUqMgvFMJmWFpN7BSrs7KoD4JgrLkfmVEFcDlRiax+OMf4jytg==
+	b=wIkBCWqzjEFEt9JBJJyP9OazuQwFtZDY+mwtPi27ZBwmE/3fTfvv9V3siLlc05vTTqfa
+	 Z5zsopDMpayLNtsdVlFZ7irYxU3UR+R2Me1yecynVeM33hPOhumXAMmtoUyxxxf0S1w43
+	 a3OCek9A9dfe382iCFaa6FWi89mcWMfwhJgfdL4D+MVYVWr6s1kei7hxjBFVj9R5JX73R
+	 Biidmce0TOD+e/fEANrfGAN8alOZnMxsO5XUTtoiC8h5xwYb3LQpKZqjeTFNHjmi0Fcyn
+	 BzYqzk8E4d7jm1gjC0sXLTlMMNM/vU7favxlk+cS4lMKVlnfp5YVae9/vSnvrahv+cg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796560092;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
-	b=B6nEOLJrXa9rSbrVDnqnt/w+zf4Ya6JvKaHx4pyuiQA/5qvCVbNrQ/W9mq0CY23mSeEk
-	 Rk4ZNqYavZ9wi97dvfPTE0OEAr4iPikdrxpqVPceAAGT8Q5n+sVy3UzpaeR/SEuT7T2ug
-	 swko3/Mb+kLGKfOBvahibjECS4no6gWxHSdplB+PeBOFqV2k6MG2bTsiUM8AspNmDCwAG
-	 z9gGd1wPTtlLKSFS2VZHSlMuJtSkflQLi9blRbEg2oCk1fnOiKwrRcLWth/AOKvyuwtYP
-	 C4wZQC36/ufZtD9btaYPATu9I1wLGvVEbAv0UmllF/BdHvLuSmouh6gXJ3OBjaf2uKQ==
+	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
+	b=QGAoG++YUJytbJev6HsfTuXmiuA7CawRpZi2cgCOuahT37MTchaS9pY8Pg4zN8E4Unxl
+	 UqA16I1dTuSTfnM1bQXthFcT9JvKSGVS9gu3tRhSXNWTGsFrGBGOsBGRJp6UJ2pgWmfst
+	 3VUVbga7qh9fbpz3HJzqNJm6QDLMeRAY59oGI/7IXHj22ATqaAMxnrYvJB86pUJd85ueU
+	 RSBe+bPyqYWj5QGMVsJg1HqrojKQDHP9FSFRzbeJrGZSgjczYrTJ+RkM7UqzixfrFh/uG
+	 tW9jqPTiz9aYt1ahyheXZocYm0O1RvLbbyJdwpa/pEChkjQztraqptV4oX3BAKTR4pA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4uvCkTQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B09606A688;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45AE8606A687;
 	Sun,  6 Dec 2026 12:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPFsmIQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4uvCkTQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796560091;
-	b=N2QTCnbiO9uwBjorZiSaCiRal9feTBZ8HWHmSDj5yLtQq0w6KvESYcdBzGFD3zZwm9me
-	 gQAdlKgEitp//eA0CX0tGvrBPavqIBFnJggqdmDPDXFXsx60KmPPgOSOQCBAbtYO+0yce
-	 wkpqCFTWqpWvjBzigswEilfkRawxJQV6gyYDp3WGkBWQnzQMnxE1QyyWXRqDdjFrDNNxV
-	 8C/AG+IqpCJifcON6FK9ERgpn//qhXfdYp7iog4+1PHK4DViwlNeRdr3FfEyzD2r6R5q+
-	 zgBWha+Z0eSxWqnluHBm76QJHaZ3N67kuWYBS2oQ/UFM3OMWSlYgrPIENjq3etTzH4A==
+	t=1796560092;
+	b=Ukm54+8Og1DL7wW8Dw6e7IHKC+FzBsph7fX22RUnmsQte9CxHS0ykkZVRAGYjA11xL34
+	 p7+Ifr5VUIK7vTn/HO2oeJGMczRgdzIxUP9TzBadRI/9Ybnb/+I0zNTc1cJErFP+dVQA9
+	 CmfOfOTyNB/dOkrfNODFQougmUNUg6UyqALJVRkj6viLXdT9JBagOYu2RjF24x3ccnb4g
+	 dw8uHaUuJ2e5ewBUFGdLeKnJLOV0cN969o4TAMVHATFM034KYk6pvoN2DX2Hom4IYerYf
+	 Qs0OHu+oSEKTqVxrT2ppM4oROpIaIGIbs164OGfZFlnIcM92pU+tfeSnPBk2XLCCVkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796560091;
+	c=relaxed/relaxed; t=1796560092;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
-	b=hNYk2IufffTKvTZLXlMSguO7l/7islJJ4SsdcTuborxmi9Wop+yi3KLFzAOVOWNSSfOv
-	 oiz+VYRbqGgZ8Bhv+LsSRNSN50Mqg4C4OEKIevRhvUWvw7z9HylPKXK3TzKCekF9K/Qhz
-	 +T6stB40zYVGXE1RcabJ5A6/BXtjVrIoZzn5vRzLmNy/5zgX/0iDPUR5LdVBS1nLfGXR2
-	 /nsAFCDEdwpL6yoS9ayTT1Y7kgR8/PQWugunPm1QttrE0rw7uHv3djJHgULFtT6coxAMq
-	 2T8pn0wNYXvGBsaM8djuMO79MBZzhkVxwWP6jc6v9TNtrZhVtv0PK4n1I5zHmBQPJfQ==
+	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
+	b=Pnn5cJfaewpIVz8W8dU1G2pzUVbNStmlQt4SJ/qiQT06nn6lKPc1xyi69nq7zuj+xoMq
+	 NhZtjYk1YAefwAQ6gZo1k13qt4qgkYGz4AFf6zH5SmbqZnZSgQHISkcP2jNPErZyNwHYd
+	 fLNVERUkAl9GcTV3YOcRfAUx95P43c5vyC5lobCev1djoLzy+EAblsyqo0eo3pXu7WC/q
+	 +7nrGGjx8hzkJq9WkD8Tq0i2MLjqPmEweNvX2ft+8rbrAKkGGRaRL4RtFxJLwkzN+n8iy
+	 7KsIH7G/R29vwdg50zZRLDe5LVqA9ufcmBPy63KFAmPMdHZZUfs6XDmobV33FNNKEoA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 305251F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AF9D1F0093B;
 	Sun,  6 Dec 2026 12:28:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796560091;
-	bh=zezRZFuiF2+/n+QMLuuxlTGaMZwhNUMPXJuYQ6qLIFU=;
+	s=k20260515; t=1796560092;
+	bh=8GNM2iRn3IMWwwffJJaIRtntjagiZlQ5lHneh47iQk0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gRPFsmIQMNpxZUKo2opNEeyLxH58oD2j8XHFDPwBVd45qcr5npymupWEEDwENGZMU
-	 x6bwv0h1JRXehyjgxnwYWtVCM5Sp8JpF+w5rMR8wWqxA/lxl3dDGwhaCAsqSkvaTxB
-	 JKcGNAidEqrm32sbNgV7g3/3euc2Tk+hTqgqFDsIflrFT2qXTsr7f4haW+dqoW/1ZN
-	 RFOWShg7U9rK8th0uhVt3ej7vBj+5CYZ8zHX/6WnBW3gTSAGl1qJoFWtf7SfyKPo0W
-	 BnJBP8wKVU3DfLwTgS16N4pKdStziOteW8uQK9OFXd5zfbm1vLAVMJ0+ekd5Qr0CQn
-	 SPLS35PUIn8hg==
+	b=i4uvCkTQycrqYIyNONzcejsz+7kfFmpFv6yhulr4OXaEx1gmS/o/e7tJT9zQJijVa
+	 cNQYzj56vBSB/hZ+7Q+eN5Gsss3pYUfcRWiYqTsgmaAAtr1nlDxXYfxtyeEAYPcfPu
+	 3AzwbCrLcQJMkD92lw9WwWGqhOiRL8rhi1obaaRHOJ3ZHXtvEIRWLjHc1b/3ygatbY
+	 84LTz9CCySF86X6d4GGvW4L/O10rVGv2iaPhxkynPlobkkeUgXBqyH3sUs943fAKfO
+	 q8rmlDvGjBZgtg1q3SQtSJ8L0KDEqgonM9NIjkTbr5/J1s7FHFs1FZVKcnsh+QS7H2
+	 k1xYM/bTngjvA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B640B50770;
+	by lkml.kernel.org (Postfix) with ESMTP id DF56B50774;
 	Sun,  6 Dec 2026 12:28:10 +0000 (UTC)
 From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 12:28:08 +0000
-Subject: [PATCH v4 2/3] regmap: mask values to val_bits on write
+Date: Sun, 06 Dec 2026 12:28:09 +0000
+Subject: [PATCH v4 3/3] regmap: kunit: add tests for values wider than
+ val_bits
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
+Message-Id: <20261206-regmap-kunit-val-bits-v4-3-b8b9bac69d9a@gmail.com>
 References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
 In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
 To: Mark Brown <broonie@kernel.org>, 
@@ -97,11 +98,11 @@ Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
  linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>, 
  Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=3894;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796560089; l=4027;
  i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=alulXe9pGoj8pBvNSwi5DEnluhVbJwauzkwSbt8AVkw=;
- b=JDKSpkKvxaRGERM71xFu9xCz27Y6/f2or44A0qYWRUWvbiyPElqaqXrjCODh+wolmPK4wu8zq
- bcdLEk0DBoNBOCRrpKxDCQfb4s/2Lh/iokuX2q1uDV+KddE7LysQW1A
+ bh=NIF0WBQgVOEH4Nd9846ijhI8IujhlgZqQqo/O2PifoY=;
+ b=1Ebf0X2UpYm+6+VF+orTUbbBo/eaNR87ACACrgFE+1Jatu0nchCz6LWRab4kQAyzk9jM0ERvo
+ DPz2S0vQq4hD3rBzY65To8ShefqzgMvK+kmTNPXdVtJRA2zsoinRvFK
 X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
  pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
 X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
@@ -112,103 +113,113 @@ Content-Transfer-Encoding: 7bit
 
 From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-regmap_write() takes an unsigned int, also for regmaps with val_bits
-smaller than 32. What happens to the bits above val_bits depends on the
-bus and on the cache type:
+Add two test cases writing 0xffffff0f with regmap_write() to a regmap
+with val_bits = 16, and check that only the low 16 bits reach the bus
+and can be read back:
 
-- buses with a raw write() go through the value formatters, which drop
-  the bits that do not fit in the formatted value;
-- buses and users with only reg_write() get the value unmodified. Some
-  of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
-- the cache may store a value that differs from the one written to the
-  device.
+- write_wider_than_val_bits uses the RAM regmap, a bus that only
+  provides reg_write()/reg_read();
+- raw_write_wider_than_val_bits uses the raw RAM regmap, which goes
+  through the value formatters.
 
-For example the adux1020 driver writes ~u16, which is promoted to int,
-to a 16-bit register. This works on I2C adapters and fails with -EINVAL
-on SMBus-only ones.
-
-Mask the value to val_bits in _regmap_write(), before updating the
-cache, so that all buses and cache types behave the same. Do the same
-for the values cached by _regmap_multi_reg_write(), which does not use
-_regmap_write() on devices supporting multi register writes.
-
-val_bits is documented as mandatory, but some users providing their own
-reg_read() and reg_write() leave it at 0, for example because their
-registers have different sizes. Do not mask values for these.
-
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 ---
- drivers/base/regmap/internal.h |  1 +
- drivers/base/regmap/regmap.c   | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
+ drivers/base/regmap/regmap-kunit.c | 60 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
-diff --git a/drivers/base/regmap/internal.h b/drivers/base/regmap/internal.h
-index ea375cc8ae87..6a7efb10127b 100644
---- a/drivers/base/regmap/internal.h
-+++ b/drivers/base/regmap/internal.h
-@@ -33,6 +33,7 @@ struct regmap_format {
- 	size_t reg_bytes;
- 	size_t pad_bytes;
- 	size_t val_bytes;
-+	unsigned int val_mask;
- 	s8 reg_shift;
- 	void (*format_write)(struct regmap *map,
- 			     unsigned int reg, unsigned int val);
-diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
-index 46527d9c2827..cf03e70e1308 100644
---- a/drivers/base/regmap/regmap.c
-+++ b/drivers/base/regmap/regmap.c
-@@ -6,6 +6,7 @@
- //
- // Author: Mark Brown <broonie@opensource.wolfsonmicro.com>
+diff --git a/drivers/base/regmap/regmap-kunit.c b/drivers/base/regmap/regmap-kunit.c
+index 75c251132c89..03fce20730a6 100644
+--- a/drivers/base/regmap/regmap-kunit.c
++++ b/drivers/base/regmap/regmap-kunit.c
+@@ -319,6 +319,33 @@ static void basic_read_write(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, config.cache_type == REGCACHE_NONE, data->read[0]);
+ }
  
-+#include <linux/bits.h>
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/export.h>
-@@ -1107,6 +1108,11 @@ struct regmap *__regmap_init(struct device *dev,
- 	map->format.reg_shift = config->reg_shift;
- 	map->format.reg_bytes = BITS_TO_BYTES(config->reg_bits);
- 	map->format.val_bytes = BITS_TO_BYTES(config->val_bits);
-+	/* Some users with their own register accessors don't set val_bits */
-+	if (config->val_bits)
-+		map->format.val_mask = GENMASK(config->val_bits - 1, 0);
++static void write_wider_than_val_bits(struct kunit *test)
++{
++	const struct regmap_test_param *param = test->param_value;
++	struct regmap *map;
++	struct regmap_config config;
++	struct regmap_ram_data *data;
++	unsigned int rval;
++
++	config = test_regmap_config;
++	config.val_bits = 16;
++
++	map = gen_regmap(test, &config, &data);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
++	if (IS_ERR(map))
++		return;
++
++	/* Write a value with bits set above val_bits */
++	KUNIT_EXPECT_EQ(test, 0, regmap_write(map, param->from_reg, 0xffffff0f));
++
++	/* The bus should only have seen the low val_bits bits */
++	KUNIT_EXPECT_EQ(test, 0xff0f, data->vals[param->from_reg]);
++
++	/* And that is what we should read back */
++	KUNIT_EXPECT_EQ(test, 0, regmap_read(map, param->from_reg, &rval));
++	KUNIT_EXPECT_EQ(test, 0xff0f, rval);
++}
++
+ static void bulk_write(struct kunit *test)
+ {
+ 	struct regmap *map;
+@@ -2004,6 +2031,37 @@ static void raw_write_read_single(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, val, rval);
+ }
+ 
++static void raw_write_wider_than_val_bits(struct kunit *test)
++{
++	struct regmap *map;
++	struct regmap_config config;
++	struct regmap_ram_data *data;
++	void *hw_val;
++	unsigned int rval;
++
++	config = raw_regmap_config;
++
++	map = gen_raw_regmap(test, &config, &data);
++	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
++	if (IS_ERR(map))
++		return;
++
++	hw_val = data->vals;
++
++	/* Write a value with bits set above val_bits */
++	KUNIT_EXPECT_EQ(test, 0, regmap_write(map, 0, 0xffffff0f));
++
++	/* The "hardware" should only have seen the low val_bits bits */
++	if (config.val_format_endian == REGMAP_ENDIAN_BIG)
++		KUNIT_EXPECT_EQ(test, 0xff0f, be16_to_cpup(hw_val));
 +	else
-+		map->format.val_mask = UINT_MAX;
- 	map->format.buf_size = BITS_TO_BYTES(config->reg_bits + config->val_bits + config->pad_bits);
- 	if (config->reg_stride)
- 		map->reg_stride = config->reg_stride;
-@@ -2001,6 +2007,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
- 	if (!regmap_writeable(map, reg))
- 		return -EIO;
++		KUNIT_EXPECT_EQ(test, 0xff0f, le16_to_cpup(hw_val));
++
++	/* And that is what we should read back */
++	KUNIT_EXPECT_EQ(test, 0, regmap_read(map, 0, &rval));
++	KUNIT_EXPECT_EQ(test, 0xff0f, rval);
++}
++
+ static void raw_write(struct kunit *test)
+ {
+ 	struct regmap *map;
+@@ -2339,6 +2397,7 @@ static void test_init_limits(struct kunit *test)
  
-+	/* Make sure that the cache and the device see the same value */
-+	val &= map->format.val_mask;
-+
- 	if (!map->cache_bypass && !map->defer_caching) {
- 		ret = regcache_write(map, reg, val);
- 		if (ret != 0)
-@@ -2029,6 +2038,9 @@ int _regmap_write(struct regmap *map, unsigned int reg,
-  * @reg: Register to write to
-  * @val: Value to be written
-  *
-+ * If the regmap_config sets val_bits, any bits of @val above it will be
-+ * ignored.
-+ *
-  * A value of zero will be returned on success, a negative errno will
-  * be returned in error cases.
-  */
-@@ -2628,6 +2640,9 @@ static int _regmap_multi_reg_write(struct regmap *map,
- 		for (i = 0; i < num_regs; i++) {
- 			unsigned int val = regs[i].def;
- 			unsigned int reg = regs[i].reg;
-+
-+			val &= map->format.val_mask;
-+
- 			ret = regcache_write(map, reg, val);
- 			if (ret) {
- 				dev_err(map->dev,
+ static struct kunit_case regmap_test_cases[] = {
+ 	KUNIT_CASE_PARAM(basic_read_write, regcache_types_gen_params),
++	KUNIT_CASE_PARAM(write_wider_than_val_bits, regcache_types_gen_params),
+ 	KUNIT_CASE_PARAM(read_bypassed, real_cache_types_gen_params),
+ 	KUNIT_CASE_PARAM(read_bypassed_volatile, real_cache_types_gen_params),
+ 	KUNIT_CASE_PARAM(bulk_write, regcache_types_gen_params),
+@@ -2376,6 +2435,7 @@ static struct kunit_case regmap_test_cases[] = {
+ 	KUNIT_CASE_PARAM(raw_read_defaults_single, raw_test_types_gen_params),
+ 	KUNIT_CASE_PARAM(raw_read_defaults, raw_test_types_gen_params),
+ 	KUNIT_CASE_PARAM(raw_write_read_single, raw_test_types_gen_params),
++	KUNIT_CASE_PARAM(raw_write_wider_than_val_bits, raw_test_types_gen_params),
+ 	KUNIT_CASE_PARAM(raw_write, raw_test_types_gen_params),
+ 	KUNIT_CASE_PARAM(raw_noinc_write, raw_test_types_gen_params),
+ 	KUNIT_CASE_PARAM(raw_sync, raw_test_cache_types_gen_params),
 
 -- 
 2.56.0
