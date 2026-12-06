@@ -1,70 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585533;
-	b=LVYG2Zc+opRIBbECxVtfNR97mTVMyJkIKjR9ZvJE5Jcr0CKnoXdz9chTe/VCyPRyE285
-	 YpiTk3CILdvjgVFpwvSAMtF2UY93kSxXA1wm/GSkVDH1+7VUDBLb0dhl8FjMyAx0Vp0Wz
-	 mSSfp/jE3qAk9qMSEpnFrnECjPGMVoJob/+zQcDSFF2qWayDU7dIm97mi2KZ3wFZn9ZIg
-	 C3Lu/NHzvhYb0HkmyEEAK7i9W+X/wYCSJFAGuBEWThUPQNj68eMIkHMaMeIzc8wSuq+SR
-	 bPnZA9/aGhiKhwUmeWdTUjEU+SziFuHk34BBm9MlMSQjHb7A+TPG2/6RNqTj2JgAL1A==
+	t=1796598415;
+	b=U+lN81gngFvCC705XD2ZfVOawYvw094jmVMLDs1op3zNqQNxWb2Q/N6KrvZbBv8xf8TT
+	 4Up4YT2D+KQg6wOY7hBjhl0TBzhLEcx2bLMLf9RLGiTgUvQuedgQ7/GiRENhKUJuSdGTn
+	 t8k14xGmOjo/HPmI3BE+srYS2VK+pMAcOE9GQvbUoYD6mwA6SOne8xxsMr9/A9D1/H2MR
+	 4GoqV50A69lr/OG3JZwu9YQ5nmYofiAwCDC1vLzxmxHQxOXnt76QlVczdoXHs1XsiMoe/
+	 NuZHRv4BsmVgKxKvTooFzjpH6+g+J3pwSP24oE4VAPPFBwTtLad+MIyAlaffu+0Wv2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585533;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EA7eEcoxgI7V8ZLUkSgazW8/EHXP1Yw9xtZuLk2pWOM=;
-	b=W+5uwjxc5VZ8+jm2c37jhTlusVWZe1Kd8D8hZf+NFP82MKs0i/79goc7aYDrrwGOu56n
-	 oMdde0sKUfguwfrKw5kjxEcCgZSPGX+BuX20UHDwLpHDU7zWHaJUS9SHDERfxcQq7i/D/
-	 8AHKY6g+lDPZahOEwbIEzyEJqKzAsuyoluRrMJ9Bt9+KtqKJhxOq+ousvwxQoCpNGb3rY
-	 +Ay9zFBOk/zNQ4F/aoAaHTs1LB6HGV5ni2R6NKiFCIS6du7SC+8UYThgGb32JLSE/kmOo
-	 xrK0gXuXOwoE6jfOdsEHV9N7t+NVBr4GOGdDamer73pJkz18lIYUBCtyikYXHo38Pmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598415;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2PWgyGBxa/d+lP467ZRpBg6LGyl0xn5Gg50q7BaSvf0=;
+	b=YgckXGdZOj5Om9N8POud6d1esTu+WnHTexA9qP8G3qcbQt16uthBdoH88Rtiisph2s9H
+	 BvW55M8Mcy7wCfQY8xPKX92+o8wlqPSgTWS8PGts6zDF8qvOE79Cku/jE/0+J0d/mfBXS
+	 0sfj3NxcJyWRFF8IYpDbrxh0Z2svr5GJB0K7/jIR6pV4c6GSYM+/Hqz4kC+fc9Lesbe8G
+	 a0NrfcKAlBHjIHPUHMPRJfE++/vWSBFe+ZCplGQ/s58JBFcjDhqFFpOCdZYk7HCNcHcFt
+	 kXwcK4+Jw1RhrWZrSuRAzL7wR1Z59vPSXubwxuP6Y3EW1lBE7msPeFdkpcBh+9ReB3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6dTBPB3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3gWcbo+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EEF606A31F;
-	Sun,  6 Dec 2026 19:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAF4606A333;
+	Sun,  6 Dec 2026 23:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6dTBPB3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40781F0092B;
-	Sun,  6 Dec 2026 19:32:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585533;
-	bh=EA7eEcoxgI7V8ZLUkSgazW8/EHXP1Yw9xtZuLk2pWOM=;
-	h=From:To:Cc:Subject:Date;
-	b=K6dTBPB3UJQWYybDVQRaUq3kssh35a1YTnpRfcKuQbN74CPs3k6KzPG9wFKTyRA7k
-	 XEH0/jg2vjG5tTqTFmZ+NHJ+LXN8+h+mDbJDkuXT4kyWzObzBG+nu2zRVv/uXuZp0Q
-	 bEeGLaOpC4k9jntHd3gcp0rvidA/UXqs+ZSA3Omm2Y2iCsW6FIraPa+cwxiUeur2bh
-	 j5MbeOLrRFjjsoIQsXNTHlCDJg1f2NzPGIXwt+PuN+ePPCSGhleT0EVyj7D1yupgr9
-	 TfaMgj0vpNfVbDc5rLk06HdUUEjNb4uAlKkygD5981GHv1R6w7JA891CHCO0Axw8Bw
-	 HI/XoiLco6zOQ==
-From: Danilo Krummrich <dakr@kernel.org>
-To: dakr@kernel.org,
-	bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	alex@shazbot.org,
-	xinmengs@nvidia.com,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev
-Cc: driver-core@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: pci: let drivers opt in to driver_override
-Date: Sun,  6 Dec 2026 20:31:03 +0100
-Message-ID: <20261206193147.618146-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3gWcbo+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB6A1F0093B;
+	Sun,  6 Dec 2026 23:06:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796598415;
+	bh=2PWgyGBxa/d+lP467ZRpBg6LGyl0xn5Gg50q7BaSvf0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N3gWcbo+IW28UsFqad4K6KLU/iWJaausE66cF1F8Nh2+pKuOA/RHWJANwszY31ANO
+	 AnBhUSPiD2PdrgMiiqJdHlNStawTk1Uu19PvtmVoFU3QxAkOACRwy0e64FZVBTRNqg
+	 7eD3S1diRySXdDpzkskWwcevoporFvAV2b/lxcR8=
+Date: Mon, 7 Dec 2026 08:06:49 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev
+Subject: Re: [PATCH 0/2] drm/amdgpu: Wait for xcp and ualink sysfs kobject
+ release on teardown
+Message-ID: <2026120715-voting-smartness-8292@gregkh>
+References: <20261206172242.3911853-1-irogers@google.com>
+ <DNDTTLCZAWW6.23A3AE4VWDVI7@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -74,51 +59,27 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNDTTLCZAWW6.23A3AE4VWDVI7@kernel.org>
 
-Expose SUPPORT_DRIVER_OVERRIDE on pci::Driver, defaulting to false.
+On Sun, Dec 06, 2026 at 06:30:04PM +0100, Danilo Krummrich wrote:
+> (Cc: driver-core)
+> 
+> On Sun Dec 6, 2026 at 6:22 PM CET, Ian Rogers wrote:
+> > Routing note: Based on driver-core-next (commit 45eeed1f8094). Please
+> > let us know whether you prefer to Ack these for driver-core-next ahead
+> > of v7.5-rc1 or take them via drm-next after v7.5-rc1.
+> 
+> (Since there is a series of patches of this kind, picking a random one.)
+> 
+> Except for the checkpatch.pl patch I think this should just wait for v7.5-rc1,
+> taking all of those through driver core may create unnecessary conflicts.
 
-Commit 9472d33e3998 ("driver core: Disable driver overriding by
-default") introduced the support_driver_override flag for drivers to opt
-in to matching through driver_override.
+Agreed, these are all very very old issues, there's no "rush" on them,
+just submit them as normal to the respective subsystems/maintainers for
+inclusion that way.
 
-Upcoming VFIO drivers such as nova-vgpu will need this support to bind
-PCI devices through driver_override.
+thanks,
 
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
----
- rust/kernel/pci.rs | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 3fa6831fe34d..d2b1dbd578fb 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -104,6 +104,7 @@ unsafe fn register(
-             (*pdrv.get()).probe = Some(Self::probe_callback);
-             (*pdrv.get()).remove = Some(Self::remove_callback);
-             (*pdrv.get()).id_table = T::ID_TABLE.as_ptr();
-+            (*pdrv.get()).driver.support_driver_override = T::SUPPORT_DRIVER_OVERRIDE;
-             (*pdrv.get()).driver_managed_dma = T::DRIVER_MANAGED_DMA.is_some();
-             if T::HAS_ERROR_DETECTED || T::HAS_RESET_PREPARE || T::HAS_RESET_DONE {
-                 (*pdrv.get()).err_handler = &Self::ERROR_HANDLERS;
-@@ -502,6 +503,14 @@ pub trait Driver {
-     /// The table of device ids supported by the driver.
-     const ID_TABLE: IdTable<Self::IdInfo>;
- 
-+    /// Allow matching this driver through the `driver_override` sysfs attribute.
-+    ///
-+    /// An override can select this driver even if no static or dynamic ID matches the device.
-+    /// In that case, [`Self::probe`] receives `None` for `id_info`.
-+    ///
-+    /// Drivers should only enable this when strictly necessary, for example for VFIO drivers.
-+    const SUPPORT_DRIVER_OVERRIDE: bool = false;
-+
-     /// Set if the driver manages DMA ownership of its devices by itself, instead of using the
-     /// default DMA domain. Construct with [`DriverManagedDma::new`].
-     const DRIVER_MANAGED_DMA: Option<DriverManagedDma<Self>> = None;
-
-base-commit: d2178d2b1be55d8cbb8f0acb1db8e69fdf437d84
--- 
-2.56.1
-
+greg k-h
