@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525330;
-	b=cDTQCmMNlwIsGap1w3CE0cq0LieYLCYUN7pR1UBYPv2dcuOe0o7IttD3/wBwz0WXo6kB
-	 YHdgDfJ+xgncAwVPrFlh3hVzfanTeWZkRpe5E08aBe6VEMt3uLF4S68w3Z8IIIMqCsbb4
-	 j6Tt94iA488OciMfIwPiBO0+eWQ0r6FtjvzG2LAGL5zR9uixouDhMYJflCiRjGpddUEAS
-	 3OYhW4oz40kCjhSmrofAua9pS6Zq1pgDLlZLQMj9plkzcipZtxhetU9oPCdXaF9lQKEJr
-	 htYcwmbQceDYexijSW20AjqZv62DppqzQuOHt9F5DM+vdU6hiqRtsUUMFHzQPDyt/9Q==
+	t=1796525337;
+	b=dUqjnW9aYrymQdkWa3uqBEAMRLXEIr57gBd7MltpRLMufaNPQgXIeKBe8hcYMHCRf1DP
+	 /nGCFvJ2FXcr5KPm1os7+d5esdwEWukGXi9a7E+t6MtmLY1dc8D4qus99kc2Qyocbu5Wh
+	 3ubJuQNMTYJmfVmpCkwA34LHbyDeTxteMqAm+i2QFD4YECe51xH2bfsS3+gXoBJJGaCKa
+	 BPVbanlPfSS6ZttYcbSvxa5zO1PHWzV8eptspgs9TP2UoRZ2dhR4oTWQE/eYX2yWndWB6
+	 uAqPO/AVmmob7adtZ8sHIGLTyRPawDhUJEpQLohNZyeT151U2qmd++iTCAHwNC+Wjzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=80sfQGYEuA6OWvae2SJWhWA1R4UdRWta8Nu10YcL8N0=;
-	b=o57cf//6hJKgo4NZALar7SqkG++5AcjweYepe1mS3Jc7wNtHcBBFcq6qw8HvQA/nWB+F
-	 ZotI6Fhw1SMgECJsWEe05cYY60pajoTUJCnYxoS1qnpRGifIkQL+QZHeTBhtv1unrjYi6
-	 dzopkUGg5QDN5q0phD2fQwAfp7tAWoMrVqb3ZWzVS122SrkoLDRQFFNMsfgONvfWFbgTD
-	 yaaE2pWKiB89nFNUeKfGB0Sj1ZgYGfovCZKHO+jO9ApzjTRdkssg7MGj6MMo3EWX+oadk
-	 n7xWUOnBdVKYtBjgT+yyo1IBFe6wA8RiPFZ7lSYfmvQ701yxLgeXS1EWmjQ8qJirvdA==
+	bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
+	b=2vZqmk630VTpSXI8deOIlP4/qRwMvfuuw6HLh70CkmVA0bz7ycmnO2OxmRSz5/59ROlT
+	 wJpStAaWWyknHHWxg9R4LYTDyZ0Tn8JhGz3CBChIJhn5aOWAkm20uxCTBvZp9RGhtekXL
+	 D3fh0ahi8F887wsVqH8p8v2ws1ZOIuFpvrlleX5keQS4jhzi2uqEbm5RTK+PitfhPwC9g
+	 fPSXnYW+9dbUZ385x/mGnE1+z/gDCcmZnIxnPoZegSJMLHOD9WqGepJCdLW/Br33dsHRJ
+	 cMQYVV1J7j0pwWJ7QbGG0yhmXrp+ZpoDQseefg8c+fEweLyVRvGSwbFbmpDQmvdxxnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJo2awj2;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMK1PkE4;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38FC6606A321
-	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 02:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38FC6606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AB1606A321
+	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 02:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33AB1606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJo2awj2
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so985671a12.0
-        for <driver-core@lists.linux.dev>; Sat, 05 Dec 2026 18:48:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMK1PkE4
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cde827b7b95so955563a12.0
+        for <driver-core@lists.linux.dev>; Sat, 05 Dec 2026 18:48:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796525329; x=1797130129; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796525336; x=1797130136; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=80sfQGYEuA6OWvae2SJWhWA1R4UdRWta8Nu10YcL8N0=;
-        b=ZJo2awj2pZiMDUWJJqb8B9N56wAUS63N2i57jCtK9+uoSYrI5A6RkIHOfcdzVuYbfF
-         GQ85I6A9udAMoZ+jfhuu2tkBESEjC8y0DcuY+G8qZha9j4RSHw07pKxsGPOMvz9RKDBn
-         +uKQMjAU466PYJZQCXEObuEP2wcCh05DQ0mkvs33bOSBjG95Gyc6HgSjdAXFHSWgH5ck
-         jo6rXJpuTZKksoxyhh3oqn8pqVi5dXGDtxMk4ZwUDz6L6JnwelmoDEqJK5EFvNpAYepR
-         cVhFlLUUWqkfkVKWALVglszWS+u4p/TpffIhGHghFmZrNfonW2C4XiOY9XtC9OaPpZcS
-         8sLA==
+        bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
+        b=rMK1PkE4INXPFyEkCIB2A4qgj4K6Vi6GF0PQ88VuOSwAA4qRsXuPcOFMR3Yn6bxshN
+         6rmI0P3Nhwn1JwBOwQUovffV/HqDwJ4EpC5KTzorBk1QiZBmTmQ1E9LDi6FtCWdGoBJW
+         qCTUYoQyh81njlc1cozwrhcA243a5HEZzrxSB1RdQ1DQ9ZvTgNfXJA90fQdCRna9rFfM
+         kXprhaTJwRnhGQslevT6Q9wV9XsFVlWpwJFGTDFEG/QweXBO4rG6yh1r+zQ0eLzfwUtt
+         UEVFMQgVLEl22HUeQ1aGDPEZg4jQRZS0a60YCUADE6wKY0sZAkaYEQtqJtGnozyF926C
+         a76w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796525329; x=1797130129;
+        d=1e100.net; s=20260707; t=1796525336; x=1797130136;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=80sfQGYEuA6OWvae2SJWhWA1R4UdRWta8Nu10YcL8N0=;
-        b=ymxge8yfLxr5f43xrZp4POLaRoCFI64hIcBneuFfKOIYORSbgjz1JmzEI9yCWra3d/
-         GHShnzpSlFNdhX4ubH4hQmSf1shF52368HdQNywF83zDiSj+PAIVl9cOvA9xkeF1Lhn9
-         LYYee0x65Rzg6O0r76OyHlfHDNGdC1YkSGnWFi8V2izBciyGQ+iUJH3I06jadl+cGFZw
-         /9hQFh3GlaHWTsI5shyQIgwicqcxJGGjAN810A1ojgDBRkbT/0rDkw/M8HKcCcDdNn+d
-         c7mxxY6FHJ+SEsmFxPu3ihADYTlZ1CJ5cJTTa8vtzOiwQ/4n3sBFy5pU4/y/sM8/gIia
-         +4Zw==
-X-Forwarded-Encrypted: i=1; AL+hErF6R3aO02inu34e9eDmvB+feuLhb1itqgqo0DpwJKN2Dc2NiC3PCsbysCt1/vKignBYO3VcABbHOo4U+g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+9/zRRw8i6ucmU+wFN/hS3MjBWibmQV47msW2gmjb6gXJaQlQT
-	cR5SBSq+lWJ+5k7yA8tlGYS5/ZuIZsScc3WjUql+rcV4eL2yTZDgAZZo
-X-Gm-Gg: AZFdTZdCpmkIw6a1Py6LQwIvIpRCWPiR4aHfxGt6f11j0R7CX43psDYBpvCVRPqDJRz
-	s4byhiYdFfnM5QNcIR5dYthQxqoNbe/Rb47afLV5nfuholTDmdhT4G8QkqVHakhN2Fz792Lp+L3
-	V8zOLIRcRW7PtfkWrZQjwzJUUl4dJYOxdxThdSO4H+srqc44JmgAWczs0v5xomxHZvQtwuT2Dj/
-	3UjSQ1P5DoJtYs6lr3fIb0vGh3iq+hxp4XoI78MQiU83cPrZVbFEGxcIjdZ6pHO7Up8kGPs7CL0
-	UkaY/K7HrRy67HAMczB3fbOtG8EZO7umKkk9gdSHn4oJXypwBIY8V+6nVh370YKOHtAb/2d+tla
-	bGQnVuGxhNnunf1B9g9J/sHUYRh0/4CB4Nw47wer2THCY31XBttYDM6CVx2y3dzFds4oX2QNYVT
-	GR/RTb0NSPf2joALnO9cocOt9FoVs2brB6o4CmfuLX60VQiNn3x6vtKFZNDsXluXw/apd/jVbDu
-	iruq474y93UscayvNLqGjiOL2JnPblDRarrRemMcz08tEC9/8nzXpXKUyqagHmEibuaZdHUxoCI
-	kLHPwZ2eL+8EvhrxfhQcMetGSAMYZuBBI2Tah7CO5MnKNzYFunYg8yci40HiSnqOvAwtwFhdycf
-	P3g==
-X-Received: by 2002:a05:6a20:431b:b0:3eb:4b16:1afb with SMTP id adf61e73a8af0-4156241af35mr6976789637.56.1796525329430;
-        Sat, 05 Dec 2026 18:48:49 -0800 (PST)
+        bh=AzRKsZicAVzVKHgry07Mr2HY0JzKVTiA3sjG4CENq10=;
+        b=0cPwycHX5n4ch50i95hCiFCER6LcUfwJlEOU+LaSGn93bfbUqExHAiqMtlM5Bub2Qa
+         0cU6rKX5Opf9z8j76qJKhYBU/3PqIWeuuPgd3prW3KXaUzgCgSTEukc3g8GORdr+SrAl
+         yRW2Yq5IOEVLh0FTr+21+GPbiyDXudvqE0wF6G3Bj5/wrC8fYLQHe9+i2FyAc4k/ifGN
+         XlfxQwLXKgYTrkj9I63BweCmtbisSqVgFo5QU4fEbz7adrveS2fiwSUEakCUMoDxvhGp
+         VeV/+Edsx7N8kjRSBt7ieGx4tKb5FYV9okPmMOkX8vkDJCVNWORAkcvAlYE9Ji7pAsUT
+         Mm/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFi2LCtS9N3Lu65iTICg2nZS9S3l1QIZCddMS3FMqOMgPKQA9/ifsyuimABcLONqVgAuftbXZgkEIetOA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+hMsEfaodlTR4sW1XPFDMExuZ3FkC6XdHxRXDVqH/2Ag1cxZ9/
+	TaDdMTHLRrQMeri7GH3AsPAlRxtnWVTLNNp6S8vhGu+AJUlvMebFnSU9
+X-Gm-Gg: AZFdTZdC3RZ9zo8g3hiGYPCN9UTLzVXlqOOjSsXIWZAqG8r51Zap1N/2F5MewU/zoH/
+	DxFyA5LHAgsMo87lvKNvY6jAYH2FtjAcNs1/CdKQTFuXUFdVzmbfi3cRIXNTpRFH3hVgKFj3LCU
+	oC5QO7dQp3coz3FFQfe+7nvUVASwsD+jnC+mFLTzDnpjubThfWRAw2oWQs9L0249n1WapGANkpx
+	2itgqY1L8u1jWYzwA/Uon5PJCl+pH0B/lcfnbK6hLJdDAX8dUFi1m/H4Q8MTQniR/VQbq2UR0aj
+	Xo/swKubuvSqZ62B3GvaC6e3Pz9uU4AV9smDONp8+IaV8eqGwYMWy613VmYqbGjRWcxIxkCD95Q
+	1syorV1clvLB4wAWcFAHHMfFPj24FEKKVFUxPd8J/i7PT1ebi3K35wiTTVWUfwqaFT1QYGQ0vtS
+	5n3tDtS3Mb+/WvfBR2zkK+002Y29+ldtLgflaK1LtZZ4wD8FvMtJlcSTJ7DknGFwUh/1Gd27hk5
+	9OwzwhambHeC+gHOb2Vxj9lH98dNK121vmLDWOLtJz9a6JV7BHK2xTgOc355ULZMdUa5R6L7PcI
+	FUe/LzXlyYgXDNLBJNCgiqjrCzFPm7zE4NPAC0XxIrMHw3y8UKGWwEcxCuBhfnAaYMSACgmjIf7
+	+ZA==
+X-Received: by 2002:a05:6a21:7018:b0:3de:b95:d50f with SMTP id adf61e73a8af0-41561939178mr6171889637.24.1796525336522;
+        Sat, 05 Dec 2026 18:48:56 -0800 (PST)
 Received: from LDYT9Q2G2M ([2a09:bac5:cad4:154b::21f:db])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm37523a12.29.2026.12.05.18.48.43
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce14ac081c7sm37523a12.29.2026.12.05.18.48.49
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 18:48:47 -0800 (PST)
+        Sat, 05 Dec 2026 18:48:55 -0800 (PST)
 From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	rafael@kernel.org,
@@ -95,9 +95,9 @@ Cc: Danilo Krummrich <dakr@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	Zhiqi Zhang <zhiqizhangg@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] component: release match data on add failure
-Date: Sun,  6 Dec 2026 10:48:32 +0800
-Message-ID: <20261206024833.37825-2-zhiqizhangg@gmail.com>
+Subject: [PATCH v3 2/2] ASoC: codecs: wcd938x: deselect mux on probe failures
+Date: Sun,  6 Dec 2026 10:48:33 +0800
+Message-ID: <20261206024833.37825-3-zhiqizhangg@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261206024833.37825-1-zhiqizhangg@gmail.com>
 References: <20261206024833.37825-1-zhiqizhangg@gmail.com>
@@ -112,85 +112,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-component_match_add_release() transfers ownership of compare_data to the
-component core so the release callback can drop it when the match list is
-destroyed.
+wcd938x_populate_dt_data() selects the optional us/euro mux and records
+mux_setup_done. If a later probe step fails, wcd938x_probe() returns
+without deselecting the mux.
 
-If __component_match_add() fails to allocate the match list or grow its
-match array, no entry is recorded and the release callback is never run.
-Later add calls after matchptr already holds an ERR_PTR have the same
-problem, because callers batch matches through void helpers and have no
-return value to act on.
+Route probe failures through a common mux cleanup helper once the private
+data is available. Use the same helper for jack reconfiguration and driver
+remove so mux_setup_done stays consistent in all deselect paths.
 
-The stored ERR_PTR can also be passed to component_master_add_with_match(),
-which dereferences match->num before returning an error.
-
-Release the compare data on add failure and make
-component_master_add_with_match() return the stored error when it receives
-an ERR_PTR match list.
-
-Fixes: ce657b1cddf1 ("component: add support for releasing match data")
+Fixes: eec611d26f84 ("ASoC: codecs: wcd938x: add mux control support for hp audio mux")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 ---
- drivers/base/component.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ sound/soc/codecs/wcd938x.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/base/component.c b/drivers/base/component.c
-index 655d68deb5..6b84ce9581 100644
---- a/drivers/base/component.c
-+++ b/drivers/base/component.c
-@@ -356,6 +356,14 @@ static void devm_component_match_release(struct device *parent, void *res)
- 	kfree(match->compare);
- }
+diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+index 1c4833584b..0ceec20d26 100644
+--- a/sound/soc/codecs/wcd938x.c
++++ b/sound/soc/codecs/wcd938x.c
+@@ -3167,6 +3167,14 @@ static const struct snd_soc_component_driver soc_codec_dev_wcd938x = {
+ 	.endianness = 1,
+ };
  
-+static void component_match_release(struct device *parent,
-+				    void (*release)(struct device *, void *),
-+				    void *compare_data)
++static void wcd938x_mux_deselect(struct wcd938x_priv *wcd938x)
 +{
-+	if (release)
-+		release(parent, compare_data);
++	if (wcd938x->us_euro_mux && wcd938x->mux_setup_done) {
++		mux_control_deselect(wcd938x->us_euro_mux);
++		wcd938x->mux_setup_done = false;
++	}
 +}
 +
- static int component_match_realloc(struct component_match *match, size_t num)
+ static bool wcd938x_swap_gnd_mic(struct snd_soc_component *component)
  {
- 	struct component_match_array *new;
-@@ -387,13 +395,16 @@ static void __component_match_add(struct device *parent,
- {
- 	struct component_match *match = *matchptr;
- 
--	if (IS_ERR(match))
-+	if (IS_ERR(match)) {
-+		component_match_release(parent, release, compare_data);
- 		return;
-+	}
- 
- 	if (!match) {
- 		match = devres_alloc(devm_component_match_release,
- 				     sizeof(*match), GFP_KERNEL);
- 		if (!match) {
-+			component_match_release(parent, release, compare_data);
- 			*matchptr = ERR_PTR(-ENOMEM);
- 			return;
- 		}
-@@ -409,6 +420,7 @@ static void __component_match_add(struct device *parent,
- 
- 		ret = component_match_realloc(match, new_size);
- 		if (ret) {
-+			component_match_release(parent, release, compare_data);
- 			*matchptr = ERR_PTR(ret);
- 			return;
- 		}
-@@ -516,6 +528,9 @@ int component_master_add_with_match(struct device *parent,
- 	struct aggregate_device *adev;
+ 	struct wcd938x_priv *wcd938x = snd_soc_component_get_drvdata(component);
+@@ -3174,8 +3182,7 @@ static bool wcd938x_swap_gnd_mic(struct snd_soc_component *component)
  	int ret;
  
-+	if (IS_ERR(match))
-+		return PTR_ERR(match);
-+
- 	/* Reallocate the match array for its true size */
- 	ret = component_match_realloc(match, match->num);
+ 	if (wcd938x->us_euro_mux) {
+-		if (wcd938x->mux_setup_done)
+-			mux_control_deselect(wcd938x->us_euro_mux);
++		wcd938x_mux_deselect(wcd938x);
+ 
+ 		ret = mux_control_try_select(wcd938x->us_euro_mux, !wcd938x->mux_state);
+ 		if (ret) {
+@@ -3487,17 +3494,17 @@ static int wcd938x_probe(struct platform_device *pdev)
+ 
+ 	ret = wcd938x_populate_dt_data(wcd938x, dev);
  	if (ret)
+-		return ret;
++		goto err_mux_deselect;
+ 
+ 	ret = wcd938x_add_slave_components(wcd938x, dev, &match);
+ 	if (ret)
+-		return ret;
++		goto err_mux_deselect;
+ 
+ 	wcd938x_reset(wcd938x);
+ 
+ 	ret = component_master_add_with_match(dev, &wcd938x_comp_ops, match);
+ 	if (ret)
+-		return ret;
++		goto err_mux_deselect;
+ 
+ 	pm_runtime_set_autosuspend_delay(dev, 1000);
+ 	pm_runtime_use_autosuspend(dev);
+@@ -3507,6 +3514,10 @@ static int wcd938x_probe(struct platform_device *pdev)
+ 	pm_runtime_idle(dev);
+ 
+ 	return 0;
++
++err_mux_deselect:
++	wcd938x_mux_deselect(wcd938x);
++	return ret;
+ }
+ 
+ static void wcd938x_remove(struct platform_device *pdev)
+@@ -3520,8 +3531,7 @@ static void wcd938x_remove(struct platform_device *pdev)
+ 	pm_runtime_set_suspended(dev);
+ 	pm_runtime_dont_use_autosuspend(dev);
+ 
+-	if (wcd938x->us_euro_mux && wcd938x->mux_setup_done)
+-		mux_control_deselect(wcd938x->us_euro_mux);
++	wcd938x_mux_deselect(wcd938x);
+ }
+ 
+ #if defined(CONFIG_OF)
 -- 
 2.54.0 (Apple Git-157)
 
