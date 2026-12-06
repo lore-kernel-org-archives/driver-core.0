@@ -1,45 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796572254;
-	b=Jaj4mC49Dr+xSHRlWJSEeaYC9PJUl1TUadSrdpw1K5wiMXHS4qtlUd7zDQlt3KJVgD6Y
-	 gqH1dbkEB3CGGDYE7QlNfzirp3thCoD6OEtTsuvxcPAvhTMc9Zc+3hWmQb6agmQA09iKn
-	 FIbbgc2/nwk5KPdVMpo+3SkGDbiWmrJimCw99vRZeEh7xfsjlJGTD7x+8S3+Tuzbl53ED
-	 EgP2F2jmev8ZL9XQfbNAWojsjdpNOwrOErV8n19aG++rHy5/le9090ygSGxL/+d723587
-	 llaJ91sJ5+g2JMDmY+oi9BfZ/6tFqagE5XE8rbXnDRr79qylo5fpydmgcK62xCw8MJQ==
+	t=1796576982;
+	b=hJ3M9XZiJVybf+rB0RdFjLKF9v5rxvBD0qD2jB8pRIhWk+EAG7EGxFlIVpkfiDWVl+En
+	 KtUi6Ja3XhswcG4Ef5Km2HpbgKiFgZoM9mBfK4zOZK0DHUKRwzbnJFJkxrK+4t+HIcO0K
+	 KHj31SqdRPHtrrxcTwqo9a0uYnifhD+tfK7BSriNeINd1o4Cj8VY7Z3biWHvWlt2MmWhd
+	 t9zTLYeRQJ/Oc4iIMl7z+nNtTZnAqM5sw3sMZGX4WXoHyoyAG4xEm+4A/X8uzm16V8Gkg
+	 qToBmA1VqUmWsDCBH7F9jPJcC5EZM2Go0boTPso/3ornb6XwS9kU37iEAQyiKLCGYkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572254;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
-	b=4H6nKdxmCj27voXsPB2HQ43HkCrs6nvTBmaMSL+gS86XweCH3jJtXDOo37DmVTQK3x1f
-	 6FafSVF4R/Y5icnZhz/qd1UGU5G2yxQqKkB9tn/zA3w1fPJuvTolMbLXTbfz0+iXRfO28
-	 knvtA3EhK4Ca9U2hV9sszxvL6ABUq+J1HDcI9ct0BaIBm0i6lRYMh7nN7i5uabA/UVKgA
-	 yt0jQAdgtONkqdd2qlc1IyWYfG1F4SCSMRjsDhCepVGDRoQ8JNSvtS1lYk03hkjhg32fn
-	 3v6Apr92x3tI2Y/xUsvpTnZbvG+Ylol/s9iNL5Lhfp6p3iZdNOmeBVeZbycYkfnglcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796576982;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=yrwVpjEu9Za+/hWBcoNElp8Yx3msyUdXlhXpdAjyoSE=;
+	b=D8HbXiVwKxzH4oanAgXOCusRIrf4nNOiXuFpcfLOZllX2t86NW6+sksDWMRn0vIdTIdK
+	 lM5uHuWAX+j7FJEkxoARwKA74vVB2Otv8s+L9xCC413WWt0/OJrPZOGDBeaiTfF5rXV93
+	 Io+HTX5guFcXQY66V9yMZ4rET9CNP3pDQgoLZXyh1qZFVS5UmFhdLULwexGNY60ThiyjV
+	 Yd0F0HCYIHswAZ1D2Fzljw8hp4vqQf8OXJrMPTcB0U2l3VZQvUXGO11B9MQIPAp01I7FF
+	 IYRdEQRpBg9EXpYrnGJF0Hz9A5FP6+9WN857GSUivdzIctfFLgtef5+BpNqwgyRmjuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=msdRS+tf;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC59606A31F;
-	Sun,  6 Dec 2026 15:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5575A606A321
+	for <driver-core@lists.linux.dev>; Sun,  6 Dec 2026 17:09:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5575A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA121F0092B;
-	Sun,  6 Dec 2026 15:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796572254;
-	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=SssNP3lprbuTz6yCTuHbwYuTQN1mMC39UaK+JH8zZli+UJfdvpqlT3Z9k4536zdTe
-	 thaqavro6ViYpOCcvirsKE8Q14b4Pcn+hRIhJo9N2LraJyFHprsxCrAWLVRm81Xp3w
-	 ex0uJCIHba8u2ydnfccfzdGf82ud3pOWKs2cGi5HL0nesDYTMwkP2bOR82NQNCtXWT
-	 W+0NOYasnfh1ouONs9Nt+8xJS1191kIM2zP4mzdd5n3Hgwu86wpFW8ny036yhjYDvF
-	 vfI7XQJ5dDSTEzDgkZPIagF0gOtejfju9Co6VzJeMG/jku4hdsVt5qHo2hSgkQ7kUL
-	 vukT7Xpqfy/wQ==
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=msdRS+tf
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jjBYD71HDzKmCt;
+	Sun, 06 Dec 2026 18:09:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796576977;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yrwVpjEu9Za+/hWBcoNElp8Yx3msyUdXlhXpdAjyoSE=;
+	b=msdRS+tfWVR8NPRCUuAbMf8j4U1ZAo2PAaS/h6wxJzpEhBg66jQkBkIkztgwBKWS8HYbfs
+	TXdeyGj65ADPlQFDXKaaqWQ5Gtgmva9AmayC42K50HBAv6wBMBxIIBWCX6EZYc9ZFPBUPs
+	ICwkI9ZPOBS803PuF/132KrfSEeSfc9nMFtJmdAuLOPdiNFzFPIj+3tz1vdcxkic8pD691
+	kPrQ6EINEIiVcqB2EtfASIzCYTloCWEPbwBchimbQUPIgTWHyu4VfzihQPpLhqzDNaDgWi
+	xPCQipGaogdAnwbnUwXUOUHrXii4+nlOuhywgAmNhh10oJ/QQOlm8QwY3nxJYg==
+From: Maurice Hieronymus <mhi@mailbox.org>
+Date: Sun, 06 Dec 2026 18:09:27 +0100
+Subject: [PATCH v2 1/4] rust: fs: add a new type for file::Offset
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,123 +63,297 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 06 Dec 2026 16:50:50 +0100
-Message-Id: <DNDRPLVWFR5X.3UDRJJJLFMU5D@kernel.org>
-Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary
- software nodes
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Andy Shevchenko"
- <andriy.shevchenko@linux.intel.com>, "Daniel Scally" <djrscally@gmail.com>,
- "Heikki Krogerus" <heikki.krogerus@linux.intel.com>, "Sakari Ailus"
- <sakari.ailus@linux.intel.com>, "Bartosz Golaszewski" <brgl@kernel.org>,
- <driver-core@lists.linux.dev>, <linux-acpi@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
- <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com>
- <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
- <052097db57228acd881b7684032e7eb0@gmail.com>
-In-Reply-To: <052097db57228acd881b7684032e7eb0@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-file-offset-v2-1-dc74a8351f3d@mailbox.org>
+References: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
+In-Reply-To: <20261206-file-offset-v2-0-dc74a8351f3d@mailbox.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Abdiel Janulgue <abdiel.janulgue@gmail.com>, 
+ Robin Murphy <robin.murphy@arm.com>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Arnd Bergmann <arnd@arndb.de>
+Cc: driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Maurice Hieronymus <mhi@mailbox.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796576970; l=8444;
+ i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
+ bh=IREpKSSF9Fh2RU6O0+Z1dWDv4IRKCMUjNcuxnW6g9+I=;
+ b=yQLA7ZPgYPXZFOckMsD0TtT4GaGZkXglyhLTBUJoiq9vs7pAC/kVwXE1Dz9FHJwohKarI0z1z
+ 2r4VHA89ZQ2BLzKMqVBRuhZ0HsMKCBpJ201x7p9+ZkidKTR4bSP/ONd
+X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
+ pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
+X-MBO-RS-META: m1qa5udgh5wy43d1uqqyuewp6jnfiisu
+X-MBO-RS-ID: 028260a1164f72199cb
 
-On Sun Dec 6, 2026 at 8:07 AM CET, Dmitry Torokhov wrote:
-> Hi Danilo,
->
-> On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
->> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
->> > diff --git a/drivers/base/core.c b/drivers/base/core.c
->> > index 44f79f427b6b..673dc5941019 100644
->> > --- a/drivers/base/core.c
->> > +++ b/drivers/base/core.c
->> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, st=
-ruct fwnode_handle *fwnode)
->> >  		dev->fwnode =3D fwnode;
->> >  	} else {
->> >  		if (fwnode_is_primary(fn)) {
->> > -			dev->fwnode =3D fn->secondary;
->> > -
->> > -			/* Skip nullifying fn->secondary if the primary is shared */
->> > -			if (parent && fn =3D=3D parent->fwnode)
->> > +			/*
->> > +			 * If the primary fwnode is shared with the parent and
->> > +			 * this device did not attach the secondary node, clear
->> > +			 * dev->fwnode without leaving it pointing to the
->> > +			 * parent's secondary node or modifying fn->secondary.
->> > +			 */
->> > +			if (parent && fn =3D=3D parent->fwnode &&
->> > +			    !dev_swnode_added(dev)) {
->> > +				dev->fwnode =3D NULL;
->> >  				return;
->> > +			}
->>
->> I think the Sashiko report [1] is valid (though it was present before th=
-is patch
->> as well).
->>
->> I think we need to preserve the borrowed secondary when detaching a non-=
-shared
->> primary, and ensure device release drops only references the device actu=
-ally
->> owns.
->>
->> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1=
--0-7ff23caaa1ed%40gmail.com
->
-> Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
-> borrowed secondary when "fn !=3D parent->fwnode", so the gap is in
-> platform_device_release() and i2c_unregister_device(), which call
-> fwnode_handle_put(dev_fwnode(dev)) assuming
-> device_remove_software_node() cleared any secondary node first.
->
-> Before I send v2, which direction do you prefer?
->
-> 1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
->    add device_put_fwnode() in a prep patch (diff below, against the
->    series base). This also covers ipu-bridge.c and mipi-disco-img.c,
->    which write primary->secondary directly without ERR_PTR(-ENODEV).
->
-> 2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
->
-> 	device_remove_software_node(dev);
-> 	fwnode =3D dev_fwnode(dev);
-> 	if (fwnode_is_primary(fwnode))
-> 		fwnode_handle_put(fwnode);
->
->    Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
->    until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
->    DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
->    what keeps device_remove_software_node() from dropping their ref.
->
-> I lean toward option 1 since it makes ownership explicit instead of
-> relying on ERR_PTR(-ENODEV).
+From: Danilo Krummrich <dakr@kernel.org>
 
-Yes, I much prefer option 1. One thing to consider, IIUC a sequence of
+Replace the existing file::Offset type alias with a new type.
 
-	platform_device_set_fwnode(pdev, fwnode);
-	set_primary_fwnode(&pdev->dev, fwnode);
+Compared to a type alias, a new type allows for more fine grained
+control over the operations that (semantically) make sense for a
+specific type.
 
-would leak the reference acquired by platform_device_set_fwnode() if fwnode=
- is a
-primary software node.
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1198
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+[ Maurice: Convert new user in rust/kernel/dma.rs; add missing #[inline]. ]
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+---
+ rust/kernel/debugfs/file_ops.rs |   4 +-
+ rust/kernel/dma.rs              |   2 +-
+ rust/kernel/fs/file.rs          | 160 +++++++++++++++++++++++++++++++++++++++-
+ rust/kernel/uaccess.rs          |   4 +-
+ 4 files changed, 161 insertions(+), 9 deletions(-)
 
-Obviously, it doesn't make sense to do that, but maybe there are cases wher=
-e
-this could still happen through common code paths, subsystem wrappers, etc.=
-?
+diff --git a/rust/kernel/debugfs/file_ops.rs b/rust/kernel/debugfs/file_ops.rs
+index 47acc4851d47..10f42fe2c983 100644
+--- a/rust/kernel/debugfs/file_ops.rs
++++ b/rust/kernel/debugfs/file_ops.rs
+@@ -264,7 +264,7 @@ extern "C" fn blob_read<T: BinaryWriter>(
+     // SAFETY:
+     // - `ppos` is a valid `file::Offset` pointer.
+     // - We have exclusive access to `ppos`.
+-    let pos: &mut file::Offset = unsafe { &mut *ppos };
++    let pos = unsafe { file::Offset::from_raw(ppos) };
+ 
+     let mut writer = UserSlice::new(UserPtr::from_ptr(buf.cast()), count).writer();
+ 
+@@ -318,7 +318,7 @@ extern "C" fn blob_write<T: BinaryReader>(
+     // SAFETY:
+     // - `ppos` is a valid `file::Offset` pointer.
+     // - We have exclusive access to `ppos`.
+-    let pos: &mut file::Offset = unsafe { &mut *ppos };
++    let pos = unsafe { file::Offset::from_raw(ppos) };
+ 
+     let mut reader = UserSlice::new(UserPtr::from_ptr(buf.cast_mut().cast()), count).reader();
+ 
+diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+index 580e1c3427bc..cd5dfaad62d4 100644
+--- a/rust/kernel/dma.rs
++++ b/rust/kernel/dma.rs
+@@ -968,7 +968,7 @@ fn write_to_slice(
+ 
+         writer.write_dma(self, offset_val, count)?;
+ 
+-        *offset += count as i64;
++        *offset += count as isize;
+         Ok(count)
+     }
+ }
+diff --git a/rust/kernel/fs/file.rs b/rust/kernel/fs/file.rs
+index 23ee689bd240..d7ba60fb4caf 100644
+--- a/rust/kernel/fs/file.rs
++++ b/rust/kernel/fs/file.rs
+@@ -15,12 +15,164 @@
+     sync::aref::{ARef, AlwaysRefCounted},
+     types::{NotThreadSafe, Opaque},
+ };
+-use core::ptr;
++use core::{num::TryFromIntError, ptr};
+ 
+-/// Primitive type representing the offset within a [`File`].
++/// Representation of an offset within a [`File`].
+ ///
+-/// Type alias for `bindings::loff_t`.
+-pub type Offset = bindings::loff_t;
++/// Transparent wrapper around `bindings::loff_t`.
++#[repr(transparent)]
++#[derive(Copy, Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Default)]
++pub struct Offset(pub bindings::loff_t);
++
++impl Offset {
++    /// The largest value that can be represented by this type.
++    pub const MAX: Self = Self(bindings::loff_t::MAX);
++
++    /// The smallest value that can be represented by this type.
++    pub const MIN: Self = Self(bindings::loff_t::MIN);
++
++    /// Create a mutable [`Offset`] reference from the raw `*mut bindings::loff_t`.
++    ///
++    /// # Safety
++    ///
++    /// - `offset` must be a valid pointer to a `bindings::loff_t`.
++    /// - The caller must guarantee exclusive access to `offset`.
++    #[inline]
++    pub const unsafe fn from_raw<'a>(offset: *mut bindings::loff_t) -> &'a mut Self {
++        // SAFETY: By the safety requirements of this function
++        // - `offset` is a valid pointer to a `bindings::loff_t`,
++        // - we have exclusive access to `offset`.
++        unsafe { &mut *offset.cast() }
++    }
++
++    /// Returns `true` if the [`Offset`] is negative.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::fs::file::Offset;
++    ///
++    /// let offset = Offset::from(1);
++    /// assert!(!offset.is_negative());
++    ///
++    /// let offset = Offset::from(-1);
++    /// assert!(offset.is_negative());
++    /// ```
++    #[inline]
++    pub const fn is_negative(self) -> bool {
++        self.0.is_negative()
++    }
++
++    /// Saturating addition with another [`Offset`].
++    #[inline]
++    pub fn saturating_add(self, rhs: Offset) -> Offset {
++        Self(self.0.saturating_add(rhs.0))
++    }
++
++    /// Saturating addition with a [`usize`].
++    ///
++    /// If the [`usize`] fits in `bindings::loff_t` it is converted and added; otherwise the result
++    /// saturates to [`Offset::MAX`].
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::fs::file::Offset;
++    ///
++    /// let offset = Offset::from(40);
++    ///
++    /// let offset = offset.saturating_add_usize(2);
++    /// assert_eq!(offset, Offset::from(42));
++    ///
++    /// let offset = Offset::MAX.saturating_sub_usize(1);
++    /// let offset = offset.saturating_add_usize(usize::MAX);
++    /// assert_eq!(offset, Offset::MAX);
++    /// ```
++    #[inline]
++    pub fn saturating_add_usize(self, rhs: usize) -> Offset {
++        match bindings::loff_t::try_from(rhs) {
++            Ok(rhs_loff) => Self(self.0.saturating_add(rhs_loff)),
++            Err(_) => Self::MAX,
++        }
++    }
++
++    /// Saturating subtraction with another [`Offset`].
++    #[inline]
++    pub fn saturating_sub(self, rhs: Offset) -> Offset {
++        Offset(self.0.saturating_sub(rhs.0))
++    }
++
++    /// Saturating subtraction with a [`usize`].
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::fs::file::Offset;
++    ///
++    /// let offset = Offset::from(100);
++    /// let offset = offset.saturating_sub_usize(58);
++    /// assert_eq!(offset, Offset::from(42));
++    ///
++    /// let offset = Offset::MIN.saturating_add_usize(1);
++    /// let offset = offset.saturating_sub_usize(usize::MAX);
++    /// assert_eq!(offset, Offset::MIN);
++    /// ```
++    #[inline]
++    pub fn saturating_sub_usize(self, rhs: usize) -> Offset {
++        match bindings::loff_t::try_from(rhs) {
++            Ok(rhs_loff) => Offset(self.0.saturating_sub(rhs_loff)),
++            Err(_) => Self::MIN,
++        }
++    }
++}
++
++impl core::ops::Add<isize> for Offset {
++    type Output = Offset;
++
++    #[inline]
++    fn add(self, rhs: isize) -> Offset {
++        Offset(self.0 + rhs as bindings::loff_t)
++    }
++}
++
++impl core::ops::AddAssign<isize> for Offset {
++    #[inline]
++    fn add_assign(&mut self, rhs: isize) {
++        self.0 += rhs as bindings::loff_t;
++    }
++}
++
++impl From<bindings::loff_t> for Offset {
++    #[inline]
++    fn from(v: bindings::loff_t) -> Self {
++        Self(v)
++    }
++}
++
++impl From<Offset> for bindings::loff_t {
++    #[inline]
++    fn from(offset: Offset) -> Self {
++        offset.0
++    }
++}
++
++impl TryFrom<usize> for Offset {
++    type Error = TryFromIntError;
++
++    #[inline]
++    fn try_from(u: usize) -> Result<Self, Self::Error> {
++        Ok(Self(bindings::loff_t::try_from(u)?))
++    }
++}
++
++impl TryFrom<Offset> for usize {
++    type Error = TryFromIntError;
++
++    #[inline]
++    fn try_from(offset: Offset) -> Result<Self, Self::Error> {
++        usize::try_from(offset.0)
++    }
++}
+ 
+ /// Flags associated with a [`File`].
+ pub mod flags {
+diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
+index f1aecda7a90c..6f3419f4ca2d 100644
+--- a/rust/kernel/uaccess.rs
++++ b/rust/kernel/uaccess.rs
+@@ -327,7 +327,7 @@ pub fn read_slice_file(&mut self, out: &mut [u8], offset: &mut file::Offset) ->
+         let read = self.read_slice_partial(out, offset_index)?;
+ 
+         // OVERFLOW: `offset + read <= data.len() <= isize::MAX <= Offset::MAX`
+-        *offset += read as i64;
++        *offset += read as isize;
+ 
+         Ok(read)
+     }
+@@ -590,7 +590,7 @@ pub fn write_slice_file(&mut self, data: &[u8], offset: &mut file::Offset) -> Re
+         let written = self.write_slice_partial(data, offset_index)?;
+ 
+         // OVERFLOW: `offset + written <= data.len() <= isize::MAX <= Offset::MAX`
+-        *offset += written as i64;
++        *offset += written as isize;
+ 
+         Ok(written)
+     }
 
-I think set_primary_fwnode() should explicitly document its borrowing seman=
-tics,
-including that it does not release any reference previously acquired by the
-caller or another layer.
+-- 
+2.54.0
 
-> Longer term it may be worth reworking how primary and secondary fwnodes a=
-re
-> stacked and refcounted, though that is beyond a stable fix.
-
-I think the relationship between primary and secondary could be improved.
-
-Otherwise, I think representing shared ownership, borrowing, and the
-corresponding lifetimes is simply difficult without help from the compiler.
