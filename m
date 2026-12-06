@@ -1,45 +1,132 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796578208;
-	b=Xx+Jrb0wDXtM81r1JjCdzB+L3coR2o7PvxMWXp+cmeY1IIy2jvEwL8KQ0wqCbFfx1x2q
-	 gDhK6iaVdeo3tGdJ/LK7XdTWQCvuWDm50RvZslR24gcb/sqbZT32gTc6yT+tM60s6QIS+
-	 BWYDOxBnnUpcK6H77jv/WYgZAMV7ZCyf3+W+s1M3cp2Aqla6lL9eQFYjGLclq9pwOOGPM
-	 V5F3LcTcjsV8CChhE/npWBjV16C8vrjVWLH7z+zUyqSilVrY2qflZ7BzoYSmRBRW/gklM
-	 HVmAmQVm4JFniJnnmPf3lkgAfCrVzMnc/YcB5TqiV2J8DAUHLUnmBUuhiVYxZapjNyA==
+	t=1796579574;
+	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
+	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
+	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
+	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
+	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578208;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=Doyjs/mQH7IiiUo0/o1k9/9IQfhMrqD3/bBRAMal+TY=;
-	b=sRzqBwqgkTzzOjfqPvwXJnm3FIUVXF9yGSn3ct7VRqdiG9p1U+Cq0Ki2oti3+jehPEf1
-	 hLq9u8t4c/83sHctH6nnAeS8K5SDAABM1oWXw1ytdaXXT1M9QYT+oxDTASJdgn7408jWN
-	 d3bx9AnVUG2pjOREZmU2WJIFfdv6PzymMZpDxHEDfT1qGhhMoeFNyy68noW/BYcdplBts
-	 SOXkeDxt6IoFIQ0yfovBO76p/0xd+8lOyFJqYS0CPw5KP3uihXuw7YF2m74rs4jEgNM/1
-	 ubt7Ko2fA94YY1esTNNgsXXaxKivXgzzsWInvOWMrsFnmvqLlxYwrqK0Ulh/952Ym8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
+	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
+	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
+	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
+	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
+	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IGUdUs/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736A4606A321;
-	Sun,  6 Dec 2026 17:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
+	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGUdUs/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8AF1F0093B;
-	Sun,  6 Dec 2026 17:30:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
+	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796578208;
-	bh=Doyjs/mQH7IiiUo0/o1k9/9IQfhMrqD3/bBRAMal+TY=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=IGUdUs/iZJIhh/UBsE1u79l+6H7BQ+wKVzNFxPRH4ylQZ7uKiOFNsf3n6Ez8V+J4N
-	 ugx5Y9hXCWFkhc2fSbXOTg5ebon2oXOn/Zg9Sexr4NSoORF7OJqp0SPe8vLAKEZRaU
-	 +lKRC2mBLaS8bPMEhrY7aUJ0zRy3FtcyPU8TgEmFpOLGn/5EVfBdWze0Z5ewHbFHcN
-	 1Jg4MDQlOfDXrfSoFuyQ/AATr3E28RmTwTLDzW1Y05rUEiWc/Dw8/ubFfsj2gxfVLs
-	 neZ56DETiyWqSJ5+RSF7Bvd4llnz3E21N72VJdPfHzcEmoExxN00Fiv7olh0Dgf3Bl
-	 u44gk89Kpi6WQ==
+	s=k20260515; t=1796579573;
+	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
+	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
+	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
+	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
+	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
+	 cFitDdbObGoEw==
+From: Danilo Krummrich <dakr@kernel.org>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Sun,  6 Dec 2026 18:52:33 +0100
+Message-ID: <20261206175233.600437-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Patch-Reply: applied
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,36 +135,46 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sun, 06 Dec 2026 18:30:04 +0100
-Message-Id: <DNDTTLCZAWW6.23A3AE4VWDVI7@kernel.org>
-Cc: "Alex Deucher" <alexander.deucher@amd.com>,
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>,
- <amd-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <driver-core@lists.linux.dev>
-To: "Ian Rogers" <irogers@google.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH 0/2] drm/amdgpu: Wait for xcp and ualink sysfs kobject
- release on teardown
-References: <20261206172242.3911853-1-irogers@google.com>
-In-Reply-To: <20261206172242.3911853-1-irogers@google.com>
+Content-Transfer-Encoding: 8bit
 
-(Cc: driver-core)
+On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
+> [PATCH v3 00/11] driver core: Disable driver overriding by default
 
-On Sun Dec 6, 2026 at 6:22 PM CET, Ian Rogers wrote:
-> Routing note: Based on driver-core-next (commit 45eeed1f8094). Please
-> let us know whether you prefer to Ack these for driver-core-next ahead
-> of v7.5-rc1 or take them via drm-next after v7.5-rc1.
+Applied, thanks!
 
-(Since there is a series of patches of this kind, picking a random one.)
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-Except for the checkpatch.pl patch I think this should just wait for v7.5-r=
-c1,
-taking all of those through driver core may create unnecessary conflicts.
+[1/11] driver core: Disable driver overriding by default
+      commit: 9472d33e3998
 
-Thanks,
-Danilo
+      [ Fix minor checkpatch.pl warning. - Danilo ]
+
+[2/11] spi: spidev: Allow untainted use of driver_override
+      commit: 86906ece7c8c
+[3/11] remoteproc: Allow untainted use of driver_override
+      commit: 0593bda788bb
+[4/11] s390/vfio: Allow untainted use of driver_override
+      commit: 590d09489cb3
+[5/11] s390/cio: Allow untainted use of driver_override
+      commit: d3793d6151b5
+[6/11] PCI: Allow untainted driver_override for PCI stub drivers
+      commit: 843169b87ed0
+[7/11] vfio: Allow untainted use of driver_override
+      commit: 17e95515140c
+[8/11] uio: Allow untainted use of driver_override
+      commit: f171b3002c24
+[9/11] clk: imx: scu: Allow untainted use of driver_override
+      commit: 253a46337e85
+[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+      commit: bb17fcdd19af
+[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
+      commit: e573003a3710
+
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patches are in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
