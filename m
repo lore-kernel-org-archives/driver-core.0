@@ -1,62 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635910;
-	b=L++fnV2/0/I0ZgIwWkgIXEN2zcZoIJUX4o6CYXy4JizbCQf/Gdcx4ZWrm1K4i+1nLxpj
-	 rMfMeeqlW6suKBNrCI6pFvn2VIrtoharMPPINZqD4wce1aVNzGnn7XmwdrGV5c4qmA2Bv
-	 mjqoE4WR3r6HjlTt2erupXhofL1RyxYG5uTkfaivdOQS0xDZVhrOFn9hgrhOrTCapPFwU
-	 tqq33gwLjGmN0XvzqL+qVKSWdyUo6SVJUzQg1RHQ3sOpvzwU+Pd5RuCjrOyuz67u4tNmr
-	 xKdrCb50THHklFtTr7WyrV12mO//lXM97eFJ4Hxh+abnu1x35UTxskrKRY44fefda4A==
+	t=1796635927;
+	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
+	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
+	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
+	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
+	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635910;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
-	b=1iCnbkwtToIx854jz0PqmhMBVhBQ2dDrPer+A1x/80Wepb5KZngL75N2Nh0QHBH0fGTi
-	 02kQThpn+G5QbqxKw2GK6Cz06tu28z/0s/qUpfTXbe70KeykQO913gsyALu+BAXXp5ezg
-	 06SnjPk2GrdWbtxfv88b6ibyaAj45msUpdlSnzdor3DNI0an/hHw+yAcJiq33QwSXvK7o
-	 NZBu8MSltRc/vwDWPhVhIVcTvkuLlIQDUkWOjYb7sAMH6oQXkkN9l55XhFFuPavNUX2KL
-	 TlGTjN9iVvOK98JV5d0R6jWZiFOUG31pw66MxxuOZrqW0zPcodFOTaUGDw5F2FjlA4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
+	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
+	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
+	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
+	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C89606A68B;
-	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
+	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
-	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
+	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635909;
-	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
-	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
-	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
-	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
-	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
-	 F4RxAbtYXSpCg==
-Date: Mon, 7 Dec 2026 09:31:45 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Wake Liu <wakel@google.com>
+	s=k20260515; t=1796635926;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
+	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
+	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
+	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
+	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
+	 nV7EIgUNxN8fg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
- init
-Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
-References: <20261205133717.1004788-1-wakel@google.com>
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
+In-Reply-To: <20261116144103.GU11319@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
+ <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
+ <20261116144103.GU11319@unreal>
+Date: Mon, 07 Dec 2026 15:01:52 +0530
+Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -66,44 +94,66 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
+Content-Type: text/plain
 
-On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
-> Currently cpu_smt_set_num_threads() is only called at the end of
-> parse_socket() and parse_acpi_topology(). Several initialization paths
-> in init_cpu_topology() return without ever calling it, including DT
-> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
-> machines without a DT topology map), early error returns in
-> parse_socket() when parse_cluster() fails on a socket node, early error
-> returns in parse_acpi_topology() when PPTT is absent or invalid, and
-> systems with neither ACPI nor a populated DT.
-> 
-> In addition, if parse_dt_topology() fails after parse_socket() succeeds
-> (for example, when a possible CPU has package_id < 0),
-> init_cpu_topology() discards the topology via reset_cpu_topology() but
-> leaves SMT control enabled with the discarded max_smt_thread_num.
-> 
-> When cpu_smt_set_num_threads() is never called on an architecture that
-> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
-> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
-> cpu_smt_num_threads as UINT_MAX. Reading
-> /sys/devices/system/cpu/smt/control then hits control_show() and prints
-> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
-> sys_cpu_smt01.
-> 
-> Have parse_acpi_topology() update the file-scope max_smt_thread_num
-> instead of a shadowed local variable, reset max_smt_thread_num to 1
-> alongside reset_cpu_topology() on any topology parsing error, and call
-> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
+Leon Romanovsky <leon@kernel.org> writes:
+
+> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
+>> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
+>> > > +static inline bool
+>> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
+>> > > +{
+>> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
+>> > > +
+>> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
+>> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
+>> > > +}
+>> > > +
+>> > 
+>> > Could you clarify how this series will work alongside device acceptance
+>> > and private-memory access?
+>> > 
+>> > In particular, what should callers of device_cc_accepted() use under
+>> > this model?
+>> 
+>> Who is calling device_cc_accepted? I thought we were keeping that
+>> internal to the DMA PI?
+>> 
+>> > My understanding is that trust describes the operating
+>> > policy, not TDISP acceptance or DMA access to private memory.
+>> 
+>> Right.
+>> 
+>> > Therefore,
+>> > neither FULL nor ADVERSARY alone indicates whether a device can access
+>> > private memory?
+>> 
+>> Right.
+>> 
+>> Once you turn on TDISP you effectively activate DMA, just like turning
+>> on the IOMMU.
+>> 
+>> Userspace then gets to choose how the rest of the system behavess. You
+>> can still run a strict viommu with an adversarial driver even if you
+>> enabled TDISP and can DMA to all memory.
+>> 
+>> I don't know if many people would choose that combination, but it is
+>> there.
+>> 
+>> > You also mention that once a trust level other than DISABLED is set, it
+>> > cannot be changed during the device's lifetime. If a device initially
+>> > operates in ADVERSARY mode and later attestation justifies FULL
+>> > operation, is that transition intentionally unsupported for the existing
+>> > device object? As documented, unbind/rebind and reset preserve the
+>> > committed level.
+>> 
+>> I think it should only be for the duration of a bound driver?
+>
+> For now, I decided to disallow state changes because the IOMMU may outlive the
+> bound device. Unbinding does not fully reset the device, so we must quiesce it
+> to ensure complete security.
 >
 
-I have a series of fixes that addressed a set of issues reported by
-sashiko [1]. Let me know they address the issue you are trying to here.
+Can we allow this when the guest has no IOMMU and uses dma-direct instead?
 
--- 
-Regards,
-Sudeep
-
-[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
+-aneesh
