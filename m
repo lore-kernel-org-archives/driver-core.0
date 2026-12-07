@@ -1,82 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642376;
-	b=0/FGeyundTV8eEXW3OiGOmDNfG9Al/TfsiioEeJGxoNJKcxhMWEax/A5oXS/xBZGH0Ui
-	 DwvqW/TJIyXsuo84sFQwQgJKX59rTVh3dCwpP9QYQFA89AaMp11J+yuLNjey20a8NdiSE
-	 K1ospq1xrdSmcL7hzz49aHUFS7YB/QjwDz/SCXsmsYT//iTqERpMNtd0xzdetnVCqHSKa
-	 HQKyyrJ8drg9Lcya53S/rHW4pwAsWkr0niz8MbcmV8HAYMeY6Xk9ehSl3mVdmUveGBUVf
-	 F5w0DFAN0W6xcyz/WG5RsjUYvUQdFey+U5eUfWfXGnjBJdl1XYs1HqRtX4In71X54Aw==
+	t=1796644609;
+	b=w4dQpvmfHMmQqyuTRLcihwAZeqLgxY5ugNPH9V1KI0RZ1eXECEwbs2XfMuAN7s4xDcM5
+	 vprqFgYleVsDakIlcir6UxEYr388hPvvGjmZUf0vxpx+j48ksMNMcZ5KiTpLjDYkQmWuI
+	 zHi8Ez/3aIzetdI7OQNh6r2FZxNrgEOlhYd/hnIlFavpXiqiaThX5tSXrLMYxwam29LFB
+	 aeuBnW8z4tshVdH93uuwiZBObH0pwMd5vzT/Xq0emJaUi0GCDyffsoA/GGCrvBvMhHTLK
+	 N74vb1Q5VqjJuqJwa6ZwzjfAQDP3jioS/dis6c23avV7uISICsspeyao+UwCEXLcX6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
-	b=Hjcnl0EKBo/jSc9ceolD6+r1Y4oD5h/LmQOaTp2dfiDlujfvenEMsGDpB3ldtfYpb+aP
-	 kTzl3hAFLIy4QwbcACJzC0n6YY6jBAHXcyNFXLXR4yxV9XM6M8F7TCmDBlyHPadvBx6qK
-	 lXHcC7qrcLNDkNZcbYd12vg4M4p/btMvKenvvLI91I0HmeJUKhqc88LsMP4OCscpjxmjT
-	 GOWVA9DgRTI3VNJepXhdjXUSld+UrIWKr+kzvkKcaM5qCrVOmg9p1C161Kf1y85YzeEvl
-	 TSjInYJVpcU+nW0mUf7Q+fwX3HLn6CVywORza0aXLUpOa/0bIrNC9qir4AxGLcAEKow==
+	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+	b=mptbSEsKcMrPcTEy+bjoltPyXQG5MfXpKBtikj2k+fbGTuhlqRMMpVTbBsptZIkRyUQA
+	 Cbon5Nl0+c3iAxO7sO8Ten7OirElQaoxgKiv4lulEzSUXU6oDAY34lzVAe2AVEn+viHar
+	 qfcghAbJI7b3qCAte/y5izo0Xpa9u/kn7hr14TLl23kA/RZ2x7Uk7xNElp2HsWkexSyry
+	 RR4CQGA4b4hx+q+apm+bTcoa8vGFUwljAXHxVDgrgWooI1U6N83E7RGwh1GWGfZRvxyE/
+	 nkuBNbevBBzlwIv49XvE9rfmJ55Qi/nX/prn+BDnlFU6mZ4tR+LXsRseK6DIeAeMh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh;
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
 	arc=none smtp.remote-ip=192.198.163.16
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2762606A31D
-	for <driver-core@lists.linux.dev>; Mon,  7 Dec 2026 11:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2762606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FFF606A321;
+	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33FFF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f8ssQbRh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642376; x=1828178376;
+  t=1796644608; x=1828180608;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=NMnSQ24Z52H4vpYghIAA21L/5eA/DIqerzCC8pjcHhk=;
-  b=f8ssQbRhzrOARKwwcsB8IvBD7EFmwBgCbZ39tu89gtqHwc0GmlCsTh+I
-   PgqyVI3H449F5voiqO13WtF043mgeUkQMNOgAarHTvVviNKsTXmMjRl7z
-   oc6Ffmb72xdClYR3l1rbL+pxNX+m+M006GQIBqSA5CU8uTCzVeP/mx7PH
-   Txm8SrpYJ3+7ntGfoLqA09rnNlj3GqAo2cG82ri1Ytv+Usk2ABUZOoqOI
-   wSa2N8lcPWma/nHoa5R4GI0novMFAKWb4bB8rIepTgVWuJYbdGVW2XNVE
-   i5oV1QRMI4OuT8hBKB4qrqZatJbL+ogGHesqS/IrtQeqUWMPmr2fOV/3H
+  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
+   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
+   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
+   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
+   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
+   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
    w==;
-X-CSE-ConnectionGUID: S0LbL5M5Qqm0DeBQ0IarVw==
-X-CSE-MsgGUID: ix2AAMEPSui2/oWhurY+3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559889"
+X-CSE-ConnectionGUID: vX0xp4WnTQWqYupAzuqcQw==
+X-CSE-MsgGUID: yuN62tWNRTiLkkf4lG2Gjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561215"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5559889"
+   d="scan'208";a="5561215"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:35 -0800
-X-CSE-ConnectionGUID: dKKsOaKiTO6XcchVWTxyxw==
-X-CSE-MsgGUID: 2FHl+95tSJCAWHYnLqihyQ==
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
+X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
+X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14938089"
+   d="scan'208";a="14944472"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:19:32 -0800
-Date: Mon, 7 Dec 2026 13:19:29 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: raffaele.tranfaglia@gmail.com
-Cc: Mark Brown <broonie@kernel.org>,
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
+Date: Mon, 7 Dec 2026 13:39:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
-Subject: Re: [PATCH v4 2/3] regmap: mask values to val_bits on write
-Message-ID: <axaWQUQqMdule_Pf@ashevche-desk.local>
-References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
- <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
+	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
+References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -88,37 +90,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206-regmap-kunit-val-bits-v4-2-b8b9bac69d9a@gmail.com>
+In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 06, 2026 at 12:28:08PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
+On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
 > 
-> regmap_write() takes an unsigned int, also for regmaps with val_bits
-> smaller than 32. What happens to the bits above val_bits depends on the
-> bus and on the cache type:
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
 > 
-> - buses with a raw write() go through the value formatters, which drop
->   the bits that do not fit in the formatted value;
-> - buses and users with only reg_write() get the value unmodified. Some
->   of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
-> - the cache may store a value that differs from the one written to the
->   device.
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 > 
-> For example the adux1020 driver writes ~u16, which is promoted to int,
-> to a 16-bit register. This works on I2C adapters and fails with -EINVAL
-> on SMBus-only ones.
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
 > 
-> Mask the value to val_bits in _regmap_write(), before updating the
-> cache, so that all buses and cache types behave the same. Do the same
-> for the values cached by _regmap_multi_reg_write(), which does not use
-> _regmap_write() on devices supporting multi register writes.
-> 
-> val_bits is documented as mandatory, but some users providing their own
-> reg_read() and reg_write() leave it at 0, for example because their
-> registers have different sizes. Do not mask values for these.
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> This change strictly depends on "driver core: swnode: only release
+> owned secondary software nodes"; without it, reordering leaves a
+> shared ACPI primary node with a dangling fn->secondary
+> (use-after-free on rebind).
+
+This paragraph is not required inside the commit message and can be
+moved to the comment block after '---' line below.
+
+...
+
+Thanks, LGTM now,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
+I also think the best is to route via driver core tree.
 
 -- 
 With Best Regards,
