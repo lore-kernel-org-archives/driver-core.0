@@ -1,102 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649911;
-	b=iVREw10eR4ZzqX66V7wocQFdnwJCENFU/+Pq5y5LK0M7vqKZdZrDDoZg+tRRCh19fL7V
-	 Qb0Dh3ayTjzN+0ykLqWUg8O88pu94VlDvi6pkNZHb33YNKz3yKGS4+I4/yJw//OJ2f6bc
-	 +s8fPL6fJGYFYQ3drmmSUkNw0N/qhOGsStJ7Ig9n50iWrIm7VrOT9JeFsLuXbA2AF9sHd
-	 Thj9DuWw1TmTDdDucgk0+hOCD0/ZilRQ7J0ZlhZZcUC7psVnyN+LfFRaXhJXDwwxUnMyu
-	 asvfkfKQG9h8l6FUSlX7Aj12ooggpjb9W2Q3gTeWpIryhDrjBjrleg2TnaHoNNdYh6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649911;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
-	b=e+pJtWZjTmtqmkLlcS6zkVL9RbDE7cmtcvP+nqRI0MZ2x6+d23k2mT0AABVeFuvKUCQp
-	 Dw7O/95553XKqaYQZNGEc/nJooCW1kFZyAOssxy8Gvy7nZvwPSVAkFWvVDDhugCW2RlpT
-	 s3yDX2F9wzUm+0PrmzQMlsM3ushitfV2y+Dtp3zdRuTEEtBE//jqMtIbxi0XB0fXgWEyu
-	 snuLKwz2A/RfgVZjBOHwHksBh6vpwecdkvpZuu/6Hu4iACKfQPQTLqN+EOSelZ6VXLaiF
-	 oUDPxtuLl9nMdxVMXmwIeaAXxkOvAFvd0h1MxnH1JXHIbJIfZu5SH7ibZ/L4Wv1vSRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LEWdquIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.99
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021099.outbound.protection.outlook.com [52.101.95.99])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796650404;
+	b=Mw8B+FdPSnA6HQHd/wqcDl8iN/h5XA4FnRI2Xmo58ynyjjff0qvk9sdYl6vHSqH71ZKy
+	 oYH4s7D+7VWaNZYOZV4sk3Ei31KmYf43kdBh848ugKzwwoiBcfs/IHaPR3oaojj71iP0b
+	 M29YGtnvk3IxMmQN4a2wa6bU3RncRIKjakszUdbZ1evBHeDQGHAFUZkFTGNJCigjfDrK3
+	 E7W704r3q2QzqW57wOwh11hDAEfCMmxpV06Wo0f7swUBGiPccZC2swzHCxmETm9vwT5NK
+	 Cg9+ortCL8mNPi4ETgWPVKV3i3aZ6XKP5re2/MLJb9hc0bROIR7ITj5KfYtB6KT9oXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vqyJjyZu3WnlF9EMeQoUBAzQNIxhWGIRAwDjM7ltIfU=;
+	b=yOJM0MSiGh9XOVkrOEyZiV8gKb5TENDZap4WyQdYUtJfCjhPa+sTxZ1vjLr1NbIMsUiB
+	 oeRvmMD3mmfRebj2ldfqqaxZKZ+/IFUtd+O9z9CEil5urMQCW5SsXRpH24AS9i3d1RfiF
+	 SOqTo8wnYdU3qubB+DYPu+5wIdMhmrcvWZO6X+jveGgTaosaKVAwZNYah02CLMkcm0ORk
+	 JiCOYco+03+UveVJE/G8Y8WlQp2hOpLyoP9HXBAt1SziH3zpHnyizGVBcf/oltzeciMRj
+	 iH/pdFvwQ2tzx3jcF98NqPk8PeQ4/s2I0Q21+PSuViI+ge74CSbQKgvzezz/VGzvyLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9+7gRa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF172606A31D
-	for <driver-core@lists.linux.dev>; Mon,  7 Dec 2026 13:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF172606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 181C5606A31D;
+	Mon,  7 Dec 2026 13:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LEWdquIg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tm+ruLSfVygayrgitGtyhHsUS7/WYWYeh0W6kOUssdJiSRsuUh/4FQcT8EgS4m1UpA86n5+kuxyT4Fc0zeNNTsJxpLH0ZKOy9r/ow3XsbsHBdB1qvVaMU7G5c5eN6Phi/ADuQ5PEbM08vHgXazyfv8H5HELqXD+1hZEWbDYQSWTBsrdxru+CtG8MD3KZZwuzS4Kgm2TNw8fRK3PoiHiJ7ZVFCx0EeftMaqyvzxL4/1ENgtyeUgXtaREK07+FrRqI4YSRyt380+Salj3T3X4Ht/pE5Zl04QXbbCEbbcM4Dmao6jhfMlL7BubOiuXKHyGCmJMNjk/D/XxyMK+VNKS8hQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
- b=h8wlVoDhEj+YHJrtOqgC/HzFIL/H14jYsMbMD3fdUBWFmVrwDb5yvnMEprAkua6hpMtiftsagWriIF5YSkzQ765ZxoAE9gBURSBIr5upLBwDkp0HtLjoxSSNY35PQrOfwa85WB6BcAUFTmD7Qj1+6fGlwzHqyngx72mFZKMyHDflcreSW/MLNXX1aj6lTZjwKl1AQO5+lJf0BVhJgDCFlpHflYSSXurvluTFk543ijJgr07UvVXN5aSsBhAdsrzuyKy0weZIOAlbACfbLWidpJEIfTxwcAXBizYa5H7DdCzUoEvBvXxYzLYZOU8cvYXoOf+SiUTth32BAjp51Vn6hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
- b=LEWdquIgWssfjcN5QJpU5GOzfrEN7CqytFrxHQnfT2pEB0UI/614+LQYaILp4nYzbjbEpbJROZraLiqgXgop7ovB9oKfGLQeBzH1IULSlTw9UVGtwZHdRaD+jRqOZIO6PE+eKR1yLG2qwOl7sPRvB7CWpRnGzky37aHCQN9JzqQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB1863.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:3b::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:25:06 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:25:06 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:25:05 +0000
-Message-Id: <DNEJ8K4QVLXI.2Y83XEKYTT2X0@garyguo.net>
-Subject: Re: [PATCH 0/7] rust: treewide: remove driver unbind callbacks
-From: "Gary Guo" <gary@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: <gregkh@linuxfoundation.org>, <rafael@kernel.org>, <johan@kernel.org>,
- <david.m.ertman@intel.com>, <iweiny@kernel.org>, <leon@kernel.org>,
- <ojeda@kernel.org>, <boqun@kernel.org>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <acourbot@nvidia.com>, <work@onurozkan.dev>, <igor.korotin@linux.dev>,
- <bhelgaas@google.com>, <kwilczynski@kernel.org>, <markus.probst@posteo.de>,
- <driver-core@lists.linux.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
- <linux-serial@vger.kernel.org>, <linux-usb@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261112005455.1224352-1-dakr@kernel.org>
- <DMT4Y6N50BGG.3IEM84MO461ZY@garyguo.net>
- <DMTB44YUT8RP.1TL0XPUEC4H6J@kernel.org>
-In-Reply-To: <DMTB44YUT8RP.1TL0XPUEC4H6J@kernel.org>
-X-ClientProxiedBy: LO4P265CA0148.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c7::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9+7gRa
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EC1DE1F0093B;
+	Mon,  7 Dec 2026 13:33:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796650403;
+	bh=vqyJjyZu3WnlF9EMeQoUBAzQNIxhWGIRAwDjM7ltIfU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uj9+7gRalM0kDwjjSMlHJySPLFZMtUGD9+LQj3RuEmdIhydy6JYFwhNMbCkOAnjTf
+	 xmF71PuzGUaiV1uyNBM0oFTetZK5peQam+DF2EIkEHrsa2smR65xyBnaqGpdhH8tR+
+	 dPnnaIwSU67zY3RVxzJOroloH4FGXWEVj1Aa7fyqr8kpnEJYoCoQ4Ro1n7Dy1ZvNSS
+	 ovD2unszXNQLOdZCptBDh1ggQvkGf7psZkiKB/OuyuI75lN3srHnDr5kefgxUJlQlX
+	 ZFVQ4Mfe+/Xmljd3wkgFvgXRdk3JFwY9nnZYHegEdKq0Y+5CkVOINOzgtzQaDipzZU
+	 qSedfvSJRA7uQ==
+Date: Mon, 7 Dec 2026 14:33:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, 
+	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <wzllc5swiopdcwgim2p6t3mjewtdtbwrwrcwxv6cgafvdf5aep@ugoo7xrshhu7>
+References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -106,92 +62,46 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB1863:EE_
-X-MS-Office365-Filtering-Correlation-Id: ab72ed87-0cfe-467b-9663-08df54658210
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|23010399003|366016|1800799024|376014|10067099003|261021135927099003|56012099006|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|261102123227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	lhV3abUatX7WXx0cQYcTUXZceoWo77Pbjdaw0j8+Vfbaf+LY2vehYT2xnOEE3TM7O8fAObmoTaVYD1TA97HtyPNHCvMEBbm92GYR+LyQ9Z0niB0LyPukwK0DmFk+F52GbR9uF2RB0fMv4mjfk9zphT3j+1R0Dns1uFVPbI+hOgWQM0D8RhOTloKb5RBU8Lc9jqMSJ3EksD73qsYi48Mf1jLgJieRCOixUUa2nP5A0kXZGvpAQAFIMjLVxwnsnRllZiJT69HiH7j7/uX12wQkWT99rRi+IWBAZcyiuyhjmw5lVL0c4OE5fTxeLxrACUmNAaUaZKKBgCP9JXlhipmQ3QQYYkdH0+aFkREmRuD5HtN+hAEl1pWuq1pnoZlConweru28cj9Q5NlNqXUh9JXOOlZ47rZhBSkMOF1K1mYaZX6liYXP7RDzDQubk6YZveOAY99SUi4h86T11DXQSpYMvIBRlXz3PDm97/RuT2ob5k5FOM6VV+cwM334dYaZXFEHKuJIx+zR8k59I8p/tgZAFpuyvFFAR+VllomGQsoD+u09nMB2eF5ZZKSywN75kOBWsuMGE2IVgrYy9liUHBeaz8YsfN9Xl4s1dVujGbzB5d38O4i9eKL8/fBDKarS+YcOb1atqVfDth2H5AnsZM010nORp4XwjZru3JGm+79O8c8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(23010399003)(366016)(1800799024)(376014)(10067099003)(261021135927099003)(56012099006)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?V0ZnUVpqazlnSDYvbU1pTVlSaDZVMkExdkhNVTlQQTl4WUtWSWR4TVp3K01C?=
- =?utf-8?B?c2JFdXJkNnhPMWg1QnMxeTlyNS9POGt2WFRDaXlpM1l4dWxkYTFkTVFmK3Na?=
- =?utf-8?B?MjJKMUR0WXQ3Q3BJdFNOeFVpTXlJWFRaVTBQSC9la21udXpVMHBnbEVpbnVX?=
- =?utf-8?B?VWhzRFRUY0tjSG8rdk1hRnpQWWNhTmJOY3UyMEtRQ3Z3UUk0OHh2QThXUG9Q?=
- =?utf-8?B?aDh2SDUxbWx1c011VlQyT3F2dG5ZRXVjakNZbU0xdEJGRHZYeFVGVkxuZWFu?=
- =?utf-8?B?WUZGT3BBVitzMFBPN21CUnBSWURvV1I4c1Ivd01URmJDY1ZTeDhlbWRrZnZN?=
- =?utf-8?B?WXZtUitOelFlZjZ1K2pMTk81ZU0xdVVjQjlweWl1enNrd3VCRUJDWHg2d09p?=
- =?utf-8?B?andBeTVUZXZNWHYwMmhVeUtpZlNYdzlwNk9lQzY3RXpZK25EOEhteWhpaVdq?=
- =?utf-8?B?aXB3anV6UHJCQ2RNQ1RvT2VkNUQ5OWVESjJtam93eDZEUnh5Um0wOEF0cWV0?=
- =?utf-8?B?QXZDWWZVNWlkTndxdFBvWGpML2IvRThXZms1WnNuMnlDYWlTbWltM0pveGFY?=
- =?utf-8?B?Ymh0dG0wODlHSnQvZFNuMDBscUhOYVhYMHo4dVovSWlMa2VJWXJINFNweDRG?=
- =?utf-8?B?ZXFlZW8rZnNza3lVU1pJS2JVbUF1YTBXUGM5dnJXQ2V1MXJRNkMwb00yNmN1?=
- =?utf-8?B?OC9xK2ZNTHVEYnJ6WFc0RmJOQ3FWMzZyY28wVjB1dVlIZ2lVa1crQnBIbm9X?=
- =?utf-8?B?V2RPeXRmaitqUUgvcStMQ2JaK0VQNyttMWdqSEFzRWZ4ZmJLWU9IcTZNVEN2?=
- =?utf-8?B?eXg4NXdaSkhQUitpb1lCV1VVV2twbjFxZFRxV3dPYm52a3A0UHZPbzNNazRK?=
- =?utf-8?B?c0tmSks1c1ZqNHdsVW9yYmNOb2QvSnJXRmlCbWs2Y09DK1FXTDd0ZVJpOGtu?=
- =?utf-8?B?a3ZvbE5RR2syMnRDckwyQkdQWkNCUE9mWGpyaGZmL3BvMjYrY2h5RnVDU2Zq?=
- =?utf-8?B?ckZjTXhCN2JNWEJKcW01VVdGMXpoWithSngrS0wvUmlIWWhqdXROaXl1UkxQ?=
- =?utf-8?B?Q2IyWit6K1k0U08xa2hRbHREeDFWaUo0YzZlb2JhNWZFQWh5dXNiaEVoeEVX?=
- =?utf-8?B?OUFjTlpCdDRvcmwra2FaczMrUnVQQ1JjbXYxakd1VGdweEJveUM3ZkJNSTYr?=
- =?utf-8?B?Q3Q0eFMvREVidmJBWkJmNnFjYjdmbXhyRVkzTCtTMGdvc0xZQ0o3S21aTmRB?=
- =?utf-8?B?WHVuYkN4L29CZktPcm8vM21NWVhvbzVPZ0pyZ2d5bmlkYVdOUk9VRmp6TXFY?=
- =?utf-8?B?RjZOV1htRERYTVpMQzBQV1dzZnlVV01KbVlmdTlaN0N2Y0NISFJFWUJJSmto?=
- =?utf-8?B?NEN3Rm8xYjh5SHhXcXJDdkRIRUhzMjZiT09xbDhjZzlmMVU3aUhrOUN6QWZW?=
- =?utf-8?B?cFdtdWJ4N2FkR1NQTG8xUFRMa2wwZjhzajQ3Z0NrR0NXdWRnY2xRZ2hvSHhR?=
- =?utf-8?B?ZjZmeDM2K3AySzVhbXdDcVlFenJtaFBDeDZBV3YvMWJZeU4rbWY5bVpuMmVI?=
- =?utf-8?B?Sm8xWHRRWlp4T2RCSjJUWmY1WXluMCt3bCtVV21ZQWEzMXNDRkJIT0RtQ3Fy?=
- =?utf-8?B?TEpPamtFVzgvVGhyYUZ5QXcwVGhyVnZjRDZJejV0a2ZiZC9ienFWOFNsZzRw?=
- =?utf-8?B?Z3AwWTkralZvczBUQnpEMnRIc255ODZsaStINk5kOWo5ZVFqYkJ0dFdMNEsr?=
- =?utf-8?B?WmEwZnJjcTJBWERCWDdnYkM3RWVqZGZMZHZUaW1xVzNpRmNLUG9uK0VVVjBI?=
- =?utf-8?B?ZDU0T3BvbzNjU09hYzQ2a0dOV0F3NmZsL2RscWFzY1czOXQydUJkUEVLY3d4?=
- =?utf-8?B?K1FDVi9YYWxQVm9SL3p2b05oODFQUjdTUnJvcHZIMW9aL2Rjc01FNndmUXlW?=
- =?utf-8?B?RG5JZ2dVdVpMQU0ycXMyRzRtb2g2MGo4NFRYYWVpVGlnNHlacDNiaHFtYXFr?=
- =?utf-8?B?WWhjK0JjeGIzOXdkdUpnNldzVHdoNGNTbm11c1JSTVBkbExXV2lHRjFXcjJ4?=
- =?utf-8?B?N0NoZGViamVqdnVEWng4K1ZwME1adjJmRVJJVDk4aDl4Q2JxSmNKMTh3Nis2?=
- =?utf-8?B?d0hJTEU1TzN0OVFLbkVVSnRYWHNaRmtHQUhTSnpOd1doS3JKSWpDaGV6N1ly?=
- =?utf-8?B?T3N3cnVic3VtaHU1MUZUT0d5T3I3ajYzWjFlYnA0YnM5TlBSekVOQ3hrczAz?=
- =?utf-8?B?OHBkTjJFQjdtdHVIODhCNjQ0QWRTLzhxSHZ0ZXBLcjh4cGlEUmhsVXY2VS9i?=
- =?utf-8?B?akN3UXMzaDdadmFZVG4vQkIrVElHUkNaaEJqRG1xNDZJZC9OUU9LUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: ab72ed87-0cfe-467b-9663-08df54658210
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:25:06.1850
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J4vgsqz5gKZvkKntGaRiNSAiTmoOEWpn4CpPJy5SeSFEM827diNo9jBFEGx4T7zdiU8lofxEvcnaKcscrE+VIQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB1863
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 
-On Thu Nov 12, 2026 at 2:37 PM GMT, Danilo Krummrich wrote:
-> On Thu Nov 12, 2026 at 10:47 AM CET, Gary Guo wrote:
->> On Thu Nov 12, 2026 at 12:52 AM GMT, Danilo Krummrich wrote:
->>> The driver model uses native Rust lifetimes, allowing driver data to
->>> retain device resources and a bound device reference for use in its
->>> destructor. Separate teardown callbacks are therefore no longer needed.
->>>
->>> Remove unbind() from the PCI, platform, auxiliary, serdev and I2C drive=
-r
->>> traits, and disconnect() from the USB driver trait. Move the affected
->>> sample teardown into destructors and update the driver documentation.
->>
->> unbind() has the `Device<Core>` state, which the destructor won't be abl=
-e to
->> get. Are we sure we won't need it in the future?
->
-> Yeah, unbind() was only ever meant to provide a Device<Bound>, so drivers=
- could
-> access device resources (such as I/O memory) to communicate with the devi=
-ce for
-> teardown.
+On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
+> 
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
+> 
+> This change strictly depends on "driver core: swnode: only release
+> owned secondary software nodes"; without it, reordering leaves a
+> shared ACPI primary node with a dangling fn->secondary
+> (use-after-free on rebind).
+> 
+> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+> ---
 
-Ok.
-
-Reviewed-by: Gary Guo <gary@garyguo.net>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
