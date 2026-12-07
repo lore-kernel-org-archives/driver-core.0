@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796608263;
-	b=2IT2nyCe5NPOAVS0IGyK9o/hZOtocZfN2TLaaGNGXfZNcGCYDQ/Vr5U015ZbFdNYU7qG
-	 web8AgWxCq/GWOtJqTa0myQnY0e01sA6ES9OVkWtfY9s5UhRkq229OhYJgtR09d2P9bKj
-	 eNVx9Cq8ByGjnsSel/tfnrc83x7H7X8TgYhPCRWGni8oYWFu07UwNVXOFKwH9ACW4znJt
-	 OeMXgr1I636xeipzK4j0DQvfBsfO/CeDexyY3bkKQi1O5XZi0nJWsTZypwCXzm00oT6UB
-	 ayLsench+jXmg8txk1wl5qjW+p+upDG3E8tSuEQt2octImhidZJwasK5zB4WlPtkJcg==
+	t=1796614599;
+	b=Gijgsc/qgp7LtgtmDtlSQznCakgOHjWKLZJu8Wl7Sc4udqVPMOd6JQWi7pjGgmjCghdI
+	 MF9ST3iQ3IT8ggrP4d7AU0ntHlhDQHSBB7HttD6r+tMEQZy8ztmFSvAguOFxdQUOqobD2
+	 y1nLAVrnEvh7UqTw4WTl0e2aLaqaXtF+iJPu0iFDiybozWf979T4quuI8QKQnHl90OqKd
+	 f2+HKE0QPBqVQA8Ob0N93r9+P08CrcFukNaPqAP5U474ASFUFZ/NYQCY2tUtvFPcUJUUk
+	 wzsapf+HPt+KV6B22LoPfIIuxygbQB/6oSDnM88R7t01gmm8AFhYfz7We7MxT34DeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796608263;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Transfer-Encoding;
-	bh=WxFUcDCovPa5kUnJKHC3z/pu9OsatGVkeDY4pKXL6ns=;
-	b=oPBaXhM0Ch5ru4AgJw09L8q0f5KN6R80j3oNdPVaAsnl16DPLc0fjYMLC9fAgdYQBqQq
-	 Tj8J8/fAvhMauUHaOnGo0Ck4vTRe2rq1HwPjAyq8Wjngf480BaAeuvt30LQbF3W+zCcfS
-	 zvg1wrx3MBQlEZ1ktgjjnRgw4V7H1x6jOTRSjY1muavX7Pq94udh3aQ3I21WBkGjS6HoS
-	 3YNYxq4aJr6gEYXTX/2UVh7lxEQP8SYx/l5lVTG90AyFqPh224IJCwbM4FDAmuyjo6KTJ
-	 cLMCUV2F0Lfj9YaCFeARPgb6MPckMA5CvaHeGq9f4SE3XPpXztVC9J++IfaI81XqKdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614599;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=atxaFgnMvcP3UnzfpLJn/5OTKf85DuEQ6gB0hWLvhZU=;
+	b=o078FJl/926e/AQuU4PD/i0e57VLxkVfTHTax1tVy1n7c4gworIfR54t3/f4QSGutlCC
+	 gPTMX5hZbfQitdcSYHfcjAbCCgNu+7roDWVmY8UdwD3+o+NIH/PA4sAo6S/BdL2cWEI16
+	 NePKxKenOzRRie/TBmlQLMbA9mXMW5STPuGlMINGcBCRneczeKDXGsDkTPGHAWxZcxNrB
+	 ZVb9niGkzUFQzOiauFugw9JPDx2lloDUbA/SwW3c6odYBnOfE0hI0LAcLtqLkwIofhwPC
+	 Wh0U302zXXS8TGgM6h5TfwA4oag439bZAEGO1EGA9t2cnMEH0EQ7XEIq+0ekTk71cWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N201y0WD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FP9BoI13;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796B606A68E
-	for <driver-core@lists.linux.dev>; Mon,  7 Dec 2026 01:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7796B606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87DF606A31D;
+	Mon,  7 Dec 2026 03:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N201y0WD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796608261;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WxFUcDCovPa5kUnJKHC3z/pu9OsatGVkeDY4pKXL6ns=;
-	b=N201y0WDFYNQYkHjdWR7KZAAWOf6pj5YpQzY4aXkb741lCAWkLvRVq47BxSZGr7RitWgIQ
-	AA5vautMGdwKCisEoQY5MxOZwm6l2vFSYUKgvixaCqAePKZN4FBmBqcLuxm3JWe1RAOFjH
-	WHpb8AOB4h4ay17I2n6N3eErh5PpjyQ=
-X-MC-Rep: binary re single
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-304-6Z4Tk1lPOfWW1ucGW3HNiQ-1; Mon, 7 Dec 2026 01:50:59 +0000
-X-MC-Unique: 6Z4Tk1lPOfWW1ucGW3HNiQ-1
-X-Mimecast-MFC-AGG-ID: 6Z4Tk1lPOfWW1ucGW3HNiQ_1796608259
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f5844e383so478576185a.1
-        for <driver-core@lists.linux.dev>; Sun, 06 Dec 2026 17:50:59 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796608259; x=1797213059;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WxFUcDCovPa5kUnJKHC3z/pu9OsatGVkeDY4pKXL6ns=;
-        b=dIikYEFhUbwO1F+nfwzmRGHKP6Jd+hXxCSRgeksilLeaa1cBLGhuhwx4Zfk43/YNNX
-         1MC7ZCrhRDllOKWcnD+W6MPuPicBsQtsbgt6Ee1tFXXnzc3NFr4KI98THYy5QZ7qsfJ5
-         VwHl/E6HBbUN83DOK2+377CPBqoPBzqfpaNXhqHg1nuy9vRh/4gKu4tr0lNP0E7YMHaC
-         72dQUeRiZP9fVAZnju8N/TiLQHv5soGRNM26lhllezZmKE8h2InI3Vfl+L965kB21Pt+
-         v/v1F6KYYnd66OUUQHG/Zovig645WkjUHWSgwy4akU7EGu8/GpE5VjZt/lHe7CYuvP5C
-         KV2Q==
-X-Forwarded-Encrypted: i=1; AL+hErH9B2NNRlUGploh1PqN/KWDvBASffvMdE1CrVJ8ZBuh1up4gY9r78KJvBbjzWnq9PR4St9qYr9zq4Ptig==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8nrs5/BtXP9d5U/uZwou0lUpkGd9h7Jde8z5TL6JawquPtih8v
-	WDIVsX9LL8zuxz6F6doqXx9C4/rOuuM0bsEjc1HOUaI1DEIsZQzNdtreEeO2dIEzurdfKApjjqN
-	mSk/BjOqPEfOPRcInz1rubjTIU8ao0MtFzJTsVZwBuh/oacO4MvcaH5uq6dZSzkxN
-X-Gm-Gg: AZFdTZcvbXoT4Enw/d1yT3dn7gazpi37PaV0xaQ17zCBeMrhSqQ1G/+g/90My9OoqYC
-	PGt6AXURm+F9XgdWe/zfSNInKiiUjfcsBuN7OoIXRTAqcCnXu3zRK8bHsF7awkLK/yQeIcU28bd
-	FPhvzuUf+q0YLyJDc3X4HNvZIJJ+QVbwqHT4IQ8LJD/e1HXeNFotg5J6E3El28SudHYHamdrEJS
-	H/wcT180+WEKwPV6YUvbO/ySRHsFV2R6Zj0ZbdobsUwTzm1aQnqcYHFFIFLnPnf8PSVm7BRBcRx
-	DH9Qu95d5whE9aXicb0dRDH0BmsCqhVX35eFTvOKPYiMcCrYCTaiUhnpt1CwH00HtNqt1QBsuQw
-	9hX1mKUmA+uDZwlhza7iI+NxJWB3Uw7p1XD0TAlWgNMfpqxZLAJJDHcL2/Dw2/wRzjndN/h9unq
-	QZtXHoX4UHnTxhl85iSTOIyTlpnYwtX81ci9ZrdUwIc/b45jPwBakQTUq3
-X-Received: by 2002:a05:620a:3190:b0:93e:fc4e:c48d with SMTP id af79cd13be357-94a82de452fmr1386312685a.61.1796608258818;
-        Sun, 06 Dec 2026 17:50:58 -0800 (PST)
-X-Received: by 2002:a05:620a:3190:b0:93e:fc4e:c48d with SMTP id af79cd13be357-94a82de452fmr1386309685a.61.1796608258217;
-        Sun, 06 Dec 2026 17:50:58 -0800 (PST)
-Received: from bmasney-x1.rmtuswv.csb (c-73-183-53-213.hsd1.pa.comcast.net. [73.183.53.213])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f389ccasm805771485a.2.2026.12.06.17.50.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:50:57 -0800 (PST)
-From: Brian Masney <bmasney@redhat.com>
-Date: Sun, 06 Dec 2026 20:49:42 -0500
-Subject: [PATCH v4 9/9] interconnect: remove icc_sync_state() callback from
- all drivers
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FP9BoI13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543851F00A07;
+	Mon,  7 Dec 2026 03:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796614599;
+	bh=atxaFgnMvcP3UnzfpLJn/5OTKf85DuEQ6gB0hWLvhZU=;
+	h=From:To:Cc:Subject:Date;
+	b=FP9BoI13NpI6PitnurvgSQUh8tYjN7ym5pUHsfD0K9czUWqtJUQrTZH8lZPaBlAR/
+	 cJOpduGDTAPs0fZUeU7UZQrYLfUrF7yBlClInt1HNHTAxO1wzKgSd9gMKr2LgfDZbs
+	 /tgFFEruQU4Aj2gc08CQtFcX8LCUj5MODzbFhuFNfNUn6cXHjn0c9bX4TeiYdT26UZ
+	 mswVpqtLvphTcff6rj6iWlSMCZsDlINT6HvcZn4EfY8kUzYDGPmsFjIKtSvtZokJAd
+	 JX/5BDuOTfbeckZHRcGkEsI7oGcNDU3lu8aIjc/wecCSLWfqB2xDjIQeqVMjb9NvDz
+	 l5Yzqew4k1cAA==
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	tzungbi@kernel.org
+Subject: [PATCH v17 0/4] drivers/base: Introduce revocable
+Date: Mon,  7 Dec 2026 11:36:08 +0800
+Message-ID: <20261207033612.161242-1-tzungbi@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -101,645 +67,137 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <20261206-clk-sync-state-v4-9-5990a685ecc6@redhat.com>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
-To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Russell King <linux@armlinux.org.uk>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Hans de Goede <johannes.goede@oss.qualcomm.com>, 
- Maxime Ripard <mripard@kernel.org>, Saravana Kannan <saravanak@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, Brian Masney <bmasney@redhat.com>
-X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22124; i=bmasney@redhat.com;
- s=20250903; h=from:subject:message-id;
- bh=yjhg4WWHOHQ74prY8MEP7uxy+D9zq0YtW3EJ0hw6GLw=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLLFBG6+3azmu61hmUbSY6aUKGbR4Dp1tXh1nWkxpyu+f
- X575Bh/RykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNZ8Y7hn1lB9sF7rXaReuwv
- G+P2H50WWPLpsviRwoybR8NexP0J7mH4X7a0/u7u2CC//AqRxWqZt8MSF+xUeK7wIjzORMIr6nc
- DHwA=
-X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: TjKWml6OfIIW7Dd6Geu8g8S9kR_usJQBcKfVvOS5Fe4_1796608259
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Most interconnect drivers currently call icc_sync_state(), and it's no
-longer necessary to set this up since the interconnect core framework
-already configures all providers to use dev_shared_sync_state(), which
-calls icc_sync_state(). Let's go ahead and remove the icc_sync_state()
-callback from all interconnect drivers.
+This series introduces the "revocable" mechanism, a synchronization
+primitive designed to prevent Use-After-Free errors.
 
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+- Patch 1 introduces the revocable which is an implementation of ideas
+  from the talk [1][2].
+
+- Patch 2 adds KUnit test cases.
+
+- Patch 3 transitions the UAF prevention logic within the GPIO core
+  (gpiolib) to use the "revocable" mechanism.
+
+  The existing code aims to prevent UAF issues when the underlying GPIO
+  chip is removed.  The patch replaces that custom logic with the
+  generic "revocable" API, which is designed to handle such lifecycle
+  dependencies.  There should be no changes in behavior.
+
+- Patch 4 transitions the reset controller framework to use the
+  "revocable" mechanism.
+
+Since v9, there are two ways to manage the resource provider handle.
+- Embedded allocation: patch 3 is the user.
+- Dynamic allocation: patch 4 is the user.
+
+[1] https://lpc.events/event/17/contributions/1627/
+[2] https://lpc.events/event/19/contributions/2262/
 ---
- drivers/interconnect/imx/imx8mq.c      | 1 -
- drivers/interconnect/mediatek/mt8183.c | 1 -
- drivers/interconnect/mediatek/mt8195.c | 1 -
- drivers/interconnect/mediatek/mt8196.c | 1 -
- drivers/interconnect/qcom/eliza.c      | 1 -
- drivers/interconnect/qcom/glymur.c     | 1 -
- drivers/interconnect/qcom/hawi.c       | 1 -
- drivers/interconnect/qcom/kaanapali.c  | 1 -
- drivers/interconnect/qcom/kuno.c       | 1 -
- drivers/interconnect/qcom/maili.c      | 1 -
- drivers/interconnect/qcom/milos.c      | 1 -
- drivers/interconnect/qcom/msm8909.c    | 1 -
- drivers/interconnect/qcom/msm8937.c    | 1 -
- drivers/interconnect/qcom/msm8939.c    | 1 -
- drivers/interconnect/qcom/msm8974.c    | 1 -
- drivers/interconnect/qcom/msm8976.c    | 1 -
- drivers/interconnect/qcom/msm8996.c    | 1 -
- drivers/interconnect/qcom/nord.c       | 1 -
- drivers/interconnect/qcom/osm-l3.c     | 1 -
- drivers/interconnect/qcom/qcm2290.c    | 1 -
- drivers/interconnect/qcom/qcs615.c     | 1 -
- drivers/interconnect/qcom/qcs8300.c    | 1 -
- drivers/interconnect/qcom/sa8775p.c    | 1 -
- drivers/interconnect/qcom/sar2130p.c   | 1 -
- drivers/interconnect/qcom/sc7180.c     | 1 -
- drivers/interconnect/qcom/sc7280.c     | 1 -
- drivers/interconnect/qcom/sc8180x.c    | 1 -
- drivers/interconnect/qcom/sc8280xp.c   | 1 -
- drivers/interconnect/qcom/sdm670.c     | 1 -
- drivers/interconnect/qcom/sdm845.c     | 1 -
- drivers/interconnect/qcom/sdx55.c      | 1 -
- drivers/interconnect/qcom/sdx65.c      | 1 -
- drivers/interconnect/qcom/sdx75.c      | 1 -
- drivers/interconnect/qcom/shikra.c     | 1 -
- drivers/interconnect/qcom/sm6115.c     | 1 -
- drivers/interconnect/qcom/sm6350.c     | 1 -
- drivers/interconnect/qcom/sm7150.c     | 1 -
- drivers/interconnect/qcom/sm8250.c     | 1 -
- drivers/interconnect/qcom/sm8350.c     | 1 -
- drivers/interconnect/qcom/sm8450.c     | 1 -
- drivers/interconnect/qcom/sm8550.c     | 1 -
- drivers/interconnect/qcom/sm8650.c     | 1 -
- drivers/interconnect/qcom/sm8750.c     | 1 -
- drivers/interconnect/qcom/x1e80100.c   | 1 -
- drivers/interconnect/samsung/exynos.c  | 1 -
- 45 files changed, 45 deletions(-)
+v17:
+- Rebase onto next-20261204.
+- Address Sashiko review for patches 1 and 4.
 
-diff --git a/drivers/interconnect/imx/imx8mq.c b/drivers/interconnect/imx/imx8mq.c
-index 6aa4f06b4676..280dc05565c8 100644
---- a/drivers/interconnect/imx/imx8mq.c
-+++ b/drivers/interconnect/imx/imx8mq.c
-@@ -90,7 +90,6 @@ static struct platform_driver imx8mq_icc_driver = {
- 	.remove = imx_icc_unregister,
- 	.driver = {
- 		.name = "imx8mq-interconnect",
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/mediatek/mt8183.c b/drivers/interconnect/mediatek/mt8183.c
-index ed607a8b86cf..c4b82ea555f9 100644
---- a/drivers/interconnect/mediatek/mt8183.c
-+++ b/drivers/interconnect/mediatek/mt8183.c
-@@ -129,7 +129,6 @@ static struct platform_driver mtk_emi_icc_mt8183_driver = {
- 	.driver = {
- 		.name = "emi-icc-mt8183",
- 		.of_match_table = mtk_mt8183_emi_icc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- 	.probe = mtk_emi_icc_probe,
- 	.remove = mtk_emi_icc_remove,
-diff --git a/drivers/interconnect/mediatek/mt8195.c b/drivers/interconnect/mediatek/mt8195.c
-index 0f0767639f19..912b8b401459 100644
---- a/drivers/interconnect/mediatek/mt8195.c
-+++ b/drivers/interconnect/mediatek/mt8195.c
-@@ -325,7 +325,6 @@ static struct platform_driver mtk_emi_icc_mt8195_driver = {
- 	.driver = {
- 		.name = "emi-icc-mt8195",
- 		.of_match_table = mtk_mt8195_emi_icc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- 	.probe = mtk_emi_icc_probe,
- 	.remove = mtk_emi_icc_remove,
-diff --git a/drivers/interconnect/mediatek/mt8196.c b/drivers/interconnect/mediatek/mt8196.c
-index df5a975f0ad6..04dac256a114 100644
---- a/drivers/interconnect/mediatek/mt8196.c
-+++ b/drivers/interconnect/mediatek/mt8196.c
-@@ -369,7 +369,6 @@ static struct platform_driver mtk_emi_icc_mt8196_driver = {
- 	.driver = {
- 		.name = "emi-icc-mt8196",
- 		.of_match_table = mtk_mt8196_emi_icc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- 	.probe = mtk_emi_icc_probe,
- 	.remove = mtk_emi_icc_remove,
-diff --git a/drivers/interconnect/qcom/eliza.c b/drivers/interconnect/qcom/eliza.c
-index ad03adef79ba..c6631a9779a8 100644
---- a/drivers/interconnect/qcom/eliza.c
-+++ b/drivers/interconnect/qcom/eliza.c
-@@ -1572,7 +1572,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-eliza",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/glymur.c b/drivers/interconnect/qcom/glymur.c
-index 9b9ed99ef242..0c144ca9192b 100644
---- a/drivers/interconnect/qcom/glymur.c
-+++ b/drivers/interconnect/qcom/glymur.c
-@@ -2530,7 +2530,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-glymur",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/hawi.c b/drivers/interconnect/qcom/hawi.c
-index 6ece9828c62d..150bdecad3a6 100644
---- a/drivers/interconnect/qcom/hawi.c
-+++ b/drivers/interconnect/qcom/hawi.c
-@@ -2008,7 +2008,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-hawi",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/kaanapali.c b/drivers/interconnect/qcom/kaanapali.c
-index d6e7327bfd7f..91fdb9dc9d5d 100644
---- a/drivers/interconnect/qcom/kaanapali.c
-+++ b/drivers/interconnect/qcom/kaanapali.c
-@@ -1835,7 +1835,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-kaanapali",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/kuno.c b/drivers/interconnect/qcom/kuno.c
-index 546622cf8cea..0ec05b41e055 100644
---- a/drivers/interconnect/qcom/kuno.c
-+++ b/drivers/interconnect/qcom/kuno.c
-@@ -968,7 +968,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-kuno",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/maili.c b/drivers/interconnect/qcom/maili.c
-index e5eed7f998f9..0a65d244a7fb 100644
---- a/drivers/interconnect/qcom/maili.c
-+++ b/drivers/interconnect/qcom/maili.c
-@@ -2071,7 +2071,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-maili",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/milos.c b/drivers/interconnect/qcom/milos.c
-index 8b5b5ee53e3b..7e3e7b85ad85 100644
---- a/drivers/interconnect/qcom/milos.c
-+++ b/drivers/interconnect/qcom/milos.c
-@@ -1899,7 +1899,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-milos",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/msm8909.c b/drivers/interconnect/qcom/msm8909.c
-index e222cba14b8e..73a48323f1f1 100644
---- a/drivers/interconnect/qcom/msm8909.c
-+++ b/drivers/interconnect/qcom/msm8909.c
-@@ -1319,7 +1319,6 @@ static struct platform_driver msm8909_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8909",
- 		.of_match_table = msm8909_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(msm8909_noc_driver);
-diff --git a/drivers/interconnect/qcom/msm8937.c b/drivers/interconnect/qcom/msm8937.c
-index a9a84f276e1b..e6b85d2a8464 100644
---- a/drivers/interconnect/qcom/msm8937.c
-+++ b/drivers/interconnect/qcom/msm8937.c
-@@ -1340,7 +1340,6 @@ static struct platform_driver msm8937_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8937",
- 		.of_match_table = msm8937_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(msm8937_noc_driver);
-diff --git a/drivers/interconnect/qcom/msm8939.c b/drivers/interconnect/qcom/msm8939.c
-index fe249e906259..53384d3bdea3 100644
---- a/drivers/interconnect/qcom/msm8939.c
-+++ b/drivers/interconnect/qcom/msm8939.c
-@@ -1424,7 +1424,6 @@ static struct platform_driver msm8939_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8939",
- 		.of_match_table = msm8939_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(msm8939_noc_driver);
-diff --git a/drivers/interconnect/qcom/msm8974.c b/drivers/interconnect/qcom/msm8974.c
-index c020c61126ca..d5260609e72d 100644
---- a/drivers/interconnect/qcom/msm8974.c
-+++ b/drivers/interconnect/qcom/msm8974.c
-@@ -1592,7 +1592,6 @@ static struct platform_driver msm8974_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8974",
- 		.of_match_table = msm8974_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(msm8974_noc_driver);
-diff --git a/drivers/interconnect/qcom/msm8976.c b/drivers/interconnect/qcom/msm8976.c
-index 11100264ef69..9ee6ff030234 100644
---- a/drivers/interconnect/qcom/msm8976.c
-+++ b/drivers/interconnect/qcom/msm8976.c
-@@ -1431,7 +1431,6 @@ static struct platform_driver msm8976_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8976",
- 		.of_match_table = msm8976_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(msm8976_noc_driver);
-diff --git a/drivers/interconnect/qcom/msm8996.c b/drivers/interconnect/qcom/msm8996.c
-index 7fc808cc5975..f4e15288388f 100644
---- a/drivers/interconnect/qcom/msm8996.c
-+++ b/drivers/interconnect/qcom/msm8996.c
-@@ -2113,7 +2113,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-msm8996",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	}
- };
- static int __init qnoc_driver_init(void)
-diff --git a/drivers/interconnect/qcom/nord.c b/drivers/interconnect/qcom/nord.c
-index b3ca5675e7c8..b6429c5639b7 100644
---- a/drivers/interconnect/qcom/nord.c
-+++ b/drivers/interconnect/qcom/nord.c
-@@ -2662,7 +2662,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-nord",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/osm-l3.c b/drivers/interconnect/qcom/osm-l3.c
-index ecad636b53e0..812fada89021 100644
---- a/drivers/interconnect/qcom/osm-l3.c
-+++ b/drivers/interconnect/qcom/osm-l3.c
-@@ -299,7 +299,6 @@ static struct platform_driver osm_l3_driver = {
- 	.driver = {
- 		.name = "osm-l3",
- 		.of_match_table = osm_l3_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(osm_l3_driver);
-diff --git a/drivers/interconnect/qcom/qcm2290.c b/drivers/interconnect/qcom/qcm2290.c
-index d4a8142c6ac4..867747f66502 100644
---- a/drivers/interconnect/qcom/qcm2290.c
-+++ b/drivers/interconnect/qcom/qcm2290.c
-@@ -1370,7 +1370,6 @@ static struct platform_driver qcm2290_noc_driver = {
- 	.driver = {
- 		.name = "qnoc-qcm2290",
- 		.of_match_table = qcm2290_noc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qcm2290_noc_driver);
-diff --git a/drivers/interconnect/qcom/qcs615.c b/drivers/interconnect/qcom/qcs615.c
-index 017a6017421f..613a98f3bfac 100644
---- a/drivers/interconnect/qcom/qcs615.c
-+++ b/drivers/interconnect/qcom/qcs615.c
-@@ -1699,7 +1699,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-qcs615",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/qcs8300.c b/drivers/interconnect/qcom/qcs8300.c
-index ebf167182572..7ac55f71ad9e 100644
---- a/drivers/interconnect/qcom/qcs8300.c
-+++ b/drivers/interconnect/qcom/qcs8300.c
-@@ -2356,7 +2356,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-qcs8300",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sa8775p.c b/drivers/interconnect/qcom/sa8775p.c
-index 998a22d9d46d..a3fc2593e81d 100644
---- a/drivers/interconnect/qcom/sa8775p.c
-+++ b/drivers/interconnect/qcom/sa8775p.c
-@@ -2689,7 +2689,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sa8775p",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sar2130p.c b/drivers/interconnect/qcom/sar2130p.c
-index 34cb3fc1f995..ab18fc0f3727 100644
---- a/drivers/interconnect/qcom/sar2130p.c
-+++ b/drivers/interconnect/qcom/sar2130p.c
-@@ -1738,7 +1738,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sar2130p",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sc7180.c b/drivers/interconnect/qcom/sc7180.c
-index a2f5445c1954..55d251ade8e8 100644
---- a/drivers/interconnect/qcom/sc7180.c
-+++ b/drivers/interconnect/qcom/sc7180.c
-@@ -1796,7 +1796,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sc7180",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sc7280.c b/drivers/interconnect/qcom/sc7280.c
-index da21db2bdb7f..31545109cc43 100644
---- a/drivers/interconnect/qcom/sc7280.c
-+++ b/drivers/interconnect/qcom/sc7280.c
-@@ -2048,7 +2048,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sc7280",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sc8180x.c b/drivers/interconnect/qcom/sc8180x.c
-index fef77cd2bf69..612387b13dfb 100644
---- a/drivers/interconnect/qcom/sc8180x.c
-+++ b/drivers/interconnect/qcom/sc8180x.c
-@@ -1898,7 +1898,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sc8180x",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sc8280xp.c b/drivers/interconnect/qcom/sc8280xp.c
-index 15e284fcd89a..e0e15e7646c8 100644
---- a/drivers/interconnect/qcom/sc8280xp.c
-+++ b/drivers/interconnect/qcom/sc8280xp.c
-@@ -2734,7 +2734,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sc8280xp",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sdm670.c b/drivers/interconnect/qcom/sdm670.c
-index 9280921d44d2..ab13385a284c 100644
---- a/drivers/interconnect/qcom/sdm670.c
-+++ b/drivers/interconnect/qcom/sdm670.c
-@@ -1522,7 +1522,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sdm670",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sdm845.c b/drivers/interconnect/qcom/sdm845.c
-index 1c434fd12ead..5ba20d2a2c1c 100644
---- a/drivers/interconnect/qcom/sdm845.c
-+++ b/drivers/interconnect/qcom/sdm845.c
-@@ -1785,7 +1785,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sdm845",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sdx55.c b/drivers/interconnect/qcom/sdx55.c
-index 876788a14e6e..ed247868017d 100644
---- a/drivers/interconnect/qcom/sdx55.c
-+++ b/drivers/interconnect/qcom/sdx55.c
-@@ -905,7 +905,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sdx55",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sdx65.c b/drivers/interconnect/qcom/sdx65.c
-index 92003df39ea4..fe0dcd987a60 100644
---- a/drivers/interconnect/qcom/sdx65.c
-+++ b/drivers/interconnect/qcom/sdx65.c
-@@ -889,7 +889,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sdx65",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sdx75.c b/drivers/interconnect/qcom/sdx75.c
-index 5cfccc6cfd1b..35b02d76f6f2 100644
---- a/drivers/interconnect/qcom/sdx75.c
-+++ b/drivers/interconnect/qcom/sdx75.c
-@@ -1020,7 +1020,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sdx75",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/shikra.c b/drivers/interconnect/qcom/shikra.c
-index c5593a08c01a..e309b6b1641b 100644
---- a/drivers/interconnect/qcom/shikra.c
-+++ b/drivers/interconnect/qcom/shikra.c
-@@ -1816,7 +1816,6 @@ static struct platform_driver shikra_qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-shikra",
- 		.of_match_table = shikra_qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm6115.c b/drivers/interconnect/qcom/sm6115.c
-index e1cd898bc943..d18863388cc0 100644
---- a/drivers/interconnect/qcom/sm6115.c
-+++ b/drivers/interconnect/qcom/sm6115.c
-@@ -1405,7 +1405,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm6115",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm6350.c b/drivers/interconnect/qcom/sm6350.c
-index 8680d242ccfa..a865f1b1b4a5 100644
---- a/drivers/interconnect/qcom/sm6350.c
-+++ b/drivers/interconnect/qcom/sm6350.c
-@@ -1968,7 +1968,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm6350",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sm7150.c b/drivers/interconnect/qcom/sm7150.c
-index d212a50e3cbb..ce4cf10590f7 100644
---- a/drivers/interconnect/qcom/sm7150.c
-+++ b/drivers/interconnect/qcom/sm7150.c
-@@ -1718,7 +1718,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm7150",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm8250.c b/drivers/interconnect/qcom/sm8250.c
-index 2b811b5cd216..535e271410e9 100644
---- a/drivers/interconnect/qcom/sm8250.c
-+++ b/drivers/interconnect/qcom/sm8250.c
-@@ -1980,7 +1980,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8250",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sm8350.c b/drivers/interconnect/qcom/sm8350.c
-index d92c26bee595..4c18dfc04bb4 100644
---- a/drivers/interconnect/qcom/sm8350.c
-+++ b/drivers/interconnect/qcom/sm8350.c
-@@ -1796,7 +1796,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8350",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- module_platform_driver(qnoc_driver);
-diff --git a/drivers/interconnect/qcom/sm8450.c b/drivers/interconnect/qcom/sm8450.c
-index 54c860b16eb0..9b4262134a0c 100644
---- a/drivers/interconnect/qcom/sm8450.c
-+++ b/drivers/interconnect/qcom/sm8450.c
-@@ -1824,7 +1824,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8450",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm8550.c b/drivers/interconnect/qcom/sm8550.c
-index 535097eab537..a2aa2ed61bbc 100644
---- a/drivers/interconnect/qcom/sm8550.c
-+++ b/drivers/interconnect/qcom/sm8550.c
-@@ -1593,7 +1593,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8550",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm8650.c b/drivers/interconnect/qcom/sm8650.c
-index 1967475b9132..f14c609b6dcb 100644
---- a/drivers/interconnect/qcom/sm8650.c
-+++ b/drivers/interconnect/qcom/sm8650.c
-@@ -1937,7 +1937,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8650",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/sm8750.c b/drivers/interconnect/qcom/sm8750.c
-index 1486c0b8f4c1..b862c992389c 100644
---- a/drivers/interconnect/qcom/sm8750.c
-+++ b/drivers/interconnect/qcom/sm8750.c
-@@ -1515,7 +1515,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-sm8750",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/qcom/x1e80100.c b/drivers/interconnect/qcom/x1e80100.c
-index 2ba2823c7860..cdedeb477360 100644
---- a/drivers/interconnect/qcom/x1e80100.c
-+++ b/drivers/interconnect/qcom/x1e80100.c
-@@ -1904,7 +1904,6 @@ static struct platform_driver qnoc_driver = {
- 	.driver = {
- 		.name = "qnoc-x1e80100",
- 		.of_match_table = qnoc_of_match,
--		.sync_state = icc_sync_state,
- 	},
- };
- 
-diff --git a/drivers/interconnect/samsung/exynos.c b/drivers/interconnect/samsung/exynos.c
-index 9a4789fadac2..abaf93e6b9fc 100644
---- a/drivers/interconnect/samsung/exynos.c
-+++ b/drivers/interconnect/samsung/exynos.c
-@@ -183,7 +183,6 @@ static int exynos_generic_icc_probe(struct platform_device *pdev)
- static struct platform_driver exynos_generic_icc_driver = {
- 	.driver = {
- 		.name = "exynos-generic-icc",
--		.sync_state = icc_sync_state,
- 	},
- 	.probe = exynos_generic_icc_probe,
- 	.remove = exynos_generic_icc_remove,
+v16: https://lore.kernel.org/all/20261201130303.14530-1-tzungbi@kernel.org
+- Rebase onto next-20261130.
+
+v15: https://lore.kernel.org/all/20261102161710.24076-1-tzungbi@kernel.org
+- Rebase onto v7.4-rc1.
+- Fix resource and kthread cleanup on error paths in KUnit tests.
+- Rename revocable struct members in GPIO and reset subsystems.
+- Separate patch 4 (KUnit tests for reset controller) out.
+
+v14: https://lore.kernel.org/all/20261011121246.162759-1-tzungbi@kernel.org
+- Rebase onto next-20261009.
+- See changelogs in [PATCH v14 1/5] and [PATCH v14 2/5] for revocable
+  API and KUnit test updates.
+- Add patches 4 and 5 for the reset controller framework.
+
+v13: https://lore.kernel.org/all/20260912123529.7951-1-tzungbi@kernel.org
+- Rebase onto next-20260911.
+
+v12: https://lore.kernel.org/all/20260908134223.13638-1-tzungbi@kernel.org
+- Rebase onto next-20260907.
+- Drop patch 4 and 5.
+
+v11: https://lore.kernel.org/all/20260513091043.6766-1-tzungbi@kernel.org
+- Rebase onto v7.1-rc3.
+- Squash patches 4 to 7 into patch 3.  A single patch for GPIO.
+
+v10: https://lore.kernel.org/all/20260508105448.31799-1-tzungbi@kernel.org
+- Unify handling of embedded and dynamic allocation.
+
+v9: https://lore.kernel.org/all/20260427135841.96266-1-tzungbi@kernel.org
+- Rebase onto v7.1-rc1.
+- Remove the selftests patch as it makes less sense to test revocable
+  APIs via kselftests.
+- Merge patches 7 to 11 from
+  https://lore.kernel.org/all/20260213092958.864411-1-tzungbi@kernel.org
+  into the series.
+- Merge patch from
+  https://lore.kernel.org/all/20250923075302.591026-5-tzungbi@kernel.org
+- Merge patch from
+  https://lore.kernel.org/all/20250912081718.3827390-6-tzungbi@kernel.org
+
+v8: https://lore.kernel.org/all/20260213092307.858908-1-tzungbi@kernel.org
+- Rework on the revocable APIs.  See changelog in [PATCH v8 1/3] for details.
+
+v7: https://lore.kernel.org/all/20260116080235.350305-1-tzungbi@kernel.org
+- Rebase onto next-20260115.
+
+v6: https://lore.kernel.org/all/20251106152330.11733-1-tzungbi@kernel.org
+- Rebase onto next-20251106.
+- Separate revocable core and use cases.
+
+v5: https://lore.kernel.org/all/20251016054204.1523139-1-tzungbi@kernel.org
+- Rebase onto next-20251015.
+- Add more context about the PoC.
+- Support multiple revocable providers in the PoC.
+
+v4: https://lore.kernel.org/all/20250923075302.591026-1-tzungbi@kernel.org
+- Rebase onto next-20250922.
+- Remove the 5th patch from v3.
+- Add fops replacement PoC in 5th - 7th patches.
+
+v3: https://lore.kernel.org/all/20250912081718.3827390-1-tzungbi@kernel.org
+- Rebase onto https://lore.kernel.org/all/20250828083601.856083-1-tzungbi@kernel.org
+  and next-20250912.
+- The 4th patch changed accordingly.
+
+v2: https://lore.kernel.org/all/20250820081645.847919-1-tzungbi@kernel.org
+- Rename "ref_proxy" -> "revocable".
+- Add test cases in Kunit and selftest.
+
+v1: https://lore.kernel.org/all/20250814091020.1302888-1-tzungbi@kernel.org
+
+Tzung-Bi Shih (4):
+  revocable: Revocable resource management
+  revocable: Add KUnit test cases
+  gpio: Leverage revocable for accessing struct gpio_chip
+  reset: Leverage revocable for accessing struct reset_controller_dev
+
+ .../driver-api/driver-model/index.rst         |   1 +
+ .../driver-api/driver-model/revocable.rst     | 440 +++++++++++++
+ MAINTAINERS                                   |  11 +
+ drivers/base/Makefile                         |   2 +-
+ drivers/base/revocable.c                      | 307 +++++++++
+ drivers/base/test/Kconfig                     |   5 +
+ drivers/base/test/Makefile                    |   2 +
+ drivers/base/test/revocable-test.c            | 607 ++++++++++++++++++
+ drivers/gpio/gpiolib-cdev.c                   |  70 +-
+ drivers/gpio/gpiolib-sysfs.c                  |  32 +-
+ drivers/gpio/gpiolib.c                        | 268 ++++----
+ drivers/gpio/gpiolib.h                        |  29 +-
+ drivers/reset/core.c                          | 126 ++--
+ include/linux/reset-controller.h              |   3 +
+ include/linux/revocable.h                     | 222 +++++++
+ 15 files changed, 1795 insertions(+), 330 deletions(-)
+ create mode 100644 Documentation/driver-api/driver-model/revocable.rst
+ create mode 100644 drivers/base/revocable.c
+ create mode 100644 drivers/base/test/revocable-test.c
+ create mode 100644 include/linux/revocable.h
 
 -- 
-2.56.1
+2.53.0
 
