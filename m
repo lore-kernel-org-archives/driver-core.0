@@ -1,66 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634883;
-	b=0mKxhJVAmDqxd8euio5X0sz8/72kxtBPse+WkuRwjGGFHXVPpTIll24nRfupKJ6okQt6
-	 +Pg/aykXTa9ru+8XIh3eph5ZG7jA0nSh+OlZK5iXiUHYqd4kHOcj5AezeUVUU5HdEsMHg
-	 hSTZMKD1KRcZepBZuB0/utSz3yXOrsXy6ABGingvmRU6vUeY+WcJBeMvRCfZvpFUKIxUe
-	 T5sr8v03/5bt6QV/cFXFJpGFoNTN6pfw+rkKKVKY1+o7yaM1RkOZAxE3xYn2sLGa+9/jt
-	 gNQ6e07dstzayCbMxzW1R+G1rA/XiMU9wNNmopA5ElhEmqEQmJIn3UatqeLDU0KWLzA==
+	t=1796635910;
+	b=L++fnV2/0/I0ZgIwWkgIXEN2zcZoIJUX4o6CYXy4JizbCQf/Gdcx4ZWrm1K4i+1nLxpj
+	 rMfMeeqlW6suKBNrCI6pFvn2VIrtoharMPPINZqD4wce1aVNzGnn7XmwdrGV5c4qmA2Bv
+	 mjqoE4WR3r6HjlTt2erupXhofL1RyxYG5uTkfaivdOQS0xDZVhrOFn9hgrhOrTCapPFwU
+	 tqq33gwLjGmN0XvzqL+qVKSWdyUo6SVJUzQg1RHQ3sOpvzwU+Pd5RuCjrOyuz67u4tNmr
+	 xKdrCb50THHklFtTr7WyrV12mO//lXM97eFJ4Hxh+abnu1x35UTxskrKRY44fefda4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635910;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
-	b=xhdcjHfxm+G0Mbv1uFtVHaYruuEmfNGYL41W9eYml2gxJUu6vgP34GZsiclcdPjs11jW
-	 Q7gvJ3xny+RbnlyRSmUf7LmeVt8DiHwRHuEx3cO+kqeoIgEFp3v8m9YMsuYe34D0Z5qQ/
-	 R7Sv/KWPIRj9muCBJ71SKvIgB4jNeof8PLRUqqsb9x/5OqP/Sn4Pp8QhXXtREP0Lq7B8Q
-	 2qC10Zcp4TG6mnBWymOpTw+elZnwVrN+DUWBrNvUg/jkULURo6KZbZ/M1KSJdovj/N4Pd
-	 Np5tlyjrSyXI7WDldlWlDWqt2Lbv2yHhW/AFxP7z61gW55sEjBSURraPcMdW68lp+qw==
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
+	b=1iCnbkwtToIx854jz0PqmhMBVhBQ2dDrPer+A1x/80Wepb5KZngL75N2Nh0QHBH0fGTi
+	 02kQThpn+G5QbqxKw2GK6Cz06tu28z/0s/qUpfTXbe70KeykQO913gsyALu+BAXXp5ezg
+	 06SnjPk2GrdWbtxfv88b6ibyaAj45msUpdlSnzdor3DNI0an/hHw+yAcJiq33QwSXvK7o
+	 NZBu8MSltRc/vwDWPhVhIVcTvkuLlIQDUkWOjYb7sAMH6oQXkkN9l55XhFFuPavNUX2KL
+	 TlGTjN9iVvOK98JV5d0R6jWZiFOUG31pw66MxxuOZrqW0zPcodFOTaUGDw5F2FjlA4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D37A5606A31D;
-	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C89606A68B;
+	Mon,  7 Dec 2026 09:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1B3B01F00936;
-	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lM3XaqUs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0F01F00A10;
+	Mon,  7 Dec 2026 09:31:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796634883;
-	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
+	s=k20260515; t=1796635909;
+	bh=FxuK05PLRbwy7sNPEJGHahSJXm3txp/yBgs41EN6uSo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NK8807E1LwVjWpXqfyMrSPL10shJWBcIb3kCVWa7f/BFH0PR3D9jWGRDchOOL1IQb
-	 GmYefdjhv+mjnooLXYyGAYCjNMwqNiSwJboLn9Kz7w3OPA2a2HQfvFQNe/wJvloYGC
-	 Ok1AnmX/SculmGhRpClZ2GqKB3r43ejkOOtOvrpU6fa8J1V27GPHmBXKcwsZXRv3hi
-	 /R54DLXaEYULIJdQ4MusYACDsXv2JKwXnt3FYwN72LCGRAKOufwV0FsIHWiF+5iqWe
-	 uOv3PBywE6HypGRt7jI5y+AbHosRri1u9zMB7P6LjIxsJlVeMIV/RMF7ytPAt0HoNB
-	 ZRkBEaX2zobww==
-Date: Mon, 7 Dec 2026 10:14:41 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <tsulqd4bexiv6hmru3lchcoo34aiaiy3vbeqr4kelkepqp7gwy@ulxy5wth3jgf>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
+	b=lM3XaqUsliRCi0WOqDU9EXXJQN0aUtdiSgGnFSrWqCaYHBFRmYi3yTa0Z3U9BQWUy
+	 9DKIZ3wpOYqu/i32KcHoHjuMKXfEkBug7kerOdzWAHlJTFNfAA1MCZf5SHb1aDLP3Q
+	 e9Hl+PPVE6HoVC7PUENzmorQP0t0wnjT/Kc4fj8lv5b5GYH7OLb/RqF+fYVex0P/4h
+	 dvOejma7fAf15UDp2ddbtalzurl9H7zjIfFmJU/EfWBiNVKfJDgoZ6k7svZXYDcSH9
+	 DmacMhvwKdeSDJQa6Sqz+6rgh9UuHOiCTKi2bK/OGD4fX3mwzBavFGafuOTgLlWdcW
+	 F4RxAbtYXSpCg==
+Date: Mon, 7 Dec 2026 09:31:45 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Wake Liu <wakel@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arch_topology: Always call cpu_smt_set_num_threads() at
+ init
+Message-ID: <20261207-opalescent-porcupine-of-pluck-3cfa1c@sudeepholla>
+References: <20261205133717.1004788-1-wakel@google.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -72,18 +68,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
+In-Reply-To: <20261205133717.1004788-1-wakel@google.com>
 
-On Fri, Dec 04, 2026 at 01:29:07PM +0100, Alejandro Colomar wrote:
-> Hi,
+On Sat, Dec 05, 2026 at 01:37:17PM +0000, Wake Liu wrote:
+> Currently cpu_smt_set_num_threads() is only called at the end of
+> parse_socket() and parse_acpi_topology(). Several initialization paths
+> in init_cpu_topology() return without ever calling it, including DT
+> systems without a /cpus or /cpus/cpu-map node (such as arm64 virtual
+> machines without a DT topology map), early error returns in
+> parse_socket() when parse_cluster() fails on a socket node, early error
+> returns in parse_acpi_topology() when PPTT is absent or invalid, and
+> systems with neither ACPI nor a populated DT.
 > 
-> Here's a gentle ping on this patch set.
+> In addition, if parse_dt_topology() fails after parse_socket() succeeds
+> (for example, when a possible CPU has package_id < 0),
+> init_cpu_topology() discards the topology via reset_cpu_topology() but
+> leaves SMT control enabled with the discarded max_smt_thread_num.
 > 
+> When cpu_smt_set_num_threads() is never called on an architecture that
+> selects CONFIG_HOTPLUG_SMT (such as arm64), kernel/cpu.c leaves
+> cpu_smt_control as CPU_SMT_ENABLED, cpu_smt_max_threads as 0, and
+> cpu_smt_num_threads as UINT_MAX. Reading
+> /sys/devices/system/cpu/smt/control then hits control_show() and prints
+> "-1" instead of "notsupported", violating the sysfs ABI and failing LTP
+> sys_cpu_smt01.
+> 
+> Have parse_acpi_topology() update the file-scope max_smt_thread_num
+> instead of a shadowed local variable, reset max_smt_thread_num to 1
+> alongside reset_cpu_topology() on any topology parsing error, and call
+> cpu_smt_set_num_threads() unconditionally once in init_cpu_topology().
 >
 
-While I agree with the ping and would love to move this series forward
-too, could you please trim your responses? There's no need to include the
-entire cover letter here.
+I have a series of fixes that addressed a set of issues reported by
+sashiko [1]. Let me know they address the issue you are trying to here.
 
-Thanks,
-Bart
+-- 
+Regards,
+Sudeep
+
+[1] https://lore.kernel.org/all/20261111100331.2945297-1-sudeep.holla@kernel.org
