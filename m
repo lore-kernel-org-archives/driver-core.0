@@ -1,90 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635927;
-	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
-	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
-	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
-	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
-	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
+	t=1796636476;
+	b=JSqKlSOgFSlr87jHardXSYvP9Q0AkSkLJKwXDIqMIrl+x6kZFUsqNfznWemYvusT/znr
+	 4hUueBapAaADiXy7Uk6CX78MggM5tYnBQDw0IxS9v7LB1P3h3mb83MgFgVe25EHZ9lO/b
+	 D7XQDNrriDH5fQYwsMQJP6yaCx2eyZ5Pf0DUCcCYPshx9FEpdM9UQ1VMgkzcVRRBTuvSj
+	 lfXXuE0+2R1VA6hITEOOnZdOY9+TnE/DDZXSind4LBun3I9rmpc6qiAnFJFre/gF4CwEF
+	 1AD6U2i2B8QPT1STStNwBcuIr3UGQBj+fCqh/LEGPB8/MH4zlwHHZx48eu8OMWd3HQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
-	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
-	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
-	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
-	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636476;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Bt1cc8g4XE8ryyc+izWCIx1np0o1LZVYSaiXW15Log0=;
+	b=L6HkV41ZF/LH0jwc3SYjlViGNCZZ/tFlFqBLE0BZCGDPjRCks+T/2Y1wSCGtBmQT7zbD
+	 cOlulYt0nEGGmobySZohvzTJGfv+QCCzSCh1zRz4lMahh+VOF72WONC61FsFDAfSngqHy
+	 q/IJrr1CncmgxvfF+GzDbvLqBnaRXPDNRmyX4bEtn5Kur7S/k+DgxGCwGYWFCMOS1pQL9
+	 aUNCOAE9uDQGQN7c3d1zI5UTosdimJWiDRGEoiuhMlsfqqEUf/1z1hVivz8+ysoslzglG
+	 qQfOPb5zHQHfpw5fp5cHNoiuW4etDQMXBEtS8JXTCz/od9tHxRPAfgt6avdaj0NJ89Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYgywqnl;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
-	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8C4606A31D
+	for <driver-core@lists.linux.dev>; Mon,  7 Dec 2026 09:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
-	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635926;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
-	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
-	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
-	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
-	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
-	 nV7EIgUNxN8fg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YYgywqnl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796636476; x=1828172476;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Bt1cc8g4XE8ryyc+izWCIx1np0o1LZVYSaiXW15Log0=;
+  b=YYgywqnlUFGnHAxae4ugBCtSbTZbdfyalsw0PRJLJrUt+KDMx/RaP+VJ
+   s27BD5QK+DS596g4ZoLDHveoS50AQOlHvwnlXSu0fgR4ecbzrBVsDF7HL
+   zte5YuXA2XqJtCcR3Bt78EOid6dcxJudTXsroi5ELZufqIKWo4W92yO/d
+   LhvnDHOgy5LhAiluv/iRvaLAsrBE+IpChBp3CwrAKCkW0RhPSOKVlcL4Q
+   gXFkbVivaMe4v2D9/0xDQ2nWUuGYf/0r48epPp5lbcRK7ucwTD6xi9m5g
+   xKqmLC/CQOE9ZLs/fFKJcOhPZTZU6VG4MYxb+pUaza415lHeB0YhlrJJx
+   g==;
+X-CSE-ConnectionGUID: DUI30brtQzOs95uYVXdeqg==
+X-CSE-MsgGUID: Axh+da3CTyOU4TQgHCFY6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5444661"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5444661"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:41:16 -0800
+X-CSE-ConnectionGUID: EXPfZmHgQnq1wa14zw/niA==
+X-CSE-MsgGUID: PyjFa9iGTwiurRwwxZuFMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14520707"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:41:12 -0800
+Date: Mon, 7 Dec 2026 11:41:09 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
-In-Reply-To: <20261116144103.GU11319@unreal>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
- <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
- <20261116144103.GU11319@unreal>
-Date: Mon, 07 Dec 2026 15:01:52 +0530
-Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
+	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH v3 1/3] ASoC: codecs: nau8360: set val_bits to the widest
+ register size
+Message-ID: <axZ_NeJwcdsysuOE@ashevche-desk.local>
+References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
+ <20261129-regmap-kunit-val-bits-v3-1-499917221d04@gmail.com>
+ <axE-k8qzXfr0lCP8@ashevche-desk.local>
+ <CAJsKa+5ub9gvgXt+K-kT7-MuvGLCAWhs4OC4dQqYHQMCkSdXLA@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -94,66 +89,33 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJsKa+5ub9gvgXt+K-kT7-MuvGLCAWhs4OC4dQqYHQMCkSdXLA@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Leon Romanovsky <leon@kernel.org> writes:
+On Sun, Dec 06, 2026 at 12:12:21PM +0000, Raffaele Tranfaglia wrote:
+> On Thu, 3 Dec 2026 at 10:04, Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> > I was asking last round (and sorry if I don't remember the answer) if we can
+> > use val_bits == 0 in this case like other custom cases use?
+> 
+> val_bits == 0 would work for the writes, but the users I found that
+> leave it at 0 (ad4130, ad4170-4, phy-cadence-sierra) have no cache,
+> while nau8360 uses a maple cache. With val_bits == 0, cache_word_size
+> and val_bytes become 0: the debugfs registers file prints the values
+> with a width of 2 * val_bytes, so they would disappear from the dump,
+> and regcache_get_val()/regcache_set_val() BUG() on a word size of 0.
+> nau8360 does not reach those today since it has no raw bus, but it
+> seems fragile, so I would prefer to keep val_bits = 32, the size of the
+> widest register.
 
-> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
->> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
->> > > +static inline bool
->> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
->> > > +{
->> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
->> > > +
->> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
->> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
->> > > +}
->> > > +
->> > 
->> > Could you clarify how this series will work alongside device acceptance
->> > and private-memory access?
->> > 
->> > In particular, what should callers of device_cc_accepted() use under
->> > this model?
->> 
->> Who is calling device_cc_accepted? I thought we were keeping that
->> internal to the DMA PI?
->> 
->> > My understanding is that trust describes the operating
->> > policy, not TDISP acceptance or DMA access to private memory.
->> 
->> Right.
->> 
->> > Therefore,
->> > neither FULL nor ADVERSARY alone indicates whether a device can access
->> > private memory?
->> 
->> Right.
->> 
->> Once you turn on TDISP you effectively activate DMA, just like turning
->> on the IOMMU.
->> 
->> Userspace then gets to choose how the rest of the system behavess. You
->> can still run a strict viommu with an adversarial driver even if you
->> enabled TDISP and can DMA to all memory.
->> 
->> I don't know if many people would choose that combination, but it is
->> there.
->> 
->> > You also mention that once a trust level other than DISABLED is set, it
->> > cannot be changed during the device's lifetime. If a device initially
->> > operates in ADVERSARY mode and later attestation justifies FULL
->> > operation, is that transition intentionally unsupported for the existing
->> > device object? As documented, unbind/rebind and reset preserve the
->> > committed level.
->> 
->> I think it should only be for the duration of a bound driver?
->
-> For now, I decided to disallow state changes because the IOMMU may outlive the
-> bound device. Unbinding does not fully reset the device, so we must quiesce it
-> to ensure complete security.
->
+So, neither solution is good as I read the above. val_bits == 0 seems
+the worse, though.
 
-Can we allow this when the guest has no IOMMU and uses dma-direct instead?
+-- 
+With Best Regards,
+Andy Shevchenko
 
--aneesh
+
