@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768655;
-	b=Iu0utzkZ3SVWudJ/0nwZdp5fkp6uTa9RLh6l8eOqtuOHWOnFCkRUvE3j7WPFnh1fJ1iw
-	 XLoesvhI/4plC0p6OiilLJJpNehTIJV0rdULbHjUJ99pn8hTxLa1ErB02PXNUvUpDHtai
-	 VKB0JvbvikiGig2B+dzObvX7VpjkPwVju6s4g75TRNBmAesh+aE0xIgI3ezJAOX+J3/4/
-	 T6y85vj+bl/Y97KR+R2QHphuAcw9U337/1f79nAEWw0UgbCfjJ20exMrjD98LKqY7Xqwy
-	 4m8PvhxA1NLca4qul7UnI50GYW7cjPnzKMN+Tpct/mlYjrHUGHqX7klzh0OqF8UVNxw==
+	t=1796768657;
+	b=CPom9wHW02066+kgqpcWacw+KyIKA0oWneiktLO0m3Uc3D0Xi5GLKQhTM9HENQhDkkDW
+	 ZsprBXnXTw2Q49AfbiFYLl8HfQSxy8lARBXWYkvre6VzuonDlQmAD0dNFuXU+a/3IAW73
+	 cIQoZQFuclRoZoy0BxCfNw7lZegTIG1VadMOHHNpHm7GR7c+pckSmRkom+enbWUbX2Ijr
+	 BtAmvUEhfmob5IWMCrCizzc09zp7cha/4mg3BQhox2fv1Vmwnmt7HjpiU95Ob9ffo+w91
+	 btf51Mmi9H6rDQpUZWqJkeBskXq1syhiRUOdYnM8mhXc5nOUpvQBcw6PSJ5h0lSWfTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768657;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PBtNUSo7aygUXb4D75VczFz7n592G05zHlwMNWhtrmA=;
-	b=MIf8nHmgTUmG55zThA4DCiAF7ZHmcn7PG2ASe3zoYrh8qU9Z9aM+cL9YW+rDyXjQGPWz
-	 MoMXQZhC9ADfAWDV2F92beBpgoaSFpDmNsjl2GRE9hkJpk++DrRCTSjioOOx+4AAOhXMZ
-	 sXHYfFzl93+L/BPqGbcrFXjqV0m8kP6D9jUxY6deFb9/6MgWWRR8W+/6tOyB+EoNTXLTT
-	 UN9aX94uVb/WDDle7TgN9fURV1ROmFQ64haP99slyzeDYUeJkso9o1W84cXB2wy1t+UTE
-	 0uajH4e17h3wlJrN/bqFz1ZhorKwBkM1gvi9mfDUHK3hHC1Tel4h3K+L04QpuENLiLA==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u3UYr5ahEARqO2LEQFn0RkcP2qDjImPNw4UqfJpaLEc=;
+	b=eelkWIDdVNCRQdSED5KiyPFQLwVFkO23LTK91TUFta60Su0SLPRFiykhEtXztTygGb3N
+	 4aOFaa8alK8159ToRmM5n9oE3AWGvgL1ZnAeIPJU9dTPPKSTQli97x8i2th3BGz1FpETP
+	 SUP8E3wEnF5hOFKHKTR8YMGaDFgVDm9pB1Prilg8WvKqsK0m/5XTB1VlBEFQYCXYjUGq+
+	 ABt1aZi3lQx03CkN++NqgurmaTB+KXZIRqkC4cKFpoYbjJE+6pEdN09iPeD7UulRvzX9h
+	 8DLhZj/+QJZHjJZ+5/fU14ZcX6e8urs15+V83m95obqphClAGYrPPZ5+FCEtdjwcUJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qTW2lrRs;
-	arc=none smtp.remote-ip=91.218.175.239
-Received: from mta0.migadu.com (out-239.mta0.migadu.com [91.218.175.239])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsyXiFT1;
+	arc=none smtp.remote-ip=95.215.58.6
+Received: from mta1.migadu.com (out-6.mta1.migadu.com [95.215.58.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF5D606A32F
-	for <driver-core@lists.linux.dev>; Tue,  8 Dec 2026 22:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF5D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291E606A698
+	for <driver-core@lists.linux.dev>; Tue,  8 Dec 2026 22:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F291E606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qTW2lrRs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsyXiFT1
 X-Envelope-To: driver-core@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Fmt4wLBKky1d71tqhM/snkQkHJuOMUfr+ySAvBsb8qc=;
+DKIM-Signature: a=rsa-sha256; bh=5L7Tpjw81GakFLUog/haqtD0+mYUloz5FpC4iFqWODo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796768652; v=1; x=1797373452;
- b=qTW2lrRs55OJ7w7ZxTiFuV/StLhSYWqgUweFec67LPvT80/H1fooflhL/j0CnhWUlLjqC7Jz
- Hzh3jP+/fj5Jblz3viM+m/6e0CjC2M504fNgG1RtRpj5c69VGvGmeV7WAVsSsSnNZ8SVryH8/mn
- lGCxEfeJh7TufyH6II4PIs7g=
+ t=1796768654; v=1; x=1797373454;
+ b=fsyXiFT1qRIXfHxQDlB5jnrdPXmglbctgWJOy0lJkFvYgfYw+epGi5pwj8AVkFLYT1RILkDY
+ ZdvL+xaJoITGZYzqF6gfAGktE25yddRc9A/Fxyq9FQIY8c8epVllOkyxOBD1G7dlnYHcfFApBjW
+ RBJgACy7iSVYOBHiqIaGjb5c=
 X-Envelope-To: driver-core@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f42d00e9e415f5ac;
-	Tue, 08 Dec 2026 22:24:11 +0000
-X-Mizu-Trace-ID: f42d00e9e415f5ac
+Received: by mta12.migadu.com with ESMTPS id 012fb0d8c5435cb8;
+	Tue, 08 Dec 2026 22:24:14 +0000
+X-Mizu-Trace-ID: 012fb0d8c5435cb8
 X-Migadu-Flow: FLOW_OUT
 From: Usama Arif <usama.arif@linux.dev>
 To: Al Viro <viro@zeniv.linux.org.uk>,
@@ -76,10 +77,12 @@ To: Al Viro <viro@zeniv.linux.org.uk>,
 	kas@kernel.org,
 	harry@kernel.org
 Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH 0/3] seq_file: start with a 4K buffer regardless of PAGE_SIZE
-Date: Tue,  8 Dec 2026 14:23:31 -0800
-Message-ID: <20261208222408.67218-1-usama.arif@linux.dev>
+Subject: [PATCH 1/3] netfilter: xt_hashlimit: don't fail reads of large hash buckets
+Date: Tue,  8 Dec 2026 14:23:32 -0800
+Message-ID: <20261208222408.67218-2-usama.arif@linux.dev>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261208222408.67218-1-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -91,41 +94,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-seq_file allocates a PAGE_SIZE buffer on the first read, so with 64K
-pages reading /proc/<pid>/stat or a cgroup file takes a 64K buffer, all
-zeroed with init_on_alloc.  On a 72-CPU arm64 host with 64K pages,
-99.4% of the seq files closed in 10 seconds had returned less than 4K.
+dl_seq_show() and its v1/v2 variants print one hash bucket per record
+and return -1 once the seq_file buffer is full.  seq_read_iter() treats
+a negative return as an error, not as a request for a bigger buffer, so
+reading /proc/net/ip{,6}t_hashlimit/<name> fails with EPERM as soon as
+one bucket prints more than the first buffer, 4K with 4K pages.  With
+--hashlimit-htable-size 1 and a larger --hashlimit-htable-max, that
+takes about 60 IPv4 entries.
 
-In a 64K-page KVM guest on such a host, the series makes an open, read
-and close of /proc/self/stat 15% faster (2840 to 2405 ns), of
-/proc/self/status 11% faster (3923 to 3480 ns) and of cgroup.stat 14%
-faster (3075 to 2638 ns).  Nearly all of that is the zeroing: with
-init_on_alloc=0 the difference is under 20 ns.
+Return 0 instead.  seq_file then sees the overflow and retries the
+bucket with a larger buffer.
 
-Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
-instead of letting the buffer grow once a hash bucket prints more than
-the first buffer.  That already happens at 4K with 4K pages, and would
-happen at 4K everywhere after patch 3.  It can go through the netfilter
-tree, as long as it lands before patch 3.
+Fixes: 683a04cebc63 ("netfilter: xt_hashlimit does a wrong SEQ_SKIP")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ net/netfilter/xt_hashlimit.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Patch 2 lets the opener choose the first buffer size and has sysfs ask
-for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
-default first buffer for the rest, as kernels with 4K pages already do;
-larger records grow the buffer by doubling, as they do there.  Patches 2
-and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
-from vfs-7.5.kernfs.
- 
-Usama Arif (3):
-  netfilter: xt_hashlimit: don't fail reads of large hash buckets
-  seq_file: let the opener choose the first buffer size
-  seq_file: start with a 4K buffer regardless of PAGE_SIZE
-
- fs/seq_file.c                | 33 +++++++++++++++++++++------------
- fs/sysfs/file.c              | 10 ++++++++++
- include/linux/seq_file.h     | 15 +++++++++++++++
- net/netfilter/xt_hashlimit.c |  6 +++---
- 4 files changed, 49 insertions(+), 15 deletions(-)
-
+diff --git a/net/netfilter/xt_hashlimit.c b/net/netfilter/xt_hashlimit.c
+index f4b443ed42ba83..d23be405ad8956 100644
+--- a/net/netfilter/xt_hashlimit.c
++++ b/net/netfilter/xt_hashlimit.c
+@@ -1194,7 +1194,7 @@ static int dl_seq_show_v2(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show_v2(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
+@@ -1208,7 +1208,7 @@ static int dl_seq_show_v1(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show_v1(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
+@@ -1222,7 +1222,7 @@ static int dl_seq_show(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
 -- 
 2.53.1-Meta
 
