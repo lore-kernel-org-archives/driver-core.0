@@ -1,105 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.136
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826217;
-	b=2jePZTxJV+oFy3y++3SCxrvrWHUu8Qp169EuInJNyac+1X5GjNB7XYWIKytdSZA5+Zyp
-	 I3MbCNnrnzp+LiMy8esaZqvUDtEm9OKz5lE8sCcBtFE0nDI26Mhss5u8nHMjYlINZNd1z
-	 ITeOGSl4sVKK7ZYtLtUhLAQoy3us8NKhCCx0OpP+8MaBEgpIa1VhMKgOKZRP0gdWeWS3p
-	 Xv4R2Oqbd4IT+bHYtco/55JleUvlbaEH0TAjilNlauHiWIaE+dwc+phJBORZ+Y4lc/+Dc
-	 eKNLCCcFw+qyxUZzUfrNNg2fe+noZUcVgr3iEEPZT9UeCLPRI3eoMHs1ir2/Cn7cu4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826217;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hbTiBxTSnc5OOwGT6QM0gqHeGlpixiS03Twt+Q8FJaQ=;
-	b=r5a3baOStHfQ/j7E/AhvaaiEMoY/8af3mSAZb5vQbmMN9EfZq2m6cIjNgzs7ru9iC6tj
-	 6YBvodnOHSdsf62UiQIAXcdzuxfW9xHe3T5lUYXWSYgNXO0BlyMfXNqsu11JKQws6M+Xj
-	 1OH5vl9tfuj028tFzAeyGIny4vJ2NZWbtUDGpMOHT7Tq2L0acIhZTurjnJTI2fyA9Oucm
-	 JY6PLl8nqa53ZBPbVHqVd3CBel0KarZ6y0Vkf+yQ17u4b77gcVRrXk5UJT7+s1Ku3jONP
-	 CQh1+zQou94rsTXXfDkpCri1oTCkzTpPVGWJkx/SxKZRl9v7eCnPwHBxnPuJ9qLNJEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=C0wW6no4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.136
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022136.outbound.protection.outlook.com [52.101.101.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796826694;
+	b=UtC3AgkoQvUJ8rrThzmA2OXOvS08iKRujDgOsH7H6+leo/qSlUmcM7NQ60LmVflcBFf1
+	 dOiiwCVCc3QHrjxE+WjHNdiv/UuaH5KLgvT8cboxWkU7rORDwiNFlwfdZ5G0jzPCSNnNE
+	 r4Krs6k6YgQ9fiLwa+WoJpfIeyazoxcXGMriuECwTNGiDGlKXJjKfISLiTTEGctAy8B8N
+	 nko/tmwfOVOh2QUe9qrf2bEoVjhI/BWE2oId6CbNlszDGHZy0ZfuO3nHsSQ2IPzhfS/s4
+	 16rqNSto8YZOeL8ujt1vshwrmjR9Ub6K6kV0NsLc6AW9+VI/V5OZEVc0LbC8qcMWfew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826694;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
+	b=GpU0IPz7KfvayrHxjEo3gsGomReTylOoaG+ZH0y3bUW9xI3yzZcTpVVpM8sBrpniGinR
+	 NaNChY+neejJYgpM5eZm1mpPm44IRh1auUHQp6v89y6wPDgDEVfLSJrhdpU7EwRnyJv2h
+	 S8na3/zqYiPxB6sPcRjguncShMVTCGfSvNJVgg7jLJS5ExUvCTkZbHw6j8uvZAyrmtW9L
+	 dmhUbz/nPisNmWLEuZxJfDFhK8Q7I2IBWXY3myJGVNkaUmMFboiT3NalOJyYn1nzDN/o/
+	 KjK+BktBWUObYoQ4bJOAAxJxh0GcKKAqZzzCeIYhkFtC5pL3pzwdjbPohf9WYKr3VeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Iq0/mHav";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6973E606A31D
-	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 14:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6973E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4833606A32D;
+	Wed,  9 Dec 2026 14:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4833606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=C0wW6no4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GOl+FrM7jWFBseV5OkHDQ0mb5n8M5GVeZpjfX4h59VKsCqn7d8QQei6+vdVm0k/roXZ6I+KGbp+Y8p2pcLykPnU7TXdOV4pySnCNODjmAiKAXeSHcqY0TkF5wle2DRwBTz+w+wpx6ZXCTL+rXd0wWrpmYyp09WqNn8ecUVy9NCVFEXFUHlNQ/VlYAjCRB/GauSoNDXPkZsU8O2i/2OHuKpq1EinyFEDyHjo0dK3XTaneIkLGEXESdC7wJ5+aRYTiVTRoWQy05vuOZrvNzThZb/YxVq7p4zxbneZKtEo0Ir5cZyswoA1b4dhcRPDJGtXAa0aJOfWROzMyKBk1bWra7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hbTiBxTSnc5OOwGT6QM0gqHeGlpixiS03Twt+Q8FJaQ=;
- b=MlUgKuC5D3cLxmlJ6iBeLhLFUBwjhbYTN45cbYpGLLZ3dQaA0G15fNqhW5aEbJ23CR8nAOMI71eXsddoY8K3jshtc6qGd8r5+rSJr7hmNAVAfkb3QCTTD0sxTEHyjIop60/N5Xd5tynjAh2Uk9+J0R5Sm1JS01y+2PlERSsDzN38ndP+XL/6aiLqIepDzhKRaXcDXv3iRKkQiSlBPA4HeMjCA+lzpky2fLE7o9z8Tzmc36ic56z94/3CP49fyEatRHtpJFa0uhaHs9iKKfzIyIOiQZ7od14ySfWHUd0uK5vUmpbpzm8St5uIsAtDQRPn8C9WfoupcdGOOB2T5Q4dZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hbTiBxTSnc5OOwGT6QM0gqHeGlpixiS03Twt+Q8FJaQ=;
- b=C0wW6no4e/6zGSoJXRJuxBKUZHZohu5u74XkHxnQJJ9PH2RHvGGJw/H3/pXYAzbDdq4WfFPjbovh5qtYw6KIex335yAMx+rQT90LxaGecUE9CAnajYgcd8HtfMEzq/VyRs+Qy3pUfIXIjyWCBPtCpB+Qa9AAMm+ibd8Ye6eoHog=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LOBP265MB9073.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:480::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 14:23:32 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 14:23:32 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 14:23:31 +0000
-Message-Id: <DNG9QE85XSMS.13IX3W93BFYP2@garyguo.net>
-Subject: Re: [PATCH v3 2/2] rust: const_eval: add `#[const_only]` attribute
-From: "Gary Guo" <gary@garyguo.net>
-To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>, "Gary Guo"
- <gary@garyguo.net>, "Greg KH" <gregkh@linuxfoundation.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>
-Cc: "Eliot Courtney" <ecourtney@nvidia.com>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, <linux-kernel@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <driver-core@lists.linux.dev>
-X-Mailer: aerc 0.22.0
-References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
- <20261203-cv-v3-2-bf8bfa2593cf@garyguo.net>
- <CANiq72kLjbotSDAnhKvp1a9jLnBoQVbPd49hjwbciHFikj_04Q@mail.gmail.com>
- <CANiq72==1qVCFWhjBuNUp6jG5U2Z=M8ekL2XR5trO7h50hF0JA@mail.gmail.com>
-In-Reply-To: <CANiq72==1qVCFWhjBuNUp6jG5U2Z=M8ekL2XR5trO7h50hF0JA@mail.gmail.com>
-X-ClientProxiedBy: LO4P123CA0153.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:188::14) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iq0/mHav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796826694; x=1828362694;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
+  b=Iq0/mHavtVT/yOTbz9Ct/zMqBZNryELQK2QPFRzpVAfxR4tCktccPGnA
+   u2fIjHA/hU6bd0FdmZE3/LIvGTZlnC4+yHlLarwXkISNzHcaMjI1ATp41
+   JJXRC4N/jfYGYEW9gkLNgxR7/68IKsKqqdEbhmEsi9MWCHhTC2b9qU78j
+   hx8arLEZy5Q7UDYXJ1bS6zgBVFB3JlehGvqOToyMaCVjN79ckQW04oJ3q
+   B1zI+pf9Gia7LPGAfSPQYSuut1orZpAI2kfaoAw6rkRdg2fhTeKYYSWFX
+   aJiawUS1yZnGBWgYIvwH8rm/uVsMRLrBZeBdqGlX0H2vmbMXQ9oiIiuA9
+   Q==;
+X-CSE-ConnectionGUID: fTb3OjZuQj6RNhwJ0dG0tg==
+X-CSE-MsgGUID: 5ZC5XD/eQsuDs0PnRY527w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5803836"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5803836"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:31:33 -0800
+X-CSE-ConnectionGUID: 92bS7GL8QByZH+7AbSPaEw==
+X-CSE-MsgGUID: XMP/LGp5Q+WGzmUvxlzrQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15687998"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 06:31:30 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbIhb-0000000033Z-2k2z;
+	Wed, 09 Dec 2026 14:31:27 +0000
+Date: Wed, 9 Dec 2026 22:30:53 +0800
+From: kernel test robot <lkp@intel.com>
+To: Joshua Crofts <crofts@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Samuel Wu <wusamuel@google.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Joshua Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
+Message-ID: <20261209222119.68VR2BeZ-lkp@intel.com>
+References: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -109,130 +88,118 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOBP265MB9073:EE_
-X-MS-Office365-Filtering-Correlation-Id: e9d4ea56-2d44-4264-7c2f-08df560000ed
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|10070799003|4143699003|6133799003|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	2rwuYbr0YJABnfOzAoHgskP0sI0obFRyEs8yFlkGdNg6S4KR++dAyjCdPqstTbwyBWFIgyRmcdWIISZg2zhUEj+RTCIQcEC4mfaDyy2CM3m2lULcqSgGjp6CsSG6r7MwMaIzSe8HICGFkNsaqCNbIT5l4AzrhjEYOCVeW+JP0BVyFlG/CSf7g3x0Nt9GZw2lJeHg9m0P+OzasHcF2N3Oow2wqCSvYmeFEplW5JT+VR6l1/0138Tg+F552375p8enLu9QjhxuLANhNzXbKY9cheP8d8nuO1PN0yOA+Ruh8irsDGriVLbnXhTyglJKuo7+x5OE7evjjPMbF1ayAYy99plYU2e3VQBY2A3Ai/+WXiIeIE6n9NyMjpAFhGKuMCacUB4AK71rL4SCu4ZIPf+wp7/OdMebD8R0yxkZwXYppZBL45vPjM6fbAtqvBizB7Q1MjD0Yidkpk7hC5Uk7JZbdj6K6j1xR2+KqJg+/4WR2mCMPjmLyECJYUUz/UGVnvad9UvS/qH2om+UqUHSLVNGU9/o1LmPmbc/yQ9b8PFNuU3dTA9UjKmOzcPNuoNL5/nMN9NwjHLtdln6zUOFh2AhSJQSnly2SZjULoJya1QKRIIiQagNVPV7EE1Bo6cJ8pidkuaysQFgNGTAnxFginmeWayazEOjxgi+SuhRdZNzrFQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(10070799003)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QWN0Mm83Mkx3V2RNQW1WaTB6eUt3RFJXWmlndzUyKzhJQ2Fsb2t4VHlLV3Ir?=
- =?utf-8?B?c0JJRG9mNk9YZ3pmS3M2WHMxYUFyQ25pcERnUGpWb25KYTJXdTdrOWRZb0o3?=
- =?utf-8?B?TDVXWjZyM3FocGZNTkFkVFJHNktjSHpZM2M2U0ZJQ3pIcnFtUmdIVkViM0tS?=
- =?utf-8?B?R2FzYVZtUm85cUZRL3RNb2Y3c3ZFMzNxM0JEaVdSSTk0VUxsbWpZa1cxVWJN?=
- =?utf-8?B?NTRqeGhSeit2aHRvTlBERmcrT2dMUkdmaStheTV5Z2hRNVRZTDV0QWNzMTg3?=
- =?utf-8?B?VGlBeEhyS01DdWV3S1pHWVVybC84NGNjbCtmNVJKT3IyclVaUDFSUmcwRjAx?=
- =?utf-8?B?WVg3WjBMb3piWG52OHRCMnVHU0ttc2dFekRXdldYb0NKcFBTbndhaFdhM3ZZ?=
- =?utf-8?B?OTBQUnl2Tzg5aVROak5Yem55YURLdWZ5QmZiZnpiV210Z3VXU3ptRTlhZjdV?=
- =?utf-8?B?dXh3TUFMTGs1d3dyQUlXV0piRmlEWCtTOEM0cHZnNVlITm5taStCaTU1Y3Zq?=
- =?utf-8?B?RXduWTNhbXQ0SzIzNzU0ajhjaERUSFBaeUVhaGhJcFFDVzFTN0VKeG5PL29Q?=
- =?utf-8?B?aUhiMEx2MG5RMWZ4Si9LVVJ4MFJtSHc0aU5vbmJUZTlYRnpVQktYa05VdUhF?=
- =?utf-8?B?cEwzNGRDQ3VPRVVTYU9xVEx3WjMzc1U2dDZqaGZtQzVVaWNwVDVaWHBycnZ1?=
- =?utf-8?B?SzhCSHF6V2QxTVlPTDVaMFRJRWZpVE83TnFmMndCUnE4UHU3TXlZeGZRMkZy?=
- =?utf-8?B?Q09idzJ3bXBiK3dlZ2JmWm9oTWtHOXlLNFNpTTg0aDlKYkVodWVwM2FmN21Y?=
- =?utf-8?B?RHF5R2ZCMDBNUkljTnoybUJrRWF5bC9sdjRsZUZCeVhFWU8va1hDNFQyUDNi?=
- =?utf-8?B?em5oeHg3eHppem1ra3dUOTV1NHZMVUQ1bVowTkVXemtpUktFbHQrN1VGZkVq?=
- =?utf-8?B?ZkNIOU8yTkdSa3hBZlE5dk95VERRcmNqUDJPYjlBcHhuZXk5bEhxRXVmQk5K?=
- =?utf-8?B?YUtEbGgrRUNBNkQ2UFY2RytxTXdzWXBOTG9oNEx3VmMvdWNiUWo2RUhuZnla?=
- =?utf-8?B?MUovWXFHeFlEa2d5SHBJN0FXZDFUMXJIT1RLVG9ab2pldG5KOVl5TjQ5TnUy?=
- =?utf-8?B?djkxTiszUUN5SmxYelZEY3VqSk9UZG05STM3WWJ2WGNLcEJCZlpPYWRnNHRj?=
- =?utf-8?B?Y3dwby80dUZTUllpT1FCV0tSclpZQW52b0llWUovM2ljMW51MW9rV3RxMmN2?=
- =?utf-8?B?cGduS0RUaWJSdmhCUDllUDczQ1owdTBPeS9OTU85Nnk1M1dLQ1dHWURYWWNG?=
- =?utf-8?B?c0J4YTBYei8yRVZWL1hmbWJhalQzQlJ2VmZ4dld2ZUNiNzRBMjI3S1dCVER4?=
- =?utf-8?B?N3NpODZraGE5SnM4c3JKa3BTNXZZSWdjZ0x4ZW9BU3BBdVZKZFBkR0RuT2s5?=
- =?utf-8?B?SVpIVlZKSzVxTDNjSko3cUVTWW9tbEVjUDRDelZRa0taK2RQM3lJcTlpS0l1?=
- =?utf-8?B?MmM4UjBqdCtLRmV6d0tKenBSUURVakdLbEJxZC8zNHp4VzRjbVNPdHM3dHho?=
- =?utf-8?B?NEVtUUVJTkdDQzEvRmwxUnVYVGRCWE1QN3FXY3l4a0c5TmlzYlhOQmFwU05W?=
- =?utf-8?B?VUJYNXBickMrTmlza0FCU2VWZUw0bjIwUnlwNEE0U01YRUdMaHI1cnRoUWxk?=
- =?utf-8?B?K3hXTnVHcjBTQllOcFdZQTVYbHl0bE5Sb01GTGxKNzFaL0JCTk1IcS9YNjg3?=
- =?utf-8?B?M1lmS0svblV3alNDUGhudm5wQWFsR3pyb21DOUQ1Z05GNFBob0JtWmpEQ3Vo?=
- =?utf-8?B?SEtMc3JqVnFMeHZ0S25tNFp0ZXBBdnR2eTlXbEE1bjhjbjB6K1U1bkNNZU43?=
- =?utf-8?B?WDVpM2R0aFFLWU5DNXk4Q25kS3gvVDZtWFR3Q3UrYnY0M1d6MDlwMG9lNnFL?=
- =?utf-8?B?OHlFUlNZVDB0RXRkcnpJM3NXYXlXakMycUk5Z2tOV3hLNkt5OFlJTkhVbWZ1?=
- =?utf-8?B?Y292VnJaUTFnQjJ6enV1YzhHTVYrZy9yUzNacDErd2dUa2pYLytmelJkTElL?=
- =?utf-8?B?Y2kyWDZVcmFZQVB0VSt0MzRmWlF2WUh5dmFrMU5pNEpjbzBvOTVaMWl6dEtU?=
- =?utf-8?B?aXJrcFZwUTE2T0sxbmNOcWVPTmhlSjVTV1BkRXVMZFhXdU5SL2lRU3RuUUN1?=
- =?utf-8?B?N0JzV0lUNmJFeURMdjh5SXFLbW5YQ2tvTXhJUlU2QUNaanArM3pYZW5qZVEy?=
- =?utf-8?B?S05HU1VBWE9Bcm1ubEVvTUd1cDNjblkrTm95TlNZV1NHc0FCWnEweHdsTXFm?=
- =?utf-8?B?U1RXa3NEL2YwdGdFR0RiSXN2TFJMdWpOeTBOZ1lPMlJ2b1h0WDV3dz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e9d4ea56-2d44-4264-7c2f-08df560000ed
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:23:32.6742
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fJnOPNqV8WaNcZyJegXz1XRoBm4TWRq2aqLltybMGXDXJddGyXQxkV/ry1mWvfZN2UGj0RzcGXWvhbHpe0GW+g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOBP265MB9073
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
 
-On Wed Dec 9, 2026 at 1:25 PM GMT, Miguel Ojeda wrote:
-> On Wed, Dec 9, 2026 at 2:21=E2=80=AFPM Miguel Ojeda
-> <miguel.ojeda.sandonis@gmail.com> wrote:
->>
->> On Thu, Dec 3, 2026 at 7:25=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote=
-:
->> >
->> > diff --git a/rust/kernel/device_id.rs b/rust/kernel/device_id.rs
->> > index f0b9cb84e58e..126be49d9ecb 100644
->> > --- a/rust/kernel/device_id.rs
->> > +++ b/rust/kernel/device_id.rs
->> > @@ -10,6 +10,8 @@
->> >      mem::MaybeUninit, //
->> >  };
->> >
->> > +use crate::const_eval::const_only;
->> > +
->> >  /// Marker trait to indicate a Rust device ID type represents a corre=
-sponding C device ID type.
->> >  ///
->> >  /// This is meant to be implemented by buses/subsystems so that they =
-can use [`IdTable`] to
->> > @@ -108,6 +110,7 @@ impl<T: RawDeviceId + RawDeviceIdIndex, U: 'static=
-, const N: usize> IdArray<T, U
->> >      /// Creates a new instance of the array.
->> >      ///
->> >      /// The contents are derived from the given identifiers and conte=
-xt information.
->> > +    #[const_only]
->> >      pub const fn new(ids: [(T, &'static U); N]) -> Self {
->> >          let mut raw_ids =3D [const { MaybeUninit::<T::RawType>::unini=
-t() }; N];
->> >
->> > @@ -144,6 +147,7 @@ impl<T: RawDeviceId, const N: usize> IdArray<T, ()=
-, N> {
->> >      ///
->> >      /// The contents are derived from the given identifiers and conte=
-xt information.
->> >      /// If the device implements [`RawDeviceIdIndex`], consider using=
- [`IdArray::new`] instead.
->> > +    #[const_only]
->> >      pub const fn new_without_index(ids: [T; N]) -> Self {
->> >          // SAFETY: `T` is layout-wise compatible with `T::RawType`, s=
-o is the array of them.
->> >          let raw_ids: [MaybeUninit<T::RawType>; N] =3D unsafe { crate:=
-:mem::transmute(ids) };
->>
->> Greg/Rafael/Danilo/Johan: could you please give a quick Acked-by for
->> the diff chunk above? It is straightforward: it restricts the
->> functions to not be called at runtime, i.e. they are only expected to
->> be called from a const context.
->>
->> Or we could move the example to a separate patch, which may be clearer a=
-nyway.
->>
->> Thanks!
->
-> I didn't realize they were not Cc'd from the patch -- done now.
+Hi Joshua,
 
-Sorry, forgot to update Cc list when updating the series.
+kernel test robot noticed the following build warnings:
 
-Best,
-Gary
+[auto build test WARNING on d40cb8a12ed25789f39404c5f7968a65e98d89c3]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Joshua-Crofts/PM-runtime-add-additional-suspend-resume-metrics/20261207-093454
+base:   d40cb8a12ed25789f39404c5f7968a65e98d89c3
+patch link:    https://lore.kernel.org/r/20261207-pm-runtime-summary-v5-1-c95472bcb19f%40kernel.org
+patch subject: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
+config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209222119.68VR2BeZ-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   drivers/rtc/rtc-sunplus.c: In function 'sp_rtc_probe':
+>> drivers/rtc/rtc-sunplus.c:304:1: warning: the frame size of 1312 bytes is larger than 1280 bytes [-Wframe-larger-than=]
+     304 | }
+         | ^
+
+
+vim +304 drivers/rtc/rtc-sunplus.c
+
+fad6cbe9b2b413 Vincent Shih   2021-12-03  228  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  229  static int sp_rtc_probe(struct platform_device *plat_dev)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  230  {
+fad6cbe9b2b413 Vincent Shih   2021-12-03  231  	struct sunplus_rtc *sp_rtc;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  232  	int ret;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  233  
+4dd10fbbeb9c33 Kees Cook      2026-10-28  234  	sp_rtc = devm_kzalloc_obj(&plat_dev->dev, *sp_rtc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  235  	if (!sp_rtc)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  236  		return -ENOMEM;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  237  
+916890539bc8a5 Ye Xingchen    2023-03-22  238  	sp_rtc->reg_base = devm_platform_ioremap_resource_byname(plat_dev, RTC_REG_NAME);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  239  	if (IS_ERR(sp_rtc->reg_base))
+5ceee540fdc7f1 Yang Yingliang 2022-01-06  240  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->reg_base),
+fad6cbe9b2b413 Vincent Shih   2021-12-03  241  					    "%s devm_ioremap_resource fail\n", RTC_REG_NAME);
+08279468a294d8 Arnd Bergmann  2023-01-17  242  	dev_dbg(&plat_dev->dev, "res = %pR, reg_base = %p\n",
+08279468a294d8 Arnd Bergmann  2023-01-17  243  		sp_rtc->res, sp_rtc->reg_base);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  244  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  245  	sp_rtc->irq = platform_get_irq(plat_dev, 0);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  246  	if (sp_rtc->irq < 0)
+df9c16b5ccc8e4 Chen Jiahao    2023-08-02  247  		return sp_rtc->irq;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  248  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  249  	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
+fad6cbe9b2b413 Vincent Shih   2021-12-03  250  			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  251  	if (ret)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  252  		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
+fad6cbe9b2b413 Vincent Shih   2021-12-03  253  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  254  	sp_rtc->rtcclk = devm_clk_get(&plat_dev->dev, NULL);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  255  	if (IS_ERR(sp_rtc->rtcclk))
+fad6cbe9b2b413 Vincent Shih   2021-12-03  256  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rtcclk),
+fad6cbe9b2b413 Vincent Shih   2021-12-03  257  					    "devm_clk_get fail\n");
+fad6cbe9b2b413 Vincent Shih   2021-12-03  258  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  259  	sp_rtc->rstc = devm_reset_control_get_exclusive(&plat_dev->dev, NULL);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  260  	if (IS_ERR(sp_rtc->rstc))
+fad6cbe9b2b413 Vincent Shih   2021-12-03  261  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rstc),
+fad6cbe9b2b413 Vincent Shih   2021-12-03  262  					    "failed to retrieve reset controller\n");
+fad6cbe9b2b413 Vincent Shih   2021-12-03  263  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  264  	ret = clk_prepare_enable(sp_rtc->rtcclk);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  265  	if (ret)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  266  		goto free_clk;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  267  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  268  	ret = reset_control_deassert(sp_rtc->rstc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  269  	if (ret)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  270  		goto free_reset_assert;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  271  
+8c28c4993f117e Wolfram Sang   2024-12-17  272  	device_init_wakeup(&plat_dev->dev, true);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  273  	dev_set_drvdata(&plat_dev->dev, sp_rtc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  274  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  275  	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  276  	if (IS_ERR(sp_rtc->rtc)) {
+fad6cbe9b2b413 Vincent Shih   2021-12-03  277  		ret = PTR_ERR(sp_rtc->rtc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  278  		goto free_reset_assert;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  279  	}
+fad6cbe9b2b413 Vincent Shih   2021-12-03  280  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  281  	sp_rtc->rtc->range_max = U32_MAX;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  282  	sp_rtc->rtc->range_min = 0;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  283  	sp_rtc->rtc->ops = &sp_rtc_ops;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  284  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  285  	ret = devm_rtc_register_device(sp_rtc->rtc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  286  	if (ret)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  287  		goto free_reset_assert;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  288  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  289  	/* Setup trickle charger */
+fad6cbe9b2b413 Vincent Shih   2021-12-03  290  	if (plat_dev->dev.of_node)
+fad6cbe9b2b413 Vincent Shih   2021-12-03  291  		sp_rtc_set_trickle_charger(plat_dev->dev);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  292  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  293  	/* Keep RTC from system reset */
+fad6cbe9b2b413 Vincent Shih   2021-12-03  294  	writel(DIS_SYS_RST_RTC_MASK_BIT | DIS_SYS_RST_RTC, sp_rtc->reg_base + RTC_CTRL);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  295  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  296  	return 0;
+fad6cbe9b2b413 Vincent Shih   2021-12-03  297  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  298  free_reset_assert:
+fad6cbe9b2b413 Vincent Shih   2021-12-03  299  	reset_control_assert(sp_rtc->rstc);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  300  free_clk:
+fad6cbe9b2b413 Vincent Shih   2021-12-03  301  	clk_disable_unprepare(sp_rtc->rtcclk);
+fad6cbe9b2b413 Vincent Shih   2021-12-03  302  
+fad6cbe9b2b413 Vincent Shih   2021-12-03  303  	return ret;
+fad6cbe9b2b413 Vincent Shih   2021-12-03 @304  }
+fad6cbe9b2b413 Vincent Shih   2021-12-03  305  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
