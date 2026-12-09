@@ -1,82 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826949;
-	b=QjVqBXqnXZBEJ+KmTWglESDR0DrUdTFlAyuZBGUh611RCoIINQfkdQc4vQpnkpA+DRRB
-	 L+WCLGnhkimqJNOPNIaA9CW5vpbsU8yfz51PW9+XB2yp4Ad7Uyn+3XsMNuUzdN5drQFQw
-	 ics8fFuW/G/hXN33wuqEa5eaplMc7GLGFMNvSwO/vlOWmqADezD9Qx4ekOn3pC7tFCBED
-	 ZgilgIiSohTqX/LFJSUgozw7muzWAYP6ob5vtSVMx6ct4ABhPhsz+mW84Wmkp3tNPijzZ
-	 ivn9ksn6CUEBZL0WBC+Gx/J1kh2P1gt/AARfxTwpedFIo1EQGoREd6lUmTkvUIzaFCg==
+	t=1796830254;
+	b=ISQKdxdG36r75pAyudkjlaGZIK5cik1JDY03QeGfkAZeejD484ZDk3FDzfdl4IOw4sDP
+	 V8QSDC4PtKR828CYCg9SnURH8Fm3IbWXP+Mx666dOK1Z1jz6xhlyY60Ldivd0EIGGTH5G
+	 sIqvdYp7O5keaJWZDYfliM5O1SX3JRYJQIWItm9L0e1uS1KR1bWSrh+61xTYZAK4GLyM7
+	 D1g6ZC6a+5eLrpHqUsUiDv1E1YLyBUuie62Xm7H1+vw7uLRFEWx94bopeq3iA1nOstIJm
+	 /WuOaPqUJQVNKd07+i7JoGHru3eOQhjF5NEvfBrUYb+VUTPUds71zsyVv/xkYsjn/sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826949;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PyCKbAIVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=;
-	b=D/b4ig1oetXZYjZxm8twKxuJROzO8jAA97y+HFZxC/R4lm7fKz7jSsjm7pkqjlw2VEZI
-	 3sq9uh0BW/zWsx7EIfQyalAefYx+BQeoPpk0Ws9baZ8fkJ4b2y7E2o/v7TMmcb5TKsDBh
-	 GDXtik6yl7vHUIYqRcDITAXLPYFhj+qgH/h787y09l1m/vBW4I5QCY2ytKFnpmOCUbfXh
-	 mqxrNlsNI+XIhqk0Enar5Aa0p7q2GnLPJcheB6/fmUCsucN7W92h+HfnvDS2r+m4VYWAZ
-	 rUGSfbtYOBwHQPK//5fQbgTev1KU7qDDKW1icK66aq+lVbqyIVfWEd0xIexUcJ0FSZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830254;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	b=iPNXNBwLLVKDQ7rfwUtrABWaNZF6NHcflC9bxaPqGLaCcp6JaDUQgqTI9TMbwDNxJMcr
+	 zTZUfKJkk3/TQVK0n+41Zh2nGB7q/fxAJljT0mgujNr3Bh/GlfedU4fCGTS9eOq5hlxmG
+	 5aaZlcgrnU6DqCsFMdzMGN2wUoThdIFezLw7JlT5bp2CfF8DUwUrQ3ZYrVEJHzy/tDOOh
+	 f+ORb9gVl1GdKx0n13NzqD/zgWDSgYA81yCObVxLEd7wbpqnX7pIPBxiCsubSZlwSTnZe
+	 /ZIEopYHVM8ENgCY+R/YSDU5Z1h1lYk4VucDFxQJjckA2dhs/TbLdYgrHEz2TTabJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73AF606A32D
-	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 14:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B73AF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5683E606A330;
+	Wed,  9 Dec 2026 15:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUK6F3503036;
-	Wed, 9 Dec 2026 14:35:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=PyCKbA
-	IVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=; b=Ks00FBHNZAe5U0RY5JKY8K
-	oVtqgxeov/YkStQkuWqvXnISgy0zPtzvtxDoHg6LP/R74gCqhVn1FmfxVUJE+zRo
-	at0SiWNQIJFnbdFdweQCCFV20QBdzEt2iHGTxE4oNxVmB3mhJ3tr6oZ5M2/uNeDT
-	bWODkypfJowVJ0oPfZXGZLC61BYPC205xoF7ORbEcYF6WRuinuXgdimXPk/GeXtY
-	/zofDQal3EjbWzr+pV6vd4pZ1RkOnP0RQpYJOZKIjsYxZaKz0pzSf5TwPrNuOlej
-	kRghb9s738F9Y5feA3zAosaO9PYn//32b/u4ygGwgG8+MQy8StPARsopSzTLj6Gg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab443aa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:35:29 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEfm2820155;
-	Wed, 9 Dec 2026 14:35:28 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285p3g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:35:28 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EZOaf48300382
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 14:35:24 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F2CED20043;
-	Wed,  9 Dec 2026 14:35:20 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1638420040;
-	Wed,  9 Dec 2026 14:35:13 +0000 (GMT)
-Received: from [9.39.27.209] (unknown [9.39.27.209])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 14:35:12 +0000 (GMT)
-Message-ID: <11808146-4c7e-49f9-811f-0d85c4d12a70@linux.ibm.com>
-Date: Wed, 9 Dec 2026 20:05:11 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4EB1F0092B;
+	Wed,  9 Dec 2026 15:30:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830253;
+	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=hPtE5iBy4lNiNiNlAdaUlcA/0KT6hpUTwD+uXhWsncxXBuBQzzkY4QDxGm7qSWA6A
+	 0fjw8A3Z8JP3MitkF2TZ/5naRySmNyHMWZvwlQgrk4gzO6pKxx7Nsm1RrSQc/SAZ+4
+	 gHNxqc/Mul4QbgmrWFeppL7iwITLc78OCuhFh5/F+6Sz3c7tQPsJqmVL+jobzXVLrq
+	 eC5TU/dNV1lICZ2LU+CgLWyyODxZjoyULmZWG2SxORJLpVF7NpfKfx7TJe2ltrGwZ4
+	 2kWMCaHnTgVzHpsq6NZV4OgETNzO/LkeBfcR+nhQz1gerLhxRhWB0j0OjP5sZZW3u/
+	 7/qXfJYirJXCw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Wed, 09 Dec 2026 16:29:57 +0100
+Subject: [PATCH v23 1/5] rust: alloc: add `KBox::into_non_null`
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,159 +52,104 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/7] virt: steal_governor: warn on unexpected preferred
- mask states
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Thomas Gleixner <tglx@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi
- <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org
-References: <20261113184257.621707-1-ynorov@nvidia.com>
- <20261113184257.621707-6-ynorov@nvidia.com>
- <75748781-c20c-4b1b-acc9-ba8e6e06cf60@linux.ibm.com> <axb0Gst3W_EEqt4J@yury>
-Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <axb0Gst3W_EEqt4J@yury>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXx4+jodnjPSjf
- o8ufZbfMg3prf1xRLqIhhKL4HzW6+IOTR1zRSR51f6Ti6P1XBvzXk4kCDkmORIzcgp6hi/zVqNE
- xsdB9oUe6eL8mGl6BUSToY6e9JcbmJ5Yvr0SAZK7aeuFXyK0UsmCAxcIRlI7LQ4vH0aaEby28Ay
- wGgDV/wRjH2Duo1LhYc7iVFljxNfBEpiGC8SN4Xa4yVTK1Sxadkw2ik7pz6FretKXhBE/P6lLID
- 7XLlj65GZRy120kjFcnjCYA81T3MWJaPiO/04sMDYFFSPQg6HaZUaAaqMUBj0UuUvqPpHCX+VmK
- ai7a+e4zh/X7VPEMrkCgVDHVCLlsmUkohtYnBUvQ4/I9Bl6wqLxjUqYeO3R+Dn8T5dYIcCYzL2i
- InfS7ybqPncK8uKphd9i9f71KBtuGRP/nLUrrw+LuBIP9x3TzAjLehzCB1VPi9CSWgLKm6tpB40
- 4QyQkTt2QlohB6V2KtQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXywbv/pJZBRF5
- u9Sx/HYq5HkeF6hUKP28Bx7L36nPgbJh0+qhAT43BE+HQ6e2BxyNW7Xx+kPWZtZ4qaYCacN0VCu
- s6FRbN4Tjyz8iH3uDcz5U1E055zBPdk=
-X-Proofpoint-GUID: BlxcEAGLE378GcPRQbfxToUOyNn4t_aC
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196731 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Ikd4Dj_1AAAA:8
- a=mwSMZUyiRsed0sQlBS0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: XKMZbE2ifAa3ZL3S8IP2Gh1HdgPFLaNw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-unique-ref-v23-1-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+In-Reply-To: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+ Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1214; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=nnq/EApvqpnDipb7ZMMGHyUc30IDlzBw/XCY2d2nR2I=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQSH3DVk1WUoaG9kGP+6bEsz5V7tNvchXKhR
+ OR2+J+pv4iJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0EgAKCRD6UCkIqsW9
+ 0BwED/9vv5x+JsZHaOPPET2lwnkXor5spuAYTcZqSLVXfZa7/JWBAef7Z8HgIysNXS/7miPOUsb
+ EuEICeyoKKlRtYQJhbvdimTdD43yCleCOIN8EVjQsMTnLRXc8vDjrhD3ALySb9WLvUKCDc6Bwkd
+ K9Yymx4z1eKSjBrkqtB57SFwKq09tdeFpruV9lAzocmJry5WNRj1a3sCQsUjm/lSdPJ/UHz/Q0t
+ agegNd7MAraUz7S9uzFlZydWQRNs4qr56BEKmSnsyy5rUuQe1sSr7bt/G0Vz/rt2ILCgjpl5Fpe
+ kC1fzD+KTAGrEnx2WuDGMBKjuaK6c6ZVtyTvgTLjQ2cttuRr/wW4jSK/jBIZUiWsGOUCuxOxasg
+ O5xCk5PpIEYqdVM41R7YmGqeTv6eYUgufYRHTetZLR8oNVQMz8rhTF95VCSU+NzcE/1izD/cPPM
+ apjK7AJWFQ+b9urCHX1ZrvBv7yGWKUtEb8dx+Sllh//TQtqyjIgRtRdmRsIppwnzeRW0pzcPZTh
+ FePLtqbOol6ioIbOJx93ZpbcOGICxiFVWvUNHjcsSTZgr/9H+G/bD//cpPgIHDO6Aj5WKVZozNc
+ s+WKv+ZtnVD/se3TqeY50P5g/7LYLQVTyAE9PVD8+LDZ/AObx+3QHmTpFHAI41lI0uT3ijiEdlS
+ yPeyHVUS4sm8pyQ==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Hi Yury.
+Add a method to consume a `Box<T, A>` and return a `NonNull<T>`. This
+is a convenience wrapper around `Self::into_raw` for callers that need
+a `NonNull` pointer rather than a raw pointer.
 
-On 12/7/26 11:29 PM, Yury Norov wrote:
-> On Sat, Nov 28, 2026 at 10:12:27AM +0530, Shrikanth Hegde wrote:
->> Hi Yury.
->>
->> On 11/14/26 12:12 AM, Yury Norov wrote:
->>> Now that preferred cpumask access is properly serialized, and CPU
->>> hotplug restores all remaining active CPUs as preferred when the
->>> last preferred CPU gets offlined, the corresponding logic in the
->>> driver is redundant.
->>>
->>> Instead of removing it completely, add WARN_ON()s in the corresponding
->>> paths to harden the preferred CPUs mask management and highlight that
->>> this condition is not expected during normal operation.
->>>
->>> Signed-off-by: Yury Norov <ynorov@nvidia.com>
->>> ---
->>>    drivers/virt/steal_governor.c | 9 ++++++---
->>>    1 file changed, 6 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
->>> index 8cd5c0f3e3ef..c34d91267ec1 100644
->>> --- a/drivers/virt/steal_governor.c
->>> +++ b/drivers/virt/steal_governor.c
->>> @@ -142,6 +142,11 @@ static void decrease_preferred_cpus(void)
->>>    	lockdep_assert_cpus_held();
->>>    	lockdep_assert_held(&cpu_preferred_mutex);
->>> +
->>> +	/* We can't end up with no preferred CPUs under normal conditions. */
->>> +	if (WARN_ON(cpumask_empty(cpu_preferred_mask)))
->>> +		return;
->>> +
->>
->> With this, we will end up with 2 WARN's for the same thing.
->> Once here and once again in preferred_cpus_valid.
->>
->> What we have in preferred_cpus_valid covers this already. Why again here?
-> 
-> Thanks for pointing that. This one is worth to remove.
->   
->>>    	cpu = cpumask_first_and(housekeeping_cpumask(HK_TYPE_KERNEL_NOISE),
->>>    				cpu_preferred_mask);
->>>    	if (cpu >= nr_cpu_ids)
->>> @@ -150,8 +155,6 @@ static void decrease_preferred_cpus(void)
->>>    	/* Always leave first housekeeping core as preferred. */
->>>    	first_hk_core = topology_sibling_cpumask(cpu);
->>>    	cpu = cpumask_last(cpu_preferred_mask);
->>> -	if (cpu >= nr_cpu_ids)
->>> -		return;
->>>    	/* Find the last CPU which doesn't belong to that first hk_core. */
->>>    	if (!cpumask_test_cpu(cpu, first_hk_core)) {
->>> @@ -246,7 +249,7 @@ static void steal_governor_loop(struct work_struct *work)
->>>    	 * else: steal ratio is within bounds. Still do design checks so that
->>>    	 * module restores to active if CPU hotplug breaks those assumptions.
->>>    	 */
->>> -	if (!preferred_cpus_valid()) {
->>> +	if (WARN_ON(!preferred_cpus_valid())) {
->>>    		reset_preferred_cpumask();
->>>    		return;
->>>    	}
->>
->> Regarding this series, IMHO we should split the patches into
->>
->> 1.ones which are actually about fixing the hotplug race (PATCH 3 and 6)
->> 2.ones which are needed only when the another write interface comes in (PATCH 1,2,4,5,7).
-> 
->   #4 handles hotplug during a worker run;
->   #3 and 6 handle hotplug between worker runs
->   #1 and 2  also have a case today. If hotplug offlines the last preferred
->   CPU, the scheduler is left with an empty preferred mask until the governor
->   repairs it. Patch 2 restores the remaining active CPUs as preferred directly
->   in sched_cpu_deactivate(), using the helper from patch 1. I’d keep those two
->   together in the hotplug series.
-> 
-> I can move the mutex part of #4 together with #7 into the sysfs follow
-> up. Would that work for you?
-> 
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Acked-by: Danilo Krummrich <dakr@kernel.org>
+---
+ rust/kernel/alloc/kbox.rs | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Yes. Having a series about addressing hotplug alone would be good.
+diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+index 2c929eb1c3d6..7e8ce3b36673 100644
+--- a/rust/kernel/alloc/kbox.rs
++++ b/rust/kernel/alloc/kbox.rs
+@@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
+         // which points to an initialized instance of `T`.
+         unsafe { &mut *Box::into_raw(b) }
+     }
++
++    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
++    ///
++    /// Like [`Self::into_raw`], but returns a `NonNull`.
++    #[inline]
++    pub fn into_non_null(b: Self) -> NonNull<T> {
++        // SAFETY: `Box::into_raw` returns a valid pointer.
++        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
++    }
+ }
+ 
+ impl<T, A> Box<MaybeUninit<T>, A>
 
-I still think #1 and #2 policy should be within the steal governor
-unless we have multiple updaters. But if you feel core should handle it, keep it.
+-- 
+2.54.0
 
-> Thanks,
-> Yury
 
