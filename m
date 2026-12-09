@@ -1,84 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826694;
-	b=UtC3AgkoQvUJ8rrThzmA2OXOvS08iKRujDgOsH7H6+leo/qSlUmcM7NQ60LmVflcBFf1
-	 dOiiwCVCc3QHrjxE+WjHNdiv/UuaH5KLgvT8cboxWkU7rORDwiNFlwfdZ5G0jzPCSNnNE
-	 r4Krs6k6YgQ9fiLwa+WoJpfIeyazoxcXGMriuECwTNGiDGlKXJjKfISLiTTEGctAy8B8N
-	 nko/tmwfOVOh2QUe9qrf2bEoVjhI/BWE2oId6CbNlszDGHZy0ZfuO3nHsSQ2IPzhfS/s4
-	 16rqNSto8YZOeL8ujt1vshwrmjR9Ub6K6kV0NsLc6AW9+VI/V5OZEVc0LbC8qcMWfew==
+	t=1796826949;
+	b=QjVqBXqnXZBEJ+KmTWglESDR0DrUdTFlAyuZBGUh611RCoIINQfkdQc4vQpnkpA+DRRB
+	 L+WCLGnhkimqJNOPNIaA9CW5vpbsU8yfz51PW9+XB2yp4Ad7Uyn+3XsMNuUzdN5drQFQw
+	 ics8fFuW/G/hXN33wuqEa5eaplMc7GLGFMNvSwO/vlOWmqADezD9Qx4ekOn3pC7tFCBED
+	 ZgilgIiSohTqX/LFJSUgozw7muzWAYP6ob5vtSVMx6ct4ABhPhsz+mW84Wmkp3tNPijzZ
+	 ivn9ksn6CUEBZL0WBC+Gx/J1kh2P1gt/AARfxTwpedFIo1EQGoREd6lUmTkvUIzaFCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826694;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
-	b=GpU0IPz7KfvayrHxjEo3gsGomReTylOoaG+ZH0y3bUW9xI3yzZcTpVVpM8sBrpniGinR
-	 NaNChY+neejJYgpM5eZm1mpPm44IRh1auUHQp6v89y6wPDgDEVfLSJrhdpU7EwRnyJv2h
-	 S8na3/zqYiPxB6sPcRjguncShMVTCGfSvNJVgg7jLJS5ExUvCTkZbHw6j8uvZAyrmtW9L
-	 dmhUbz/nPisNmWLEuZxJfDFhK8Q7I2IBWXY3myJGVNkaUmMFboiT3NalOJyYn1nzDN/o/
-	 KjK+BktBWUObYoQ4bJOAAxJxh0GcKKAqZzzCeIYhkFtC5pL3pzwdjbPohf9WYKr3VeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826949;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PyCKbAIVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=;
+	b=D/b4ig1oetXZYjZxm8twKxuJROzO8jAA97y+HFZxC/R4lm7fKz7jSsjm7pkqjlw2VEZI
+	 3sq9uh0BW/zWsx7EIfQyalAefYx+BQeoPpk0Ws9baZ8fkJ4b2y7E2o/v7TMmcb5TKsDBh
+	 GDXtik6yl7vHUIYqRcDITAXLPYFhj+qgH/h787y09l1m/vBW4I5QCY2ytKFnpmOCUbfXh
+	 mqxrNlsNI+XIhqk0Enar5Aa0p7q2GnLPJcheB6/fmUCsucN7W92h+HfnvDS2r+m4VYWAZ
+	 rUGSfbtYOBwHQPK//5fQbgTev1KU7qDDKW1icK66aq+lVbqyIVfWEd0xIexUcJ0FSZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Iq0/mHav";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4833606A32D;
-	Wed,  9 Dec 2026 14:31:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4833606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73AF606A32D
+	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 14:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B73AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iq0/mHav
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796826694; x=1828362694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
-  b=Iq0/mHavtVT/yOTbz9Ct/zMqBZNryELQK2QPFRzpVAfxR4tCktccPGnA
-   u2fIjHA/hU6bd0FdmZE3/LIvGTZlnC4+yHlLarwXkISNzHcaMjI1ATp41
-   JJXRC4N/jfYGYEW9gkLNgxR7/68IKsKqqdEbhmEsi9MWCHhTC2b9qU78j
-   hx8arLEZy5Q7UDYXJ1bS6zgBVFB3JlehGvqOToyMaCVjN79ckQW04oJ3q
-   B1zI+pf9Gia7LPGAfSPQYSuut1orZpAI2kfaoAw6rkRdg2fhTeKYYSWFX
-   aJiawUS1yZnGBWgYIvwH8rm/uVsMRLrBZeBdqGlX0H2vmbMXQ9oiIiuA9
-   Q==;
-X-CSE-ConnectionGUID: fTb3OjZuQj6RNhwJ0dG0tg==
-X-CSE-MsgGUID: 5ZC5XD/eQsuDs0PnRY527w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5803836"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5803836"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:31:33 -0800
-X-CSE-ConnectionGUID: 92bS7GL8QByZH+7AbSPaEw==
-X-CSE-MsgGUID: XMP/LGp5Q+WGzmUvxlzrQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15687998"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 06:31:30 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbIhb-0000000033Z-2k2z;
-	Wed, 09 Dec 2026 14:31:27 +0000
-Date: Wed, 9 Dec 2026 22:30:53 +0800
-From: kernel test robot <lkp@intel.com>
-To: Joshua Crofts <crofts@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Samuel Wu <wusamuel@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
-Message-ID: <20261209222119.68VR2BeZ-lkp@intel.com>
-References: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUK6F3503036;
+	Wed, 9 Dec 2026 14:35:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=PyCKbA
+	IVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=; b=Ks00FBHNZAe5U0RY5JKY8K
+	oVtqgxeov/YkStQkuWqvXnISgy0zPtzvtxDoHg6LP/R74gCqhVn1FmfxVUJE+zRo
+	at0SiWNQIJFnbdFdweQCCFV20QBdzEt2iHGTxE4oNxVmB3mhJ3tr6oZ5M2/uNeDT
+	bWODkypfJowVJ0oPfZXGZLC61BYPC205xoF7ORbEcYF6WRuinuXgdimXPk/GeXtY
+	/zofDQal3EjbWzr+pV6vd4pZ1RkOnP0RQpYJOZKIjsYxZaKz0pzSf5TwPrNuOlej
+	kRghb9s738F9Y5feA3zAosaO9PYn//32b/u4ygGwgG8+MQy8StPARsopSzTLj6Gg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab443aa-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:35:29 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEfm2820155;
+	Wed, 9 Dec 2026 14:35:28 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285p3g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:35:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EZOaf48300382
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:35:24 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F2CED20043;
+	Wed,  9 Dec 2026 14:35:20 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1638420040;
+	Wed,  9 Dec 2026 14:35:13 +0000 (GMT)
+Received: from [9.39.27.209] (unknown [9.39.27.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:35:12 +0000 (GMT)
+Message-ID: <11808146-4c7e-49f9-811f-0d85c4d12a70@linux.ibm.com>
+Date: Wed, 9 Dec 2026 20:05:11 +0530
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -88,118 +86,159 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/7] virt: steal_governor: warn on unexpected preferred
+ mask states
+To: Yury Norov <ynorov@nvidia.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+        Thomas Gleixner <tglx@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi
+ <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org
+References: <20261113184257.621707-1-ynorov@nvidia.com>
+ <20261113184257.621707-6-ynorov@nvidia.com>
+ <75748781-c20c-4b1b-acc9-ba8e6e06cf60@linux.ibm.com> <axb0Gst3W_EEqt4J@yury>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <axb0Gst3W_EEqt4J@yury>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXx4+jodnjPSjf
+ o8ufZbfMg3prf1xRLqIhhKL4HzW6+IOTR1zRSR51f6Ti6P1XBvzXk4kCDkmORIzcgp6hi/zVqNE
+ xsdB9oUe6eL8mGl6BUSToY6e9JcbmJ5Yvr0SAZK7aeuFXyK0UsmCAxcIRlI7LQ4vH0aaEby28Ay
+ wGgDV/wRjH2Duo1LhYc7iVFljxNfBEpiGC8SN4Xa4yVTK1Sxadkw2ik7pz6FretKXhBE/P6lLID
+ 7XLlj65GZRy120kjFcnjCYA81T3MWJaPiO/04sMDYFFSPQg6HaZUaAaqMUBj0UuUvqPpHCX+VmK
+ ai7a+e4zh/X7VPEMrkCgVDHVCLlsmUkohtYnBUvQ4/I9Bl6wqLxjUqYeO3R+Dn8T5dYIcCYzL2i
+ InfS7ybqPncK8uKphd9i9f71KBtuGRP/nLUrrw+LuBIP9x3TzAjLehzCB1VPi9CSWgLKm6tpB40
+ 4QyQkTt2QlohB6V2KtQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXywbv/pJZBRF5
+ u9Sx/HYq5HkeF6hUKP28Bx7L36nPgbJh0+qhAT43BE+HQ6e2BxyNW7Xx+kPWZtZ4qaYCacN0VCu
+ s6FRbN4Tjyz8iH3uDcz5U1E055zBPdk=
+X-Proofpoint-GUID: BlxcEAGLE378GcPRQbfxToUOyNn4t_aC
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196731 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Ikd4Dj_1AAAA:8
+ a=mwSMZUyiRsed0sQlBS0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: XKMZbE2ifAa3ZL3S8IP2Gh1HdgPFLaNw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
 
-Hi Joshua,
+Hi Yury.
 
-kernel test robot noticed the following build warnings:
+On 12/7/26 11:29 PM, Yury Norov wrote:
+> On Sat, Nov 28, 2026 at 10:12:27AM +0530, Shrikanth Hegde wrote:
+>> Hi Yury.
+>>
+>> On 11/14/26 12:12 AM, Yury Norov wrote:
+>>> Now that preferred cpumask access is properly serialized, and CPU
+>>> hotplug restores all remaining active CPUs as preferred when the
+>>> last preferred CPU gets offlined, the corresponding logic in the
+>>> driver is redundant.
+>>>
+>>> Instead of removing it completely, add WARN_ON()s in the corresponding
+>>> paths to harden the preferred CPUs mask management and highlight that
+>>> this condition is not expected during normal operation.
+>>>
+>>> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+>>> ---
+>>>    drivers/virt/steal_governor.c | 9 ++++++---
+>>>    1 file changed, 6 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+>>> index 8cd5c0f3e3ef..c34d91267ec1 100644
+>>> --- a/drivers/virt/steal_governor.c
+>>> +++ b/drivers/virt/steal_governor.c
+>>> @@ -142,6 +142,11 @@ static void decrease_preferred_cpus(void)
+>>>    	lockdep_assert_cpus_held();
+>>>    	lockdep_assert_held(&cpu_preferred_mutex);
+>>> +
+>>> +	/* We can't end up with no preferred CPUs under normal conditions. */
+>>> +	if (WARN_ON(cpumask_empty(cpu_preferred_mask)))
+>>> +		return;
+>>> +
+>>
+>> With this, we will end up with 2 WARN's for the same thing.
+>> Once here and once again in preferred_cpus_valid.
+>>
+>> What we have in preferred_cpus_valid covers this already. Why again here?
+> 
+> Thanks for pointing that. This one is worth to remove.
+>   
+>>>    	cpu = cpumask_first_and(housekeeping_cpumask(HK_TYPE_KERNEL_NOISE),
+>>>    				cpu_preferred_mask);
+>>>    	if (cpu >= nr_cpu_ids)
+>>> @@ -150,8 +155,6 @@ static void decrease_preferred_cpus(void)
+>>>    	/* Always leave first housekeeping core as preferred. */
+>>>    	first_hk_core = topology_sibling_cpumask(cpu);
+>>>    	cpu = cpumask_last(cpu_preferred_mask);
+>>> -	if (cpu >= nr_cpu_ids)
+>>> -		return;
+>>>    	/* Find the last CPU which doesn't belong to that first hk_core. */
+>>>    	if (!cpumask_test_cpu(cpu, first_hk_core)) {
+>>> @@ -246,7 +249,7 @@ static void steal_governor_loop(struct work_struct *work)
+>>>    	 * else: steal ratio is within bounds. Still do design checks so that
+>>>    	 * module restores to active if CPU hotplug breaks those assumptions.
+>>>    	 */
+>>> -	if (!preferred_cpus_valid()) {
+>>> +	if (WARN_ON(!preferred_cpus_valid())) {
+>>>    		reset_preferred_cpumask();
+>>>    		return;
+>>>    	}
+>>
+>> Regarding this series, IMHO we should split the patches into
+>>
+>> 1.ones which are actually about fixing the hotplug race (PATCH 3 and 6)
+>> 2.ones which are needed only when the another write interface comes in (PATCH 1,2,4,5,7).
+> 
+>   #4 handles hotplug during a worker run;
+>   #3 and 6 handle hotplug between worker runs
+>   #1 and 2  also have a case today. If hotplug offlines the last preferred
+>   CPU, the scheduler is left with an empty preferred mask until the governor
+>   repairs it. Patch 2 restores the remaining active CPUs as preferred directly
+>   in sched_cpu_deactivate(), using the helper from patch 1. I’d keep those two
+>   together in the hotplug series.
+> 
+> I can move the mutex part of #4 together with #7 into the sysfs follow
+> up. Would that work for you?
+> 
 
-[auto build test WARNING on d40cb8a12ed25789f39404c5f7968a65e98d89c3]
+Yes. Having a series about addressing hotplug alone would be good.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Joshua-Crofts/PM-runtime-add-additional-suspend-resume-metrics/20261207-093454
-base:   d40cb8a12ed25789f39404c5f7968a65e98d89c3
-patch link:    https://lore.kernel.org/r/20261207-pm-runtime-summary-v5-1-c95472bcb19f%40kernel.org
-patch subject: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
-config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/reproduce)
+I still think #1 and #2 policy should be within the steal governor
+unless we have multiple updaters. But if you feel core should handle it, keep it.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209222119.68VR2BeZ-lkp@intel.com/
+> Thanks,
+> Yury
 
-All warnings (new ones prefixed by >>):
-
-   drivers/rtc/rtc-sunplus.c: In function 'sp_rtc_probe':
->> drivers/rtc/rtc-sunplus.c:304:1: warning: the frame size of 1312 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-     304 | }
-         | ^
-
-
-vim +304 drivers/rtc/rtc-sunplus.c
-
-fad6cbe9b2b413 Vincent Shih   2021-12-03  228  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  229  static int sp_rtc_probe(struct platform_device *plat_dev)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  230  {
-fad6cbe9b2b413 Vincent Shih   2021-12-03  231  	struct sunplus_rtc *sp_rtc;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  232  	int ret;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  233  
-4dd10fbbeb9c33 Kees Cook      2026-10-28  234  	sp_rtc = devm_kzalloc_obj(&plat_dev->dev, *sp_rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  235  	if (!sp_rtc)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  236  		return -ENOMEM;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  237  
-916890539bc8a5 Ye Xingchen    2023-03-22  238  	sp_rtc->reg_base = devm_platform_ioremap_resource_byname(plat_dev, RTC_REG_NAME);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  239  	if (IS_ERR(sp_rtc->reg_base))
-5ceee540fdc7f1 Yang Yingliang 2022-01-06  240  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->reg_base),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  241  					    "%s devm_ioremap_resource fail\n", RTC_REG_NAME);
-08279468a294d8 Arnd Bergmann  2023-01-17  242  	dev_dbg(&plat_dev->dev, "res = %pR, reg_base = %p\n",
-08279468a294d8 Arnd Bergmann  2023-01-17  243  		sp_rtc->res, sp_rtc->reg_base);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  244  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  245  	sp_rtc->irq = platform_get_irq(plat_dev, 0);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  246  	if (sp_rtc->irq < 0)
-df9c16b5ccc8e4 Chen Jiahao    2023-08-02  247  		return sp_rtc->irq;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  248  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  249  	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
-fad6cbe9b2b413 Vincent Shih   2021-12-03  250  			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  251  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  252  		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  253  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  254  	sp_rtc->rtcclk = devm_clk_get(&plat_dev->dev, NULL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  255  	if (IS_ERR(sp_rtc->rtcclk))
-fad6cbe9b2b413 Vincent Shih   2021-12-03  256  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rtcclk),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  257  					    "devm_clk_get fail\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  258  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  259  	sp_rtc->rstc = devm_reset_control_get_exclusive(&plat_dev->dev, NULL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  260  	if (IS_ERR(sp_rtc->rstc))
-fad6cbe9b2b413 Vincent Shih   2021-12-03  261  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rstc),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  262  					    "failed to retrieve reset controller\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  263  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  264  	ret = clk_prepare_enable(sp_rtc->rtcclk);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  265  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  266  		goto free_clk;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  267  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  268  	ret = reset_control_deassert(sp_rtc->rstc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  269  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  270  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  271  
-8c28c4993f117e Wolfram Sang   2024-12-17  272  	device_init_wakeup(&plat_dev->dev, true);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  273  	dev_set_drvdata(&plat_dev->dev, sp_rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  274  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  275  	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  276  	if (IS_ERR(sp_rtc->rtc)) {
-fad6cbe9b2b413 Vincent Shih   2021-12-03  277  		ret = PTR_ERR(sp_rtc->rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  278  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  279  	}
-fad6cbe9b2b413 Vincent Shih   2021-12-03  280  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  281  	sp_rtc->rtc->range_max = U32_MAX;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  282  	sp_rtc->rtc->range_min = 0;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  283  	sp_rtc->rtc->ops = &sp_rtc_ops;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  284  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  285  	ret = devm_rtc_register_device(sp_rtc->rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  286  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  287  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  288  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  289  	/* Setup trickle charger */
-fad6cbe9b2b413 Vincent Shih   2021-12-03  290  	if (plat_dev->dev.of_node)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  291  		sp_rtc_set_trickle_charger(plat_dev->dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  292  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  293  	/* Keep RTC from system reset */
-fad6cbe9b2b413 Vincent Shih   2021-12-03  294  	writel(DIS_SYS_RST_RTC_MASK_BIT | DIS_SYS_RST_RTC, sp_rtc->reg_base + RTC_CTRL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  295  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  296  	return 0;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  297  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  298  free_reset_assert:
-fad6cbe9b2b413 Vincent Shih   2021-12-03  299  	reset_control_assert(sp_rtc->rstc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  300  free_clk:
-fad6cbe9b2b413 Vincent Shih   2021-12-03  301  	clk_disable_unprepare(sp_rtc->rtcclk);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  302  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  303  	return ret;
-fad6cbe9b2b413 Vincent Shih   2021-12-03 @304  }
-fad6cbe9b2b413 Vincent Shih   2021-12-03  305  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
