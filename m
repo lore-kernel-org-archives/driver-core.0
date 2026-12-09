@@ -1,135 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815188;
-	b=f0McgpPDIzOgMNsWuMv6z+xPD2ghJN6hlFDEDYYRapl6/T606j2ya7yX+m21I+KTS2sW
-	 JgHtCk9PRhtbOWa6DY4eMer+lT5lmPhMaxCzRqyCPEnxxgK/80KMjgQxFj0GRGkqlUOtI
-	 S8x0p6HYq9BCziVDAK5KlB87lFXEpoNGd1um8oG+6ng7jBaYdR1JDAV/tKnitKe7lHan6
-	 fD5TxK3on37u+bRDL0wLfUnyOKVjwQa6kUDnCniy+Nqx5TVAj9o2AVURef9CZa5CF4XKT
-	 AKTjW0bG8laOb99YOltHBXe6CtHtf72D7CA7jfoXJQCAt+bFMycMqZVYJVm5t7r6ozw==
+	t=1796815539;
+	b=KlxuGclkKT1wgEsiyOhCzOENZHxwRvhBBFHEh6baTdq/NBUVTJzWvrux72xRPkL5W28j
+	 mK5PVhFjL0UfNSSMQlqbYlFQwMQtIxbkXN0DzTg0k3u4/a/NyNCYmpUHWuIg14QJgk+Vt
+	 ocuL6Hwu1VBskDRFoPpGv1itoahK2Ioff8BZfxcu35HlxG1SjtfMy4VyyJvATzX3oLy6a
+	 aN/0s82gdaRwdJU9qHL3K6DPvl/pIA53aqglzV036p5io9WCnu+/WNoJvfHq2uCq4YaL+
+	 gWddeEnt1tHuDhqFwPcAEM1d/T4Gq4wFfn0TB3BgaSLZmcIJdJyWkvnj2tJgc3lfubg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815188;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-	b=pnIvinSzIOffXZcDUL6QnDnWAUY4yfM4dCALOfGpZOpY7vfsqRFdqUxBPGPKeXgNp4+Z
-	 yDoHbfhHBGbn0ewYrtfjfc3QZn4E7/QqxepsKYOdxq/pp1P1REPU0VNizu4hwmSabLKhN
-	 CsX1FQm7t4QID0cCg0z5Nhmy1legfcE3Dxwd5MWH/5xY2CU2RSExG0qhBvPP9OFv10aIf
-	 bY3QfEXROl1vPKdbj+NdAvknchgpI5+0szWgb5eBUS7QYzgckUFEmB4OC3kE3fFe2xtTS
-	 KGfWqGfgndSNNDfL7oYWb8GKS/F7jXtWWssc6cYr65L126khqY1k6rGLVlTO1dxozfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+	b=knzTCzvWmYAH1CtqiQePmREAyjja2yLAdSP89QHDvsH7sdF10a2M4Jdl7ozu2l59ciVW
+	 t3Veqy2fnkloRE/wLkT8yZ/OTFuTrtoI5WUMbAPoGEas9YoOORU2g62yCCfmNVL4eDMVI
+	 ssoHq/Ft0b9Nx90MzldjJAMwCTp7sOCDwa/i2V3x35aLImhlDFDgaKZIoMKlrPfulXkqf
+	 cydBp5iwnu1CG6SPTL/PlphTRN6NZF9Fd1P6cXABxcQG16jWeh0pTUqbsCm71LJ+jE61K
+	 Nz5uHtP04ghBNPqQ+ZrGSALisLxf0C+8gQ6pq2B+swcYlXYXWdXGtbIm47Z7gC8zQbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IBCFWS97;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B8DoE7RM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I08ruLGJ;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEC2606A31D
-	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 11:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEC2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D6B606A32F
+	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 11:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97D6B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IBCFWS97;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B8DoE7RM
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9BEh9i1062886
-	for <driver-core@lists.linux.dev>; Wed, 9 Dec 2026 11:19:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=; b=IBCFWS97+Dqa6A57
-	kWcW8CSAfLelj9G2kk2ypT79GTvqeCoigzEFw7PW+Zxb+yM47iMO6r4kHJlNgUNy
-	Ff659VFKfeNsjd8kWUMT9qQViuPY0gsdlZNMj1nzQ+3mAmDaZadAOmWMu5Rehc3K
-	e6YSk43ozmhStlASrsYNdfw0cYxvBM5YoRkSygO0lYoRWLW2RGG61EptDIqZc+y7
-	aTThynbVmoOs4uPGj2+24s4js544l1Ob4wyHg9paapAu+Es1u9XLxyOqJ9QFvl1A
-	zz5NEnm5WFLXPf9RTk075hsfNUXTF6Bk8w9Y02b0S7sbwdin0oDFuRKWKmH+XpLi
-	35q0+A==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5xqr0hv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Wed, 09 Dec 2026 11:19:47 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-99e13604fb3so532731241.1
-        for <driver-core@lists.linux.dev>; Wed, 09 Dec 2026 03:19:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I08ruLGJ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso5221305e9.0
+        for <driver-core@lists.linux.dev>; Wed, 09 Dec 2026 03:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796815187; x=1797419987; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796815537; x=1797420337; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-        b=B8DoE7RMZpVXBih/3LsZPMEZsADUUsz8i2MDXjT4kgT34GfRBxJwQlOSOzpWJrqIA+
-         y33a/GwsArB7tk4TbLtYTQWJobejaT9czipRmYddOU7MSlM/rdonltdahbWdU25HRLhH
-         HPcBMt9ZgcTTMnPcqqBr3R5ZzYbBxtebPfH+nbJnkpXAKP3fszzwsauAVVN7V9YZBtHd
-         tMv0DcT3FpEDJZBScJvlFhMwsMQs9HLh3DX6iD4g7UrJZU7O336PEF+KKXjMf3OKpQDt
-         mdbczZHvnfPt32mo1KZ3HNTljygGZE5tDASklIu4U7PlwQGkSQznFTLiFFpKp/CveXWR
-         ZPrg==
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=I08ruLGJcPvq+5a5ayrXdtrE92iBJ6EvSRQaDvQDHArmz+VgBPtUid/1AavnYAHEa+
+         3YTiEmAbFy+sWTcDaIMbjUwx5lgBuQRDIPuKx7jB90qr9HhLQi3p2zkf6SCWB+8dyrZw
+         pALkaH2OCkHGdSD0YItRpEYZ2XcxbQZsuqorZdQ1576MJXFJxrrw6qfzW8gy8B0clJuX
+         x2UL2WBNKfcp9sm72Mu3uTbRzoq4A4/zOn6BSnkfpK6KEFZEnEh/TveMxv8ddsDL6GN6
+         icBMGsEp+iWAtPOa75IeSUGiE8x/qWDIpDrBJQfPNcOEpWdfBdCvkRzBxbcPsrPy17N1
+         P59w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815187; x=1797419987;
+        d=1e100.net; s=20260707; t=1796815537; x=1797420337;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-        b=jZyXAoTEHmilxEnK3Tm+f0Ct7Y8iBKfOlJNKDY/Dgi/BepR6QB/ks5Qp5MOeB9pFk1
-         OARHYI7y5Y18GLaDlVedAzvjLQp3ro4ik3PpGFdqKAIXihioLZ2CjzOkGa9nAxDfZytw
-         q129yUCSGOEijqGHg89IxyD7Tu4ctEp1kbziWzFxZ1x9lwO1Av1IkP7z4+inN6Qby5V/
-         OpGzv+44WHoNCUXe3A7QtZ52Va4NFQsVn9qClcM8UJq4/LfLvgalER3hE1sjaAcEKLfc
-         0Yl4vzO3R/0rKLzWWm7+wYOTYaO1wm/BtpxuRqCPnlviA4XaJyBm2eXhOcxuZF/cH3t1
-         fr8Q==
-X-Forwarded-Encrypted: i=1; AL+hErF6WijZ1B/oy0kxVrIpryIPourN0AWp+OkoXebDoNBiMgvtDRsuRcq9NAoMRZfHBjZAnyw0QWIiXSkXWw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGhaqdnKPeBJnLmNgxwrQ+WgUitk5pfl0ABYhni9RPZypRKwudM
-	/EimLKyCTjlC6OH2vKglQZ6Aioime6eKpWz0KDA5SaW4m8u53tHYalO0+Sl3xhFeEXgj3HbMBYt
-	WkQmW8KS8nNZzboG6APqkOdDhiMeZF1NF/3pkEyWyKU+Hf/OJiqnOomkt/LQSWJgnRw==
-X-Gm-Gg: AZFdTZdwBFhMF1x6C+hjXdvc+7WMxfOgyJWf37CVfqfBb0JoDO7O7g+Zad4KlA1wBPr
-	rvorfGZfF4MSA+BVfZI2RHWrAfPQEDxc+9dxBOr5I2Kld5/1moyVT/l8G4l2FFXRY9yzH5U9xb6
-	I4aGoznk9C9alyGz9cb+AkOyut/afgqAtfMLD6uYitSJqXGIEcAvdBuwVjFXVW7gJa0NxGu61BG
-	ov/JMqS306GBD9XI4Dr8med0UHRNg1E5n30d4afya7QNFcHFgyMJ4OdFSR/px3Ed7DJrnKCrrK+
-	o3H8bM0INBGlJCxx1smQHDAGpyZVkQmZ0tutBNtZpUuhIoou0kWW7fVI0PE7pPZZnoUhsCiCEwj
-	9ngz4CFx0t689/HgrHScugbwaRpIzFA4t0KvwOo6rvqifKXt53/UA22ClF0ZzX99PeQOi3DjtwO
-	d5KI6e191GVRMMUL/QalRMFL8JSGQ8W7GHI77xllpRh1O5qM45TVZWBOAijwQPGQ==
-X-Received: by 2002:a05:6102:26d2:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7db4887a12bmr1003169137.0.1796815186641;
-        Wed, 09 Dec 2026 03:19:46 -0800 (PST)
-X-Received: by 2002:a05:6102:26d2:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7db4887a12bmr1003157137.0.1796815186221;
-        Wed, 09 Dec 2026 03:19:46 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm5733105f8f.44.2026.12.09.03.19.43
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=m/5B6JL34aGXX9Kg4CmDdz2azrzokvA4ahvFJpojTtEL0vLAFhReJcwKp7mxpNI1Mm
+         Ym+SUlPc7J3mbQCHKUXrPNVDQTv9j7brnnmS2mBS6QBoW15PNgegR0wh0T+jnYC4Z0vR
+         GWtcLoxhPqPhZ2hILU6GWyWy8UBQjav03R8/l9Mq7KHiPrZi9HGAQxFJ0snCKrpYRsuU
+         Q5e1S7TNJK1skC8znhcHz1LZ+VzoV7KrLDIBLD59Jzzb8KvORwp0jYnlvo9q7dd3ccOn
+         ycGxbiPqvWVqo5f5YMXGzJeTMtS6pCvqKn4OlDJ7if7XjxvVp6Glxt8w2W5uQaAAhsrh
+         d+tA==
+X-Forwarded-Encrypted: i=1; AL+hErGuLW/ZwD9eiZm3BpwLnGHgT6pGRSZrb5vMvdvHXz1OcTviB89jS4GA4t+nnOJEGw+WVCZkhCDYQd/RUQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+VfsGGNpfKhX9MBMTnan/JndfLm4jEJuvxu2ErP7rN9RJmB1+j
+	yb4dF2lzwKZ6vMosMdOL8s8bhTBVjhuYjqPu2ZHHYC1N3zDKuv/dza49
+X-Gm-Gg: AZFdTZfWbkOQ5/v8cvMZgso03y2h8xga8o1FsQApcl+txBIFRoprjx1NWvtCZGSiuAn
+	qNO4L39QHyoGV0/pujLRT4IpKF27a9xxmfXs/AewPkUYNi871cRJLO5DjMLKPCTxFCUThn5YyS3
+	6cc/ScobZGUGOpPZlThjHac3jgSjVKMXbjUMv2fRUk3Ef/dTTGp2N9TS/P3mjb1YVtG7h1FDGXI
+	oHj2/wL2m1LmofyzMZ5xm/2HXByBqp6sgzzJHNSf4cxufugIEHI7r3TbnwO/Zgi5KCcijrYJCbm
+	C/CUViS/pUgpi8TSoI3hamAw6yRtttz3JdcBnRijTJ8vVf/k6ZB1maqOKngZgoE0c+seB2GlibC
+	1QceMelmtEf1PXH/1mEe/YnTRVzvVh/a8Mt+WDXM782PFVnubX+kW3tAaX71l6j84hbBfutAE/x
+	FYvwlUk1amkBTp6OKHN3vZrFkHh8KtLTcZ4uVyIhhPTCsCdGUAw/lVKCG7IvZoCNzgpIb/e6gqi
+	8vaGC6xz83gNnhKnB26yXWvhauvP6QRSS4Koi755SiQkcE3LlSllOeoNrIgUFIv0GB9kY5zqfgP
+	juMB2xIS9gA5ED1p2gCzxF+MGDZVuoigWmeoaVZjhIFhoSq2kYywfHAVtcQsynZk
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr46137895e9.22.1796815536984;
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm5448295f8f.21.2026.12.09.03.25.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:19:45 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Daniel Scally <djrscally@gmail.com>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-        Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-        Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "Gustavo A. R. Silva" <gustavoars@kernel.org>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-acpi@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v5 09/10] gpio: shared: remove unused field from struct gpio_shared_entry
-Date: Wed,  9 Dec 2026 12:19:42 +0100
-Message-ID: <179681514904.54133.11469910087885381930.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130-fwnode-for-each-prop-v5-9-2eac6c4937f9@oss.qualcomm.com>
-References: <20261130-fwnode-for-each-prop-v5-0-2eac6c4937f9@oss.qualcomm.com> <20261130-fwnode-for-each-prop-v5-9-2eac6c4937f9@oss.qualcomm.com>
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:25:35 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261209112535.1abd1229@pumpkin>
+In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -139,50 +108,196 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=OJWyTiaB c=1 sm=1 tr=0 ts=6b193953 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=RlthYGfdBLm5Zfim5RgA:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfXycw6h//Z/ADy
- CCnD2hqMsfcXOfWruXFclbJ+xSOa9BzSTSL3ndklOU+t6uiaaOi0cLclopjNSUbbwcEMcLrGQo0
- IPy4Q+JSRiV3pdZkwz8YstRLRio08uw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX8ZMtkePmpY1+
- W+i+WxB7Mp0eCsVwfyYMlFVSsT3fW1nVmmi5rFsbM3o5+qIuCiM67IS7k5CEmgQwtipIRH/C74D
- 8SPvitF0NXAOucyVrViOGl+jNJ+wXKZ109syj4rkRANEr2VxlAJZCBuJ/Esy392lHscWLehkgdM
- PVdmT6FJrq//AOjETeAYTqT6AkX7lniw81TkDaTidZqKODI/yMi9oMEnuGs/za2XpTGMl3CHV0e
- WHvF+8akSB1CY39qkQ5FNdqOaAnAAa7g9lDr6fJZlq5dkATLwxXR7mZuLtl4+rM8whtMEElw+2q
- UPZT9i2O5R83zdaqHtd0VfoDEpmYuRQPYsEWZTQFe5nqafehfn6vFxUmA4EByOoNzB/tHN4wZx7
- Z1y8cGWZsZ+uWWI/agiHXgavju3ooE9smyuFKT6KckXflq6ihoD26JTZEar5weUjgMswCBiDZdf
- e0dwUZkjr4KQPJAj4Cw==
-X-Proofpoint-ORIG-GUID: BfA24ThZ40jOdgFCqSjnqde0P7IXuocI
-X-Proofpoint-GUID: BfA24ThZ40jOdgFCqSjnqde0P7IXuocI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 bulkscore=0 adultscore=0 spamscore=0
- priorityscore=1501 malwarescore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090041
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Tue,  8 Dec 2026 14:23:33 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-On Mon, 30 Nov 2026 15:47:58 +0100, Bartosz Golaszewski wrote:
-> The index field in struct gpio_shared_entry is an unused leftover.
-> Remove it.
+> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
+> that doesn't fit makes seq_read_iter() free it and try again with twice
+> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
+> smaller buffer it forces that overflow until the buffer has grown to
+> PAGE_SIZE.
 > 
+> Let the opener set the size of the first buffer and have sysfs ask for
+> PAGE_SIZE, so that the default can shrink without every sysfs read on
+> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> seq_preallocate(), the buffer is still allocated by the first read or
+> seek, so sysfs files that are opened only for writing, or never read,
+> don't pay for it.
 > 
+> Since the first allocation now uses m->size when it is set, clear it when
+> growing the buffer fails.  Otherwise the next read would retry the size
+> that just failed, even for a record that fits the default buffer, and
+> fail again where it used to start over at PAGE_SIZE.
 
-I'm queuing this stand-alone patch as the rest of the series likely won't
-make v7.5 anyway.
+If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+code can go away for readers.
+That would let a whole lot of 'slightly dubious' duplicated code
+be deleted.
 
-[09/10] gpio: shared: remove unused field from struct gpio_shared_entry
-        https://git.kernel.org/brgl/c/4e35a458f32e59e22c5a0b3e13f418e3e5122852
+Once the buffer is allocated (by open for pre-alloc, or the first read
+otherwise) it isn't freed until close - so it doesn't really make much
+difference to the amount of kernel memory a user process can keep allocated.
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+David
+
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c            | 32 ++++++++++++++++++++------------
+>  fs/sysfs/file.c          | 10 ++++++++++
+>  include/linux/seq_file.h | 15 +++++++++++++++
+>  3 files changed, 45 insertions(+), 12 deletions(-)
+> 
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index a4644cdda7e646..f4acbb8f9f2d35 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
+>  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+>  }
+>  
+> +static char *seq_alloc_first_buf(struct seq_file *m)
+> +{
+> +	if (!m->size)
+> +		m->size = PAGE_SIZE;
+> +	m->buf = seq_buf_alloc(m->size);
+> +	return m->buf;
+> +}
+> +
+>  /**
+>   *	seq_open -	initialize sequential file
+>   *	@file: file we initialize
+> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	if (!offset)
+>  		return 0;
+>  
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			return -ENOMEM;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		return -ENOMEM;
+>  	p = m->op->start(m, &m->index);
+>  	while (p) {
+>  		error = PTR_ERR(p);
+> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	kvfree(m->buf);
+>  	m->count = 0;
+>  	m->buf = seq_buf_alloc(m->size <<= 1);
+> -	return !m->buf ? -ENOMEM : -EAGAIN;
+> +	if (!m->buf) {
+> +		m->size = 0;
+> +		return -ENOMEM;
+> +	}
+> +	return -EAGAIN;
+>  }
+>  
+>  /**
+> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  	}
+>  
+>  	/* grab buffer if we didn't have one */
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			goto Enomem;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		goto Enomem;
+>  	// something left in the buffer - copy it out first
+>  	if (m->count) {
+>  		n = copy_to_iter(m->buf + m->from, m->count, iter);
+> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  		kvfree(m->buf);
+>  		m->count = 0;
+>  		m->buf = seq_buf_alloc(m->size <<= 1);
+> -		if (!m->buf)
+> +		if (!m->buf) {
+> +			m->size = 0;
+>  			goto Enomem;
+> +		}
+>  		p = m->op->start(m, &m->index);
+>  	}
+>  	// EOF or an error
+> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+> index 02b98c109bbd1b..52be3f93e02b40 100644
+> --- a/fs/sysfs/file.c
+> +++ b/fs/sysfs/file.c
+> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+>  	return 0;
+>  }
+>  
+> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
+> +{
+> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
+> +	return 0;
+> +}
+> +
+>  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+>  				 size_t count, loff_t pos)
+>  {
+> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  };
+>  
+> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  };
+> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.no_splice	= true,
+>  };
+> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  	.no_splice	= true,
+> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+> index 834daff48b7da9..a74415e75214af 100644
+> --- a/include/linux/seq_file.h
+> +++ b/include/linux/seq_file.h
+> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
+>  	}
+>  }
+>  
+> +/**
+> + * seq_set_initial_size - set the size of the first buffer
+> + * @m: the seq_file handle
+> + * @size: buffer size in bytes
+> + *
+> + * For ->show() methods that want at least @size bytes of buffer from the
+> + * start.  Call it from ->open().  The buffer is still allocated by the
+> + * first read or seek.  No effect once the buffer has been allocated.
+> + */
+> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
+> +{
+> +	if (!m->buf)
+> +		m->size = size;
+> +}
+> +
+>  /**
+>   * seq_setwidth - set padding width
+>   * @m: the seq_file handle
+
