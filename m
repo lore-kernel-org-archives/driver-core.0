@@ -1,69 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821931;
-	b=mJYnuc69JL17FXaYaHV7MAihGjl9yiAkZ/iST/HEavmHKaQv0nzH8SYcViLRAPeYVZb7
-	 VctbzJE52xZfZy4qiiTvfQZWZdW5PKwAInBa5/svPlvHsQmocO57Y7xvzbsjZl5zr+4Oz
-	 0UHIkP4kRv9+OLpzdXgeWtPHnP3ycbmU2gFdeRhpmAqkBvDx54o3l7Vo6ZtfSo0dxC2cD
-	 balSTgg0Qcl+dKoIruEUlVfqGE5BSqNnJsCPiWu29pHF67N8pktXvxEIYPnQRLD5pOvZv
-	 5W64g35+4cQ/R4lHAqzqypJI/wBt1Mp493sVQAcjhWR76n2DdjYczF/9F47B5EnahkQ==
+	t=1796822323;
+	b=3SJ1zZq4gouj9e3CNrLAHtuRXSnNScbJO02esO0IHAgvTQNaHtTX/bQt7SqZ+W7R9R5D
+	 3Sb5e3s+RZC5tek5AZTc/gol3vhbWaUR/yBYKCwVwB4ZDQY7eqAQzibDUmbMiYh1L+13D
+	 dleeejXh5MKfyhOOz4HYXbMsSBeRk+XlDYM4Z9RNWuPzInErosLwmM/Jx5w6oxJqInlj3
+	 mml0ywPECN1GLbhAabQ2031nBxvcF3w3vV4p7pH1Oxl6VXbZsffrr/8C0bShdVMhmSEfk
+	 aPfYpuom0FSFZOVd3U/Q16PYd+IWsm+mgbC1/4FatIM3mA0oxZGbZzHgvPQ+/72GFDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821931;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:From:Content-Language:Cc:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=QGpOSRykaSk5IbNIWkVnd7vsOocANUQx1DxVjomycj4=;
-	b=hqBiGFOJDSHxUW14jiagJVa2Y5LGA9wdBwNe9Yih+YK6KbRuz3YGVD/l5sT6ntYhgiNh
-	 xpPiS0q5udR3Nm4ZpLnaH6UfG2FOyNg4ixd9vZzZFOTwKASM2cVv6SvEZ0+QCam9917u7
-	 xToDfT7h+olIltGpFqczU5o+qpWPKjz1XeZB3LTtXATU2LHk189OuoHblgADp5jKQMBp5
-	 B1ATgtgcXIVmKRwpGytu3AzIkdi6RjXbyOpNDeEg+kmyzM+Re93CJv+xhKPOvGwvNd+bQ
-	 Ige0G9eTi6Zhv1m4zI57D44pW6AxYE0U7TlC6lDixkXH9nHR+/DZUN0ZgAXAmNpCOEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+	b=tsPUwo6ZFE7RQ9lOFFmloeOqTfqyOL+UDBUTLsuH+2KTRe7MhtCJdHXG1LTWtgZalcFG
+	 3Vwal2xalwlGS/KE3xDPUJBlL09ZlXA7E+MeNKE+muIOcq2nkhopXcIJkCJEppcF1S46/
+	 klduf1UdyFNdrFOqmjPnECXteKHB6jDUMAsUoYSUZ9m/Wc6m61N2zdsvzgamTGHze98LM
+	 +nPU5JxxioNoCTHnKP4oE3B26rldeQzDiCDS9CzYg9SUO9t3GsEK5Qu//mxfDtZ37uiYy
+	 qGUbXBfpXZPPL9Z7iDxVDg6QjAEsRN8Nev/GEXC7OK/FYF2jCq0mLRSD7EnOPdiE9Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=e2MYg+Nz;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D9A606A32D;
-	Wed,  9 Dec 2026 13:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D9A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42C9606A334
+	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 13:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42C9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=e2MYg+Nz
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jkx5p4tmZz445C;
-	Wed,  9 Dec 2026 14:10:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796821822;
-	bh=YWZgB5LwR7BsAJEffi7wJppmCq8WdeXu8ifyFFB2Guk=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To:From;
-	b=e2MYg+NzjIUKQw0/DdZ2ttI2aDDctDgAp8vgM6FJSAaLnagQt6cOvO/gZIUI7UUAh
-	 5ztGW9SQFqO4eq7dRAfyeLwivf2OvSpQFt56hO1mbinipUjCfO8lzrlXmwZZALo3Lk
-	 bNNrqGXA5yvHvNlAUFWE3pSrC+AASaHp7QilR5Peqj3O5pUhdGTusbu0f58c6Y5FC0
-	 gWZwKCmffs+qFLmBKPCLl34QWMG70Tlz9sa9VLci7wAOFqqZKPGSZNSQOgjosZ1JSt
-	 AbsDH/NNuS45S0/aRaLIQB9gK3ekEnv2Fg/s+tePKohhOAr1Znt9MF+z3FNBsVt2k+
-	 yAEGHvmx/JXow==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jkx5p48wpz441Y;
-	Wed,  9 Dec 2026 14:10:22 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkx5n5Xlhz8tH0;
-	Wed,  9 Dec 2026 14:10:21 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 644195FC56;
-	Wed,  9 Dec 2026 14:10:01 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
-Date: Wed, 9 Dec 2026 14:09:59 +0100
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55b8cd4e2abso8812861cf.1
+        for <driver-core@lists.linux.dev>; Wed, 09 Dec 2026 05:18:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796822322; x=1797427122; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+        b=bH9fgcBT6sM7PyBypBKOKQfe4zso8ngKVqtxpB83Om+HMJk3+pMbMNR3WvHb6PPz1W
+         j8eM/7FiPzZnIfQIx88AN7xDUwlkTwuz3zeetPP1CJm/fuhUXU0QR4Q3uNjwtlULMBAq
+         v3J/O7udj+qUIGyiEk9RZdgzCNKAnFnk5M19YNfcDJkDDkyOcIacMd/6446bNugXOp17
+         /19pki0wfCed2bJPh2V99DxJ6hTTrx0Gwb64mkfNx5SyP8XLqIioBO9pUJI0qGYs8xYV
+         +OZ8WlMAqF4P2qdbdXCtiVDDiFSv66MZRIwMCLYra5ASxIxcgMiB2N/vPbxR6ULBeIRf
+         6FPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822322; x=1797427122;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
+        b=HHzfAkRmgqzEpcBAMm/XZPNRKrVhDKj2dlGTrUImpIfa057gxJFA861W+pA79blr+O
+         YJlMmZhU6+rOEsPac7lmyyJfkttqjW7hnSI21BWIvifoDRx+tkH7b3kHBl4TCwNa6t8X
+         uRXSMdqC2ybYfXExrGYC7W3JBEztEX/AiNttKAAY9xtDS2VM5QpI00WZNMBhy9B5ynPu
+         oYWZYXiXKZIhsteISfHKTz4SqsrELF5LDpF5T4siyZfQf2G20oG9s64yzlVZw7k2XGXp
+         PbloMqBi0B7ZmJJJ528YUBs1AMzfHdTsh8zh67b8fbllzkSKPZcPp6WHmvWl4gmorvJh
+         9CPQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrnJr9gkgwoUhorLiWN9T53LprsTt93pUB56MXi6FdGzWi0jn+GSd/lKOBmQsGCT20U7DNnoIEUc2XyA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/KyamaoseBYZ8p0UZ5BFkhJpd+O8sJsnw7P2aEdcV5FOCmIsDs
+	9oGbY+gSonhq2uMtpfFnsiRVgvlouNPl0Hj7dHVzu18u0LEzzRJj3YhB84z/o02LcI4=
+X-Gm-Gg: AZFdTZd1S5eAZkKwnQgCEUtP9W88RqSRtuT64dV5y6Ef77bGdg6NWVIxZnDf1L5+pBb
+	H2tBLmEbfD1WEzc2+7FDyd/xlWFtse8aqHXLFoft17IJLUZnAb8KCYQMW2wTa12rgSFJqYRkpe3
+	LStN4IavZ91fytGDY0i4qqRdYzVnkfv36HdHkj6kqlj/8SHcm+4c+AurSJA+zMvszqBnE+D/sLI
+	BXqRxoLUl4EuADsVowds5CS7+38TfUwNweqtC+jmJ9SJw9gqh5Pl47sOEJdLEmDdmvX+zeqOB8K
+	4XBAKCU30jRg0gln7VuuQLt4CIu7XlkDVhSuSuUc/wSIAFn+EmFICpaFoqrx6KZgSsBfwGCha+o
+	kotqGkeR3grmBzTLOgv0ZWXwD8MQx/f6pOX4Q34/vjejmUg6q5NRujioKeYhNc/N8lQVpKsa8rb
+	LnmmyQYeXpue9umyTsvvdSymGOvBOHxj/4pMmqiua5t3pRHbK/SB1EtfMSE3YF6EQXzpHiG9T/3
+	uBUR3MmbNLLUuVZP0Lji+wkclCdNlRDNPOiZ+tbwFd6Td/pgyZovJb3FRnPNHwGl1dtR5lYTTtM
+	nGFFIXoZrHJNkyQnxDyQQXkP5XPLRceOJQyIdsNkSwiVQbvbJnXe945Sv2rgy5McSSZ1dpMRsPG
+	XDIrY6E+SxkiTwq/vV/C8IEID8zK2EA==
+X-Received: by 2002:a05:622a:1ba8:b0:535:a5fc:3b53 with SMTP id d75a77b69052e-55e7da69de7mr33750231cf.63.1796822321786;
+        Wed, 09 Dec 2026 05:18:41 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c230ea4sm21376181cf.2.2026.12.09.05.18.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:18:40 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xbHZA-00000006sxT-0HI2;
+	Wed, 09 Dec 2026 09:18:40 -0400
+Date: Wed, 9 Dec 2026 09:18:40 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261209131840.GC1074888@ziepe.ca>
+References: <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208134037.GW1074888@ziepe.ca>
+ <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208141330.GX1074888@ziepe.ca>
+ <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208154010.GY1074888@ziepe.ca>
+ <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -73,41 +127,101 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Joshua Crofts <joshua.crofts1@gmail.com>,
- German Pacenza <germanp1982@gmail.com>
-References: 
- <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
- regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-In-Reply-To: 
- <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179682180195.2456707.13161757381939767110@mxe9fb.netcup.net>
-X-NC-CID: ehH2h37ki05NEBzHe/Xe4wilUmhu+5eZxLVMVi9ceJtlcJr9o1Q=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
 
-On 12/8/26 19:01, German Pacenza wrote:
-> I've encountered a regression in Linux kernel 7.4 affecting PipeWire
-> startup time.
-> After performing a kernel git bisect, I identified the following commit
-> d1706f9da9f40dffe8621cc0ee03b847f41f1d6d as the first bad commit.
+On Wed, Dec 09, 2026 at 10:57:36AM +0000, Reshetova, Elena wrote:
 > 
-> The regression manifests as an increased PipeWire startup time (about 10
-> seconds) when booting with kernels containing this commit.
-> Reverting this commit restores the previous startup behavior.
+> > On Tue, Dec 08, 2026 at 03:14:43PM +0000, Reshetova, Elena wrote:
+> > 
+> > > Guest can indicate to TSM directly when it requests a measurement
+> > > collection, i.e. for example by inputting a nonce per TDI, aka
+> > > TDG.TDI.WR.
+> > >
+> > > Again, I think we are in agreement on what should happen and what
+> > > properties it should have. I just dont want to rely on host/KVM to
+> > > orchestrate this and complicate that part of code.
+> > 
+> > I'm not really understanding this flow.
 > 
-> I'm happy to provide additional debugging information and test potential fixes.
-Thx for the report; CCed author, commiter, and a few lists.
+> I will share complete flows a bit later when I got them settled internally. 
+> 
+> > 
+> > At the end of the day the host needs *two* different ways to trigger
+> > collection.
+> 
+> Yes, host will have a way to trigger collection for itself and on behalf 
+> of a guest. And these will be independent collections not affecting
+> state of each other. 
+> 
+> There are two main options to do this:
+> 
+> 1. Require host to indicate to TSM what this particular collection is for
+> (host or guest) and potentially for what guest VM. 
+> Based on this info, TSM knows what digest to refresh, etc. 
+> 
+> 2. Do not require host to indicate this. Assume any collection is
+> for the host unless there is a secure indicator that it is from a
+> guest. Guest can provide this indication to TSM securely.
+> 
+> I am saying I am trying to do option 2 here. 
 
-Not my area of expertise, but FWIW: There are various fixes floating
-around for that commit. I wonder if any of those fix your problem, maybe
-some sound like they will and thus might be worth trying:
-https://lore.kernel.org/all/?q=nq%3Ad1706f9da9*
+I don't know how you can build a "Secure indicator". :(
 
-Ciao, Thorsten
+> There is also interesting angle here wrt to guest collection (Alexey
+> also captured it in his last email). Guests can ask for measurements
+> any time with guest provided nonces and should get from TSM a digest
+> covering it. Now TSM has two options:
+> 
+> 1. Provide measurements per device
+> (what Alexey explained happens for AMD)
+> A digest is kept per device, so any subsequent measurement collection
+> from any guest on this device will update a digest.
+> So, digest reflects latest measurement done on this device by any guest.
+> This option is simpler to implement on FW, but would require some
+> orchestration to ensure that guests dont DoS each other on this
+> intentionally or unintentionally.
+
+??
+
+The storage of the guest digest must be 1:1 with a guest vdevice. That
+is not optional. Just like we can't have hosts corrupt digests for
+guests, you can't have guests corrupt digests for other guests.
+
+I would expect that every guest vdevice is 1:1 with a host pdevice,
+why wouldn't that be true?
+
+If you are thinking SRIOV, then even the TDISP interface report is
+unique per-VF and cannot be digested into a single PF pdevice. Let
+alone the per-VF SPDM option.
+
+I think you broadly have two choices, you create a unique pdevice for
+every function, including VFS, then these are 1:1 to the
+vdevice. Where the digest is stored doesn't matter
+
+Or you create pdevices only for SPDM responders, ie PFs and VFs
+implementing DOE, and then vdevices are N:1 sometimes. In this case
+you must store it on the vdevice. However, N:1 seems problematic for
+the "tsm provided nonce" option, you pretty much need digest storage
+per function to implement that.
+
+> 2. Provide measurements per TDI
+> (this is where I am currently looking/investigating)
+> A digest in this case would be kept per TDI, allowing
+> different guests request independently and concurrently
+> device measurements. Digest in this case reflects latest
+> measurements on this device requested for a particular guest.
+> This option is harder to implement on FW, but it feels it
+> puts less restriction on SW layer above since we dont have
+> to worry about different guests requesting measurements
+> at the same time.
+
+It is OK, but again see above about "tsm provided nonce". If you
+expect a collection to happen before the vdevice is created then you
+can't store it on the vdevice.
+
+I still haven't got a complete explanation for what that customer
+wants out of "tsm provided nonce" so IDK.
+
+Jason
