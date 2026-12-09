@@ -1,123 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822323;
-	b=3SJ1zZq4gouj9e3CNrLAHtuRXSnNScbJO02esO0IHAgvTQNaHtTX/bQt7SqZ+W7R9R5D
-	 3Sb5e3s+RZC5tek5AZTc/gol3vhbWaUR/yBYKCwVwB4ZDQY7eqAQzibDUmbMiYh1L+13D
-	 dleeejXh5MKfyhOOz4HYXbMsSBeRk+XlDYM4Z9RNWuPzInErosLwmM/Jx5w6oxJqInlj3
-	 mml0ywPECN1GLbhAabQ2031nBxvcF3w3vV4p7pH1Oxl6VXbZsffrr/8C0bShdVMhmSEfk
-	 aPfYpuom0FSFZOVd3U/Q16PYd+IWsm+mgbC1/4FatIM3mA0oxZGbZzHgvPQ+/72GFDQ==
+	t=1796822504;
+	b=12DkVz7tWpdmmC3Z0TyuAVix9ks9+8BDN5OvxK/t54NtX8VbeA3C6SlEUmiO5daPyydd
+	 HQheh+r4F91gFwJc8EQe9/HAgyDsedGTHFDBjZDdfhwjGUicIXeqUHqh2fzEXN/PywMNQ
+	 Yp20pLWIdX4K/43BfhCDbWLNDwHk2Iqx9w2L6FBTd0/vmE8zUTfgmg609vKEKU97W2NDt
+	 fFEY3P64szesle8STfvSN8UP2CDDHCWuMCTxEmmPEBdALBALU8TcnDPHrdA7NuxOPhs11
+	 rLq1Gup/w1XjRPefp+m2W35fc2eioxj3PqNyhR7E3Tv5cKqeIK/xb6NYVYku84eLdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822323;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
-	b=tsPUwo6ZFE7RQ9lOFFmloeOqTfqyOL+UDBUTLsuH+2KTRe7MhtCJdHXG1LTWtgZalcFG
-	 3Vwal2xalwlGS/KE3xDPUJBlL09ZlXA7E+MeNKE+muIOcq2nkhopXcIJkCJEppcF1S46/
-	 klduf1UdyFNdrFOqmjPnECXteKHB6jDUMAsUoYSUZ9m/Wc6m61N2zdsvzgamTGHze98LM
-	 +nPU5JxxioNoCTHnKP4oE3B26rldeQzDiCDS9CzYg9SUO9t3GsEK5Qu//mxfDtZ37uiYy
-	 qGUbXBfpXZPPL9Z7iDxVDg6QjAEsRN8Nev/GEXC7OK/FYF2jCq0mLRSD7EnOPdiE9Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822504;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	b=HjKv4r1QgaIN9ewTof/ap/U7WUJnCCL3xaaxMeX3skZf0XvAzJDqyN1EKf2UeG2q5G4m
+	 uczg4slYvWx+ImM6CDaUDfiRqAyjAvbaSAPz/cCoX6Ywpuhq+yDOjkBX0EuZgRWHvSN8O
+	 lQbgECt9gUHNa7jPd4Fdag/ko5zON/1bxJqCrTFSgU1gf5vD2sQjp6arS/2fkEczQFZGg
+	 EkrZ1/9g45we7GGs68Pq8yY0DV1EspUcQsOZgiPjZsFkXPRKfNh5JEdqx2lyx7Hl+0+in
+	 tVLvBNKm2whtQndGKS+PTkEPoFT88ozf/QYuFYRoHaLGjx27BBylWvO6g2Xm8flwN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4X8lJ/t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42C9606A334
-	for <driver-core@lists.linux.dev>; Wed,  9 Dec 2026 13:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42C9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD51606A31D;
+	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bH9fgcBT
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55b8cd4e2abso8812861cf.1
-        for <driver-core@lists.linux.dev>; Wed, 09 Dec 2026 05:18:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796822322; x=1797427122; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
-        b=bH9fgcBT6sM7PyBypBKOKQfe4zso8ngKVqtxpB83Om+HMJk3+pMbMNR3WvHb6PPz1W
-         j8eM/7FiPzZnIfQIx88AN7xDUwlkTwuz3zeetPP1CJm/fuhUXU0QR4Q3uNjwtlULMBAq
-         v3J/O7udj+qUIGyiEk9RZdgzCNKAnFnk5M19YNfcDJkDDkyOcIacMd/6446bNugXOp17
-         /19pki0wfCed2bJPh2V99DxJ6hTTrx0Gwb64mkfNx5SyP8XLqIioBO9pUJI0qGYs8xYV
-         +OZ8WlMAqF4P2qdbdXCtiVDDiFSv66MZRIwMCLYra5ASxIxcgMiB2N/vPbxR6ULBeIRf
-         6FPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822322; x=1797427122;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rb8UILeh1b0MBajY9wSvk0e33PsUbJjVvIFuS5+ZYF4=;
-        b=HHzfAkRmgqzEpcBAMm/XZPNRKrVhDKj2dlGTrUImpIfa057gxJFA861W+pA79blr+O
-         YJlMmZhU6+rOEsPac7lmyyJfkttqjW7hnSI21BWIvifoDRx+tkH7b3kHBl4TCwNa6t8X
-         uRXSMdqC2ybYfXExrGYC7W3JBEztEX/AiNttKAAY9xtDS2VM5QpI00WZNMBhy9B5ynPu
-         oYWZYXiXKZIhsteISfHKTz4SqsrELF5LDpF5T4siyZfQf2G20oG9s64yzlVZw7k2XGXp
-         PbloMqBi0B7ZmJJJ528YUBs1AMzfHdTsh8zh67b8fbllzkSKPZcPp6WHmvWl4gmorvJh
-         9CPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrnJr9gkgwoUhorLiWN9T53LprsTt93pUB56MXi6FdGzWi0jn+GSd/lKOBmQsGCT20U7DNnoIEUc2XyA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/KyamaoseBYZ8p0UZ5BFkhJpd+O8sJsnw7P2aEdcV5FOCmIsDs
-	9oGbY+gSonhq2uMtpfFnsiRVgvlouNPl0Hj7dHVzu18u0LEzzRJj3YhB84z/o02LcI4=
-X-Gm-Gg: AZFdTZd1S5eAZkKwnQgCEUtP9W88RqSRtuT64dV5y6Ef77bGdg6NWVIxZnDf1L5+pBb
-	H2tBLmEbfD1WEzc2+7FDyd/xlWFtse8aqHXLFoft17IJLUZnAb8KCYQMW2wTa12rgSFJqYRkpe3
-	LStN4IavZ91fytGDY0i4qqRdYzVnkfv36HdHkj6kqlj/8SHcm+4c+AurSJA+zMvszqBnE+D/sLI
-	BXqRxoLUl4EuADsVowds5CS7+38TfUwNweqtC+jmJ9SJw9gqh5Pl47sOEJdLEmDdmvX+zeqOB8K
-	4XBAKCU30jRg0gln7VuuQLt4CIu7XlkDVhSuSuUc/wSIAFn+EmFICpaFoqrx6KZgSsBfwGCha+o
-	kotqGkeR3grmBzTLOgv0ZWXwD8MQx/f6pOX4Q34/vjejmUg6q5NRujioKeYhNc/N8lQVpKsa8rb
-	LnmmyQYeXpue9umyTsvvdSymGOvBOHxj/4pMmqiua5t3pRHbK/SB1EtfMSE3YF6EQXzpHiG9T/3
-	uBUR3MmbNLLUuVZP0Lji+wkclCdNlRDNPOiZ+tbwFd6Td/pgyZovJb3FRnPNHwGl1dtR5lYTTtM
-	nGFFIXoZrHJNkyQnxDyQQXkP5XPLRceOJQyIdsNkSwiVQbvbJnXe945Sv2rgy5McSSZ1dpMRsPG
-	XDIrY6E+SxkiTwq/vV/C8IEID8zK2EA==
-X-Received: by 2002:a05:622a:1ba8:b0:535:a5fc:3b53 with SMTP id d75a77b69052e-55e7da69de7mr33750231cf.63.1796822321786;
-        Wed, 09 Dec 2026 05:18:41 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c230ea4sm21376181cf.2.2026.12.09.05.18.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:18:40 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbHZA-00000006sxT-0HI2;
-	Wed, 09 Dec 2026 09:18:40 -0400
-Date: Wed, 9 Dec 2026 09:18:40 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Reshetova, Elena" <elena.reshetova@intel.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261209131840.GC1074888@ziepe.ca>
-References: <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208134037.GW1074888@ziepe.ca>
- <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208141330.GX1074888@ziepe.ca>
- <IA0PR11MB83027C97E2AC18BCE0201BD1E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208154010.GY1074888@ziepe.ca>
- <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
+	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822504;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
+	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
+	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
+	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
+	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
+	 DAjIbLI12+nbg==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
+ <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
+ Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
+ <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
+ <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
+ =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
+ Hovold
+ <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
+ =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
+ <dave.jiang@intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
+ <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
+ =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+Date: Wed, 09 Dec 2026 14:21:23 +0100
+Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -127,101 +96,69 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <IA0PR11MB83029DC1FE5F3035779FFB83E7552@IA0PR11MB8302.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 10:57:36AM +0000, Reshetova, Elena wrote:
-> 
-> > On Tue, Dec 08, 2026 at 03:14:43PM +0000, Reshetova, Elena wrote:
-> > 
-> > > Guest can indicate to TSM directly when it requests a measurement
-> > > collection, i.e. for example by inputting a nonce per TDI, aka
-> > > TDG.TDI.WR.
-> > >
-> > > Again, I think we are in agreement on what should happen and what
-> > > properties it should have. I just dont want to rely on host/KVM to
-> > > orchestrate this and complicate that part of code.
-> > 
-> > I'm not really understanding this flow.
-> 
-> I will share complete flows a bit later when I got them settled internally. 
-> 
-> > 
-> > At the end of the day the host needs *two* different ways to trigger
-> > collection.
-> 
-> Yes, host will have a way to trigger collection for itself and on behalf 
-> of a guest. And these will be independent collections not affecting
-> state of each other. 
-> 
-> There are two main options to do this:
-> 
-> 1. Require host to indicate to TSM what this particular collection is for
-> (host or guest) and potentially for what guest VM. 
-> Based on this info, TSM knows what digest to refresh, etc. 
-> 
-> 2. Do not require host to indicate this. Assume any collection is
-> for the host unless there is a secure indicator that it is from a
-> guest. Guest can provide this indication to TSM securely.
-> 
-> I am saying I am trying to do option 2 here. 
+Markus Probst <markus.probst@posteo.de> writes:
 
-I don't know how you can build a "Secure indicator". :(
+> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+>> From: Oliver Mangold <oliver.mangold@pm.me>
+>>=20
+>> There are types where it may both be reference counted in some cases and
+>> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
+be
+>> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>>=20
+>> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+>> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+>> conversion is sound for the type. A type that implements `Ownable` may
+>> only implement the marker trait if it allows an `ARef<T>` to exist
+>> together with an `Owned<T>`.
+>>=20
+>> - Rename `AlwaysRefCounted` to `RefCounted`.
+>> - Add a new unsafe trait `AlwaysRefCounted`.
+>> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>>   `RefCounted` implementations. This leaves functionality of existing
+>>   implementers of `AlwaysRefCounted` intact.
+>>=20
+>> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+>> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+>> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>>   safety comments. ]
+>> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+>> Acked-by: Danilo Krummrich <dakr@kernel.org>
+>> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+>
+> I haven't unterstood yet what use case this has, so I am trusting the
+> other ACKs here. Maybe a precise example would help?
 
-> There is also interesting angle here wrt to guest collection (Alexey
-> also captured it in his last email). Guests can ask for measurements
-> any time with guest provided nonces and should get from TSM a digest
-> covering it. Now TSM has two options:
-> 
-> 1. Provide measurements per device
-> (what Alexey explained happens for AMD)
-> A digest is kept per device, so any subsequent measurement collection
-> from any guest on this device will update a digest.
-> So, digest reflects latest measurement done on this device by any guest.
-> This option is simpler to implement on FW, but would require some
-> orchestration to ensure that guests dont DoS each other on this
-> intentionally or unintentionally.
+There are types that may be both reference counted in some cases and
+owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
 
-??
+For instance, in block we want to have both `Owned<Request<_>>` and
+`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+in this case, so it should not co-exist with the `ARef<_>` kind.
 
-The storage of the guest digest must be 1:1 with a guest vdevice. That
-is not optional. Just like we can't have hosts corrupt digests for
-guests, you can't have guests corrupt digests for other guests.
+Before applying this patch, it is always possible to obtain an `ARef<T>`
+when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+would be possible to obtain an `ARef<Request<_>>` while holding an
+`Owned<Request<_>>` via the deref on the latter.
 
-I would expect that every guest vdevice is 1:1 with a host pdevice,
-why wouldn't that be true?
+So we split up the trait to allow types that opt in on the `&Foo` ->
+`ARef<Foo>` conversion, and types that do not. To do this, we rename
+`AlwaysRefCounted` to `RefCounted` and add a new trait
+`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+ARef<T>` for the new trait so that only types that implement both the
+traits get the conversion.
 
-If you are thinking SRIOV, then even the TDISP interface report is
-unique per-VF and cannot be digested into a single PF pdevice. Let
-alone the per-VF SPDM option.
+Does that make sense?
 
-I think you broadly have two choices, you create a unique pdevice for
-every function, including VFS, then these are 1:1 to the
-vdevice. Where the digest is stored doesn't matter
+Best regards,
+Andreas Hindborg
 
-Or you create pdevices only for SPDM responders, ie PFs and VFs
-implementing DOE, and then vdevices are N:1 sometimes. In this case
-you must store it on the vdevice. However, N:1 seems problematic for
-the "tsm provided nonce" option, you pretty much need digest storage
-per function to implement that.
 
-> 2. Provide measurements per TDI
-> (this is where I am currently looking/investigating)
-> A digest in this case would be kept per TDI, allowing
-> different guests request independently and concurrently
-> device measurements. Digest in this case reflects latest
-> measurements on this device requested for a particular guest.
-> This option is harder to implement on FW, but it feels it
-> puts less restriction on SW layer above since we dont have
-> to worry about different guests requesting measurements
-> at the same time.
-
-It is OK, but again see above about "tsm provided nonce". If you
-expect a collection to happen before the vdevice is created then you
-can't store it on the vdevice.
-
-I still haven't got a complete explanation for what that customer
-wants out of "tsm provided nonce" so IDK.
-
-Jason
