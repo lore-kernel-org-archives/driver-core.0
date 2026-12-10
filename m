@@ -1,72 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796924327;
-	b=ERQqJuN4H/XA2iMIXbXL9N+xSvSiMWUd4PTtq79+bKUmXOrr+c3BVtw/JiUD6sggkGvt
-	 O53PzDUEq3iDtc2CNAQvGmhigo6eEL/c0BXSxVgeL3ABnQ0aZj3cfkDV59ksp7+hXtEQX
-	 Hok9ywuO9x77KfvP9cbRpeZcPhxzb9xLRSyMnK22NhGWtdkINj1N6ghaKXIDdXx7U7hZr
-	 SMdZx6cGU+VviaOcbOJc2l9Sc4u3MoSG/+gdDOS3Kegg/19bKPO5iM6y9M7C3MaycBRcn
-	 ukADjbbsMxQBrVjNIjUICMmsdqvoaF9SqYYQ+cPkjrOMXqtuo95Sh43L+t0b3A4a9Ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924327;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
-	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=;
-	b=kWz3z3NPMNR6qvq2zszGSH8NN7LFX+e+UU7aLLrzTebSzr6aQJJs+Po6/IPFsV0aaQGI
-	 YazJZ7OQbfXc5VIsvMsiNWLrKq7mGrXqIQYiqy6OFyreu8tGtNqkKXo8XUa4ctSIH2jXh
-	 Z2gLLPizFmQs57UA9k1GkbwuSP7PnqeW3KAH5z5webiy+8X5InqkOxIiGIqLy8mNqrJl7
-	 jFoH70sXT+b8OVIRw17Nit0rZDLsNtpRYw2ZHBMOlTJK5XEXXKdczdWkyUpLHp6TZ2uTr
-	 ENc+UX2/MV61tJKhk2im+BNvXoDFJENE/kFz1KXodY9+lg4ASQEN0pH90MWyZlpL4Iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="L/eF9qA3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796933966;
+	b=fYpQKAlCdIjn0TIdGmxGMTpc0rYRQg2lh+Sr8mDw1cyTzc8mY87ufhV+PmrnUpF0CBPD
+	 bHbPPzliiuRWBPl6D9FvaeHGxuu7Ym4jMuhVkzDbycN8zu2WOFFYvTRthBT+9ZmAM7L0N
+	 6HHb5budLJJ9iAP1g1gien64VvBFXHsl5AKRvaA1cg3YBLch+QzYwtQ+mmgZzjARkDa2j
+	 25mLayS7UAXBLZwjODnv6vrW5KFEM4XG2Ox7m24lQrQyn6aY/FErf25Yym8hBkp09Q960
+	 GtPCLkIIzo+DxaYQ5+9o6L2E30/9uiBUjZKJQ7+CCD1kxR+DapngMzZOu3heKkrOldw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933966;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=d6aUnoMYPrv8u7qZTAVE0s+H6Z6dpUveG6DUjWte6So=;
+	b=49OztuRcs/EKmorCRkI229ToLYnRgebxssTg48IjINhxdp7q92he/uQ2xDsqd8VB+83q
+	 dPcXsTl6H+AF36K022sWsWfNyuit1BaJRqobXaJsM1ZZ5WaM/jdHnRDin6O6JD6PTXlhw
+	 /eARgSd5HxylBgJ2pHrAEOfrninMsXqWNfCl4sBA+9MbUtQ/+FMKp1/Zvqj3O33TVHvON
+	 o5Ptw8OQYzUPoJlbX79ejCHKHfqDkL3fuPTzVTC2nUrV/RAd5ezOb+aqPBGTVXZzVx+Qj
+	 Pc3YLK36Alda/OU02K0JfuMPRkkvZ1Mlj/80BkgtGN9xsrprXDaK9vwE1QRB7wblcuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1S63GKL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC60C606A31A;
-	Thu, 10 Dec 2026 17:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC60C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EA3606A31A;
+	Thu, 10 Dec 2026 20:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=L/eF9qA3
-ARC-Seal: i=1; a=rsa-sha256; t=1796924315; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ijFSGmxfVGDcW6m5mvgE3allW2O+fDIjOkNrmpAt9KMKUvT62kqEacypsQ7yohZuonPm7KxDOfxfC5gcjc8vd8VxRGdQ8HS1a7RdVWmmEYDRLBTuQTxfsbzbKHa6iJlmaWsf5ImHb2Lm4BxmCV/robEqiimqffjoFac8DwRcTws=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796924315; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; 
-	b=Wf51aYGcbBq/G+s2rMRs8FQ6f0a+XgsFGoLL2PSEb7K/Gd3uoF62aqVqZ3yKi7q4I4DqnEYaXCKhR29FqBe9sOR6ZESL08Yx3uOoaIDwmiVL2yP7fV+myIGNKnHivjilmb0kFmXAhPVNZDDoxgSmePoeKIYRHEldfs31dqoe0pU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=L/eF9qA3j345hcvMvZnYdUVoXgEUVrD9LG6mJI4JnASfhxJPNppTGz8p5J8cGpSk2MEv89feVPED4mj34+IXX3cI0L18sboWGDb/1gimESLqwyS3RJ8JkkUaoLb/d25YOxh0P1pFwnOBRZ6PIE36KkPKQrro/WgcieSajiNWCq8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796924313930542.8927015893585;
-	Thu, 10 Dec 2026 09:38:33 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:38:33 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
- in offset()
-Message-ID: <axrjmbJRNXLSk_2d@um790>
-References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1S63GKL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C993D1F0092B;
+	Thu, 10 Dec 2026 20:19:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933966;
+	bh=d6aUnoMYPrv8u7qZTAVE0s+H6Z6dpUveG6DUjWte6So=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=N1S63GKLWW6cH8Ei1wHePSx5WyFDwsZ7pjISuQKWpxELuqGHOxjd3dgCBSB3M5Tev
+	 gXDj+G62VgR1wFdylRwi9GzbPy8cSM6TMqb3V9v+X51bEOJ/tTFkaLOSxiC3IXrjDZ
+	 EzNFNBCw3wydnK3wiBZ0FzxPxVlV0LrM5Z91VgpLnQomxx6Ehtbq/QVmnk7mI3TmdC
+	 wUrnFpmX9g334SNEHJJ6ZtVNw5Z9MymewVEyb6jKuMsPEyfxlKwtt5AQQxdAbfGdnh
+	 8IfI+rXSN4FkfOjXY0bw/TTCGf4ppM3mkBNfhqv25hlc3kElwSZ1trzXvbOv573Uni
+	 xWGKZz9/76lpw==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -75,102 +48,49 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.908.91
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 21:19:23 +0100
+Message-Id: <DNHBXEO7M6J7.11BNS312DSFNS@kernel.org>
+Subject: Re: [PATCH] driver core: Don't advance the trigger count on
+ deferred probe retries
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J . Wysocki"
+ <rafael@kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, "Johan Hovold" <johan@kernel.org>, "Peter
+ Ujfalusi" <peter.ujfalusi@ti.com>
+To: "Wenwen Fu" <wenwfu@qti.qualcomm.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261210093729.4052540-1-wenwfu@qti.qualcomm.com>
+In-Reply-To: <20261210093729.4052540-1-wenwfu@qti.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 02:30:36PM +0000, Alice Ryhl wrote:
-> On 32-bit ARM with Rust 1.85.0 and CLIPPY=1, building Tyr with
-> CONFIG_DRM_TYR=y fails to link with an undefined reference to
-> rust_build_error in AddressSpaceManager::as_start_update().
-> 
->     ld.lld: error: undefined symbol: rust_build_error
->     >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
->     >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
-> 
-> In most other cases where bounds-checks have failed in this
-> manner, it was because the index came from the caller, so if the
-> function is not marked #[inline(always)] and doesn't get inlined, the
-> bounds check is not optimized out. But this isn't the case for
-> as_start_update(), as the relevant bounds check occurs within the
-> function, rather than in the caller.
-> 
-> For some reason, marking as_start_update() with #[inline(always)] seems
-> to fix it anyway, but as far as I can tell, this is a matter of ordering
-> of optimization passes and seems quite fragile.
-> 
-> However, a much more direct fix is to add the bounds information that
-> the compiler needs to optimize this out as an unchecked assertion. Thus,
-> add a call to assert_unchecked() to RegisterArrayLoc::offset().
-> 
-> Reported-by: Miguel Ojeda <ojeda@kernel.org>
-> Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
-> Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+On Thu Dec 10, 2026 at 10:37 AM CET, Wenwen Fu wrote:
+> A user-space harness built from the unmodified driver_probe_device() and
+> driver_deferred_probe_trigger() bodies, with two concurrently failing
+> probes and no further external event, was still retrying after 128
+> iterations (counter at 129) when stopped. With this patch it settles
+> after 4 attempts with the counter at 1, leaving both devices on the
+> pending list.
+>
+> Separate event notification from retry scheduling. Advance the trigger
+> count only for genuine notifications, and retry a missed notification
+> without incrementing it. The pending-list handling and worker
+> scheduling are unchanged, so consumers still retry when a supplier
+> becomes ready during probe; the harness confirms a supplier becoming
+> ready during or after the consumer's probe still results in a
+> successful retry.
 
-I reproduced the build failure on ARM32 with Rust 1.85.1,
-CONFIG_DRM_TYR=y and CLIPPY=1. Adding #[inline(always)] to as_start_update() did
-fix the failure but it was fragile as you say because adding more inlining
-on the other register writes actually made it worse. 
+Please remove these two paragraphs and only add a brief note on how it is f=
+ixed
+in imperative mood.  The "testing with a userspace harness" can go below
+'---'.
 
-With this patch applied vmlinux builds successfully.
+> Fixes: 58b116bce136 ("drivercore: deferral race condition fix")
 
-Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: stable@vger.kernel.org
 
-> ---
->  rust/kernel/io/register.rs | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-> index 08129e20698d..ec76a0fc69bf 100644
-> --- a/rust/kernel/io/register.rs
-> +++ b/rust/kernel/io/register.rs
-> @@ -172,6 +172,10 @@ pub trait RegisterArray: Sized {
->  }
->  
->  /// Location of an array register.
-> +///
-> +/// # Invariants
-> +///
-> +/// `self.0 < T::SIZE`.
->  pub struct RegisterArrayLoc<T: RegisterArray>(usize, PhantomData<T>);
->  
->  impl<T: RegisterArray> RegisterArrayLoc<T> {
-> @@ -180,6 +184,7 @@ impl<T: RegisterArray> RegisterArrayLoc<T> {
->      pub fn new(idx: usize) -> Self {
->          build_assert!(idx < T::SIZE);
->  
-> +        // INVARIANT: `idx < T::SIZE` is checked by `build_assert!` above.
->          Self(idx, PhantomData)
->      }
->  
-> @@ -187,6 +192,7 @@ pub fn new(idx: usize) -> Self {
->      #[inline(always)]
->      pub fn try_new(idx: usize) -> Option<Self> {
->          if idx < T::SIZE {
-> +            // INVARIANT: `idx < T::SIZE` was just checked above.
->              Some(Self(idx, PhantomData))
->          } else {
->              None
-> @@ -209,6 +215,9 @@ impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
->  {
->      #[inline(always)]
->      fn offset(self) -> usize {
-> +        // SAFETY: By the type invariants, `self.0 < T::SIZE`.
-> +        unsafe { core::hint::assert_unchecked(self.0 < T::SIZE) };
-> +
->          T::OFFSET + self.0 * T::STRIDE
->      }
->  }
-> 
-> ---
-> base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
-> change-id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
-> 
-> Best regards,
-> -- 
-> Alice Ryhl <aliceryhl@google.com>
-> 
+> Assisted-by: Codex:GPT-6
+
+Please drop this tag, it has been removed.
+
+> Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
