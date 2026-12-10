@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903423;
-	b=qFS0vTOGcEVYcSnuZ8H6atZKytu/A9EZGSt9p7pW7sBdX/vzNiVetBMyQxiKI1HlStrt
-	 FqeCdQKlQlVUIMa7xnx94uzZLnKDr2PHMsSgm4A2TLc8BJLSrIL/SAUpGxUcV4Kvw0RWj
-	 ekZHgh3Ua6xFoQSLkt4iLLdu6oqN80nieV1I46RWkaexczy3ljZ7PfwT0oOPf0sQegRoX
-	 LN649JHzsnimUU+qK9x+0vGvdj5rH7pfPVJePgG4fxqh4217kIGAMsj/Cdb1CLHUzxTcz
-	 owyT5zl3VetN/Z3OXtdJLEQ0YsKpvCXR0EMAWsI/FD1VkA//ijTgfOtY3aIbKj0P5sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903423;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=afVmUtl82q6U/iafxj5vvUBzVTxvb/mjjNKU9RI23cYAof0eOxNtt+rAw9Q688jw+2JX
-	 jwfwDRpsyMkphxcLFrtW9+OcSICHufw9De9If5cgkGyymTuK86XLI+IZdunr/X2mAX8Im
-	 vU8fKazbJA8QWkMH6/PkqUrmglGTbtQT7gWtffapMFA8Qk8GERvkFGh/iKYG29UJRkSWV
-	 +wy8CeC44CPq8588SVYlEC4edMl/k7U0NmKPd12Dz8mJt5x5qrNHlj83dSyO2wzu8GaKX
-	 HNtpZMzvNF41KLKia482C3+0ExVbt8laSZdLvbJKhp0o3GgUtFeol9iMI+cJ5PjP+JQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796904774;
+	b=xDSHcYxLQmz7S3MsLJxj5l8JJkeizGNTNMFXMD9PQkKGCkJk7ex7uxQqss/GwinLpl7v
+	 esRS4RlY1/DHmS0eepyXWVlesdWKGjms+ap5RwgPRZ/b7OilwG7Xeob+4lEIy3B43qiWV
+	 3s4k9LAK0g0ELlRiKZS8jCVB5qZyJDAKh9ZVreO/aRBP0+cZN0a9t3f5e4dTvWpxmkjJF
+	 9ArTvQMrdM1v2rTrfW78R0kkHTg/pvd4udeLS3QXx7oLhyy5zmlPzhqB747R3C39xXKEA
+	 HzQXpadn0TZ4dTrF/bMFEEwsUwU5dzGv76erKmHl3w5DGw1njV0dYaj7avt9TSI31aA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904774;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D8l1Mlrh6qcfBpIu1g7ooOkUErWInsCbiCAq0UO6wCU=;
+	b=YIt6yq4tKTLs09bQs9MIjQ+k9pIlAPX15+VG09Kmj55iH+xNDgKQbZCWvSyMzl+ZcM8+
+	 r+m+eh/jGTChnwVb3UZ6e8PhM0+6Aauu+zc5+qUMtJFdUaVqCvWIfuctr4RIYNQjmsjko
+	 L+DvY4HkFNGB7F0i07YbzVXVX3l8O8PGfpZuvQkgulK+j7HX9uiAq8cm4KtQaTKA3xlX+
+	 bsbuY03qSk1xn0APXcUiLpoqgdgO/7Li/cLIuCU9f6jeBmlD5cW+XqTDh9ndtemaVvpkW
+	 QBGQjMwlWsVCZCb/bTJmP3j4i1eFyojNhbwrVxn8a01EDHCZPWSb9Lr0IgHoOiTlI+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtOPtPQQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE412606A32E
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 11:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE412606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AF6606A31D
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 12:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71AF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AF345C08CB9;
-	Thu, 10 Dec 2026 11:50:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E1F2604ED;
-	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D838111ED1238;
-	Thu, 10 Dec 2026 12:49:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796903413; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=ISHtMK9HjtSbtI2KSq3TpbOOMicr2I6iztPeMLHC53HELUq1E69uurQBYpLwTYRqC7G+P8
-	aWFU/k2enpOBZLZ9f/XcoxSgjyq1IWawHhk5i09c+IhVNp0Y2ffQLARny6u6utblx3lE+j
-	byRkeQiJhGC0rtKQt32r8hqa2Koaz4uYhCd5mL/H/kf+nuj6WvC2wOJediGjFWVJ2/zhCG
-	7U4SXhWa1D2RCAkwbiwSPm2m58im7JzV9szamP9BaOZHnSKU+il9dVC19fAcEStkHBFoLI
-	ArgoE6tmuOl7V7cbO45WEBzkGgIL3gIb8GQHcNZr05VbqCUnbRFgE9ZAwqundg==
-Date: Thu, 10 Dec 2026 12:49:57 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Abdurrahman Hussain <abdurrahman@nexthop.ai>, Richard Cheng
- <icheng@nvidia.com>, Andrew Lunn <andrew@lunn.ch>, Rob Herring
- <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rhodes
- <david.rhodes@cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>, Linus Walleij
- <linusw@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Daniel Scally <djrscally@gmail.com>, Heikki Krogerus
- <heikki.krogerus@linux.intel.com>, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, Len
- Brown <lenb@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
- Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Alison
- Schofield <alison.schofield@intel.com>, Vishal Verma
- <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
- <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Herve Codina
- <herve.codina@bootlin.com>, Lizhi Hou <lizhi.hou@amd.com>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
- patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-cxl@vger.kernel.org, Allan Nielsen
- <allan.nielsen@microchip.com>, Horatiu Vultur
- <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v14 00/10] lan966x pci device: Add support for SFPs, PCI
- part
-Message-ID: <20261210124918.3f8dd31d@bootlin.com>
-In-Reply-To: <20261125092240.43499f8f@bootlin.com>
-References: <20261103155540.365294-1-herve.codina@bootlin.com>
-	<20261125092240.43499f8f@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtOPtPQQ
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-8643070b8d8so286540a34.1
+        for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 04:12:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796904773; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CJrup2bRAQvhOvhFCGHUGqcFZynyIogn9h9HVYfelMvmn8+h0BtRzRleevz1t4v0II
+         OgSeJlI1gj3v0v6K0NzI9O+xsIgh52SyV8/sWv7veW/qPiFaHXIGden6DS7XDP58tzVj
+         IZj1pBNrBB9Maf/ZlDqeqBFcyb+9JNVlAr97E5maZ3g9mfk+pCwhFyA2gG+xMMmQpe9Z
+         bdUVg/h+gegc7yXcPxPvTEY0EK3WVPmnkplrj3ZtZMuSM+yBMc0BP7skOFMsrKsTTJYM
+         0vwa24k2717y0/vjTn/cnECmxceOg4Xj6pWnetLuL3D90W8BlrB83ZOQDWpFBFO16LUH
+         VevQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=D8l1Mlrh6qcfBpIu1g7ooOkUErWInsCbiCAq0UO6wCU=;
+        fh=E1Fp23lmX0l3kLMe6J8f9YqbCM7iU/OH8YdSw5VRu+8=;
+        b=JVlz0m5swuffG5kT7DfqI9iRJ9u9nYvcCKybtgLhIWQenZxC/2ztyQmW5M/bSPNMr2
+         YORxrQt+StzLZT2MsifiWv9YghA5OFDSdrji3j1YJ/hNIsuTatTXBqW0L7Q7XmvKb4IQ
+         HwodF1BWM6fTrPbdnVHf0pMXZ9YKRZvTNmGhPEdZopj4mWz9oaTgtcMIlzLubW8S4Bvb
+         zpp/WVbOzZdMIn2xyGVcrnEvNWLVrURcF9FHErNoa0tbo3y3kilOT8OiXUEJ3rkgOZCI
+         XF7dP0hwkvFG1p817bboxO6KDzoAWXmTdlkTjMrcM7oBl5Q2WQK+UHAELU6hHse0FunV
+         Toww==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796904773; x=1797509573; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D8l1Mlrh6qcfBpIu1g7ooOkUErWInsCbiCAq0UO6wCU=;
+        b=DtOPtPQQU4peUIQn0pYtr0UYGcZVtWsjzS6JkdTdnPjT2NWm8o0QL0bNheGTv+Mm2L
+         OZGGak6Jk66mOlg+aqRlDyQpNubYnGuK6IYKIxlVUB1Loa72Gzx26at9/KQD+yvAjnr+
+         Hm7V1GJy8KxLhDtma8Y53rLUDusJOn1PKRR04V8cUYfCp5RvTvNqqXmvzNk9oUbRtVJl
+         zzJmuABW/yRHqDXiK6O+p0geDUjW/oQhTV8xbAsJUSrJ5P5iMnUPjA5xglup0Gk0LusL
+         OgIZuPCgTrmwDASWRQ3/CWfEF7hJi+3iVq4QzG/FxLJsIoWbSY4E266+kdsiwx+tLRsi
+         Ow2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904773; x=1797509573;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D8l1Mlrh6qcfBpIu1g7ooOkUErWInsCbiCAq0UO6wCU=;
+        b=kF0+c9D6wueQXoAMt2moVIvwoWA09OR4AtOezsynyDdDtKVn0Hs4HjodTbVKNDFQtP
+         eOzig289+KLKzVujMs6LSKSk+RnVNaiZNhYuHmf3GtktMl84MPXp34xzCuCPNOZy8+3g
+         w1xT1z9ExD5xamF7gtXuY4TQbTPvAVdaNMhV+JYzCqyFxzGmuHRb7UxH8H4U/EHVgHbv
+         sAQE/F0dzAl1pU/fZNAEwu9fyJvOzCGb17iA1lGtyVHP+ws9Xe9LMQ4+SvncBcZOVZS7
+         e65+buThU18iGvUyaJJVuEZdbad/avdNAqEcCaXHrr4Rd7aehrh5mjtd9+p+tLu/MvOb
+         pHyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYyelF/gEB5MyM4LGPMYvXlLqzOdhxcyYU/i9XIFORX1hlJUlnA70XBeIFHzXfYEc7AtCTPSbpH0rjkA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE9BOJ/pXInTc6dpO1JGmuN3ydeOz2JfflEBsiGYRPI3erRedCo
+	8GaZgUyhT7wgs4IH2RmL1oom7sZd9nywZ3SrkJjMMRqNmreepYyeom3tf55RQRgk25k7LsN4alx
+	2B44e4jwzK8M68OUGPvI5beMDVR32LCU=
+X-Gm-Gg: AZFdTZdDJAUy4F+La73OHT0CrzTN8hOA48mX/yBJA25y25QfkO3CnyxGo14u3/7iRmg
+	AgA5Yo2FuG1V2dW0k1VTy51+ILEJvOjyxYnZnySIS/Bao+bGe0cQU10t58p8UXqfZksS0yPURk+
+	9ygbSrx6yeh76/f9hfgu7K/mtOgSoB4AwfbnHbH3UxvkFoE4wJ8DQ3Yuq2y2pT/OBkkcWO/lwdR
+	gy/JyBa8vXCwo1hhKdLxy7irWhTBi651bcBmyAjTn4eDPBKuxoKmjgpnSDmmrxeq0ByxTsC4l8g
+	ikngLJen+JKYkR54fqhiSrh2qZa4p7uelusm0+rlf7FPE835Y/loAH5hvul3dp+mS51SO6RuaAa
+	SrmzHCZZO8clozSIyx6nze0hxntWxp0QFoOxpqq93AogdUf0pAuW+vr+XkBfZcD+lpwe+SsC522
+	kASyoq4ebUyP0XdIcKtmI9oTKD9dFPPycJbsZR3ipBBFpen0O6KtIwJIFcqnhQ6TjxAUKZh4LrM
+	RRtlSmqquIdjy/N9TN219OLPHc04z7Xm9p5NR9vR/dNGoxXhIZAQVp9NxR25xtfwkxtwWHDaTk=
+X-Received: by 2002:a05:687c:428c:10b0:4a7:fe04:7dfa with SMTP id
+ 586e51a60fabf-4f61bdc899bmr3616570fac.0.1796904773320; Thu, 10 Dec 2026
+ 04:12:53 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -97,224 +106,67 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
+In-Reply-To: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 10 Dec 2026 13:12:39 +0100
+X-Gm-Features: Aa3M54rhO1jnT8YebBiCBu4zxBrmeEFjdieEYELsMsW4ldwo9OgJHivcMq-fDIE
+Message-ID: <CANiq72myr7hMx4LkOv6D7+gA=AzAsRQP5pR3B+8HTWAUBB0iKA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] rust: add `#[macro_export_scoped]` for scoped
+ declarative macro
+To: Gary Guo <gary@garyguo.net>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Breno Leitao <leitao@debian.org>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Bjorn, Maintainers,
+On Thu, Dec 3, 2026 at 4:58=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+> Rust's declarative macro scoping rule is confusing because it was
+> historically purely textual scoped and the path-based scoping is added as
+> an afterthought.
+>
+> `#[macro_export]` will make the macro available for use outside the crate=
+,
+> but it also adds the macro to the root of crate. This has the issue where
+> it prevents us from cleanly put things in modules where they belong. Macr=
+o
+> 2.0 is supposed to address this issue, but currently it seems that we are
+> unlikely to get macro 2.0 any time soon.
+>
+> There is a way to approximate the scoping -- hide the macro from the crat=
+e
+> root using `#[doc(hidden)]`, and then re-export the macro from where they
+> are supposed to appear, and undo the `#[doc(hidden)]` with
+> `#[doc(inline)]`. We have used this approach for a few macros already.
+> This is not fully bullet-proof; users can still reference the items from
+> crate root, as it is hidden from documentation but is still present in na=
+me
+> resolution.
+>
+> Introduce a macro `#[macro_export_scoped]`, that implements the above
+> trick, so people can create new properly-scoped macros easily. Also, adop=
+t
+> a solution where we assign the macros non-guessable names, and then just
+> re-export them under intended name. This removes the possibility of
+> using the macro from incorrect path unintentionally.
+>
+> Signed-off-by: Gary Guo <gary@garyguo.net>
 
-Still no feedback received on this series.
+Applied to `rust-next` -- tags still welcome for a day or so!
 
-If there is anything blocking please let me know in order to move forward.
+    [ Rebased. Updated the new `alloc/arrayvec.rs` as well. - Miguel ]
 
-Best regards,
-Hervé
+I have created a merge commit to keep the cover letter, since it has a
+few extra details and serves as an introduction to the feature.
 
-
-On Wed, 25 Nov 2026 09:22:40 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
-
-> Hi Bjorn, Maintainers,
-> 
-> Just a gentle ping on this series, as it has been three weeks since it was
-> posted and hasn't received any feedback yet.
-> 
-> Please let me know if any changes or clarifications are needed from my side,
-> or if it looks good to be applied.
-> 
-> Best regards,
-> Hervé
-> 
-> 
-> On Tue,  3 Nov 2026 16:55:06 +0100
-> Herve Codina <herve.codina@bootlin.com> wrote:
-> 
-> > Hi,
-> > 
-> > Previously, I sent a big picture series adding support for SFP ports
-> > available on the LAN966x PCI device [0].
-> > 
-> > In this series patches touch several parts and sub-system in the kernel.
-> > Reviews have be done and it makes sense to split the series and send
-> > parts separately.
-> > 
-> > This current series is the extraction of patches related to issues in
-> > the PCI subsystem. It has to be seen as a continuation of the big
-> > picture series but related to this specific core part.
-> > 
-> > Patches 1 to 6 introduce and use fw_devlink_set_device() in already
-> > existing code. No functional change but the introduction of the
-> > fw_devlink_set_device() wrapper.
-> > 
-> > Patch 7 avoids a dangling pointer.
-> > 
-> > Patches 8 and 9 fix fw_devlink issues specific to PCI and the
-> > device-tree nodes created during enumeration.
-> > 
-> > Patch 10 avoids the usage of np->data and adds guards to prevent
-> > incorrect nodes removal.
-> > 
-> > [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Best regards,
-> > Hervé
-> > 
-> > Changes:
-> > 
-> > v13 -> v14
-> >   v13: https://lore.kernel.org/all/20261012142826.159178-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.4-rc1
-> > 
-> >   - Patches 1, 2, 6, 8, 9
-> >     Add 'Tested-by: Abdurrahman Hussain'
-> > 
-> >   - Patch 10:
-> >     Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Other patches:
-> >     No changes
-> > 
-> > v12 -> v13
-> >   v12: https://lore.kernel.org/all/20261001142815.277550-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Split a test condition into two distinct checks as suggested by
-> >     Andy. No functional change but readability improvement. Split done
-> >     in both of_pci_remove_node() and of_pci_remove_host_bridge_node().
-> > 
-> > v11 -> v12
-> >   v11: https://lore.kernel.org/all/20260909080114.591938-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 7
-> >     Add 'Reviewed-by: Bartosz Golaszewski'
-> > 
-> >   - Patches 8 and 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Add a NULL check for the retrieved OF node in removal functions to
-> >     avoid any NULL pointer dereferences.
-> >     Robustify the guard setting cset to NULL after freeing it.
-> >     Those issues have been reported by Shashiko:
-> >     https://lore.kernel.org/all/20260909081755.444E91F00A3A@smtp.kernel.org/
-> > 
-> > v10 -> v11
-> >   v10: https://lore.kernel.org/all/20260717145147.823749-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.3-rc1
-> > 
-> >   - Patches 1 to 5
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patches 6, 7 and 8
-> >     Add 'Reviewed-by: Richard Cheng'
-> >     Add 'Acked-by: Manivannan Sadhasivam'
-> > 
-> >   - Patch 9
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patch 10
-> >     Rework removing np->data usage in the PCI devicetree node creation
-> >     and removal.
-> > 
-> > v9 -> v10
-> >   v9: https://lore.kernel.org/all/20260708100302.517792-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 6
-> >     No changes
-> > 
-> >   - Patch 7
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 8
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 9
-> >     No changes
-> > 
-> >   - Patch 10 (New patch in v10)
-> >     Guard against node removal with incorrect np->data.
-> > 
-> > v8 -> v9
-> >   v8: https://lore.kernel.org/all/20260630102804.413563-1-herve.codina@bootlin.com/
-> > 
-> >   - Patch 7 (new patch in v9)
-> >     Clear fwnode->dev during root bridge node removal (avoid a dangling
-> >     pointer).
-> > 
-> >   - Patch 8 (patch 7 in v8)
-> >     Clear fwnode->dev during PCI device node removal.
-> > 
-> > v7 -> v8
-> >   v7: https://lore.kernel.org/all/20260511155930.34604-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.2-rc1
-> > 
-> >   - patches 4 and 5
-> >     Add 'Reviewed-by: Andy Shevchenko'
-> > 
-> >   - Other Patches
-> >     No other changes
-> > 
-> > v6 -> v7
-> > 
-> >   Rebase on top of v7.1-rc1
-> > 
-> >   - Patch 1
-> >      Add Cc stable. Needed for patches 11 and 12
-> > 
-> >   - Patches 2 to 5
-> >     No changes
-> > 
-> >   - Patch 6
-> >      Add Cc stable. Needed for patch 13
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 7
-> >      Fix a typo in commit log
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 8
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > Older iterations:
-> >   Patches 6 to 13 in the big picture series
-> >   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Herve Codina (10):
-> >   driver core: fw_devlink: Introduce fw_devlink_set_device()
-> >   drivers: core: Use fw_devlink_set_device()
-> >   pinctrl: cs42l43: Use fw_devlink_set_device()
-> >   cxl/test: Use device_set_node()
-> >   cxl/test: Use fw_devlink_set_device()
-> >   PCI: of: Use fw_devlink_set_device()
-> >   PCI: of: Clear fwnode->dev during root bridge node removal and error
-> >     path
-> >   PCI: of: Set fwnode device of newly created PCI device nodes
-> >   PCI: of: Remove fwnode_dev_initialized() call for a PCI root bridge
-> >     node
-> >   PCI: of: Avoid np->data usage for the node changeset
-> > 
-> >  drivers/base/core.c                      |  4 +-
-> >  drivers/pci/of.c                         | 52 ++++++++++++++++--------
-> >  drivers/pinctrl/cirrus/pinctrl-cs42l43.c |  2 +-
-> >  include/linux/fwnode.h                   |  6 +++
-> >  include/linux/pci.h                      | 11 +++++
-> >  tools/testing/cxl/test/cxl.c             |  4 +-
-> >  6 files changed, 58 insertions(+), 21 deletions(-)
-> >   
-> 
-> 
-> 
-
-
-
--- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Cheers,
+Miguel
