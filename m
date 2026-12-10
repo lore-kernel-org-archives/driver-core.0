@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921374;
-	b=FLSY8EWDH3ZbpJCV75dvTUErhB3DhdnOI6iOCWv8ojtxRictkiI/o53JBuA0JYFkIJk8
-	 HlYdNz2T5ZsGp59bhf7XsUDhD260z6BsM5DeOZjaHUXRZt4wqbZ7E02ZcR4p9esdisnTS
-	 LTinO4SzMQMRbgceTKv53f/VdSCkyXjvRBU6eReq2ctuEddsEux0/JT6u9024GsSHRiSp
-	 k9RXm6dRLO36OTLoPfZatmIAreiJaQ3NhblHe6++KlBAlVP+jScvQzbieX/jY6zrIFvBX
-	 0Wkx5SMhYOIFnOzWwaBmOPolg0uclYV+mPqEvVhyV+z9ea29ciOl4uTaxn180Oubuxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921374;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
-	b=MrzkSH5s8U2d9flBR+uBgL1RL/idEY2aYXiijkZWXtmsC4Y0vVlocACbWnC3M2rflQHu
-	 SGybdih1envLnbr34JXw26Vnv6NnPNyQNfNgsGMk8GGLGlzFwurSjzVejXPaSP/cgirOs
-	 nh3st7ULRwzhQwFkRNzH5aEI7D6poGuH2SjvdiL8NVx3F4u0/gfk0pK6pqalYiH8XgH+q
-	 a6E7o7JtGzzZmeMiS+jtu27VI/0WReZ2vIFPePeD/Tcy5lekwFDwN2YqmNsSgmWuPZSly
-	 5gJujzTIQrWksX3C623Z1eBMdX/ILbnQJISkIGR+p7HRr4S1VaHAwN60eniImwmGWeg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CmIhAJXi;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796924327;
+	b=ERQqJuN4H/XA2iMIXbXL9N+xSvSiMWUd4PTtq79+bKUmXOrr+c3BVtw/JiUD6sggkGvt
+	 O53PzDUEq3iDtc2CNAQvGmhigo6eEL/c0BXSxVgeL3ABnQ0aZj3cfkDV59ksp7+hXtEQX
+	 Hok9ywuO9x77KfvP9cbRpeZcPhxzb9xLRSyMnK22NhGWtdkINj1N6ghaKXIDdXx7U7hZr
+	 SMdZx6cGU+VviaOcbOJc2l9Sc4u3MoSG/+gdDOS3Kegg/19bKPO5iM6y9M7C3MaycBRcn
+	 ukADjbbsMxQBrVjNIjUICMmsdqvoaF9SqYYQ+cPkjrOMXqtuo95Sh43L+t0b3A4a9Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924327;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
+	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=;
+	b=kWz3z3NPMNR6qvq2zszGSH8NN7LFX+e+UU7aLLrzTebSzr6aQJJs+Po6/IPFsV0aaQGI
+	 YazJZ7OQbfXc5VIsvMsiNWLrKq7mGrXqIQYiqy6OFyreu8tGtNqkKXo8XUa4ctSIH2jXh
+	 Z2gLLPizFmQs57UA9k1GkbwuSP7PnqeW3KAH5z5webiy+8X5InqkOxIiGIqLy8mNqrJl7
+	 jFoH70sXT+b8OVIRw17Nit0rZDLsNtpRYw2ZHBMOlTJK5XEXXKdczdWkyUpLHp6TZ2uTr
+	 ENc+UX2/MV61tJKhk2im+BNvXoDFJENE/kFz1KXodY9+lg4ASQEN0pH90MWyZlpL4Iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="L/eF9qA3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E69606A31D
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 16:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E69606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC60C606A31A;
+	Thu, 10 Dec 2026 17:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC60C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CmIhAJXi
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so4652218eec.1
-        for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 08:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796921372; x=1797526172; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
-        b=CmIhAJXiuvcjvm4hkLWU1rQhLknUNElRrh8gaHwWwQe75Mnp5Fs+SerHZID9x2dqD0
-         XEBfbfJ6r0s1ErcjNCvBDEF5RMX7Aa6x/hX2mVi1ujY8FMIk6WSlkPPrYMSpLDMMmMFH
-         aiJZ1ZsN8Ba1SROEOvUYuhzRglCfu5YUO4SF8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921372; x=1797526172;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
-        b=QSDQ+ln/cyl++ScRTCleijx1dfBcoDIysKKSsAqJPSsHChzB4kb7kY9Y9t/mdH013R
-         wxIGiesUojm9INrDFKK7LGJr3zfOUPLRA+NV+eeaeA8UDXgazmylYgE1g5Taq44C+Xo+
-         eAjpXjzZeIYpDPzR5kzUiiIAK0+WPq/iL7sFzlGvnnHdyHU0ujjIJ3Pgy9tJhjepDjcN
-         PBI46bwKkA5ur6uYeYTNjfUxL2Qs6ijSSJhGuszW3rox8VvZNLwVsAraVRyQMLkO7G3D
-         JJMA7rz+7WWXFibIbsjiLF3PKLAQjkQ2oDh3n/SBxnjJoWWMQmngZR5iYUrTzJj+Ks6U
-         sClw==
-X-Forwarded-Encrypted: i=1; AL+hErGfnQ0knRWzzB9UKKwbgiK2RJD9/CH/EWY32SZKpzIYQYyTZkS2Lx1sh+XfsDbE3hVBhMV82sCtVw0MaQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEEG6G7dhNs0yb0urNHOm74mbPKBx8Y91m7tTjF+7U+STVa8kqO
-	2MSJnyTFzbZub7mXQfUBTKn2WmuoUvIpIueCTXPxegqrSv4p2e42+n1L+WiKTFzl3g==
-X-Gm-Gg: AZFdTZcxPyvHUqAnkW1su8py3j1UAyc1n99zHLcuo6m3T2vHCBmjt9St/v8g8ttYG7K
-	Y4zSIVBsdFDwpRd40+NwluXjfTcc2UGGPgE58ojpGs9svVXunGVHNrQOckIRh2tYgv3bRIff1xA
-	1bXYtf0HC53yrxieZRnm5wzVl/JPtB+uBGfjNvCOs3VC9N05TsovsFR62zU//Cnv60JVo+5OcaF
-	6bmQnxjuL4V1jf85B1tleslDTe6iJaB7WG8aXMto7/U9RRaR5khFQlGZjeyggT1PWIy8eCZ4h0x
-	rFa6Zst2y0BGXvtvon2hcbFY1yIc5LQ3W/MsuRhWZZtWcpeXvZmOj34N+3UqZEFG+L5ao67KJMR
-	6owqZKida+SaW2BJkJM6x7brzVjnPu9YJck2K7uRndPi/w4nL/50oCwODH1TzayAZLTdPxnKUs2
-	97k5bsyNzFBGdAqJuhlPyrrujVT3ztSnea+nt4dYj/fSsRJF6Al+g8L0Xx89rRlrrz/hj6PKUPK
-	gDs2MA0qFeFugd2PPBFN+olbDKVCsPeMoe8e6RKT8Zm/m3wawQLiVs+bOZUQHicKw1waFWZX6vP
-	xKSbFaFoag6pTe+a4GwmK/CJpWgiZeTgpwMyT+GimOAPSmoKkAjyNfInb3tIxGr1O+9P
-X-Received: by 2002:a05:693c:415c:20b0:387:48df:e851 with SMTP id 5a478bee46e88-389bc5cd73bmr6823685eec.36.1796921372419;
-        Thu, 10 Dec 2026 08:49:32 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:c8ed:69ee:64bd:cb1])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-389bef2620dsm21134779eec.6.2026.12.10.08.49.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 08:49:31 -0800 (PST)
-Date: Thu, 10 Dec 2026 08:49:28 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject: Re: [PATCH v1] PM: runtime: Check refcount value in
- pm_runtime_release_supplier()
-Message-ID: <axrYGHBB5sDd983b@google.com>
-References: <6056379.DvuYhMxLoT@rafael.j.wysocki>
- <axMWoYeF52j6xcP_@google.com>
- <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
- <axMntHtiGfqGBaoe@google.com>
- <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=L/eF9qA3
+ARC-Seal: i=1; a=rsa-sha256; t=1796924315; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ijFSGmxfVGDcW6m5mvgE3allW2O+fDIjOkNrmpAt9KMKUvT62kqEacypsQ7yohZuonPm7KxDOfxfC5gcjc8vd8VxRGdQ8HS1a7RdVWmmEYDRLBTuQTxfsbzbKHa6iJlmaWsf5ImHb2Lm4BxmCV/robEqiimqffjoFac8DwRcTws=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796924315; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; 
+	b=Wf51aYGcbBq/G+s2rMRs8FQ6f0a+XgsFGoLL2PSEb7K/Gd3uoF62aqVqZ3yKi7q4I4DqnEYaXCKhR29FqBe9sOR6ZESL08Yx3uOoaIDwmiVL2yP7fV+myIGNKnHivjilmb0kFmXAhPVNZDDoxgSmePoeKIYRHEldfs31dqoe0pU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
+	dmarc=pass header.from=<deborah.brouwer@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=L/eF9qA3j345hcvMvZnYdUVoXgEUVrD9LG6mJI4JnASfhxJPNppTGz8p5J8cGpSk2MEv89feVPED4mj34+IXX3cI0L18sboWGDb/1gimESLqwyS3RJ8JkkUaoLb/d25YOxh0P1pFwnOBRZ6PIE36KkPKQrro/WgcieSajiNWCq8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=L4OYBypeVzs1x5KKdILpVxeb4R1lMrfR1x1GaDeiAXI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796924313930542.8927015893585;
+	Thu, 10 Dec 2026 09:38:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:38:33 -0700
+From: Deborah Brouwer <deborah.brouwer@collabora.com>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
+ in offset()
+Message-ID: <axrjmbJRNXLSk_2d@um790>
+References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -100,163 +76,101 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
+In-Reply-To: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.908.91
 
-Hi Rafael,
-
-On Mon, Dec 07, 2026 at 10:05:04PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 4, 2026 at 9:51 PM Brian Norris <briannorris@chromium.org> wrote:
-> >
-> > On Fri, Dec 04, 2026 at 09:19:25PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > > On Fri, Dec 4, 2026 at 8:38 PM Brian Norris <briannorris@chromium.org> wrote:
-> > > > BTW, I still think all this rpm_active logic is very strange. We
-> > > > shouldn't ever need to increase the rpm_active refcount larger than a
-> > > > small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
-> > > > links are created with the same consumer/supplier pair), but...
-> > >
-> > > True (I actually had to recall what the original problem addressed by it was).
-> > >
-> > > > ...we actually can dynamically increase rpm_active forever simply by
-> > > > calling pm_runtime_set_active() repeatedly.
-> > >
-> > > If anyone does that, they will get what they deserve.
-> >
-> > Haha, maybe. Although it doesn't seem all that impossible today;
-> > consider system suspend/resume for devices that never go through runtime
-> > suspend (e.g., .../power/control == on) in drivers like
-> > dwc3_pm_resume(). It forces a pm_runtime_set_active() on the resume
-> > path. Now, suspend your system INT_MAX times (lol) and...
-> >
-> > That pattern is even sort of in the docs:
-> > https://docs.kernel.org/power/runtime_pm.html#runtime-pm-and-system-sleep
+On Thu, Dec 10, 2026 at 02:30:36PM +0000, Alice Ryhl wrote:
+> On 32-bit ARM with Rust 1.85.0 and CLIPPY=1, building Tyr with
+> CONFIG_DRM_TYR=y fails to link with an undefined reference to
+> rust_build_error in AddressSpaceManager::as_start_update().
 > 
-> Yes, that was written before adding suppliers handling to
-> __pm_runtime_set_status() which admittedly wasn't particularly well
-> done.
+>     ld.lld: error: undefined symbol: rust_build_error
+>     >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address_space.rs:0)
+>     >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space::AddressSpaceManager>::as_start_update) in archive vmlinux.a
 > 
-> > I think there may be some other similar paths in smart-suspend, which
-> > could potentially apply to lots of devices.
-> >
-> > > > This feels less like a refcount and more like a bandaid over poor code
-> > > > structure.
-> > >
-> > > So in theory, __pm_runtime_set_status() could somehow avoid calling
-> > > rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
-> > > but I had not found a good way to ensure that it would not be racy, so
-> > > I gave up.
-> >
-> > I didn't think too hard about that one, but I gotta believe it's
-> > possible. Maybe I'll spend time looking at it and come to the same
-> > conclusion :)
+> In most other cases where bounds-checks have failed in this
+> manner, it was because the index came from the caller, so if the
+> function is not marked #[inline(always)] and doesn't get inlined, the
+> bounds check is not optimized out. But this isn't the case for
+> as_start_update(), as the relevant bounds check occurs within the
+> function, rather than in the caller.
 > 
-> When I look at it now, I'm not sure what the concern was TBH.
+> For some reason, marking as_start_update() with #[inline(always)] seems
+> to fix it anyway, but as far as I can tell, this is a matter of ordering
+> of optimization passes and seems quite fragile.
 > 
-> Since __pm_runtime_set_status() increments disable_depth, the only
-> thing it can legitimately race with is another instance of itself,
-> which is not prevented from happening anyway.
+> However, a much more direct fix is to add the bounds information that
+> the compiler needs to optimize this out as an unchecked assertion. Thus,
+> add a call to assert_unchecked() to RegisterArrayLoc::offset().
 > 
-> So if I'm not mistaken, it could check dev->power.runtime_status ==
-> status right after checking dev->power.runtime_error ||
-> dev->power.disable_depth and incrementing disable_depth, and jump from
-> there to out_set if the status did not change.
+> Reported-by: Miguel Ojeda <ojeda@kernel.org>
+> Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
+> Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+
+I reproduced the build failure on ARM32 with Rust 1.85.1,
+CONFIG_DRM_TYR=y and CLIPPY=1. Adding #[inline(always)] to as_start_update() did
+fix the failure but it was fragile as you say because adding more inlining
+on the other register writes actually made it worse. 
+
+With this patch applied vmlinux builds successfully.
+
+Tested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+
+> ---
+>  rust/kernel/io/register.rs | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 > 
-> Note that the dev->power.runtime_status == status check is already
-> done there before taking care of the parent, so the parent is
-> reference-counted only if the status actually changes, unlike
-> suppliers.
-
-I'm not confident in this area, but I think you're right about how one
-could tweak __pm_runtime_set_status() to avoid unbounded refcounts. I'd
-review/test such a change.
-
-But the more I look at rpm_active, the more I feel like device_link
-creation has some very strange non-refcounting behavior outside just
-set_status().
-
-For example, the following scenario is strange to me:
-
-1) consumer is RPM_ACTIVE
-2) device_link_add() with DL_FLAG_PM_RUNTIME (but not
-   DL_FLAG_RPM_ACTIVE)
-3) this leaves rpm_active 1 (no link-provided refcount); and so the
-   supplier may still suspend (as long as stuff like
-   'supplier_preactivated' doesn't prevent it)
-
-It seems like maybe the expectation is that such consumers should be
-providing DL_FLAG_RPM_ACTIVE? But then, our favorite
-.../power/control==on means many drivers may find themselves RPM_ACTIVE
-even if they didn't initially plan for it.
-(Looking around, I see several drivers that add device links
-post-probe() and post-pm_runtime_enable() -- in component_master_ops
-.bind(), for example.)
-
-Currently, pm_runtime_set_active() provides a (possibly accidental) way
-to paper over this. But with your proposed change, that would no longer
-work.
-
-(I note that commit 70fb9a252317 ("driver core: Document limitation
-related to DL_FLAG_RPM_ACTIVE") documents a somewhat-inverse limitation
-and workaround. I find that excessively subtle too, to be honest...)
-
-I feel like:
-
-1) we could do even better to turn rpm_active back to a 0/1 atomic_t;
-   it'd only require patterns like the following in device_link_add():
-
-	if (flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) {
-		pm_runtime_get_sync(supplier);
-
-		if (atomic_xchg(&link->rpm_active, 1))
-			pm_runtime_put(supplier);
-	}
-
-   (That elides error handling, and needs to integrate with the rest of
-   the function. But it demonstrates the concept.)
-
-2) DL_FLAG_RPM_ACTIVE and DL_FLAG_PM_RUNTIME have somewhat unclear (or,
-   difficult to use) meaning, and perhaps could be consolidated. See:
-
-   * PM_RUNTIME: If set, the runtime PM framework will use this link.
-   * RPM_ACTIVE: Run pm_runtime_get_sync() on the supplier during link creation.
-
-   But it's really not obvious that "runtime PM will use the link" has
-   some gaping caveats for already-RPM_ACTIVE consumers; and so it's not
-   quite so obvious under what conditions DL_FLAG_RPM_ACTIVE is also
-   needed.
-
-   We could derive this from the consumer runtime_status, instead of
-   tracking it as an additional stateful/semi-refcounted link property.
-   (Example reason: we should not allow an RPM_ACTIVE consumer to create
-   a PM_RUNTIME link to a supplier without adding a usage_count to the
-   supplier.)
-
-   This isn't trivial to do, as it would be a noticeable change in
-   behavior. But IMO it would still be good to simplify device link
-   handling; avoid major differences for links vs parents; and avoid
-   quirks like commit 70fb9a252317's.
-
-Sorry if that's too much text.
-
-> > > OTOH, I'm now thinking that it might be better to combine
-> > > __pm_runtime_set_status() with pm_runtime_enable(), so there would be
-> > > two "stateful" variants of the latter, pm_runtime_enable_active() and
-> > > pm_runtime_enable_suspended(), but then there needs to be a separate
-> > > way to clear runtime_error (if set) and system suspend/resume enable
-> > > and disable runtime PM.
-> >
-> > I'll admit, I'm not immediately seeing the value in this.
+> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+> index 08129e20698d..ec76a0fc69bf 100644
+> --- a/rust/kernel/io/register.rs
+> +++ b/rust/kernel/io/register.rs
+> @@ -172,6 +172,10 @@ pub trait RegisterArray: Sized {
+>  }
+>  
+>  /// Location of an array register.
+> +///
+> +/// # Invariants
+> +///
+> +/// `self.0 < T::SIZE`.
+>  pub struct RegisterArrayLoc<T: RegisterArray>(usize, PhantomData<T>);
+>  
+>  impl<T: RegisterArray> RegisterArrayLoc<T> {
+> @@ -180,6 +184,7 @@ impl<T: RegisterArray> RegisterArrayLoc<T> {
+>      pub fn new(idx: usize) -> Self {
+>          build_assert!(idx < T::SIZE);
+>  
+> +        // INVARIANT: `idx < T::SIZE` is checked by `build_assert!` above.
+>          Self(idx, PhantomData)
+>      }
+>  
+> @@ -187,6 +192,7 @@ pub fn new(idx: usize) -> Self {
+>      #[inline(always)]
+>      pub fn try_new(idx: usize) -> Option<Self> {
+>          if idx < T::SIZE {
+> +            // INVARIANT: `idx < T::SIZE` was just checked above.
+>              Some(Self(idx, PhantomData))
+>          } else {
+>              None
+> @@ -209,6 +215,9 @@ impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
+>  {
+>      #[inline(always)]
+>      fn offset(self) -> usize {
+> +        // SAFETY: By the type invariants, `self.0 < T::SIZE`.
+> +        unsafe { core::hint::assert_unchecked(self.0 < T::SIZE) };
+> +
+>          T::OFFSET + self.0 * T::STRIDE
+>      }
+>  }
 > 
-> There would be fewer possible ways to mess up things in drivers.
-
-Maybe. But balanced against:
-1) expanding the API surface -- we're adding *more* ways to do things,
-   instead of fewer (and we might not be able to remove the old ways)
-2) the conversion cost (getting everybody to do the new / Right(TM)
-   thing)
-
-But I haven't thought about it too hard.
-
-Brian
+> ---
+> base-commit: 34a06dc40a08a7e85cb1a4cb4325f197a43bc035
+> change-id: 20261210-tyr-arm32-build-fix-5e7d0cdc0d33
+> 
+> Best regards,
+> -- 
+> Alice Ryhl <aliceryhl@google.com>
+> 
