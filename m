@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934222;
-	b=ZogTV8luG5mt6fQ1fMROIQDPG6Bg7Yo0EsYavDoI6182h/zZET1755UMY0KKQ2BPuSDY
-	 TIERHkQQvRuSqii2kgMBszE6JOfUraVz4D2lcIs1+EIpbclgn78YXDAv+22fKNYr6ynpv
-	 5ukTdivKPFDqLcHkjDZOT7MdXCveRhhYhEltnDeZDqJ9U9ex7coQSGvliHi/cwhseifL1
-	 CyFkEzLdbKWNUCQ3gO48Emx4QjIoXfS+JFcIBtPMkwpquikYCUvEs9KaVKAO8PtYFt8ye
-	 qwwnPhiPnDn5p2+yfCbQz044ASLb/qIvNwR4JK/VPcdddxBL4H75VJbyBkHDyuxBtEw==
+	t=1796942381;
+	b=SB/9E6pC6qu3F0QB8TqiImug1l8BDjvOTexdwZyuId8TBeM/H5eARHzubdFKXkoOyqb4
+	 EHIiPmCTSHKMKg8RU0CCnNpCjCqFD6RYJH+VdGbKjfTF/mJR6KFrFoe+JrO+daJXjtRul
+	 +AnITMedeU9l9UXplcRO+iq3rCHRlfrhkPMVSQa6bty9s/34z56GDgOtQx4+nF5AZXJHb
+	 Z+I/TdEqz6yx71gh0ztqke1wQrAqgxjYQA2rtT6H5ivu/k3Z3OJoqssLfJ+RxJv5TSxyN
+	 DZ6JDsr3tEBsjbiHCA5d7JSYy65xH7/3X6/cqrwBXcknMhVMpsHPFZEYdRQaBgSlnHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934222;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tCVpdjruAwGgqjHchQrFshaDlHA0pG9gdxhJ6TOnB/U=;
-	b=Iibp3IWRszYBxtMK41t0wJk9OPpooLGvsUcwshjfgV/qU3j0L0eGjNZdi9xh3tlwK25+
-	 kNUq4t5ypm7foYtTnmzHF4ZOXWQ/OFjYlwJNpTe9ib4oFPb8XvgmXjACWO/maAJNyDG4u
-	 zUs6L6lB328SkU2N5Eas/qcbfMgBWCeG+72UyNCoD7ftQCjC52xAmzNvorAXITZK/CIPp
-	 srlBZODGQwCadJ4Li7vFZ2mflT6DzbD2NvVxdnIVfz8DwOec9zUu8lRMPYFISnEEmkgS+
-	 vFlnWqD2IcW5WXAJDvUz8t6KTyM3Mz53WU3i1qpoiuk+rQ4MPK035aHQAQ7LrROf+zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942381;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=XEglGIjq1c/Zpjkj6oNUf5dtAjbYgP0PERNqt08O9YI=;
+	b=u2fJSE6jkLRNHdcBYAI45j89D38pJg45TTtjX11QD9HEEPmsOwcLH1XdmdkSywO9y8oS
+	 9DsO0QjaXMtacYHvrY0EHYhmbQvshNrpRsSoJ0CWk4Rcn3lf9YbMuBaoFrg0XsNLtaSsw
+	 /r26IHsdfK9T0fDfitNljgD7/dp4JGxh8DmasbmyVmumlY8oZfiGtLRR7BVC04sHcVcch
+	 bAmTz4+Tw8CveWwUx1ExDxwVqDzow3GRy1tPzbJUsopOAwiTUHMvqcivdMCCoK0rhS0q7
+	 WUSTALzb0GGNwIhvKJez0LI9+ql35aYoal7llm95l5LZv9ddmwQ7Xkx+L+8pRo7LCWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5pVALHb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D63F606A31D;
-	Thu, 10 Dec 2026 20:23:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5pVALHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6831F0092B;
-	Thu, 10 Dec 2026 20:23:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934222;
-	bh=tCVpdjruAwGgqjHchQrFshaDlHA0pG9gdxhJ6TOnB/U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b5pVALHbq/HqLU+0H0N5L024ExGCSaZTloy8WfqXcuI4ltbG1uXXevPqTSS85POWK
-	 qerJ5vOTZyA+75XD8UYMR54EkcIfw6UMNgOpg8OltcW+OaZuMexO0Na/E8zth55XK3
-	 v7Wu6a16oMNLqzAquF0UM3xPOP9ihOvbSmMvq9mpkPGsbVMR4Ng0b87MMVmhU7eMmn
-	 ID5ChhcRkKTpDmW19llWsp7GJJoJUHrpHAv+Uaw+uk4wKo3vVTen5Rrho6XbU/1SqI
-	 pJScSZcJxpkqwxM/jVr3woY36h3DiYyTFrGhnMXH/7rGHoVpe4zqI0QdTvWYdXeF6w
-	 m49+v5HJG5V6A==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Christian Schrefl <chrisi.schrefl@gmail.com>,
-	driver-core@lists.linux.dev,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rust: devres: check that data is still valid in Devres::access()
-Date: Thu, 10 Dec 2026 21:23:36 +0100
-Message-ID: <20261210202336.2524388-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-References: <20261208-devres-access-check-v1-1-7df0e77b38e9@google.com>
-X-Patch-Reply: applied
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06068606A338
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06068606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xblCb-000000007vv-00JO;
+	Thu, 10 Dec 2026 22:39:37 +0000
+Date: Thu, 10 Dec 2026 22:39:34 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Nikolay Bryskin <nbryskin@gmail.com>, driver-core@lists.linux.dev,
+	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
+Subject: [PATCH v5 0/4] device_schedule_reprobe(): core helper and conversions
+Message-ID: <cover.1796941620.git.daniel@makrotopia.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -79,22 +58,107 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, 08 Dec 2026 09:04:07 +0000, Alice Ryhl wrote:
-> [PATCH] rust: devres: check that data is still valid in Devres::access()
+iwlwifi and hci_h5 re-probe their own device from a work item in module
+text ending in module_put(THIS_MODULE), which a concurrent rmmod can
+race, and nothing ties the re-probe to the binding that asked for it.
+btintel_pcie re-probes synchronously from its own reset work. This
+series adds device_schedule_reprobe() to the driver core and converts
+all three.
 
-Applied, thanks!
+Patch 1 is for driver-core, patch 2 for iwlwifi-next, patches 3 and 4
+for bluetooth-next; the series is based on linux-next, which carries
+all three. Patches 2 to 4 need patch 1 in their tree. Patch 1 has had
+no review from the driver core side since the RFC, and a review or an
+ack of it is what the series is waiting for.
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Tested on an Intel AX101, incl. PROVE_LOCKING and DEBUG_OBJECTS_WORK:
+a re-probe, and an unbind, rmmod, PCI removal, suspend and reboot with
+one pending. The unbind and the removals cancelled it, and it ran after
+resume. The stock iwlwifi code undid the unbind, and rmmod with its
+work held just past module_put() oopsed in lockdep.
 
-[1/1] rust: devres: check that data is still valid in Devres::access()
-      commit: 6da49366be87
+Patch 3 has been tested by Hans de Goede in an earlier version of the
+series, patch 4 is still untested for lack of hardware.
 
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+Changes since v4 [8]:
+ - rebased onto linux-next
+ - patch 1: need_parent_lock is a device type flag since commit
+   0f554506a3fc ("driver core: fix parent lock use-after-free on USB
+   disconnect"), which v4 does not build against; the refusal of such
+   devices tests the device type
+ - patch 1: Tested-by from Nikolay Bryskin, who ran it under an
+   hci_qca conversion that waits for the helper [9]
+ - patch 1: Assisted-by dropped, following commit 1e035297ffda ("docs:
+   remove Assisted-by references"); tool use is described below
+ - the mxl862xx flash series [6] still waits for this helper, while
+   its fwupd side has been merged and released [10]
 
-The patch is in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+Changes since v3 [4]:
+ - patch 1 was reworked as patch 3/6 of the mxl862xx devlink flash
+   series, v13 to v19 [5][6], which netdev has deferred until this
+   lands; its history summarises the changes
+ - patch 1: Hans de Goede's tags dropped [7]; patch 3 keeps his, its
+   code being unchanged, but a re-test would be welcome
+ - patches 2 and 3: Fixes: tags
+ - patches 2 to 4: commit messages updated; rebased onto bluetooth-next
+
+Changes since v2 [3]:
+ - patch 1: use dev_err_probe() for the re-probe error path so a
+   re-probe deferred at resume no longer logs a spurious error; pick up
+   Hans de Goede's Tested-by/Reviewed-by
+ - patch 3: pick up Hans de Goede's Tested-by/Reviewed-by
+ - patch 4: rebased onto bluetooth-next, whose btintel_pcie has four
+   dump workers rather than the single one the v2 mainline snapshot had
+ - base the series on bluetooth-next instead of v7.2-rc7 so the
+   bluetooth patches apply for their maintainers
+
+Changes since the RFC (v1) [1]:
+ - pin the parent device across the deferred work and re-lock it across
+   device_attach() on need_parent_lock buses (found reviewing the
+   mxl862xx posting [2])
+ - schedule the work on system_dfl_wq instead of the deprecated
+   system_unbound_wq
+ - thread the series properly (the RFC's patches were unthreaded)
+ - drop RFC status
+
+[1] https://lore.kernel.org/all/anpxFdwNxk0XwPjQ@makrotopia.org/
+[2] https://lore.kernel.org/all/cover.1786922210.git.daniel@makrotopia.org/
+[3] https://lore.kernel.org/all/cover.1787185594.git.daniel@makrotopia.org/
+[4] https://lore.kernel.org/all/cover.1787281239.git.daniel@makrotopia.org/
+[5] https://lore.kernel.org/all/cover.1788783126.git.daniel@makrotopia.org/
+[6] https://lore.kernel.org/all/cover.1791035885.git.daniel@makrotopia.org/
+[7] https://lore.kernel.org/all/aqlPPyblTK8c6-zZ@makrotopia.org/
+[8] https://lore.kernel.org/all/cover.1792203271.git.daniel@makrotopia.org/
+[9] https://lore.kernel.org/all/20261025212948.11474-1-nbryskin@gmail.com/
+[10] https://github.com/fwupd/fwupd/commit/e50c9e5ab39d31242e664efbbf441fd46d15a0cd
+---
+Tool use: device_schedule_reprobe() was designed and first implemented
+by hand. Its later revisions answer AI review (Sashiko on the mxl862xx
+postings, and local runs of the same prompts). An LLM coding assistant,
+given those findings and the threads of the earlier postings, helped
+reproduce them and drafted the resulting changes to patch 1, the commit
+messages since v4 and the changelogs; for v5 it rebased the series and
+adapted patch 1 to the need_parent_lock move. Every decision and the
+final review are mine, and the runtime tests above were run by hand.
+
+Daniel Golle (4):
+  driver core: add device_schedule_reprobe()
+  wifi: iwlwifi: use device_schedule_reprobe()
+  Bluetooth: hci_h5: use device_schedule_reprobe()
+  Bluetooth: btintel_pcie: use device_schedule_reprobe() after reset
+
+ drivers/base/base.h                           |   4 +
+ drivers/base/dd.c                             | 168 ++++++++++++++++++
+ drivers/bluetooth/btintel_pcie.c              |  47 +++--
+ drivers/bluetooth/hci_h5.c                    |  43 +----
+ .../net/wireless/intel/iwlwifi/iwl-trans.c    |  40 +----
+ include/linux/device.h                        |   2 +
+ 6 files changed, 205 insertions(+), 99 deletions(-)
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+-- 
+2.56.1
