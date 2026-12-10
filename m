@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942418;
-	b=o86KJX5hidpgQPToG3KOxAEpi9sYW3Xrh7B4IKZt8bxpX+017SSLXD5XWYgUSmZZ66hz
-	 6eaXEqe5pTF0+4flakvykI5URVJa8RL2cty+FF1oYZ8UYdIrhDM+WEgN1i17PKw7adWGL
-	 OUdESTmN+ssLz8LnHyLrMsyCA3BZ4itxiti8UogvDYGDJtJkezGZNLd+U70pKoBOv5HQC
-	 RG1mSLVIx9XC2PokPYmRYY0nZPMFEddguNRYkHh0F8wLtmY4IUxqphFojOk2FtzETDisn
-	 rQkiUvuTpZcVbTDlBnLlToef8U9KBEdlft+FAHqZNHtzdQDilA8EOhcyzsyuB8tX4PA==
+	t=1796945276;
+	b=XrRPLS+xww64lqL4TboY6oFwob8RsG0E2dsNVOEsM1DIkUooe++Gn7Zlv5sSChEMLh50
+	 m0j5MvOMLNyJuj+Vd7SOlUhqcd9F6rkqMdRqTT+YGj6E/sfGNpOD+yQnDYfIhItJ+mlPt
+	 52yWDjPBSNOOqMDUI24UnUKeKo+9XTP8NFN2OVJJ89vkR/HiprCkMWbX0v6vVlconp4ub
+	 B04Cp+VlpcRfDl5sp6jd9C79XXSxsYw+HFL8u8GFDyGwy1deiV3AJ7W8749FGKzGSkg0w
+	 uREITWgF0zGl+ZXYifWMEtKMx6dKlR7i7Ab3FtW8cHQjzr9Len2iOpynHttqmowD0jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942418;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7tT+zphqwlRxMAhhAMcgK3hXpQ9TZCXuZy0bqwskJtg=;
-	b=iV6fBZdfAbuA+DdalbmkLAFsUEDhRJnNqxR+dAqhAvv2Gljk8jIokFSnbiF8XZTPU43w
-	 7gkR3CGgpl4Z9qCj6ZSQCBosvKNW86du1jz8InnnJA+dPSLHLNSiBu1OyG/k0qvG6VPnt
-	 GESwdA8PJnIuPsfyljPcziqIN3ko8gCy3Y/sA8/tpfwRy/Dz7MiDs/283nNihFo4bacSb
-	 X31xuR+JmcMQjvL4ExUiBDJ2dOx8adsB6XqJbfvPDR/bo++PHW0XTb82J9LIbk3wznPAo
-	 DWOrfCNtyHYRGTYNgm3mOpfeHSLtJVfoC1VyBggrmR/igag8mQ5PbiprYA4o8XKH0bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945276;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2tqmJTJuD0wrSo05ZR1Kmv3jyNTV1DTqx5Nzx40rMGI=;
+	b=QhkuhaJA+x9s1bGeDrFb8RHv1O7NtgsbgWMMDStBWGo+72etrA8L+LOLPdX1Wugrm4Bg
+	 c5R0P9t3zGagbRbRA+T767TEZzopXPqtV3ZWyw7vwJY83JCqKmuznCdm9ouTz/YZWWfZG
+	 ciPqwyjDDfru7nmFUQ7/Vg6ONn7Yxu5pxJ0OgxPilnU+5jHDzxwBqloQHQytZAdEcn0DF
+	 AF66cdUMEGiJXK4O+2ZysfzaLSQB3ruDKqNDaEh5dI3tgf+tygeS0oXTCb0mVnKORyr9M
+	 PSC6T5tflPyweeA3g5uQCo3sIrLRMeErdnbQhH/j7M1qfe75DbcBI0SwpCTbm3HkqLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.77
+Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41665606A334
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 22:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41665606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xblDD-000000007xJ-1quQ;
-	Thu, 10 Dec 2026 22:40:15 +0000
-Date: Thu, 10 Dec 2026 22:40:12 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Nikolay Bryskin <nbryskin@gmail.com>, driver-core@lists.linux.dev,
-	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
-Subject: [PATCH v5 4/4] Bluetooth: btintel_pcie: use
- device_schedule_reprobe() after reset
-Message-ID: <cd93956c0344bdac484c8ebdadc51a04d91211b1.1796941620.git.daniel@makrotopia.org>
-References: <cover.1796941620.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC403606A31D
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 23:27:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC403606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: driver-core@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=zQYySqKDCMzYhy5b34UHwyEaKPo5W2y7FYgjsn3HBRI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796945268; v=1; x=1797550068;
+ b=WWy0iSTe0/K4oNjZGOxhmVpopCVPkYXlZC7QQEOyyTZOpXClNDEu+k5Q1BFp8PJHiSC4blsa
+ 8kSF/BXeF/Vl6vsf8o6h9hDNSvd+J3V/mrZjFa4TDsLNe6ypLnXrczZJrSo+aRYgR8/CgFsp5uf
+ YVXe0m/PykL/sf18EQdWqZG8=
+X-Envelope-To: driver-core@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 3731109a462fc978;
+	Thu, 10 Dec 2026 23:27:48 +0000
+X-Mizu-Trace-ID: 3731109a462fc978
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 15:27:47 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>, 
+	Jori Koolstra <jkoolstra@xs4all.nl>, "T . J . Mercier" <tjmercier@google.com>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] kernfs: list directories without kernfs_rwsem
+Message-ID: <axsySyCctqaVEBf2@linux.dev>
+References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+ <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -62,127 +66,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1796941620.git.daniel@makrotopia.org>
+In-Reply-To: <20261205010131.9a59b80224e5d8a74936c141@linux-foundation.org>
 
-The reset work re-probes its own device with device_reprobe() after an
-FLR or a PLDR, so .remove() runs inside it. That needs the
-current_work() check in .remove(), and 'data' must not be touched
-after the call.
+On Sat, Dec 05, 2026 at 01:01:31AM -0800, Andrew Morton wrote:
+> On Fri,  4 Dec 2026 13:10:29 -0800 Shakeel Butt <shakeel.butt@linux.dev> wrote:
+> 
 
-Schedule the re-probe with device_schedule_reprobe(). .remove() then
-runs from the driver core's work, the current_work() check goes, and
-disable_work_sync(&data->reset_work) waits for the reset work before
-'data' is freed. Until the deferred detach 'data' stays alive but idle:
-RECOVERY_IN_PROGRESS fails send_frame and coalesces further resets,
-interrupts are masked, and the dump and rfkill workers stay disabled.
-If scheduling fails in the FLR path, the reset work re-enables them as
-on any FLR failure. The PLDR re-probe of the Wi-Fi sibling, a
-different device, is unchanged.
+[...]
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-v5: rebased onto linux-next; no changes
-v4: rebased onto bluetooth-next for its hardware rfkill work; commit
-    message updated for the reworked helper
-v3: rebased onto bluetooth-next, whose btintel_pcie has four dump
-    workers (coredump/hwexp/fwtrigger/mbox) rather than the single one
-    the mainline snapshot v2 targeted
-v2: reconciled to the current tree and adapted the commit message
-v1: initial RFC
+> For this series, thumbs up on A/B functionality/correctness testing:
 
- drivers/bluetooth/btintel_pcie.c | 47 ++++++++++++++++----------------
- 1 file changed, 23 insertions(+), 24 deletions(-)
+Thanks for the testing.
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index cb23f2eb56c37..8cb7436a7120b 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -4955,7 +4955,7 @@ static void btintel_pcie_perform_pldr(struct btintel_pcie_data *data)
- 	 * BT needs pci_save_state()/pci_restore_state() because the BT driver
- 	 * is still partially attached when the _PRR runs (it hasn't been unbound yet).
- 	 * The PCI device needs to remain minimally functional so that
--	 * device_reprobe(&pdev->dev) can work afterward
-+	 * the deferred re-probe of the BT device can work afterward
- 	 */
- 	ret = btintel_pcie_acpi_reset_method(data);
+[...]
  
-@@ -4966,14 +4966,16 @@ static void btintel_pcie_perform_pldr(struct btintel_pcie_data *data)
- 	}
- 
- 	if (!ret) {
--		if (device_reprobe(&pdev->dev))
--			BT_ERR("BT reprobe failed for BDF:%s", pci_name(pdev));
-+		if (device_schedule_reprobe(&pdev->dev, 0))
-+			BT_ERR("BT reprobe scheduling failed for BDF:%s",
-+			       pci_name(pdev));
- 	}
- }
- 
- /*
-- * Issue a Function Level Reset and hand teardown/re-init off to the PCI
-- * core via device_reprobe(), mirroring the PLDR path's contract.
-+ * Issue a Function Level Reset and hand teardown/re-init off to the
-+ * driver core via device_schedule_reprobe(), mirroring the PLDR path's
-+ * contract.
-  *
-  * Caller must hold pci_lock_rescan_remove() and must have already
-  * disabled interrupts and drained both rx_work and coredump_work.
-@@ -4995,14 +4997,12 @@ static int btintel_pcie_perform_flr(struct btintel_pcie_data *data)
- 		return err;
- 	}
- 
--	/* device_reprobe() always detaches the driver first (running
--	 * .remove(), which frees 'data'); any re-probe failure leaves the
--	 * device unbound but 'data' is already gone, so just log it.
--	 */
--	if (device_reprobe(&pdev->dev))
--		BT_ERR("BT reprobe failed for BDF:%s", pci_name(pdev));
-+	err = device_schedule_reprobe(&pdev->dev, 0);
-+	if (err)
-+		BT_ERR("BT reprobe scheduling failed for BDF:%s",
-+		       pci_name(pdev));
- 
--	return 0;
-+	return err;
- }
- 
- static void btintel_pcie_reset_work(struct work_struct *wk)
-@@ -5039,11 +5039,15 @@ static void btintel_pcie_reset_work(struct work_struct *wk)
- 	clear_bit(BTINTEL_PCIE_USER_TRIGGERED_DUMP, &data->flags);
- 	bt_dev_dbg(data->hdev, "Release bluetooth interface");
- 
--	/* Both reset paths follow the same contract: on success they
--	 * destroy 'data' via device_reprobe() (a fresh probe re-INIT_WORKs
--	 * the dump workers with disable count 0), so enable_work() must
--	 * NOT be called on the success path. Only the FLR path can fail
--	 * with 'data' still alive, in which case we balance the
-+	/* Both reset paths follow the same contract: on success the
-+	 * deferred re-probe scheduled with device_schedule_reprobe()
-+	 * destroys 'data' by re-running .probe() (which re-INIT_WORKs the
-+	 * dump workers with disable count 0), so enable_work() must NOT be
-+	 * called on the success path. 'data' stays alive until the deferred
-+	 * detach runs; in this window new activity is fenced by
-+	 * BTINTEL_PCIE_RECOVERY_IN_PROGRESS, the masked interrupts and the
-+	 * disabled dump workers. Only the FLR path can fail with no
-+	 * re-probe scheduled, in which case we balance the
- 	 * disable_work_sync() calls above so a later successful reset is
- 	 * not permanently blocked.
- 	 *
-@@ -5472,13 +5476,8 @@ static void btintel_pcie_remove(struct pci_dev *pdev)
- 	disable_work_sync(&data->mbox_work);
- 	disable_delayed_work_sync(&data->user_dump_work);
- 
--	/* Cancel pending reset work. Skip only when remove() is called from
--	 * within the reset work itself (PLDR device_reprobe path) to avoid
--	 * deadlock. current_work() returns the work_struct of the caller if
--	 * we are in a workqueue context.
--	 */
--	if (current_work() != &data->reset_work)
--		disable_work_sync(&data->reset_work);
-+	/* reset_work may still be running after scheduling the re-probe. */
-+	disable_work_sync(&data->reset_work);
- 
- 	btintel_pcie_mask_hw_rfkill(data);
- 	btintel_pcie_synchronize_irqs(data);
--- 
-2.56.1
+> Not faster:
+> 
+> : On a stable cgroup directory with 2,048 children and one reader, the
+> : three-patch kernel fell from 3,457 to 2,797 listings/s with a 128-byte
+> : getdents64 buffer, a 19% loss.  With a 32 KiB buffer it fell from 6,090
+> : to 5,025 listings/s, a 17% loss.  The earlier 4,096-child A/B run also
+> : found a 19-23% slowdown.
+> : 
+> : The larger regression was in /sys/class/net with 1,001 devices hidden
+> : in other namespaces.  With one reader and a 32 KiB buffer, throughput
+> : fell from 85,008 to 24,595 listings/s, a 71% loss.  Across 1, 8, 32 and
+> : 64 readers and both buffer sizes, B was 56-71% slower than A.  This is
+> : consistent with the new walk searching the rbtree again for each hidden
+> : entry.
+
+It took sometime but I was able to reproduce this. I have to disable security
+mitigations to reproduce this. Somehow the SRSO return thunk was slowing down
+the previous code much more. I will fix in v2.
+
+Shakeel
