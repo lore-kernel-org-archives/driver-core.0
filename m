@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918777;
-	b=X4CsazrRMKPNNdrrvFLJEOIK10l/ruJUtyCQfV4YmAWt7FB6FizlAXRUaJxLmdpYSlmT
-	 9NapS+R5kD4ijEsomRsMuHqPQ+N5sV0jJnXP3Y3yKsEkrZeVX6YlfZWuPpest6imiSSth
-	 rBz8c2v9ZzSoYkwQzPKHg109eODHOusuqPiVlcwWVxjbFzOImT4pt9vN3X3+ua66LeZZ0
-	 sRQYNQOza6A3sNuGd48/7d68qvljA2Vj33mnhQ9wgfZA/mvorvKbRd4zqeRsmMKe5gQ8n
-	 AIwiCM6AmVDKTE5l5MJyy0pauzNUeH1ywtgucbvoVs4iApIH2FaxqlY+aLttLp9VbUQ==
+	t=1796921374;
+	b=FLSY8EWDH3ZbpJCV75dvTUErhB3DhdnOI6iOCWv8ojtxRictkiI/o53JBuA0JYFkIJk8
+	 HlYdNz2T5ZsGp59bhf7XsUDhD260z6BsM5DeOZjaHUXRZt4wqbZ7E02ZcR4p9esdisnTS
+	 LTinO4SzMQMRbgceTKv53f/VdSCkyXjvRBU6eReq2ctuEddsEux0/JT6u9024GsSHRiSp
+	 k9RXm6dRLO36OTLoPfZatmIAreiJaQ3NhblHe6++KlBAlVP+jScvQzbieX/jY6zrIFvBX
+	 0Wkx5SMhYOIFnOzWwaBmOPolg0uclYV+mPqEvVhyV+z9ea29ciOl4uTaxn180Oubuxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918777;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=;
-	b=URO+ZeyEiHjBvkROlZVXBY9hKOusifuIzr71iHMr2gWd1m0Scsc18dPSrVMpF+lkB+L3
-	 pHLSWscR5fHZem39aM0U9eULBh/33E40Wm5aIsehsmf5J+UyPa1sVmL7BQlhMbmDyyG0i
-	 wLdqEp7P/FJojtMoSx7Gph/79LUhNx0UesLVwbN+wMhJqqBqvP8kep/ryNPEL6wu6XEu/
-	 mJ6jfCsj18/zFl3FbzRJ/DeS2pLHp1FLfo9An/FwtsVuZwJjkNYsvWDrL48d0occnb7Hk
-	 2NGyvdAhRLUI6qS/lZh/nLxzibsGAa51SjMTCmYKMKOQ/0MMZp1Uh69DMxKuFXKcBog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
+	b=MrzkSH5s8U2d9flBR+uBgL1RL/idEY2aYXiijkZWXtmsC4Y0vVlocACbWnC3M2rflQHu
+	 SGybdih1envLnbr34JXw26Vnv6NnPNyQNfNgsGMk8GGLGlzFwurSjzVejXPaSP/cgirOs
+	 nh3st7ULRwzhQwFkRNzH5aEI7D6poGuH2SjvdiL8NVx3F4u0/gfk0pK6pqalYiH8XgH+q
+	 a6E7o7JtGzzZmeMiS+jtu27VI/0WReZ2vIFPePeD/Tcy5lekwFDwN2YqmNsSgmWuPZSly
+	 5gJujzTIQrWksX3C623Z1eBMdX/ILbnQJISkIGR+p7HRr4S1VaHAwN60eniImwmGWeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN1vf9eC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CmIhAJXi;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA7C6606A31D;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E69606A31D
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 16:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E69606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GN1vf9eC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE41F0092B;
-	Thu, 10 Dec 2026 16:06:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918777;
-	bh=bL/I+PjL4TyiF+tKtRsLp5i/iBQfUaoUX7O7pSZxipA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GN1vf9eCQrg7QTDnDGL1XU+k2IiKhg+gOcaNscbft+nvIEs6g8+2D+Q69IwE097NJ
-	 rRXqZjytvHru66fM2Y/YVqGKAVbB6PZN7MyAxh7A5ZXt4g/I7NblBcX+w2cPWZUXxn
-	 3Kj7Q5XRRPdJejOZ6U/aEkukK0rhZORo3bDlOInPrzPnPGP2XRpTDW/SuRXyhPDftt
-	 WNtYe1nUVDeciGD93AYXVN/DMYdnmhGAx3G0rPp49ko6kTGz9cGXKyzB2q/VD0W896
-	 OyVxLR4GIo3bnHeejsJPfY6aWLQ8nYfpdvTCtxO+nqZ6fnVLLmjGK1TWX5dmnlnCP5
-	 ru/nJ6JgFguaQ==
-Date: Thu, 10 Dec 2026 10:06:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Gavin Shan <gshan@redhat.com>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Drew Fustini <fustini@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-	ganapatrao.kulkarni@oss.qualcomm.com,
-	Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-	Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-	stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
-	Jinjie Ruan <ruanjinjie@huawei.com>
-Subject: Re: [PATCH v5 0/7] arm-mpam: Add basic device tree support for
- resctrl
-Message-ID: <20261210160615.GA3224857-robh@kernel.org>
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CmIhAJXi
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so4652218eec.1
+        for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 08:49:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796921372; x=1797526172; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
+        b=CmIhAJXiuvcjvm4hkLWU1rQhLknUNElRrh8gaHwWwQe75Mnp5Fs+SerHZID9x2dqD0
+         XEBfbfJ6r0s1ErcjNCvBDEF5RMX7Aa6x/hX2mVi1ujY8FMIk6WSlkPPrYMSpLDMMmMFH
+         aiJZ1ZsN8Ba1SROEOvUYuhzRglCfu5YUO4SF8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921372; x=1797526172;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9vHvjAy8ftPpQEw3H1lxcfHvUSpWxeTw5ZzwFdgomuI=;
+        b=QSDQ+ln/cyl++ScRTCleijx1dfBcoDIysKKSsAqJPSsHChzB4kb7kY9Y9t/mdH013R
+         wxIGiesUojm9INrDFKK7LGJr3zfOUPLRA+NV+eeaeA8UDXgazmylYgE1g5Taq44C+Xo+
+         eAjpXjzZeIYpDPzR5kzUiiIAK0+WPq/iL7sFzlGvnnHdyHU0ujjIJ3Pgy9tJhjepDjcN
+         PBI46bwKkA5ur6uYeYTNjfUxL2Qs6ijSSJhGuszW3rox8VvZNLwVsAraVRyQMLkO7G3D
+         JJMA7rz+7WWXFibIbsjiLF3PKLAQjkQ2oDh3n/SBxnjJoWWMQmngZR5iYUrTzJj+Ks6U
+         sClw==
+X-Forwarded-Encrypted: i=1; AL+hErGfnQ0knRWzzB9UKKwbgiK2RJD9/CH/EWY32SZKpzIYQYyTZkS2Lx1sh+XfsDbE3hVBhMV82sCtVw0MaQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEEG6G7dhNs0yb0urNHOm74mbPKBx8Y91m7tTjF+7U+STVa8kqO
+	2MSJnyTFzbZub7mXQfUBTKn2WmuoUvIpIueCTXPxegqrSv4p2e42+n1L+WiKTFzl3g==
+X-Gm-Gg: AZFdTZcxPyvHUqAnkW1su8py3j1UAyc1n99zHLcuo6m3T2vHCBmjt9St/v8g8ttYG7K
+	Y4zSIVBsdFDwpRd40+NwluXjfTcc2UGGPgE58ojpGs9svVXunGVHNrQOckIRh2tYgv3bRIff1xA
+	1bXYtf0HC53yrxieZRnm5wzVl/JPtB+uBGfjNvCOs3VC9N05TsovsFR62zU//Cnv60JVo+5OcaF
+	6bmQnxjuL4V1jf85B1tleslDTe6iJaB7WG8aXMto7/U9RRaR5khFQlGZjeyggT1PWIy8eCZ4h0x
+	rFa6Zst2y0BGXvtvon2hcbFY1yIc5LQ3W/MsuRhWZZtWcpeXvZmOj34N+3UqZEFG+L5ao67KJMR
+	6owqZKida+SaW2BJkJM6x7brzVjnPu9YJck2K7uRndPi/w4nL/50oCwODH1TzayAZLTdPxnKUs2
+	97k5bsyNzFBGdAqJuhlPyrrujVT3ztSnea+nt4dYj/fSsRJF6Al+g8L0Xx89rRlrrz/hj6PKUPK
+	gDs2MA0qFeFugd2PPBFN+olbDKVCsPeMoe8e6RKT8Zm/m3wawQLiVs+bOZUQHicKw1waFWZX6vP
+	xKSbFaFoag6pTe+a4GwmK/CJpWgiZeTgpwMyT+GimOAPSmoKkAjyNfInb3tIxGr1O+9P
+X-Received: by 2002:a05:693c:415c:20b0:387:48df:e851 with SMTP id 5a478bee46e88-389bc5cd73bmr6823685eec.36.1796921372419;
+        Thu, 10 Dec 2026 08:49:32 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:c8ed:69ee:64bd:cb1])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-389bef2620dsm21134779eec.6.2026.12.10.08.49.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:49:31 -0800 (PST)
+Date: Thu, 10 Dec 2026 08:49:28 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+	Linux Driver Core Development <driver-core@lists.linux.dev>,
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Subject: Re: [PATCH v1] PM: runtime: Check refcount value in
+ pm_runtime_release_supplier()
+Message-ID: <axrYGHBB5sDd983b@google.com>
+References: <6056379.DvuYhMxLoT@rafael.j.wysocki>
+ <axMWoYeF52j6xcP_@google.com>
+ <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+ <axMntHtiGfqGBaoe@google.com>
+ <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -85,176 +100,163 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <911c4c79-2b93-4a1e-85cc-ff2a6dc558bf@oss.qualcomm.com>
+In-Reply-To: <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
 
-On Tue, Dec 08, 2026 at 02:03:20PM +0800, Yin Li wrote:
-> 
-> Hi Rob, Ben,
-> 
-> Gentle reminder for this change.
-> Please let us know if you have any concerns or need additional information.
+Hi Rafael,
 
-Please answer sashiko comments.
+On Mon, Dec 07, 2026 at 10:05:04PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Fri, Dec 4, 2026 at 9:51 PM Brian Norris <briannorris@chromium.org> wrote:
+> >
+> > On Fri, Dec 04, 2026 at 09:19:25PM +0100, Rafael J. Wysocki (Intel) wrote:
+> > > On Fri, Dec 4, 2026 at 8:38 PM Brian Norris <briannorris@chromium.org> wrote:
+> > > > BTW, I still think all this rpm_active logic is very strange. We
+> > > > shouldn't ever need to increase the rpm_active refcount larger than a
+> > > > small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
+> > > > links are created with the same consumer/supplier pair), but...
+> > >
+> > > True (I actually had to recall what the original problem addressed by it was).
+> > >
+> > > > ...we actually can dynamically increase rpm_active forever simply by
+> > > > calling pm_runtime_set_active() repeatedly.
+> > >
+> > > If anyone does that, they will get what they deserve.
+> >
+> > Haha, maybe. Although it doesn't seem all that impossible today;
+> > consider system suspend/resume for devices that never go through runtime
+> > suspend (e.g., .../power/control == on) in drivers like
+> > dwc3_pm_resume(). It forces a pm_runtime_set_active() on the resume
+> > path. Now, suspend your system INT_MAX times (lol) and...
+> >
+> > That pattern is even sort of in the docs:
+> > https://docs.kernel.org/power/runtime_pm.html#runtime-pm-and-system-sleep
+> 
+> Yes, that was written before adding suppliers handling to
+> __pm_runtime_set_status() which admittedly wasn't particularly well
+> done.
+> 
+> > I think there may be some other similar paths in smart-suspend, which
+> > could potentially apply to lots of devices.
+> >
+> > > > This feels less like a refcount and more like a bandaid over poor code
+> > > > structure.
+> > >
+> > > So in theory, __pm_runtime_set_status() could somehow avoid calling
+> > > rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
+> > > but I had not found a good way to ensure that it would not be racy, so
+> > > I gave up.
+> >
+> > I didn't think too hard about that one, but I gotta believe it's
+> > possible. Maybe I'll spend time looking at it and come to the same
+> > conclusion :)
+> 
+> When I look at it now, I'm not sure what the concern was TBH.
+> 
+> Since __pm_runtime_set_status() increments disable_depth, the only
+> thing it can legitimately race with is another instance of itself,
+> which is not prevented from happening anyway.
+> 
+> So if I'm not mistaken, it could check dev->power.runtime_status ==
+> status right after checking dev->power.runtime_error ||
+> dev->power.disable_depth and incrementing disable_depth, and jump from
+> there to out_set if the status did not change.
+> 
+> Note that the dev->power.runtime_status == status check is already
+> done there before taking care of the parent, so the parent is
+> reference-counted only if the status actually changes, unlike
+> suppliers.
 
+I'm not confident in this area, but I think you're right about how one
+could tweak __pm_runtime_set_status() to avoid unbounded refcounts. I'd
+review/test such a change.
+
+But the more I look at rpm_active, the more I feel like device_link
+creation has some very strange non-refcounting behavior outside just
+set_status().
+
+For example, the following scenario is strange to me:
+
+1) consumer is RPM_ACTIVE
+2) device_link_add() with DL_FLAG_PM_RUNTIME (but not
+   DL_FLAG_RPM_ACTIVE)
+3) this leaves rpm_active 1 (no link-provided refcount); and so the
+   supplier may still suspend (as long as stuff like
+   'supplier_preactivated' doesn't prevent it)
+
+It seems like maybe the expectation is that such consumers should be
+providing DL_FLAG_RPM_ACTIVE? But then, our favorite
+.../power/control==on means many drivers may find themselves RPM_ACTIVE
+even if they didn't initially plan for it.
+(Looking around, I see several drivers that add device links
+post-probe() and post-pm_runtime_enable() -- in component_master_ops
+.bind(), for example.)
+
+Currently, pm_runtime_set_active() provides a (possibly accidental) way
+to paper over this. But with your proposed change, that would no longer
+work.
+
+(I note that commit 70fb9a252317 ("driver core: Document limitation
+related to DL_FLAG_RPM_ACTIVE") documents a somewhat-inverse limitation
+and workaround. I find that excessively subtle too, to be honest...)
+
+I feel like:
+
+1) we could do even better to turn rpm_active back to a 0/1 atomic_t;
+   it'd only require patterns like the following in device_link_add():
+
+	if (flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) {
+		pm_runtime_get_sync(supplier);
+
+		if (atomic_xchg(&link->rpm_active, 1))
+			pm_runtime_put(supplier);
+	}
+
+   (That elides error handling, and needs to integrate with the rest of
+   the function. But it demonstrates the concept.)
+
+2) DL_FLAG_RPM_ACTIVE and DL_FLAG_PM_RUNTIME have somewhat unclear (or,
+   difficult to use) meaning, and perhaps could be consolidated. See:
+
+   * PM_RUNTIME: If set, the runtime PM framework will use this link.
+   * RPM_ACTIVE: Run pm_runtime_get_sync() on the supplier during link creation.
+
+   But it's really not obvious that "runtime PM will use the link" has
+   some gaping caveats for already-RPM_ACTIVE consumers; and so it's not
+   quite so obvious under what conditions DL_FLAG_RPM_ACTIVE is also
+   needed.
+
+   We could derive this from the consumer runtime_status, instead of
+   tracking it as an additional stateful/semi-refcounted link property.
+   (Example reason: we should not allow an RPM_ACTIVE consumer to create
+   a PM_RUNTIME link to a supplier without adding a usage_count to the
+   supplier.)
+
+   This isn't trivial to do, as it would be a noticeable change in
+   behavior. But IMO it would still be good to simplify device link
+   handling; avoid major differences for links vs parents; and avoid
+   quirks like commit 70fb9a252317's.
+
+Sorry if that's too much text.
+
+> > > OTOH, I'm now thinking that it might be better to combine
+> > > __pm_runtime_set_status() with pm_runtime_enable(), so there would be
+> > > two "stateful" variants of the latter, pm_runtime_enable_active() and
+> > > pm_runtime_enable_suspended(), but then there needs to be a separate
+> > > way to clear runtime_error (if set) and system suspend/resume enable
+> > > and disable runtime PM.
+> >
+> > I'll admit, I'm not immediately seeing the value in this.
 > 
-> On 11/9/2026 6:05 PM, Yin Li wrote:
-> > Arm Memory System Resource Partitioning and Monitoring (MPAM) with
-> > resctrl requires device tree (DT) support before it can be enabled on
-> > DT-based platforms. This series provides the foundational DT binding and
-> > parsing support for MPAM.
-> > 
-> > The verification platform has been updated from Kaanapali to Nord.
-> > 
-> > The patches are based on earlier work by James Morse, Shanker Donthineni
-> > and Rob Herring, with fixes and additions on top.
-> > 
-> > Standalone fixes to existing mainline code (placed first, independent
-> > of the DT work):
-> > - arm_mpam: fix the RIS index range check
-> > - arm_mpam: fix the MSC MMIO window size (off-by-one)
-> > 
-> > Inherited (authorship preserved, with fixes noted in each patch):
-> > - dt-bindings: MPAM MSC binding [1]
-> > - cacheinfo: expose cache-id generation from a device_node [2]
-> > - arm_mpam: device tree support for MSC probing [3]
-> > - arm_mpam: memory controller MSC support on DT platforms [4]
-> > 
-> > [1] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=b38bed339681
-> > [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=2af39084438c
-> > [3] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=a6ab8b6c77cb
-> > [4] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/commit/?h=mpam/snapshot+extras/v6.18-rc1&id=c1be40782ace
-> > 
-> > The verification platform has been updated from Kaanapali to Nord. The
-> > Nord DTS patch adds MSC nodes for the L2 caches as a local verification
-> > example. The MSC register size is 0x2000, as the Nord platform implements
-> > MPAM registers up to offset 0x1FFF (permitted when MPAMCFG_MBW_PBM is
-> > not implemented).
-> > 
-> > Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
-> > ---
-> > Changes in v5:
-> >    - Restore memory controller MSC support: a concrete platform user
-> >      (DDR egress MSC) has been confirmed and verified on hardware.
-> >    - Update binding: restore 'arm,mpam-memory-controller-msc' compatible
-> >      and add a top-level memory controller MSC example.
-> >    - Switch platform DTS from Kaanapali to Nord.
-> >    - Rebase onto next-20261014.
-> >    - Link to v4: https://patch.msgid.link/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com
-> > 
-> > Changes in v4:
-> >    - Reduce binding to minimal set covering only properties in current
-> >      use: remove RIS child node support, memory controller support,
-> >      arm,mpam-device, cpus and interrupt-names.
-> >    - Drop memory controller MSC patch (no concrete platform user).
-> >    - Drop RIS accessibility patch (no concrete platform user).
-> >    - Update DNM Kaanapali DTS: fix node names, compatible, ranges/reg
-> >      format; use 0x2000 register size reflecting platform implementation.
-> >    - Rebase onto next-20261014.
-> >    - Link to v3: https://patch.msgid.link/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com
-> > 
-> > Changes since RFC v2:
-> >    - Fold the binding schema/example fixes into the binding patch.
-> >    - Fold the foundling MSC fix into the DT support patch; remove the
-> >      unnecessary parent cache availability check from
-> >      mpam_dt_create_foundling_msc() to keep it consistent with
-> >      mpam_dt_count_msc().
-> >    - Remove the #ifdef CONFIG_OF guard around the cache_of_calculate_id()
-> >      prototype in cacheinfo.h.
-> >    - Remove the [Yin Li:] annotation from the cacheinfo patch.
-> >    - Rebase onto next-20260918.
-> > 
-> > Changes since RFC v1:
-> >    - Fold fixes to inherited patches into their respective patches with
-> >      [Yin Li: ...] annotations, as requested by Ben and Andre.
-> >    - Move the RIS index range-check and MSC MMIO window size fixes to the
-> >      front as standalone fixes with Fixes: tags.
-> >    - MSC MMIO window size: genuine off-by-one fix; the ">" bounds checks
-> >      include the access width and are kept as-is.
-> >    - ris_idx: validate range after of_property_read_reg() and keep u8
-> >      downstream, instead of widening the call chain to u64.
-> >    - cache-id sentinel: keep ~0U notation, leave cacheinfo.c unchanged,
-> >      replace unsigned long with u32.
-> >    - Convert mpam_get_cpumask_from_cache_id() and the cache/component-id
-> >      variables from unsigned long to u32.
-> >    - Fold the device_node refcount fix (of_node_get()), reviewed by Andre
-> >      Przywara in RFC v1, into the DT support and memory-controller MSC
-> >      patches.
-> >    - Drop the "clear mask on error" patch.
-> > 
-> > Previous versions:
-> >    v4: https://lore.kernel.org/all/20261028-mpam-resctrl-dt-knp-support-v4-0-bdda1e445cba@oss.qualcomm.com/
-> >    v3: https://lore.kernel.org/all/20261008-mpam-resctrl-dt-knp-support-v3-0-35196c2b43bf@oss.qualcomm.com/
-> >    RFC v2: https://lore.kernel.org/all/20260914-mpam-resctrl-dt-knp-support-v2-0-bf6645bb2f65@oss.qualcomm.com/
-> >    RFC v1: https://lore.kernel.org/all/20260811-mpam-resctrl-dt-knp-support-v1-0-ea6397bead59@oss.qualcomm.com/
-> > 
-> > To: James Morse <james.morse@arm.com>
-> > To: Rob Herring <robh@kernel.org>
-> > To: Shanker Donthineni <sdonthineni@nvidia.com>
-> > To: Ben Horgan <ben.horgan@arm.com>
-> > To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> > To: Conor Dooley <conor+dt@kernel.org>
-> > To: Catalin Marinas <catalin.marinas@arm.com>
-> > To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> > To: "Rafael J. Wysocki" <rafael@kernel.org>
-> > To: Danilo Krummrich <dakr@kernel.org>
-> > To: Reinette Chatre <reinette.chatre@intel.com>
-> > To: Fenghua Yu <fenghuay@nvidia.com>
-> > To: Jonathan Cameron <jic23@kernel.org>
-> > To: Bjorn Andersson <andersson@kernel.org>
-> > To: Konrad Dybcio <konradybcio@kernel.org>
-> > To: Gavin Shan <gshan@redhat.com>
-> > Cc: Andre Przywara <andre.przywara@arm.com>
-> > Cc: Drew Fustini <fustini@kernel.org>
-> > Cc: Ilpo J�rvinen <ilpo.jarvinen@linux.intel.com>
-> > Cc: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
-> > Cc: trilok.soni@oss.qualcomm.com
-> > Cc: aiqun.yu@oss.qualcomm.com
-> > Cc: ganapatrao.kulkarni@oss.qualcomm.com
-> > Cc: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
-> > Cc: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-> > Cc: linux-arm-kernel@lists.infradead.org
-> > Cc: linux-arm-msm@vger.kernel.org
-> > Cc: linux-kernel@vger.kernel.org
-> > Cc: driver-core@lists.linux.dev
-> > Cc: devicetree@vger.kernel.org
-> > Cc: Ping Li <leeonion.muyu@gmail.com>
-> > 
-> > ---
-> > James Morse (2):
-> >        cacheinfo: Expose the code to generate a cache-id from a device_node
-> >        arm_mpam: Add device tree support for MSC probing
-> > 
-> > Rob Herring (1):
-> >        dt-bindings: arm: Add MPAM MSC binding
-> > 
-> > Shanker Donthineni (1):
-> >        arm_mpam: Add support for memory controller MSC on DT platforms
-> > 
-> > Yin Li (3):
-> >        arm_mpam: Fix the RIS index range check in mpam_ris_create_locked
-> >        arm_mpam: Fix MSC MMIO window size off-by-one with resource_size()
-> >        arm64: dts: qcom: nord: Add MPAM MSC nodes for the L2 caches
-> > 
-> >   .../devicetree/bindings/arm/arm,mpam-msc.yaml      |  62 +++++
-> >   arch/arm64/boot/dts/qcom/nord.dtsi                 |  72 ++++--
-> >   drivers/base/cacheinfo.c                           |  17 +-
-> >   drivers/resctrl/mpam_devices.c                     | 278 +++++++++++++++++++--
-> >   drivers/resctrl/mpam_internal.h                    |   2 +-
-> >   include/linux/cacheinfo.h                          |   1 +
-> >   6 files changed, 389 insertions(+), 43 deletions(-)
-> > ---
-> > base-commit: ddfe51b0a0f5dc9e415cc2c8ad8db17532dd426b
-> > change-id: 20260731-mpam-resctrl-dt-knp-support-c15dcc3a4a98
-> > 
-> > Best regards,
-> > --
-> > Yin Li <yin.li@oss.qualcomm.com>
-> > 
-> 
-> -- 
-> Thx and BRs,
-> Yin
-> 
+> There would be fewer possible ways to mess up things in drivers.
+
+Maybe. But balanced against:
+1) expanding the API surface -- we're adding *more* ways to do things,
+   instead of fewer (and we might not be able to remove the old ways)
+2) the conversion cost (getting everybody to do the new / Right(TM)
+   thing)
+
+But I haven't thought about it too hard.
+
+Brian
