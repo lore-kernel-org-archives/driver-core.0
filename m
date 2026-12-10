@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913516;
-	b=nBWxqfU6DvSUT7Z/8vueFGyn8JAre42h66BTQnk3eAPyJZctQrXQMIWULfcOGC0D5/MI
-	 apxS4L1KjlVnGEFXId5/o5oe2eADYGis69xNXEwQEHg6Mlx6QqLmFsqPNL+G9MR+i0Ue8
-	 Fvz6QzskxpxiwMDeqHH59n8ctDhGNHmKOL/hQX5+4bX+G+MfR0AeH88FdiddiQlxQg56z
-	 FMli9sEqd87Q9Rs7ZaMY89yDcPoMR0p9TtCEli8qOweMrIQBAJvlfJ8CirVpOrIz4SmOj
-	 lADomZYjDuL+Iv8GMWmQ5lXhiQEVi5rz5Y7we4gf7rJFo2AInTLadZj8os4b4Z1mARg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913516;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=oa87dAKePkXA0UukpVy4bSxKBfVaZrj1W+2ddBAjU14=;
-	b=aRiUj1C9vOzERoW9ZLJVEgH9ArNij5VuJ0GNBwO+HIttpHgYOXwXRQOyagu7qJm4ux1T
-	 Vn6QVtoclGPoHqtC4U9NjB/eLYsevM/T2FzRSvgPin460d+NYPc2Y0JmBIodw4N/3H8JB
-	 oNZ3uA39ok8ZDSxqKBkLeh6BnlWRKAHAHoKKALdT0hIn+3KCzYSby/uvLyMBaBCEB5VVg
-	 bXptl6mSNzjiXnMAwxrldoJKrAB3wA3ysOcECVuC7ERMbY+hqG49JLeGpRK0aDecmsRUn
-	 KBICdF94QAjebK/T6gde5aHekimVWQukFeX7tsGfMG8u+WGgaewTnsbb9G6KaeraNKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X46lI9Uv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.101
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796915235;
+	b=rv6UMOl9Lk2R1KvRZdJwBQHdiAhlSSHIEAQhTaVw6FrLf7c2OZkJibXC/43pY2ruNW/b
+	 snmnJeKozfRBXBTUdKxpDFvdhtBhjYk2pYvh+FWM5eTXWXWZgPTQB1FhwDV8jFGgs1spS
+	 MID6gj/q6bqMJdJCb+Dpd7FSjzaOt6KqEXzEloG0Ag6B4zeWPY7VIEPdc490sV9XM+wfX
+	 4W+4MSJ5NrVLKkt9pqngPkZH1EdON+hdWttYcWGZvoKeSU2+aFgA9o8L8KIu0mp0Lexwi
+	 RKIJtFTjWownHPOxFAqPzGrJlXMIgBAvynwZKwwMwiVZehAZwZhioKinsJ/QwjxvGSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915235;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NY1M1V8+gxpaOnNvg/uq0wcxfDnEpJB6Tcm+y8478yY=;
+	b=aFSm7peF63GjT17Xk2Iku5rCHNmyyYVd2O2bOHd5brWXrn0PXN7XHTP8IofZIZqpKvfm
+	 eZqAsUTfqNVX84XlZyuD0KZ8ePb3aF+HuwguN+zD6n5S1RT8/dFVkw8vekiOfN6RSQ7+l
+	 kZfeBTZY6DY9/F0wyn6wWm14C0OnXa8tjZfDp9Vc2afUDTcSbDQjx8DdtZIF/IbvhOKCq
+	 aDOYS7whlBLzeY69mbS99cCUMJDsUjebpt50gi+Thmcd5jEeTMCMeA76As50rCzZxLInh
+	 RkleWU3KXBXgov90jrFmfvsi0gSiQ8+jUCOJ41aPvY1zBYtX6s4oKi7ENMcU9Uf3P3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ll6NQs23;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.101
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022101.outbound.protection.outlook.com [52.101.101.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D0F606A32E
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 14:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBBC606A32D;
+	Thu, 10 Dec 2026 15:07:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBBC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X46lI9Uv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30C01F0092B;
-	Thu, 10 Dec 2026 14:38:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913516;
-	bh=oa87dAKePkXA0UukpVy4bSxKBfVaZrj1W+2ddBAjU14=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=X46lI9UvWH8N8bAAv/upPvwVIDfGQkoNVmVIvpGJ7KEy8MAFgr7wbykwHcOcHi7MO
-	 vS+aqLxwB0jU9JzN5PKM7KbrkAgO0baUYh1I4KPDPJah9pmdHvM9Padx6YTwZPqRpc
-	 euUNQA4GCqWFSJ80Vu8v++vCuWJfvcG0SpSEiPoT37JciiKXlE3zsqzbWW1FQPxu5x
-	 r3qxwv6x9uC40qsai1iMwvgUylbzmcCQMdG/r6PSSjl0MXma9mH+d+WoYjxrZ5GD9o
-	 b6QzDaeRhUkfGCvNAt5knvXnt9CIYctEPpYmjhxWG3dAoh3PXLrlErgaEQfFl7kuo1
-	 0sRXMvk5NEXYw==
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ll6NQs23
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n/8t9aMgcdUoLzK8UfItDsMAVMbtRGQ8I9XUoD4l2bO69ZtoGZipNRhHtL4bJUY20HEV8dRUHSbsvUxtnbxVcGHTt/GoNOnoAA8PT/WUPSdN39++741Db8Z4iraT9RQfdE3hRMm/7iqbj2Egx6H9A+ls4YZWujSeYbLUJd+ww+3WlLyDY8HWIXuE9c2TKAUNIm8tLasq3fHWmpxz6PncrUurT9UQMtisrqO/d3RCoI+WdmXxJubFEtIEFmfmbTwQPPj7FnlvF/gDCGLympKXFsDUFeSl+qEvcYte2NbGjnt71mZ6A6eYAbWr+vRQPyImqRykcGK9N9QZ8Jj7Gavc/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NY1M1V8+gxpaOnNvg/uq0wcxfDnEpJB6Tcm+y8478yY=;
+ b=og+vKzkl793yBbOb78qWFaN/ssU6cni8RXAaklU/0Q9Pglyp2uOLxW6ty1QjiKTIECAkkEbXSUs1EeDT/kHbVtTOe8M/N3U+asAD+TmMZuhRlniAoV96VraJ7v3iIwZq46zoGTlU6ANeFAN3SOBAaGNS5bwaTu5gzKMTxe16RRmqo9mjdE66WfQWFcI3xwzSKDOUoLiLCnGbipWsX4SBeT9xhs9nQTjl0WGG/vZHj4zWRXFIMIorSVaRQXjumkaSfHYTUBBeQCWAQvcXIwGpAbvYAzO8I/gmsMgltIp53DhHKJDIOwan9YSBzTpm8vF7mGmRBfF/Ut38EJbyT5TBww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NY1M1V8+gxpaOnNvg/uq0wcxfDnEpJB6Tcm+y8478yY=;
+ b=ll6NQs23zSQ7KYO8Uvra11boB0Lb4xACZV+tm34auiO+WQnVKhmn67xJtPXB3G+uAWEdsA5Qp67lDKJLQzF/5m6ds1WLeg0k/duaRVa9zZUInV9rTKHkPLBhDWBiQ881rby5RCjDXpLN5Yv1vruLEiihh3VE1/Wc5ZddTZWNlvU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO2P265MB5109.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:250::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
+ 2026 15:07:04 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 15:07:01 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 15:07:00 +0000
+Message-Id: <DNH5A8FI7BK7.334NPS8DS17NI@garyguo.net>
+Cc: "Daniel Almeida" <daniel.almeida@collabora.com>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, <dri-devel@lists.freedesktop.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <driver-core@lists.linux.dev>, <llvm@lists.linux.dev>
+Subject: Re: [PATCH] rust: io: register: assert RegisterArrayLoc index bound
+ in offset()
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alice Ryhl" <aliceryhl@google.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+In-Reply-To: <20261210-tyr-arm32-build-fix-v1-1-57079e795c45@google.com>
+X-ClientProxiedBy: LO6P123CA0051.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:310::7) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,71 +104,109 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 15:38:33 +0100
-Message-Id: <DNH4OG3IJSCS.3A2ER55A8ROGG@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH] devres: honor __GFP_ZERO in devm_krealloc()
-Cc: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, <driver-core@lists.linux.dev>
-References: <20261209-devm-krealloc-gfp-zero-v1-1-f5cf568ac93d@oss.qualcomm.com> <DNGN8E08CQGE.1CA6MRPRCFDCI@kernel.org> <axqrzU2Tx673dN1Q@ashevche-desk.local>
-In-Reply-To: <axqrzU2Tx673dN1Q@ashevche-desk.local>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB5109:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7dc9c147-e4d9-4d8a-53eb-08df56cf3e5e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|10070799003|18002099003|22082099003|10067099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	quciY54cx9qISFHhQlbFBy0zJv35s1grVgXsDXQqDvgOrPMPniePkIy07J3kev6d3M6KnuHlsXLbwWsx6ZG++Pu9SkjXW6c3ei0ZO6R5lir++s7v48jUfpN94Xdfv132d1j9okoMbQyrdZ+wk8Uq+DOh5j3+MSnLzxEwXS3xV12+V3mup1OJH5UwqT/3vZaukZVFBLi59ifZ3+5gu1jizbiTRENPQCRHIkRYfQtxSjWay4t9lGyj2VLaVtYz949HIcf3aicrxiOLqAHgsqixUPvfl3e1AeeXs5qmNCJIl8V/1j9HEP5ho5dHz7ykYlUMMc9Z56oMy5L+w3c0Y+0u7abspVlklwRmMJSad04A9gcH6sRgMgOhTapHim5a2EY+n47v2Sg7MNgI5g0g6ot4xOmDsDWSxH2IeEexzOI51dC0h/SrQaOqoPJZgaXUE0kEWChkYRILFWcFvGedGg5a7z4FADTIOFrY76F5qLjZs2EspNxQj1dJdud5Gceg3ZuY34dOWBBuQeX/j6F+UCpOmL/vxzN3QJKDB1gRz482LYY+zY3NBmL2pJcqcn40b/Q5HDy+BAvrGUwAKXJe/16nkgPHzQIl24Vs+CZ7MFbzrO2gOZtCz9lDz/bgXNr2wb+r
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(10070799003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c0xiNEtnSE5kbVBiZHppdlhiS3NRRDFWM2RKKzZCV2R6SFBaRmVMdFNRdkt5?=
+ =?utf-8?B?MjhoSDF6ZTRwQzI2SklMaGhCU2IwamNhT2owdUo0UVFsa0FZYjhCV2hYdmVv?=
+ =?utf-8?B?Y3pxU21VYnNKaExCTDBxbVhzQktPeUNHRXduM1h6ZFppbUlKUkpMcmhFRVBX?=
+ =?utf-8?B?M1pDMHJqZG5qTjVZRUVkUm85aU1tQUE2NmFTQ3B5YmFQTVozTEROQ1NtVmZU?=
+ =?utf-8?B?cXZSZzJhOGtHeEtRQy9Yb0h3U25tWnR0MU5lZUxkdkszZFZuaHF3aFpFWEc3?=
+ =?utf-8?B?WGJZZzVUVkpma3ovWDFkUSs0TmQvRmlZbEpqU3BkNUViUXZjWjd2T0FVL0hM?=
+ =?utf-8?B?YjlkZDgwOUFOSXF1NTNCYnZmZm1ZazBhMVkzQkJsNVR2b0E2YWFob2EvSlMy?=
+ =?utf-8?B?ajEyRm0xOHFjMU0yVW5uWWR4V2lJdVFiUGtRRVo5Z0VhcDh1Ukc2eVIzblBa?=
+ =?utf-8?B?Mm10Mm5NaUI4L0FrdzkrTjhScEd4UDkyYXA3dkt4TEFuUmxiOVoybHRHYy9U?=
+ =?utf-8?B?OWhpVjRUenZGRCsxUGpua0lqdFNZZGNlWVRSWHVrWXp3SUl4ME52NUZveEtG?=
+ =?utf-8?B?K1NSOVBkZlZDcWlxU1JJWEhmeEZDTGFQUFNnenZZSmZqS25jdmFtdlI5ejNC?=
+ =?utf-8?B?MGNuQ2dpR25aekV0V21hMzREdURPdGc0Z3QvMDZacHRBSW9Td2pPbDRlZW5R?=
+ =?utf-8?B?VkVJSUpCTlFuZXRCanpBQ0dyYk9QZnlFZk5zcVBJdnU1anpZZFhQNW5OcUNP?=
+ =?utf-8?B?Y3o1RUV2dmEvN1pSVldBcG5WNUp6cmFBTFEvRWRKNWE0VWJRR3huc0kzdWs3?=
+ =?utf-8?B?WjRpc3dLMFFrQUUyOW9DVkZXK0lzdjdtMlU3OW4yZEZ5UFlZcTlGR01uQmtI?=
+ =?utf-8?B?amF0OUlIbVlRM3VwUUdsZXhKS3JLWUhtNHBkenRXMVdZSXlrMGt5N051ZTVi?=
+ =?utf-8?B?cEMxY01zbkdTYUN6U0NGTDF5eStUZXNVbXN0dVk0M3U2UjRGb2J5dkx5UlBx?=
+ =?utf-8?B?bXN2dVppUVRkVDNtWnhseFlEc1Qzdk5nL0xYK3JUK1JRbWlWNWVuVUZDT1hI?=
+ =?utf-8?B?QXVoWHdtV1ljTlRxM0xuMXk1elVVUS9UYkpySDhvZGtrbFpuSktNT2RXY1FI?=
+ =?utf-8?B?TFlRS3NFcDk2Y241UGgvSjd3dERYMGxrb3laVjRkL0NGVXlmck45dFE1RVph?=
+ =?utf-8?B?K0pJM1htMmxQRjBxRVpRbG56Y04xOWFKZXVsQTZreko5a1NqdUwwblcwZ0Vo?=
+ =?utf-8?B?UWNBUmNxUFM4emJrcFVhR2R4SFZZYU5Mbmp6MlVmMW0xSm5QWkw5SmhBWG50?=
+ =?utf-8?B?dXJIOE01R0dsRFZYSFJZTjZkV0hHcVJ2Qlgxandic1BCNDhBbS9yRWRRZ0Qz?=
+ =?utf-8?B?b3pqVHRrWnJBSXdsSkpuQ0JDTENFODlaUGJiRjUzOGZTRTF1aDJEUXNQNHRQ?=
+ =?utf-8?B?c0pFLzd1Z21GL0ozNEJrek00YTZwRExneFpCdkhVdXBuQ3RJY3VlSXhaZGcx?=
+ =?utf-8?B?eUhhV0E4ZTdUSCtiM21VazhYbjF3V1gxeTVYRlhUQzNHTGJhSXVrM0k0a3hz?=
+ =?utf-8?B?MEJNc3J1Q3RQdzd5MDdwT1lob2JtRUZ2NHdCUktvNWxYM0xTT1FIZ1FQRCs3?=
+ =?utf-8?B?TjhiSDVDempDU08rZWRxKzQyWXFyV3JBTmg1Y0NHZWlHWjNCS3FuZVJSeUNG?=
+ =?utf-8?B?M1pZckZ4eXIyRjFCR09CbnVIcjhmUjJJekRUMFpNRzErcThUOTl0anBSOHE5?=
+ =?utf-8?B?NTZ2ejVUcFZDWUpvWWZqSXJ6NnJSZ3JRNWdIYzRqbzdvTlZXak5sZEZqMEo3?=
+ =?utf-8?B?UDdtWjF1RGhRcFA2bmxGcTdicDBCbjcrNFdYeitmekZtVlB6NTl2cEdJYWJT?=
+ =?utf-8?B?YzlOZFlEQisrTTNQQTJaUHJhaDhGcFZSazFCdlZhV1VRRndmYXk0WEJzOGds?=
+ =?utf-8?B?WEtTUFJFMlNYNHdzeHBFVTI1TzZxL2dNdnZaS0hLelF5OWpXbm1hb1FObHUy?=
+ =?utf-8?B?QisrZ2NqTzNrQjMrOHFlSVYxdGEwclhBRjJZQ3VERURFSnRxZlBsN3d2SVpm?=
+ =?utf-8?B?V3FtcmJsbnVwSHJpVG80MkR3ck8zb1pkVTVIQ0Q4bk1YMkFpTmhDYXNRcklj?=
+ =?utf-8?B?ZDlpemNDdEVKN1krS3pLckx5OHN5amZ0SUpoZVVMMnh5d3lsU1dJT2FSYjlS?=
+ =?utf-8?B?ZElOZG1LMUxza0JRZ1V4eGlpTzVlMVVzd2J1TFpRZGEvVUNLSVU0cloxTzVo?=
+ =?utf-8?B?NTc4UFdnanl5L3lmcUR1VXFnQXoxOVp1SFhqekxpS1QzYjk5VWdtVVVXTzZl?=
+ =?utf-8?B?Vzg0K2w0UmVLM0xVRVVUajd6a0RFSU9pcUVHRnJqNkQwQVZJbnNkZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7dc9c147-e4d9-4d8a-53eb-08df56cf3e5e
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 15:07:01.5668
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: c1CvoLRAqX6K5bsMcy6L2ld7II1RQX8e5dnAF2ERwPB7LmN0+kC55ZTwIhb0IvzUA0l5CIMHRMR4dI1CkEFyvQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB5109
 
-On Thu Dec 10, 2026 at 2:40 PM CET, Andy Shevchenko wrote:
-> On Thu, Dec 10, 2026 at 01:58:16AM +0100, Danilo Krummrich wrote:
->> On Wed Dec 9, 2026 at 4:51 PM CET, Bartosz Golaszewski wrote:
->
-> ...
->
->> There have been quite some follow-up fixes since then messing with kasan=
- tags,
->> etc. (see __do_krealloc()), none of that is really straightforward.
->>=20
->> It's quite unfortunate that implementing devm_krealloc() on top of kreal=
-loc()
->> isn't straightforward either, due to the node update that is required.
->>=20
->> There are a few options to make this work that came to my mind, but they=
- all
->> seem rather undesirable:
->>=20
->>   1. Bring back __krealloc(), which was removed in commit 1c948715a159 (=
-"mm:
->>      remove __krealloc"), which leaves freeing the old allocation (if an=
-y) to
->>      the user.
->>=20
->>      It was removed because the last user went away, but I personally fi=
-nd it
->>      rather abusable.
->
-> But __do_krealloc() doesn't free memory. The user(s) of it does.
+On Thu Dec 10, 2026 at 2:30 PM GMT, Alice Ryhl wrote:
+> On 32-bit ARM with Rust 1.85.0 and CLIPPY=3D1, building Tyr with
+> CONFIG_DRM_TYR=3Dy fails to link with an undefined reference to
+> rust_build_error in AddressSpaceManager::as_start_update().
+>=20
+>     ld.lld: error: undefined symbol: rust_build_error
+>     >>> referenced by address_space.rs:0 (drivers/gpu/drm/tyr/mmu/address=
+_space.rs:0)
+>     >>>               drivers/gpu/drm/tyr/tyr.o:(<tyr::mmu::address_space=
+::AddressSpaceManager>::as_start_update) in archive vmlinux.a
+>=20
+> In most other cases where bounds-checks have failed in this
+> manner, it was because the index came from the caller, so if the
+> function is not marked #[inline(always)] and doesn't get inlined, the
+> bounds check is not optimized out. But this isn't the case for
+> as_start_update(), as the relevant bounds check occurs within the
+> function, rather than in the caller.
+>=20
+> For some reason, marking as_start_update() with #[inline(always)] seems
+> to fix it anyway, but as far as I can tell, this is a matter of ordering
+> of optimization passes and seems quite fragile.
+>=20
+> However, a much more direct fix is to add the bounds information that
+> the compiler needs to optimize this out as an unchecked assertion. Thus,
+> add a call to assert_unchecked() to RegisterArrayLoc::offset().
 
-Yes, this is exactly what we want: devm_krealloc() would use __krealloc(), =
-and,
-if necessary, replace the node and then free the old allocation.
+Make sense to tell compiler the information close to where it's turned into
+actual offset.
 
->>   3. Always reallocate, even when shrinking, with the obvious downside.
->
-> This makes sense only if we pass the page size boundary (or rather switch=
-ing
-> slabs) either direction. Otherwise there is nothing to do except optional=
- zeroing.
+>=20
+> Reported-by: Miguel Ojeda <ojeda@kernel.org>
+> Closes: https://lore.kernel.org/r/20261210082013.12462-1-ojeda@kernel.org
+> Fixes: 20ba6a1dbcb9 ("rust: io: add `register!` macro")
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 
-There is also the KASAN bookkeeping. Even when the allocation stays in the =
-same
-bucket, accessing memory beyond the new requested size is an out-of-bounds =
-bug.
+Reviewed-by: Gary Guo <gary@garyguo.net>
 
-krealloc() updates the KASAN bounds in that case, whereas devm_krealloc() d=
-oes
-not.
+> ---
+>  rust/kernel/io/register.rs | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 
-Being able to use krealloc() (or __krealloc()) to implement devm_krealloc()=
- is
-therefore desirable.
