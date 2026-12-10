@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796894071;
+	b=CQ+Vf5Il4XUwlEU6dZad4yskf/IYurpxPa1KmWart3Pvey+9b07R+ErZ7HSYHYsUPXsv
+	 ROtLNmheSxAeYbOFbHvIfGsUgo6gJiOczQH0D1uG2MAOj5UdyqodUr+Db0pkk14AK/try
+	 ZXoLJ80UXK09CZEhYyoyR0XHqP4fDIkyUtDrdPA9AyU7ThheJwIIJFgeLob1zjkgT/IB1
+	 MIeSQM1H2mP9q8gJK8v7bcuvietmGK/EMTPEYAOFRGf+vEqs8bFZ6cjDLOAo7ioD0zPSL
+	 G2RUaf9KNV8OpKiyUByMLDr2yGpZGi16srkxVcxKN15vio0Fl/pwQZtn7+3pmvgsi2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JRNCw1H1MdSgt6/VZAI/dqiXyvkVQ10zmYqoQL+WdSo=;
+	b=TJl+bsBUOY/nR2Hqp0F/J9YzZ0/5NpNL50Aww6bHxlDgFBTPkCWQq0oAbxmhG6Rk76RE
+	 yZ260ftqoCXB42tApdHTxDjvvK0oGoBfptTa8Qad+1lppi8OoDfOdOl1Lr/mRG7UCv2qI
+	 Y70ommsRxFh8RwRIzR2jLeVNSzREwqAssjn8OQXvj3rXeqrrpI9inERs8A/pzzhoNfpWU
+	 lMjndKm174YGq4EKIrhLteHPSdyhkWr73e5fOiFSlFF10VhtUSzg96i+dAPqy2XCPUiZq
+	 CCWHPfNM/fYgEA0pLEQH+f4krW/lrlC2Y0K69r+QDbF80eBfMup0SWNvUuIE94wuAww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMpipiYH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D364606A32F
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 09:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D364606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMpipiYH
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b02a46b889so1918201fa.0
+        for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 01:14:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796894069; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p4WPLGoiCSyOTdwV+uO0LQbVzYhS7t8mp0Cz+HTsE+LiWEcUgweXaGFyl4+Mh3NT6G
+         03FaIkxLZNLs4D4ZqgO5fwU+SWvN/4tIDS7dSnm4Yao1+l/ooTFX7P0ZuqHcSSM+GBTA
+         L23h8E1or6ZHZXuK08P+NMHhsCgnnhwWJKuH+seo5DbpSY/BEysYGNHhaN3L74lls2MB
+         QrNSISY+CnmMYY+oMtd4yyICKhoHBvJ5CWQL8wG6Gwhr9j94mMbNU/9WYBGBVvcxZko6
+         0Y2wMHW45eKpmC2dhaiUkRFBSIzPiZqT3rO+4IA+JTYdoaRikzxSk79WMonsV10iaBAl
+         zMWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JRNCw1H1MdSgt6/VZAI/dqiXyvkVQ10zmYqoQL+WdSo=;
+        fh=nVZUMWk5KMs0Pgwtqr+ZY+Zz06j2g1vBligeBSvm+Go=;
+        b=jCJCbSnE83rHtbNv8A4l4lUW8QnYRsYdXElmSCYHbFEjkwSRl7Jw7K4sXSXsJfyiWZ
+         Tk2Mdw3k/SBXwvYIYNw6+fzigMXMlvfkWBkUt5MHfdkXj/gmgOOWdUR5Oi2moZavuOdy
+         qQa7rluBD0UEAJsH0tlZx1pKtoBcm0WTIGY7mh8cLHQValCXgRUioIM8Y9SyKkznzlRx
+         m0RIS8BVj6PGqZBhHm2/7DcbWL+RPsusHLTHkPBBgRhajcRovwgPWcr9WAJKyGspybFu
+         uLKae+DeEIPiMYjuYAD1glvBJohDVAVYePLdK7rfmhZJGE8lffNhQkSvS1GsBB8B5Ayi
+         DFCQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894069; x=1797498869; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JRNCw1H1MdSgt6/VZAI/dqiXyvkVQ10zmYqoQL+WdSo=;
+        b=AMpipiYH6wf+6/2WVwY19wrx4+vLXHEJRsByQXMLFA6C5XUfgS6s/mgChoBMfBOcHk
+         O9ntQDB1Uvo/r0WizjHcGl5LzeMYeC8cwtOExMAh7H7umER9OrhhqOAbmjJRJp6nG8oy
+         5i1dUbROzdvJHvKhFR2bj0UsdhjkySFkaWJnAGChaW/6uk6jyJ+esbDvFmOHPG2/PO46
+         FhRN/1eRQHz0HYEpiOm+bpO4xtMeCOMIJE2tued/RL1IEUDh9P/kDFvH370c5Kv6IePz
+         zeZofthEcWXFEM2qf3E4jFvx5Wq5DSj4ptACeS3CvxBMJ9u1H+lAogx27hW0Jq0ME5zc
+         +KYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894069; x=1797498869;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JRNCw1H1MdSgt6/VZAI/dqiXyvkVQ10zmYqoQL+WdSo=;
+        b=ZZdQGnmHumQ9IsxburId4fg6mZTY0k9uYzJVZ7IU0m28c+3z55c/LrcF+NElrwsJbm
+         j2QkEcdbBkUEOHN+H+W4056BdFG7IFscgNgOI3XRZfiTlkwkdWX3KvouYrm/BdEbc5MK
+         eBGEtfLil/EoyHsYeNYXcmQMhJ6QRh1hQpr+MCYZUk/cqVA+2rmnMbCWBnctq2E6OvCm
+         H/aW+FcuYqcXn0mW6dyjp+hvUVrtghPAL9Z7RIDroQeYJwyEeD5xucvep+jK+b+98wRm
+         ZAzRgMHDN9KxQvKc5XO57ZCnKzh2KJ0Dk3Or/LIe/L3yzAdz5P2ibcwKW5vKPvV7aCoo
+         nppg==
+X-Forwarded-Encrypted: i=1; AL+hErHKh9RRot5qWECHHpjsXguJ1LvsYgnuA/1xmrkC2WoOJCvN1wzPXkdSJ1RYQaf05f/4nza4u5laH+bLTA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFlJ6RxDbiEDObgAPdXw/wyAI/jYGzL6FPK2KH3rOhrmZv4rXdw
+	nfkmFfc49WKYeh9w+20Z8Oj+EIfIlXycpBF8q6qOBUm1Tg+Dtk1No/KbszWGpgOfpnY/3yuT0Ab
+	hUbiV3HdyWVXkk1XrKXnHR29swC7xUcg=
+X-Gm-Gg: AZFdTZdecOvr8zrgJJrtm7ui0GoY72QY2OvJ7Zd5Rstrj9ReAQmLWKyUnBUdypZqtyf
+	NjhciOhL+Y915j25iqso5hEQwHPHmhuctKIfBPIN/OyUFMPGjjndTUd7TRne+vTmhkqvpvKHj9b
+	TkKxhhoVTJLasSKsJImLixHYxWedYyST7v8uxrt7ArIpfXZUJPvKGqSEpr6xDWPJxWredfFFLoD
+	tTHpf5F0ecGYITSoGVoHNdUkHIE2QTSheUEhmggcA3+Tl4U/3nmJFdskLJCMwCkpCkYayTdbOiP
+	1wq22xKY9O9I0th5MjYQsV1gCiu6Ou4kTJqkjTwcBBXWeJf/yIQGd+kDxc8ezkfs7Nf8UbZdiWr
+	NWoQgzPcMk0RGo2kYsGXRI16g0z1aDAmL4eANOm+d74PJXRIZOc6EEXZ9MGABiydJmWnUFbpZnZ
+	MSwo5p3OVeK9UWiLS6he3i49Ioljj4usypuJZrjVrzFwSt480HpkZzRUAe1HLRZrw4ZBCJMDPKP
+	mfnVp0L6wBUCZxlPsun46p+gc95vsoBOPvJCLSgGlRCKtp+FyQzq20bG0/YCVM/OVhOPCjOOA==
+X-Received: by 2002:a05:6512:110c:b0:5c3:9015:7730 with SMTP id
+ 2adb3069b0e04-5c3b4f4b769mr1632106e87.1.1796894068555; Thu, 10 Dec 2026
+ 01:14:28 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -104,25 +106,37 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+References: <20261203-macro_export_scoped-v2-0-55d1b09238e2@garyguo.net> <20261203-macro_export_scoped-v2-2-55d1b09238e2@garyguo.net>
+In-Reply-To: <20261203-macro_export_scoped-v2-2-55d1b09238e2@garyguo.net>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 10 Dec 2026 10:14:16 +0100
+X-Gm-Features: Aa3M54pMSJvDwboxPshrq6HSnzILZbrFPpp3J-kInNFmxRJjBE9Sy2wt9D6OVic
+Message-ID: <CANiq72=A1STN1L=UiVD0hC6jttFv2WU3YYa7BWoVCyosP-jrsQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/4] rust: build_assert: remove macros from crate root
+To: Gary Guo <gary@garyguo.net>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Breno Leitao <leitao@debian.org>, Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
+On Thu, Dec 3, 2026 at 4:58=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+>
+>  rust/kernel/firmware.rs     |  4 ++--
+>  rust/kernel/num/casts.rs    |  6 +++---
+>  rust/kernel/sync/atomic.rs  |  2 +-
 
-That is an insane Cc/To list...
+The changes here are mechanical, so I will take it, but please shout
+if you don't want it. Acked-by's are still appreciated, of course.
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+Thanks!
+
+Cheers,
+Miguel
