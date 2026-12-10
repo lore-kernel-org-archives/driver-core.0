@@ -1,106 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796900992;
-	b=rEThkWyYN9mz1224u1L1YZQSar76k+9tA0N9XU/TyVw9dpQ4GtHYH6ij7t8K+bcJb9Pw
-	 FHcKy1oCo/f7afwOd5KkrDynmfl+z4ypDnMq62yDZxjYKIpB8HB7kGUDjNd++Yeoaqo3v
-	 EJcjgPPyRqjZqpqz8F7D0duz3cZoBm9adQNKCnHEd0JonnCf68Q/X1qFT4oaVEtGSrpsW
-	 fmT+EoPtK9f3PKgUm3hc1tjpW2QjX0F/8sxaX+4YSpEKoRb6zgvzFa7abZ+S2/phg1qHX
-	 IIizeiGoCKlPUqtVprOQBMlDchaz5Wbpu0DG4E9bRzsUfa049oD3Yb+Z7rLWEwVNT5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-	b=ScAtYie/Emz7ZIKm0IFRxpfvn51CsXV0mPwxJX2glSHa0PKWsPlNsofJ1NdShceP6/an
-	 R3tu3HAHN22vemDMs4BBZzi80xDwLhwjUCmZT+xFRYqbah7q1fE1NyogNYIsZ2SjZC1q/
-	 xr2Ft8cJOK35MqZqXZX1SXJDJsBgkOw2XFjbaciYSv0TnL+jqW8aG0sf36MwadpZuoSiX
-	 DCmTwADl99rn0Mmddt20yD0xfPGxSHGZtk5npmRGu4lnFy11zRxfJGqhOh8bUCRJ7B2HO
-	 iXoTrqNXJ1W/If5VH0ITspXOaNfSTJ4sqLqxDgepbT5l9S2f+Y3OjEb2xn/zxyXRXZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NtZotD2/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796902206;
+	b=O5xMBr40YymrIFelKikn0rEscVxZMsOFykcZcot178A9sQuuEbaOr0Efp06ccn8p1de7
+	 C/t2gKQ1Y4ZGfrxT+yo4xAtH6pl1AuROiZl1khSRyf/uZ895zGa9qdXa99vGS0PakLJ7h
+	 3mZpJgWvVE74cq9zRbNKB175Feq7dguI8e7vbVlqbWEsqtj/OEnCGCl4vnc0JG8RYR5T9
+	 6PTsDYY/CLTGPLpITqWvi24jzQ1a9BpOwAMZQAFPMeetjtN9o4uFdqdHgkLTdQ5RifN9g
+	 Jqx+0EZBCmn96j5Cs36CCclJcGNuZjWvJd6WKq556SDJe2NND1yNoFUfiDPUvujRRog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902206;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
+	b=qK6AhlQ4XSsxFlOgU7SjeXWgNnEWeSeDMcjejvyGE4BKiKQu9jTQX1bDS2Ct6Zc43YcP
+	 9eX7H/1nGWBNWL+QfOYU3ixdNXor8f4emU+4aQE8MvJr/bEN/gLaUkQrd8AM+yzDlWF+V
+	 9P39woZttZZBQXhSu7KfkrlpSqiGGYtk5bQ1QzUXFxuhMD7aCIkjyn8pQAxy6odlKAbZR
+	 s/UaWTXzf/jg+O+jo0H/IrA0cYO6KfCDD4cHfcphWUpI/QVjZRPJryyN+hHfSQBl4O88N
+	 MYf/kLIapH3z5wUi1o+nkb7zFBpZ9mG0qa0hA/LgD3s9KF/4+cHQiR89umGwG2wOmdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B6B606A325
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 11:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B6B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3925F606A329
+	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 11:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3925F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtZotD2/
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c50aaad19fbso218488666b.0
-        for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 03:09:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796900990; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fo1/YM+a33hb/MEAVUZ7PBYECrQWKF9uY6jHrRtEQRZFpYc29cS5h0puX7PY7M/0Wh
-         hT9KbmWFxrm+e5RyNYcQ76urFPcvNC+pK/KVh2vcbfIgBc0ow5E25R1gwCngnkeh6iEk
-         iJQbjLOydYyuL01aIE6u1pF+dBUkvEKbKsjhgraqfA4goIMjninKPhrRlZN4yX5nUG+9
-         7E0XoZOsRp3quxdu/2XdJG+xe4BcleaTp1r/PxdPb3SybbjtsWiG7utIdugA/0vYHr5n
-         yf7cNBYdHswsCASksshDorf6kHmywta8Y6r1U/SuZ+AmWsar0AE+VEpv+1SphYKtPlqO
-         owTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        fh=O8BpCAiyuolZzeSJ18wpJAf8Q+csar5vXyk3mNpaRb4=;
-        b=VdTpcaz+kDizjK/qbnr4PhecYmxdbK31scT234Sxw79ijfMnpsR9eJmKYZvifAG19A
-         tsjF0voWU8d9dcCHqDsFXeL+nY2dv4fj6XvHu4oHawlyQSQWZI0v0f9r4yKmaL5XlgWX
-         TL3yKEfgh3CgehkZ4jpXowSewnKZYto2NHLUw95l/ErtIlTvnMXEBjBfLHim9XlJaRqO
-         NXneRdgq7YuiAglcIAVX8n6C/ttQO/7LZmKFz34bBffA4m1rCPx5JYZ0zWkQBctsbgJS
-         FhKw8DzwsLW7zM1HBr4G9gkMCCE9yKiznp4lxIgsrDUgYmEZsxDuUeKJbQwr0xAOIk07
-         POEg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796900990; x=1797505790; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        b=NtZotD2/1UnW582V12uIyBpm+nzvhcLJB8P3DyH1DKFQZZzcDOuTYdkH1+LN8r3sD8
-         ky5FqIeHGDe1yIYCE/Ahm+DlvflVyvC68vWcxMbhM0LGMbm8eX+WnN0NI6/W9H8WQ1fU
-         LuwsBT4iSi5hIBHie36v/lO8ayj0rw0WDznehaCX2w0w0gFcW+CAb4DBn86REznCOJqD
-         GmzpxevNzQmwsU7Kx4HJ090SxJ0XEKWfgUyYnsXk5BQISZjPt3y2vwGlaoLnv5Y/eQrN
-         xcxTicIkym3q4raq2iInTFEoV/GN08wHaHSVuB9crFe9G1vkXlNpaxYitG5dWN503JNu
-         9RIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900990; x=1797505790;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q/SfSsxhVA4eNWh4VcKJUXVeVC5eF6JLWkAHufERf1g=;
-        b=Vw2ik4E8V+FzzSwUahUzFyJZJhty1sIIfJRL/eOSOF7IC5HjsPLe7iSROozQfzjF+Z
-         iM8hdlytflIeIL88ReM76OJYFAeet5AIAX78YMsVYRpNGWoYEDQJ/uzzYCOmZVWD9uHD
-         bOnmTCZOc0IWFNuUyEz0zcesLCogb4rR1ef/K/9jkGKDSoCZKERxtNSlsOPoufyaW1cc
-         3wRO5AteZJ1ZhFG62ibx8XzI6AwVLimOqlVj4rz4m9mC4XJofwF/F1fJHGmzI1LXQ4DY
-         LbJx0QaAm9oyIOTFivHM8UB00xJdAVrsq0aAOvtkAI8/BFAkRgqbYZ3IrnLvh/HuB6QG
-         ijdw==
-X-Forwarded-Encrypted: i=1; AL+hErG8YrRBVIarfAv6wy/4Jq60r9fbxslzrAlZCq26xHxNk2ndvubhfWwrqnrOCXv1elSRiJFLy2BF+ICsqA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEG7qUeqQL/++MWfYibtQmKUI/j3eBbTjIE6fYNaQdb7KGy5NC6
-	8alqRxOY30eJqIIJqnAW7kmKVGp1lr8DDkpejeKPp0fk3D6xM8YUBtmnaFFjI/qJeLjGKgdIbnl
-	U/MHEJ1DNVVVm4Vavu+PG3LNYYMZelRE=
-X-Gm-Gg: AZFdTZdNeQVgTqTlvHqZZWT53BsGwj3jxkgBBFpfmPeVyrOJbousgtsAjMdqXTBZia5
-	4E0Ra6LixxADvp7P15pg548qSJJKg9iqX1cJSchCMq+C1QHzSgCFyEEMWAS8eNw3/1vJuqNkRS5
-	VA8EQj1uTKLz8vfrCemt/+R5uMumfPMgDGSH3jaL3P+Mn9l0XTBYilp6QqTyJvrVjl08dSzkWdK
-	+r7bfJ9pBreVf16EUEk+sBSMddAqN7GGri2m4r2uGnmjnxvVgN4AkYadGhVHZMrcZD9S3NrlCsI
-	oV1wlH8IqmN4BE+orTdRUvmIO339lEskwa7dQfPOQ+f/DVL5WkcMttNoYBFGjHGhK1BSX3Pfix4
-	VGLlqFWjKEJIDDYjgXX/FRdrTeKcaqtCmUn2v
-X-Received: by 2002:a17:907:b043:20b0:c51:982e:28be with SMTP id
- a640c23a62f3a-c55963df8bemr346389866b.26.1796900990001; Thu, 10 Dec 2026
- 03:09:50 -0800 (PST)
-Received: from 801862187583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 10 Dec 2026 06:09:48 -0500
-From: German Pacenza <germanp1982@gmail.com>
-In-Reply-To: <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info> <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A2C4C4E4194C;
+	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6599A604ED;
+	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 428B811ED1A1E;
+	Thu, 10 Dec 2026 12:29:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796902195; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
+	b=PXkHX5ZsYyIZjDHSDPxy/eeS4RjM3n3/oIkrbJt0GDA+sosrGlOgv9pQQp5tHqN6pLUaE1
+	r/LgVhADhDWO3Za/j8iFQrDUMKIkW+2yFMR1rFkW/0lFsUKUDg2SzNmDSMLNa+94AF7j/1
+	Dn0KnOz8ojV2kF5dYR0MM9vjvxrzy6lJm33rga1N73G5dCIbqido74gBzmSAxTcWp0efw1
+	OBIESRVY/HVQmPm6tlAOS2FiqWiQ5HdLPCJHZlMO5AzrUyLK8AZ3OL8QTSbi+zQ9gzjt3V
+	0IkLHw5OBZC5cQXs2uvdP+Mvny2N8HONqQ/FNtPZLsl+X3bI0vcKv/3OxJq6mg==
+Date: Thu, 10 Dec 2026 12:29:40 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
+ Kannan <saravanak@kernel.org>, Geert Uytterhoeven
+ <geert+renesas@glider.be>, Kalle Niemi <kaleposti@gmail.com>, Matti
+ Vaittinen <mazziesaccount@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman
+ <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
+ <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+ <johan@kernel.org>
+Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ driver-core@lists.linux.dev, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v11 0/5] lan966x pci device: Add support for SFPs,
+ simple-bus part
+Message-ID: <20261210122940.270dd2c3@bootlin.com>
+In-Reply-To: <20261119113758.603074-1-herve.codina@bootlin.com>
+References: <20261119113758.603074-1-herve.codina@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -110,62 +86,136 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:09:48 -0500
-X-Gm-Features: Aa3M54q2rmIw3JYdNBL2lL1COlzivEQlRm5--a2_z6WtZuv760TsyY-3upWUdd8
-Message-ID: <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Joshua Crofts <crofts@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
-	regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Joshua Crofts <crofts@kernel.org> writes:
+Hi Rob, Saravana, Rafael, Danilo, Johan, Greg,
 
-> Hello German, thanks for bisecting,
->
-> Any chance you could send the PipeWire messages from dmesg during boot?
+I didn't receive any feedback on this patch.
 
-Hi, there are no pipewire/wireplumber messages in dmesg.
-According to the clanker:
+Is there anything I can do to move forward?
 
- The ~9.7-second delay reproduced cleanly on restart (07:29:39.398 =E2=86=
-=92
-07:29:49.155). Rather than a single 10-second hang, every ALSA PCM
-open (spa.alsa: pa_alsa_open_by_device_string and spa_alsa_open) is
-taking ~205=E2=80=93220 ms each:
+Best regards,
+Hervé
 
- - WirePlumber probes ~40+ ALSA device strings (surround21:0,
-surround40:0, surround41:0, surround50:0, surround51:0, surround71:0,
-front:0, iec958:0, a52:0, hw:0,0, hw:0,1, hw:0,2, etc.), each taking
-~210 ms (~9.5s total).
- - PipeWire also hits the same ~210 ms delay on each spa_alsa_open
-call (front:0 playback/capture).
+On Thu, 19 Nov 2026 12:37:51 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
 
-This is extracted from the wireplumber logs:
-Dec 10 07:29:42.930873 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5180:pa_alsa_profile_set_probe]: Looking at profile
-output:analog-stereo
-Dec 10 07:29:42.930894 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5189:pa_alsa_profile_set_probe]: Checking for playback
-on Analog Stereo (analog-stereo)
-Dec 10 07:29:42.930910 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:714:pa_alsa_open_by_device_string]: Trying front:0 with
-SND_PCM_NO_AUTO_FORMAT ...
-Dec 10 07:29:43.146097 KRONOS wireplumber[3615]: I spa.alsa
-[alsa-util.c:724:pa_alsa_open_by_device_string]: ALSA device open
-'front:0' playback: 0x55b99fa6a510
-Dec 10 07:29:43.146295 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:327:pa_alsa_set_hw_params]: Maximum hw buffer size is
-21845 ms
-Dec 10 07:29:43.158642 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-util.c:341:pa_alsa_set_hw_params]: Set buffer size first (to
-4800 samples), period size second (to 1200 samples).
-Dec 10 07:29:43.158684 KRONOS wireplumber[3615]: D spa.alsa
-[alsa-mixer.c:5237:pa_alsa_profile_set_probe]: Profile
-output:analog-stereo supported.
+> Hi,
+> 
+> Previously, I sent a big picture series adding support for SFP ports
+> available on the LAN966x PCI device [0].
+> 
+> In this series patches touch several parts and sub-system in the kernel.
+> Reviews have be done and it makes sense to split the series and send
+> parts separately.
+> 
+> This current series is the extraction of patches related to the
+> simple-bus driver. It has to be seen as a continuation of the big
+> picture series but related to this specific simple-bus part.
+> 
+> Patch 1 fixes an already existing issue reported by Sashiko.
+> Patch 2 removes the no more useful remove() function.
+> 
+> Patch 3 depopulates devices populated at probe() when the driver is
+> unbound.
+> 
+> Patch 4 prepares TI OMAP bus-only devices to be populated by the
+> simple-pm-bus probe().
+> 
+> Patch 5 makes the simple-bus driver compatible with fw_devlink
+> expectation consisting in creating its child devices at probe.
+> 
+> [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> 
+> Best regards,
+> Hervé
+> 
+> Changes:
+> 
+> v10 -> v11
+>   v10: https://lore.kernel.org/all/20261119110014.582363-6-herve.codina@bootlin.com/
+> 
+>   - Patches 1..4
+>     No change
+> 
+>   - Patch 5
+>     Fix commit mentioned in Fixes tag.
+> 
+> v9 -> v10
+>   v9: https://lore.kernel.org/all/20261109140916.90625-1-herve.codina@bootlin.com/
+> 
+>   - Patches 1..3
+>     No change
+> 
+>   - Patch 4 (new patch in v10)
+>     Prepares TI OMAP bus-only devices to be populated by the
+>     simple-pm-bus probe(). This fixes an issue reported by Sashiko
+>     related auxdata lookup table dropped in simple_pm_bus_probe().
+> 
+>   - Patch 5 (patch 4 in v9)
+>     Use of_platform_default_populate() instead of of_platform_populate()
+>     for bus-only devices to fix the 'unpopulated grandchildren in
+>     simple_pm_bus_populate()' issue reported by Sashiko.
+>     Add Fixes tag.
+> 
+> v8 -> v9
+>   v8: https://lore.kernel.org/all/20260630102717.413501-1-herve.codina@bootlin.com/
+> 
+>   Rebase on top of v7.4-rc1
+> 
+>   - Patch 1 (new patch in v9)
+>     Fix an issue reported by Sashiko related to possible inconsistencies
+>     between operations done at probe() and the ones done at remove().
+> 
+>   - Patch 2 (new patch in v9)
+>     Fully remove the remove() function.
+> 
+>   - Patch 3
+>     Changed the way depopulate is performed and use devres feature.
+>     Took into account a pm_runtime possible issue (reported by Sashiko)
+>     related to async pm_request_idle() triggered when all child devices
+>     are removed from the bus.
+> 
+>   - Patch 4
+>     Use devres feature.
+> 
+> v7 -> v8
+>   v7: https://lore.kernel.org/all/20260511155902.34534-1-herve.codina@bootlin.com/
+> 
+>   Rebase on top of v7.2-rc1
+>   No nother changes
+> 
+> v6 -> v7
+> 
+>   Rebase on top of v7.1-rc1
+> 
+>   - Patch 1
+>     No changes
+> 
+>   - Patch 2
+>     Fix conflict due to device_has_driver_override() introduction.
+> 
+> Older iterations:
+>   Patches 4 and 5 in the big picture series
+>   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> 
+> Herve Codina (5):
+>   bus: simple-pm-bus: Avoid inconsistencies between probe() and remove()
+>   bus: simple-pm-bus: Remove the remove() function
+>   bus: simple-pm-bus: Remove child devices when the bus is unbound
+>   ARM: OMAP2+: pdata-quirks: Pass auxdata for simple-bus devices
+>   bus: simple-pm-bus: Populate child nodes at probe
+> 
+>  arch/arm/mach-omap2/pdata-quirks.c |  1 +
+>  drivers/bus/simple-pm-bus.c        | 92 ++++++++++++++++++++++--------
+>  2 files changed, 70 insertions(+), 23 deletions(-)
+> 
 
 
---=20
-German Pacenza
+
+-- 
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
