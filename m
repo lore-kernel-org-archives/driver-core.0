@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895457;
-	b=d+dTiwT90RP0KVzH59PEqnoV0K7fG9VkxLS7kC94VRMW99MT2vhJ+k03LFW3LTQVKUKk
-	 QRxlMBuqXC84VtU2Thc0T5HoNaDJlqrDk7y/7CCrs5GfnaVX8AHwPRqCsgglRyIi4z3sv
-	 elbPdaHBsp/oCKNkQEjBitD4rp0DV7rB981dEzrLusJD+Tkp43nl7MvidjJPS4os37HtN
-	 9LDRV/+BvKklZ9o1zam9TZ85j+ohabxwkUy3J8mtCGN+0nOyn1ZQr+GOOlA6hlDcHJT2E
-	 jQR6rbiYPsK4B/f1SaBJnvvOUl7aFUFFGSR9n8DN1iY3dTh3oAVaq6T9+r062rlJiNA==
+	t=1796897473;
+	b=LbVtYPyokV0yr+rLjQyCS0llsjr1pBvWaIEIWsNcVrJ2RE3yLqtGMZWbakoZHq0kr6HN
+	 pgJ/dfQGGw6MTUG+o1SK7xRap9a/yNde+4KpO7+SG9ggbNfnbieAAZb4qANiGB6PEn82e
+	 305HL6HXU4T+FXP//wbirp0ghEeQEuo5IEeDEfE0uulQGvVq2fmijVcFuLxy47Rg9d/aJ
+	 +Z9yYz7Ctv7xbHYT1Cz7+QNQMqIPgs03eho6E3q6yN2zPdpIi9O9i5g98khEGz/Z34yqC
+	 gd0Hgcg7rqTo6zK/kJCGjUZiifViB3JeqCpR6hTyVoeXyxC1m6f7i2vm4MaxmV12M5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895457;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=C3dITyt8mJVyiAMdvWCmQqyMKV/qN3WB73Ftw+ZrL+w=;
-	b=5Ut/sI7jzxgdFxioCqBeIuXTBsarzzyyiKo7Pph4Z1GB3qPKyIP+rUX6hjK/EiPBqxXV
-	 x8CphyoJyJvJOybZj0pCIMqhn/eGATHrAZwtxTVDmgAD2ZqDSDfRPjvQOjzKvKEeZzpJv
-	 XVgmwDJ+ohiiFT/sy0251fhXZueln3sKafShYxt3yUTyS83OoeuVTor7Pu0ZJV0hZOJ01
-	 +UEUpZ78eQP8OvVAzgzviua+Z9aA9v5RNsgeF4i6Nq58PlBdK0un6XVmQvUehZivEakFp
-	 aSNPKvR4NjHCya2IHmNSfavRYqtmdxD+0QINy8PeeocYA0TxOhbfMkpSfxiF4T4i9DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897473;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	b=qamdsX3J0WKYfJd3UV69yru8IWTvRCRe7ikkVuK4oQMisJAquQBHEnrrmtBAzEMWID5u
+	 QJwI8MTzIGv2cZAid+PfPbmzS8n64nkDfb5OEzy/NT0A1RaTMx484pc3Ahca0umW8QqFO
+	 y/p6IULLs4u/MT94RsDo5wMzr54qXL2bdHnhU7c02zknEANdtk4bDocKF5VLkO8uh5jcz
+	 vV3ZDd7IEJ/YXtQeCqmCh6rRSohgD99cvzt5XOPEjNvH4BvdG2UYDNe+/SA7vA68KfP4z
+	 yOcTDT8vt/GZtqeMTsO8QWul1+6G81TsmquUjWw+uNwqx3am5ntGb0YI9ctGKRORm7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qti.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohKQNKQX;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D9606A325
-	for <driver-core@lists.linux.dev>; Thu, 10 Dec 2026 09:37:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=qti.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4695606A335;
+	Thu, 10 Dec 2026 10:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ohKQNKQX
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA5fZNG235199;
-	Thu, 10 Dec 2026 09:37:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=C3dITyt8mJVyiAMdvWCmQqyMKV/qN3WB73F
-	tw+ZrL+w=; b=ohKQNKQX4zrXcZanSo/Wu+Gb9Wz8qpQ6ChYqWxVM3V5Thujrizv
-	yWchEbEakkkngEWTDiIIcqVuxkWjcQGOUnPKfRG2pLbmVcBswd29ffhdS3UuJc9q
-	3RXCmxtdeXa3tkGdQQhehAV5iUU+5crdotxVpfGXesqiab38rdjoCrGjCn3BQKYl
-	JaHYgBTt9t/fJ7zfQoy86GaAW+V0WUHsnllDaad46xUUh7rRdPo/ka6W3UtEklTB
-	v9veMN9qw5QkJObmzgXJ5XBorBpqAktrxvrVz3yWlUJCSkY99NlXA53RqXgniOxB
-	PccjW/onwMchNw42f1ph1dh8CKcKPr9fSLA==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pqm37q-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:37:34 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9bW2n2336267;
-	Thu, 10 Dec 2026 09:37:32 GMT
-Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BA9bVi62336256
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 09:37:32 +0000 (GMT)
-Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
-	id A3A273F2; Thu, 10 Dec 2026 17:37:31 +0800 (CST)
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-        Johan Hovold <johan@kernel.org>,
-        Peter Ujfalusi <peter.ujfalusi@ti.com>,
-        Wenwen Fu <wenwfu@qti.qualcomm.com>
-Subject: [PATCH] driver core: Don't advance the trigger count on deferred probe retries
-Date: Thu, 10 Dec 2026 17:37:29 +0800
-Message-ID: <20261210093729.4052540-1-wenwfu@qti.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23EF1F0092B;
+	Thu, 10 Dec 2026 10:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796897473;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K+TP+Jl4rkIn96QO6terY7Nrt6gTED6SFSvV/ESgwDHxGCXFVWLmhtartKZq5Rap3
+	 TZVjr9pmKLrTYr+SOku4e7MzRHQ8OFPJOgg3Ro1+0cRNLsxoTra2mb9ocDr+NrSkrt
+	 EJGyFEhcrGj+AG5wDscjdQzReMCQBRK56bfpsM5s=
+Date: Thu, 10 Dec 2026 11:11:11 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org, jack@suse.cz, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, pablo@netfilter.org,
+	fw@strlen.de, phil@nwl.cc, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, hawk@kernel.org, linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <2026121025-yield-irritable-e7ea@gregkh>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261208222408.67218-4-usama.arif@linux.dev>
+ <20261210091812.3323044b@pumpkin>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,168 +65,45 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=N+68hG9B c=1 sm=1 tr=0 ts=6b1a72de cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8 a=7FHeO1Gj2GQBtCk7POsA:9
-X-Proofpoint-GUID: wK5QBCAet0zOUcvzFRFo0Y38xGyEdVPG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzOCBTYWx0ZWRfX2sR3/cOM0Xt1
- aKSFLC/9AYUXAjkw80xnoornesvghTTjYeWtCO+TJxhm/xLdaeVxL5IjZ0dIcE/t7u1qjZGl2YD
- nXLUPCcAyZihg5MulWn9M9c7Fgj0Gb4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzOCBTYWx0ZWRfX+2/RGXJw+9kG
- M1Bsaem9L1grfzO90FaNP6klbFTjLTK3RXjqRJJrJiHGy1fCkjuU1odmlOuGIVCi9WF8DoQiwti
- IGs+Jl5R7wj4Sld2jjdD3q4hGOcH5uRDghnSEUohcxdyo1ZVDEsy6vzc34BBq5m9k6KRU7zDntr
- w/Pnro2mwg9DlD4QcB46v+ja2ATQqztodbbMm5DWL5BTRJPi+EG45kssUjFfgaL0lh4ZBD2u7zj
- 2JphG/fnrmUO6VzGkCiHUDX4IxMASR35dsSqLaESVplePDu4mV5O0ag5mAo7OROO2bgcw/qSZAy
- kT7NvXp6ranSrakZRbPvYYGZOZ+GlQI/Hu2B5aP8sleYDbtLHlxnF+rLqZ7J8VIp6ZxvUakZUkf
- /ynqjQzvo/gkYh9Z4BXwTZiXV9f6kTQuATi78V+nJlTXnc+WXPpqkNxqMJqf1dcpHfXL/PQcK4c
- 1u6jYoeqHgOzTmQEeiw==
-X-Proofpoint-ORIG-GUID: wK5QBCAet0zOUcvzFRFo0Y38xGyEdVPG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 phishscore=0 bulkscore=0
- spamscore=0 clxscore=1011 malwarescore=0 priorityscore=1501 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100038
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210091812.3323044b@pumpkin>
 
-Concurrent probes that return -EPROBE_DEFER can keep retriggering each
-other. driver_probe_device() detects a changed deferred_trigger_count
-and calls driver_deferred_probe_trigger(), which increments that same
-counter. The retry therefore looks like a new event to any other
-in-flight probe, even though no supplier has become ready. This can
-keep asynchronous probe work running and delay async_synchronize_full()
-before /init.
+On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
+> On Tue,  8 Dec 2026 14:23:34 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
+> 
+> > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> > init_on_alloc, all of it gets zeroed.
+> 
+> The sysfs code may well zero it as well.
+> 
+> >  Most seq files are far smaller:
+> > on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
+> > closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
+> > status and cgroup files, yet nearly all of them had a 64K buffer.
+> > 
+> > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> > A record that doesn't fit grows the buffer by doubling, running ->show()
+> > again for each step, and a read() of a multi-record file returns about
+> > 4K at a time.  Both already happen with 4K pages, where nothing changes.
+> 
+> I don't think you can change that copy of PAGE_SIZE unless you also change
+> all of the other places that PAGE_SIZE is used in association with the
+> sysfs_code.
+> ISTR that sysfs_emit() relies on the same allocated buffer.
+> So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+> can be changed.
+> 
+> Even after changing all the snprintf() to sysfs_emit() there are a small
+> number of files in drivers that need extra changes.
 
-This was observed on a Qualcomm QCS8300 board running 6.18.63 after the
-geni i2c driver switched to PROBE_PREFER_ASYNCHRONOUS. geni i2c defers
-while its firmware is unavailable, and unrelated pending devices are
-retried together with it in a steady ~41 ms cycle with no device being
-bound in between:
+Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
+implicitly.  Let's not change that unless there is a real problem here
+that this is causing, which I don't see happening here.
 
-  [   60.615831] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.626237] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
-  [   60.639600] geni_i2c 980000.i2c: Bus frequency not specified, default to 100kHz.
-  [   60.639781] qcom-pcie 1c10000.pci: supply vdda not found, using dummy regulator
-  [   60.657319] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.667757] qcom-pcie 1c10000.pci: supply vddpe-3v3 not found, using dummy regulator
-  [   60.698837] geni_i2c 980000.i2c: Direct firmware load for qcom/qcs8300/qupv3fw.elf failed with error -2
-  [   60.709263] qcom-pcie 1c00000.pci: supply vddpe-3v3 not found, using dummy regulator
+thanks,
 
-The firmware request fails hundreds of times before /init, which is
-reached much later than on boots where the retries stop early.
-
-The retrigger logic involved is unchanged in mainline, and the same
-pattern can occur with any asynchronously probed drivers that defer
-concurrently.
-
-A user-space harness built from the unmodified driver_probe_device() and
-driver_deferred_probe_trigger() bodies, with two concurrently failing
-probes and no further external event, was still retrying after 128
-iterations (counter at 129) when stopped. With this patch it settles
-after 4 attempts with the counter at 1, leaving both devices on the
-pending list.
-
-Separate event notification from retry scheduling. Advance the trigger
-count only for genuine notifications, and retry a missed notification
-without incrementing it. The pending-list handling and worker
-scheduling are unchanged, so consumers still retry when a supplier
-becomes ready during probe; the harness confirms a supplier becoming
-ready during or after the consumer's probe still results in a
-successful retry.
-
-Fixes: 58b116bce136 ("drivercore: deferral race condition fix")
-Assisted-by: Codex:GPT-6
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
----
- drivers/base/dd.c | 52 ++++++++++++++++++++++++++++-------------------
- 1 file changed, 31 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 521232519..e19ab4124 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -156,6 +156,31 @@ void driver_deferred_probe_del(struct device *dev)
- }
- 
- static bool driver_deferred_probe_enable;
-+
-+static void __driver_deferred_probe_trigger(bool new_event)
-+{
-+	if (!driver_deferred_probe_enable)
-+		return;
-+
-+	/*
-+	 * A successful probe means that all the devices in the pending list
-+	 * should be triggered to be reprobed.  Move all the deferred devices
-+	 * into the active list so they can be retried by the workqueue
-+	 */
-+	mutex_lock(&deferred_probe_mutex);
-+	if (new_event)
-+		atomic_inc(&deferred_trigger_count);
-+	list_splice_tail_init(&deferred_probe_pending_list,
-+			      &deferred_probe_active_list);
-+	mutex_unlock(&deferred_probe_mutex);
-+
-+	/*
-+	 * Kick the re-probe thread.  It may already be scheduled, but it is
-+	 * safe to kick it again.
-+	 */
-+	queue_work(system_dfl_wq, &deferred_probe_work);
-+}
-+
- /**
-  * driver_deferred_probe_trigger() - Kick off re-probing deferred devices
-  *
-@@ -176,25 +201,7 @@ static bool driver_deferred_probe_enable;
-  */
- void driver_deferred_probe_trigger(void)
- {
--	if (!driver_deferred_probe_enable)
--		return;
--
--	/*
--	 * A successful probe means that all the devices in the pending list
--	 * should be triggered to be reprobed.  Move all the deferred devices
--	 * into the active list so they can be retried by the workqueue
--	 */
--	mutex_lock(&deferred_probe_mutex);
--	atomic_inc(&deferred_trigger_count);
--	list_splice_tail_init(&deferred_probe_pending_list,
--			      &deferred_probe_active_list);
--	mutex_unlock(&deferred_probe_mutex);
--
--	/*
--	 * Kick the re-probe thread.  It may already be scheduled, but it is
--	 * safe to kick it again.
--	 */
--	queue_work(system_dfl_wq, &deferred_probe_work);
-+	__driver_deferred_probe_trigger(true);
- }
- 
- /**
-@@ -901,11 +908,14 @@ static int driver_probe_device(const struct device_driver *drv, struct device *d
- 		driver_deferred_probe_add(dev);
- 
- 		/*
--		 * Did a trigger occur while probing? Need to re-trigger if yes
-+		 * Did a trigger occur while probing? Need to re-trigger if yes.
-+		 * Don't advance the trigger count: this retry is not a new
-+		 * event, and doing so would make other in-flight probes
-+		 * retrigger in turn.
- 		 */
- 		if (trigger_count != atomic_read(&deferred_trigger_count) &&
- 		    !defer_all_probes)
--			driver_deferred_probe_trigger();
-+			__driver_deferred_probe_trigger(false);
- 	}
- 	atomic_dec(&probe_count);
- 	wake_up_all(&probe_waitqueue);
--- 
-2.43.0
-
+greg k-h
