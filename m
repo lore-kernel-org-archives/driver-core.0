@@ -1,82 +1,187 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971770;
-	b=Rt6ju/sOTnbCTF1C1u2gOfJUrFo90gDBkIPM+o9jLNx11mTg4vQpwbFA/5G8b5rowW8Q
-	 CcIkfsIe0AFszSHqj8e4L7c18kJhhBWfWKBjG0mrifpB5ODzoFV+0izRE6rY6QgB5W4Ql
-	 jvIMwrt3TTnp3gtXyzFsFT0N2j8JRRz8tQ1+/yQtMH4Yvl+7ItdnUvPrNLtgMtbXtrTQ2
-	 Nok/u1XVfspibB5v/nUvWcIjlYFPrMjRSxW20XO4R2nhHJzqIrfj6rNasI36WUCrpieEe
-	 9zGJakOMa8oo8Zxt8/E297f5xrxUgkum32TaDBkUsaYYwy5L3oR6LwwI/L5opWpi0oQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971770;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IRfa0urld/enTZE+Etqh5g5b0d32XG5M+kMVaNGozOQ=;
-	b=SpJ0JctjkAZBGDSmP2sUcGyQgEPv7NZU8y/rBOw9/ag7kkgT8j4YZ037uF82RRQQlN5b
-	 GiKxPoUVnYGcXAqDBWNzR2DKQgnduBwZUb6EWF2o/1hOX3fO1Qbmo6XMcrcOoMfJsQsf1
-	 ovWX3b2EIGeAv3xDuYtf7i1H2nMvL7G7tmTzxyqKK/3cW47kEDY3t2d+7c5P+5pa1qSW2
-	 KxYacwObC8MwKnjWvR8mdKJSv4jEkKOQaM7xXVL6x8wUrX/Nm453VZJOBb30Ow64anOFw
-	 3KYOEIJtuT6mxGvYIzM4F4+aZvRMyasv2qksMZtBvr/X3E/T1/sLZjdHW/44OhtTFwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KoJsf+L0;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972195;
+	b=LxAs/kcROzvEOXgeyI7Qx842uW90KFzJQRQyePQ72NSt2vTPcabOsA2q+uwfkYaijpWD
+	 LOc0N2Be+FH3kvrxGcLVOwz1uxgLXNVK9OYPShYFvrIdMwnKThsMqxMejk+aBBxFlrJIZ
+	 JY8M1wpy9pv/xAvEL3QiQ0lt5X2bO7CH2fu+4Ex+wmlIeeZvheXmsUM+HCZ2ce2/OBLCz
+	 yQtDpQ/xnTKsA2N4nWVvQ0toybjoVLq2gUzi6SuW86Wk8hSx5UIRGIAsdhVEJwmihXIk7
+	 oMgnWjobxls+NeDdwKIJVucCXKKBSz4w0QslntGvWtbVhmtnzP06kulAJN/uyF8EQNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972195;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=NUhyXKWl0nZO+aE7XHuZJ4jOFDXWZCAtiJiZfgKbfwg=;
+	b=KUh+MW6x4FPr0czGwCqEQFWMUwxXRRfzRzIb9n+2/yTJpQxV1IJIb/jgO9AhBDmkITkr
+	 P60AqnlnhKqyMjJPxcyUHKn6rIiaOuMWmiqHLZg86xLzWOZdl5cagKB9UBjtoZnpjwNnw
+	 JcMPh/88M4r03t3GrkotB2/ly3HBpAMFiL7XxRrXNe7tvOEqIn/AozaVYBUb7I5ghrRNp
+	 +iEI+hyqBpvM4eZBgtT0FHH9SiqD33p8gOPKZP6lBLY5dy5U1bXBXYzNRYLE6iy02X1Dq
+	 zkfPLREOYA4iAG9Js/eaanYssw6pKsIzLKQQCWCbxCzh8VYIu1/q9Esz+mt4wzx7+0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZxuifuD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 076B1606A31A
-	for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 06:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 076B1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07E1606A31A;
+	Fri, 11 Dec 2026 06:56:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07E1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KoJsf+L0
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB508NT440593;
-	Fri, 11 Dec 2026 06:49:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=IRfa0u
-	rld/enTZE+Etqh5g5b0d32XG5M+kMVaNGozOQ=; b=KoJsf+L0NLe/20e0PY4t1c
-	Tqf2WoPh6pC5rc2/17RgrjesNQnyefANUf4Hm8oR3CUGFClSVdnErQ5UAy4mokIL
-	1rWP8BQ/wW50tcYD8xN6JSRjnyS2utZqlJeHKwLxh5lHV1gvfnedthfpdrIW5XQM
-	qBepCTyfS0oFewwJYNwyq8u2cvm1+wtjpVQdnlr2HXxlwwOEOCslnfMrY7QLX84y
-	uPGMHKGVyCJamBA2DdS8emZdrX+NMPR5EsUmHKSNpmaZdPmo4kY2QzaUaUB2/3Jt
-	Dvkv03HdaBVuOZolxgSCcBDj5PhcYZ7WbJa5jYS9i+dCwWoe98Akn2gXq9UPexuw
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4dt79-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 06:49:06 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB54D1k023115;
-	Fri, 11 Dec 2026 06:49:05 GMT
-Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jfwhebnqx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 06:49:05 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BB6n1d839780662
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 06:49:02 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D8D942004B;
-	Fri, 11 Dec 2026 06:49:01 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5153620040;
-	Fri, 11 Dec 2026 06:48:55 +0000 (GMT)
-Received: from [9.39.29.254] (unknown [9.39.29.254])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 06:48:55 +0000 (GMT)
-Message-ID: <af36ee7d-c079-42db-827f-ac21f5188a4e@linux.ibm.com>
-Date: Fri, 11 Dec 2026 12:18:54 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kZxuifuD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796972195; x=1828508195;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=NUhyXKWl0nZO+aE7XHuZJ4jOFDXWZCAtiJiZfgKbfwg=;
+  b=kZxuifuDJ9Byf1Nr+Kc7voZjpqs1g2bz298Bavf68NVXeGNGhRK9x00R
+   jDstkRiwqoiiNedg0bRzm0DOKnJJOnm3/tjV99mnpUc/10ENK7GrzGO2a
+   74UPHY/0U2iiMRMNYoJK4sG9S+rBG8rBRXJ7pckw0CnGS/QurPQVJ5V5K
+   5BVqKLM0AWRHYar8C4+kPfMi7HfFKHScAERnljHxLxRkWr2q9GuaQt+Kt
+   cpuHRlxa7dFUsMSinqs7Q/LhA4jMdBp4otPu0Fgfmn86+VL84PPw08zpT
+   s40Kki9eumqO5+mXCA5PDnByMo/meJGrzMsDloGLrnzQ1ugVr7tQm5Au9
+   g==;
+X-CSE-ConnectionGUID: q+X/mftcSE6202A2qi3zQQ==
+X-CSE-MsgGUID: 6jf9Gjx7Q5O9VEouzE2QgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="422358"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="422358"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:56:34 -0800
+X-CSE-ConnectionGUID: Rjf8+5WpTrm43SGaq1MaEw==
+X-CSE-MsgGUID: aZGC3djPR0+ivKKzNvoR8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15591702"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:56:34 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 22:56:32 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 22:56:32 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.60) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 22:56:32 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mC65Ut22Z/Wdl2WEBDBuIEtHrCMwTUe7z0pB/hasq3oJ8sKTkgyvp4kgLek/vAx0kRZFAjuQD2iRg0UoxKF1cI2j3FBP6IQr/Ro8x9t3cu9B11+d13eQaUHzj4hjbr0EgXhbYciHAKEW4eVV1FnTkhvhDfjxQL0HK+usEKyHQNz8NBrOkJyapy6TILYWYbg1KlaIi7tNseSLlqDfpKsV+7JEouXeG7CSYh43jiBhjGRQWAZvDf5ttHNjyRH+RJTrpKrvdXgo0Ma/kAxTsfR/JJD4qRaEg1S/LUlylLv0BhEHzDsEFImX3C1/xzFrDi32ckad6X2oCS3cUKci3pxD4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NUhyXKWl0nZO+aE7XHuZJ4jOFDXWZCAtiJiZfgKbfwg=;
+ b=he5qydceX1tcsHRg9KF7Ch/59d/H4aPtSLRgCYiKT2envPUyaKYAKlBnC+YDIY62g18sRSep9oNZqlHWd1MQP4Ksdabjcj4Rh5pT4WK7zyVFJW+64b2tOl7gcn042HoVOn0pLskI3fGGkX8nb68op6Vyh2764L2ouKzpV5Q8iilD9fZTBUz2EFllswjq0bac46lNqEdEJOMhrvF3qh1KO3cy6zp5pIudb+oaO2Peag+gjFAPTDsClk1WIz5PNJ/PlHJPBU+5iitVseWc/sTPQ/LwHflrYwFGBfRgTfij8Y9LygX4/MJlz6uNS6lC/eqgW+UbmEMA4vPPeVTMGyAeKQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by DM4PR11MB7373.namprd11.prod.outlook.com (2603:10b6:8:103::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 06:56:27 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Fri, 11 Dec 2026
+ 06:56:27 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+CC: Nicolin Chen <nicolinc@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: RE: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+Thread-Topic: [PATCH v4 3/6] dma-mapping: Keep DMA memory private for capable
+ devices
+Thread-Index: AQHdgWZ7bLgDXnIjIkusn3nnZMiq+rdUS46ggAB+DICAAqtz8A==
+Date: Fri, 11 Dec 2026 06:56:27 +0000
+Message-ID: <CO1PR11MB4835AAFBE959CFD2458ED4B38C532@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <050d74a00fe87c1c7654479de43a3ef89f1ee20a.1796069375.git.nicolinc@nvidia.com>
+ <CO1PR11MB483569F52FA5BF2896719B028C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261209140427.GQ139675@nvidia.com>
+In-Reply-To: <20261209140427.GQ139675@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|DM4PR11MB7373:EE_
+x-ms-office365-filtering-correlation-id: 80b90235-439d-45bf-b135-08df5753e0ac
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|4143699003|261009223027099003|38070700021|18002099003|22082099003|261102123227099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261021135927099003|10067099003|261021121427099003|261022105027099003;
+x-microsoft-antispam-message-info: 0t0DBVlG7dTopdazrqsR/Wud8DH26sDNKPf0ICc5i5y0wTnB9ls5vb5rcCC7o/NvvCc+1FbZEyv64XZqxPiQpzg7m7qkdIYSO8ANRr1fRerlDL/MY73mjOoqupiLO3YCWSvoGtbc4o3YLX+OmxyinL0vXivLQEds8WbZJV9iBPJHoCi8nY6v3AbNuBc8w+kRVGtS2CIA8M2PVADTV1/QzAHS8iuv/PKnQjLv4TRw8Qtb1LMPIhJVx2PajxOdJvSLlHxiRgxDYPzoDZ1oxiY94ATLfC9FJbh9/q1qXB9CW7wdEohf3kt1RsY6LpoClJ4MquXoWJYP+9+lW77tHdgB+i7BRhA8cIRF/9BwgEQZB47+8kkKSCYelF7B1JyDMJiCRiFlvwOLoJ/XqAWBfSs5EBGEX9Yfj23AL1/JjVb2hSo/adhFd7t4nbM85pmsQ76mYp0igSW5n/+egcZQfgo4uJUBX47pGeSUHJJEYJXc0RS2A2GLay8Tf/9C7DHnSldB+cslaMk7NhxbwVik0fzGOUQkgptUTSuSIPSZCTSkkHLLBu6k4o04xvdyypnXxb6UKiR82rWK4I8b4+vj/MHwrKw7JXUTFiXg52f3jtfh5xuPz5wE9eCNUw5Y/CS3HvJp8kJSl8W/avDsbYnIVqNURARzVsmco7xBJCNe4GvVZdPophICO/osMQTg3QIRBYRUkvVuFVSJNs/wd1YCTR+77/CyKV2LbPXoqm+TLCTYcbA=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261102123227099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261021135927099003)(10067099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?SkBv3U/pyw9xD9Ha/HVONAhPP1ENWPFIJX45pAuwrKcz+Vm1mAcjtRuDo9jC?=
+ =?us-ascii?Q?MVJ12p964QpMenehvrBhkcovTlUlWHHOIGW1WnpczGGHSioQU92Elf810arT?=
+ =?us-ascii?Q?4zEYbCYpRyc1AFj0gCMR6YdcbT7LFOpg77msLnFR3a29+An53vHTrrGNPRk1?=
+ =?us-ascii?Q?qJCAELF0n+qMjRQCu+FYMVrxdHTG7n+SU7J9RlJCWAmfbPbzihimWFXzOhth?=
+ =?us-ascii?Q?zZPYqNVU9RBB0Xd/MmNkYOQKnYEj3T5SdR2zzs4tamfwC4CmRfMCre1u9dW6?=
+ =?us-ascii?Q?xj14v8hdSExBLyH0UOearhsmgSslLfb12TSK5sdhMiOFyz7zAh34W6CqdhtZ?=
+ =?us-ascii?Q?uMLsyfIVr/rJJz/2kGP8koIgWWgH52dc+zD9VnDfL2wzzdD+Dlvf5liA22IM?=
+ =?us-ascii?Q?65ESnAUaGemlgT1i+lf3yuLhUJ29YEKhqqOZfzURkDKlqekQQvG4BngGXB+l?=
+ =?us-ascii?Q?JdxKEIyoaqFigmFfDu5iVbq7Kqh73VG1LfjeIPBIkZqlGoe7OJPoXrvCkioO?=
+ =?us-ascii?Q?UeYdrKtAYh8uCQeSHddNkv+Vp/NM2FzIugBiJHXx5+jBy7tUvPiWf/jIQuP4?=
+ =?us-ascii?Q?l0eLJvCs9CcUSE6oLuLVOXS/HqupODFaebQxN9CB2vakbLNepKnOjR/WhKIF?=
+ =?us-ascii?Q?UOBlk929NRA35WTXDHqV4bOnaygFBz5/YuZDYTq7jGwaHel9mVmGKG3U6oF+?=
+ =?us-ascii?Q?1C/W6ephhj+WUBPzIT5q4Rqy/4Q7KI3FYdYsSr+yA4wUNjOdY4/7hCZk3AIS?=
+ =?us-ascii?Q?xka6LdlAuG1r29UMV/LbbTSbNLY/QenvEiYWykK3mn9VTXB4mHyyZez4ZK7a?=
+ =?us-ascii?Q?BD0VU3Mo4x1IOrBqfKIn4R45h3KmgMafWj1d37uygGRJ/YoKRlpXHIH9nO0u?=
+ =?us-ascii?Q?OutSJSRIIKEPQgsJXSuCFJ5DMp5J3V4g6Y8aruEHfYo8GfC++UYRRHsRh2eG?=
+ =?us-ascii?Q?ppSFt3YI3LGXemAdu/mR4tTfRM3hgR77Ed6JATApNDcIHAhKcgWB2q5cp7km?=
+ =?us-ascii?Q?KMCkAf8AkGloCr2zEVxVp3kzzzvqkPT84RerWxEAMbEnMdZiIkJB+YJ9VxJN?=
+ =?us-ascii?Q?ISnAi7BErSuScXhWCn/RXeYqdXT/sVP7BTgrp18PLY3HYIrLbThQftlJ5jUo?=
+ =?us-ascii?Q?9rKD3lXr3qxIm13pnEBhiuuRmIKaN7FPpW+czFWKS39hkZ2YvXpytOCXcnI4?=
+ =?us-ascii?Q?lDfOUCJeHdtQJX1mXrjtpZ2XTtS4Wj27s2dLQP7fQ0tx+V6Qlk7GYUiJjr/2?=
+ =?us-ascii?Q?rX/fr1CaD1XajmftEgg5ROOIT4JJQ70l1PwJZG+uFiRDU7Axx6WIHbKah2y1?=
+ =?us-ascii?Q?o678guywsmzZ0Ev1p9jvh4fFjWvJhi2RnjhnSpeyghk6SZL1x6U9QZ5iWXqK?=
+ =?us-ascii?Q?bAh+rfIOz3ZqPvv8TgFUuUw933haPclQPPXQD2aoC7Y+KQArxg+aqMhY6PUi?=
+ =?us-ascii?Q?M+t/c82azLeAjHjxhzl5l/kzA1hGttDpFd2fmhs19+1ytu8YwGZU/0HbfFai?=
+ =?us-ascii?Q?Jl+E/zXnjWgVdyRqcBnyqvpANU0MysnnPftKmD6qlJp79A3qKr0e6zmbUcQU?=
+ =?us-ascii?Q?ooKZlFDbFsXgQE7uHwAoGu6zU2GgTkDTaWv3/eErsmUw2uSBQQxgCzhsPr4U?=
+ =?us-ascii?Q?nr+IRUCLQyT1FZBs+20VMF0FGptJWZkoGBXZb9qmQpM8c/05nSOHhfzW7YpK?=
+ =?us-ascii?Q?3A/rC1pS9hPO23QEKY1UEPMxinaqkAvBDJ7GLwVlPEUMBh4nXSn+GCFcLuzv?=
+ =?us-ascii?Q?4sYhyBNvsw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,196 +191,66 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/6] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: blum@kernel.org, mattst88@gmail.com
-Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org,
-        Haren Myneni <haren@linux.ibm.com>
-References: <20261209141544.388107-1-sshegde@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <20261209141544.388107-1-sshegde@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX7ft2U7j6MBvs
- lWUnvAlyWHH+7bcxjvsNPYxj1068j85A5k4aYk47B2tNl+OKcM/63PZCQYpDitMWuioxSrdo6Zu
- QaFP/uu5Vhte2RK+bcn0lN5nuyBoWeWlUnUBGWKtRfDmIgWpmavpFvk8tgXKJMlnHxZQ4Ys/m90
- PD0zilY3I6qdghc/GYwxLytC7H1p2jk0ONFu0wu10sPJqRGuQ7v80zW0ltF2fqUndvAHVmwvccM
- EOHSLx0eLQSKfFcyVMRhZVLO2F2KDRkJlnFIR3JQIgnBknGUZV8cLbNPKZXC+MwOXmpZiO5gnXh
- 2XvIOfHnzL/lG1/2QEl6Gubi6OfCHu0heQaF+8fo8niDGoecCY2xQtW0DI7dar38oVNGeh3+/BC
- JgcFHtRqq/xjK0wKZL/7ot+qVCKw4lLpYN03at8oOQKsMzaJJ5QK8i3vFcMuOrk2YaCsKC7aKGG
- QJ8BKozJK2Ng03pkt9A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAyNSBTYWx0ZWRfX5P+lnd7yhcCL
- +9h3LzSxvpq8+MFLi2n+KXsXNFD7cYd6uP1bsnRH0hOBsL5k4u8nycJm8M+4jeN7hySwtCzm3TL
- sle5FC+ub05RrVLzySlWjJ2vl8HT/NI=
-X-Proofpoint-GUID: yWsA_EricwF6WZ2n1MBWpYs9pzh2jxz0
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1b9ce3 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=KviIwKix2jSTcQRzjlUA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: OZBHRLJ2zInsr6f5Li0MvFV0J3Eb0rBM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110025
+X-Exchange-RoutingPolicyChecked: GJYjjfAANTGUnyQPS2TQgtK8W5YA1zXDsa4tsgcia4i9tu8ShdgtVWlrGQ1cwFt9rF6pRnMlzhBXQZdevNtV4jw78osWGV8nzeRTI29EvF+j+lZ0Um45VIIO82sorAuGs4uibgwn4NBmdIiyDuavukNomOTZZp0al7Z4mZsgQh7Ozg0isj95MZpUNjiap7LZEHS3N4Y8raizuh9SaYRhF4TLk3+XQK2v2NpYp85J01D/bBFi6muyDuYV74CrdfHYzLqqzkl0nK4LY2KPInR1YnwdrpPhotVvjLnqf9Jb2FPcMesl9iAibydzfX8eKj58yng03ZyqpVoJveDV3M4msQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 80b90235-439d-45bf-b135-08df5753e0ac
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 06:56:27.2601
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 8B6mPQq5TyKm19v5+tG06+oXRnG0VGg4Y2hR0l3lju73KkoLY3vcS9LdbLA/afU1r8hWy4wW0XheBRvhdH9FgA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB7373
+X-OriginatorOrg: intel.com
 
-Hi Thorsten, Matt,
+> From: Jason Gunthorpe <jgg@nvidia.com>
+> Sent: Wednesday, December 9, 2026 10:04 PM
+>=20
+> On Wed, Dec 09, 2026 at 06:37:18AM +0000, Tian, Kevin wrote:
+> > > From: Nicolin Chen <nicolinc@nvidia.com>
+> > > Sent: Tuesday, December 1, 2026 3:34 PM
+> > >
+> > > Architecture code can require devices to use unencrypted memory. This
+> > > makes
+> > > the DMA API use shared memory for coherent allocations and bounce
+> > > streaming
+> > > mappings through SWIOTLB.
+> > >
+> > > A device marked with DEV_FLAG_DMA_CC_PRIVATE is able to reach the
+> > > private
+> > > memory directly. Add dma_require_unencrypted() that combines the
+> new
+> > > flag
+> > > with force_dma_unencrypted(), and use it in the generic DMA code. Als=
+o
+> use
+> > > "unencrypted" in the local variables that hold its result, to avoid m=
+ixing
+> > > the "unencrypted" and "decrypted" terms.
+> > >
+> >
+> > this and patch2 seems not specific to VSMMU. It's also required for
+> > basic T=3D1 transition w/o VSMMU when dma is accepted in the guest.
+> >
+> > means they should go with the guest series implementing dma accept,
+> > which is a dependency to this series?
+>=20
+> It goes here because this is bringing the users. We don't to merge
+> things without users whenever we can.
+>=20
+> Yes, these will be enhanced later to support PCIe TDISP too, but for
+> now the iommu is the only user.
+>=20
 
-Sashiko says it could break powermac if it has Split L2/L3 caches.
-i.e it may not even boot.
+I see, as also echoed by Aneesh in another reply.
 
-Generic cacheinfo handles only split L1 caches so far. Review is quite
-confident of it. But i want to make a change only if there is real world
-platform being actively used
-(not just a legacy one residing in arch/powerpc/boot/dts)
+btw I'm not aware that smmu driver needs to allocate its own data
+structure via DMA API. for intel-iommu it just uses plain memory
+allocators which naturally fits in the private memory.
 
-Let me know if it works or break for the systems you have.
-
-compare the /sys/devices/system/cpu/cpu<N>/cache contents
-if it boots to check. the script in v2 essentially does the same.
-But it could trigger fails on powernv due to additional files with 0
-content being present.
-
-Fix is likely below if you run into boot failure:
----
-
-diff --git a/drivers/base/cacheinfo.c b/drivers/base/cacheinfo.c
-index cbeb4805ef19..f650d6afdb67 100644
---- a/drivers/base/cacheinfo.c
-+++ b/drivers/base/cacheinfo.c
-@@ -325,6 +325,7 @@ static int cache_setup_of_node(unsigned int cpu)
-  {
-         struct cacheinfo *this_leaf;
-         unsigned int index = 0;
-+       unsigned int level = 1;
-  
-         struct device_node *np __free(device_node) = of_cpu_device_node_get(cpu);
-         if (!np) {
-@@ -338,11 +339,12 @@ static int cache_setup_of_node(unsigned int cpu)
-  
-         while (index < cache_leaves(cpu)) {
-                 this_leaf = per_cpu_cacheinfo_idx(cpu, index);
--               if (this_leaf->level != 1) {
-+               if (this_leaf->level != level) {
-                         struct device_node *prev __free(device_node) = np;
-                         np = of_find_next_cache_node(np);
-                         if (!np)
-                                 break;
-+                       level = this_leaf->level;
-                 }
-                 cache_of_set_props(this_leaf, np, cpu);
-                 this_leaf->fw_token = np;
-
-
-
-On 12/9/26 7:45 PM, Shrikanth Hegde wrote:
-> Please refer to v2's cover letter for all the details on context,
-> why it is necessary for llc_override to work, extention to generic
-> cacheinfo, cacheinfo leaves destroy/create necessary due to LPM/DLPAR,
-> scripts used to validate and test scenarios covered.
-> 
-> drivers/base/* maintainers, Sudeep,
-> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
-> should I split it up? (which may be confusing without
-> context)
-> 
-> Thomas, Peter,
-> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
-> setup the of_node referrence at the correct place. i.e part PATCH 4.
-> It is for powerpc only. can it go via powerpc tree?
-> 
-> Peter, Ingo,
-> There is removal of powerpc comment in sched/topology.c.
-> i.e PATCH 6. Can that change go via powerpc tree? or should I send it
-> out later separately?
-> 
-> v2->v3:
-> - Don't take the write lock across device tree update since it
->    can run potentially for a long time.
-> - Also use cache-size for calculating unified leaves (sashiko)
-> - stale dev->of_node for CPU never onlined and potentially DLPAR
->    removed/added with different FW node.
->    Check and update the of_node referrence on before online (sashiko)
-> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
->    new hotplug state always sets it before cache_info hotplug handler.
-> 
-Please don't strain in reviewing this v3 series, i will send out v4 with the
-below change. Mainly around DLPAR stale offline node referrence and simplified
-locking in LPM code.
-
-Sashiko has pointed out few edge cases due to complicated locking introduced
-in post_mobility_fixup. Some are real, while some are very hypothetical since
-DLPAR has moved on from using ofdt for any operations.
-
-But i went through if we really need that complicated sync stuff. All I wanted was to
-stop any concurrent readers from accessing cache leave's info_list. write_lock
-would prevent any existing readers so went with that. But upon inspecting all the current
-callsites, i see almost all of them are called during hotplug which is serialized already
-under lock. i.e it cannot be called when that read lock is held.
-
-Only sched_ext is accessing it without that context and maybe a issue. But i think it
-should instead use llc_mask which is correct one to do. I will send a patch for it soon.
-Without that, just using read_lock is enough to cover all cases.
-
-
-All the api which could end up accessing info_list.
-===================================================
-Users of per_cpu_cacheinfo which access info_list.
-1. per_cpu_cacheinfo_idx
-	i. last_level_cache_is_valid
-		a. last_level_cache_is_shared - called in arch_topology.c - not on powerpc.
-		b. cpu_coregroup_mask - 	called in arch_topology.c - not on powerpc.
-		c. get_cpu_cacheinfo_llc - 	scheduler path in CPUHP_AP_BASE_CACHEINFO_ONLINE state.
-		d. detect_cache_attributes - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-		e. cpu_map_shared_cache - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-		f. update_per_cpu_data_slice_size - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-	ii. get_cpu_cacheinfo_llc - 		scheduler path in CPUHP_AP_BASE_CACHEINFO_ONLINE state.
-
-	iii. last_level_cache_is_shared - 	called in arch_topology.c - not on powerpc.
-
-	iv. cache_shared_cpu_map_setup - 	called via CPUHP_AP_BASE_CACHEINFO_ONLINE
-
-	v. cache_shared_cpu_map_remove - 	via free_cache_attributes through CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-	vi. cache_add_dev - 			via cacheinfo_cpu_online i.e CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-	vii. cpu_map_shared_cache - 		called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-	viii. update_per_cpu_data_slice_size_cpu - via update_per_cpu_data_slice_size - via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-2. allocate_cache_info  - 	called via detect_cache_attributes - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-3. init_level_allocate_ci - 	called via detect_cache_attributes - called via CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-4. cpu_cache_sysfs_init - 	cache_add_dev - via cacheinfo_cpu_online i.e CPUHP_AP_BASE_CACHEINFO_ONLINE.
-
-
-Users of get_cpu_cacheinfo_level
-1. get_cpu_cacheinfo_id - called mostly in non-powerpc code drivers/resctrl/mpam_resctrl.c, drivers/edac/intel-bff.c, arch/x86/kernel/cpu/resctrl/core.c
-2. update_rmid_limits - called in non-powerpc drivers/resctrl/mpam_resctrl.c - Not powerpc
-3. rdtgroup_mondata_show in fs/resctrl/ctrlmondata.c -  Not powerpc
-4. pseudo_lock_region_init in fs/resctrl/pseudo_lock.c. - Not powerpc
-5. rdtgroup_cbm_to_size in fs/resctrl/rdtgroup.c - Not powerpc
-
-Users of get_cpu_cacheinfo
-1. fetch_cache_info - called in arch_topology.c - not on powerpc.
-2. hybrid_has_l3 - drivers/cpufreq/intel_pstate.c
-3. cpu_llc_mask - scx_cid_init - scx_enable - I doubt any sane user will enable sched_ext during LPM.
-4. zone_pcp_update_cacheinfo - but doesn't access info_list.
-5. other callers are in arch/x86/kernel/cpu/cacheinfo.c, drivers/acpi/pptt.c
-
+so I guess for future intel viommu we'll leverage the cc_private
+flag in struct iommu_device to handle T=3D0 bypass but not necessarily
+require setting cc_private on the hwdev of the viommu (though it
+also doesn't hurt to have it set in iommu_device_set_cc_private()
+as a common logic), correct?
