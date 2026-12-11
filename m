@@ -1,75 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995664;
-	b=FZ00QXazgHALR5LUJ7bmtVFsrjw3kRlz5SdkmEyMqmoimzH4aJCYuoCV6T7IN5cXsv2y
-	 X5hxY3vrQZKi5b9EO3vTAkHed0neOXcIcuUbhSzbsrfCkXYs10OyV4G7cLLZCwlByS68+
-	 Gf9XtGqq3Wqj5zMNOTwCKI3Obg8LN3TADrTC5tSubMD/CxEqGB20R3d65PJNL2aiEtydT
-	 Q7kybXnXj2byiCkLMy2SLzoWvfgdMBfI2sYmJnh0kEYM5EUKRBKokZdDTq5fuDMS1d75/
-	 rC8jN/g+Ra/sbrnOId1SReTvmQSGECN2xmgaAXVeiZBqCSvcDUI2OCiMFLnvk/JyeBw==
+	t=1796998221;
+	b=Zuewxzk13HJTiZPRz7RmwA/hHGrDX12PlJ+hcom+RbV2EE7eFrZ18yxOkTuLpdq5U9uT
+	 oZN89+6S1gtJZ4irFniV1BXV0JP0MwUB3/1ygjNRPMOEzvFGR/fsHBvJBmw5sRP4QCb4P
+	 4frlPqO8KVMq8FhHi+BESBMLoJ6gbHTAJeGN50LD3i6YXbWPyqCs/Uvznft+tCLupHA9P
+	 4UsYhXhfZuV6PM5DcNzHU6QYhX19cRNu0Hr0vdivxOSdeURf7RVs/yZ6ob3qmVOw0u0Zn
+	 kUFSxfFiHROP75fU6+XLe1vgPvk1ZH/MG/QwL1WLaTQVUoM42PL4n4gSfeH+6+G5ykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=nqS39Y29aNeH7UG7/VwmB0cT92ooOssSPqVv2YEmpU8=;
-	b=H6XrBAaVzwn/8FZ2hO3RpwukPNs8D56s4pknOxd1U/PS7sbShLAs6TyAnxomtWr+nTmA
-	 SP8U9iXV+ThVFdhW9p/AyalNe8uXTodsWvQCcQuLSdvBm8zz0EEim1Y8MxIFVqlUuVdPE
-	 jT4WM206so0Koq/+SR7jpKs+AlCdqZ2btNLvCe4pjsON/6amTrrbOjqz73mNU+Ol6pilr
-	 BXDbk4I/g2PCQH1FpjaKBrd2MFRnneJi/V7LSxyOuhNRvtcC3dH6gUgqKpLAOH8rVzti6
-	 QDnOQxQS11AM7ecsuDMyX24ZzS7uniYQafttAnycAKgxo3t8FXiyh2VbN02k7sOa5fQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+	b=3T0QVtyzKt/Aegtst+PdAS0KlhOnIQad/nLNWt6KpnDJfwVXkPI18Am1nOb1olFim9PC
+	 hfl5e7uluj/z6EkNL6VT7xwjDc7UsMvO0PfJMntYzXvkE/D9lZ6Jr9g7LKVjh88C6DEyD
+	 rMjqUK0ZlBo9vs6emmBRmffwkJfAj+nGQt/CiQabNzbrlZdm9Wykrqn/YBt8UYm43KPmM
+	 nRnzzg5UNhyEs2yipxMqVs3Husf+yxyOM/8jiymnq8kdpwQejg1Ve+WRVOYoPvnGlpuCQ
+	 WsSEfyhGFA9lRq9AOfR1H6FysrXXpCDRAqUH65yl+USbxxYthFwZGsGilKtUExUWipQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wj6oyqjq;
-	arc=none smtp.remote-ip=209.85.128.70
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDBC606A6A2
-	for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 13:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BDBC606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BD6606A325
+	for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 14:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BD6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wj6oyqjq
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso5671255e9.2
-        for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 05:27:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9497a167a6aso73637685a.1
+        for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 06:10:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796995658; x=1797600458; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nqS39Y29aNeH7UG7/VwmB0cT92ooOssSPqVv2YEmpU8=;
-        b=Wj6oyqjqiTF2DRaZzHWkaag6nJ4B6zFxAYDtQiDaohCUJh6pDfhK63uzAstrUcmWHH
-         uQ9xKIa+UYisktOogsQ3DiVd5y39FMjo69hNShxIxC5gDKDFQEQ+lYD34tqKZCIOmlve
-         Y2tvOLZTUPIAKeFhJlxH7AAg+4LLt6rGhI01twIJ/7mUuQ+Xn9Otyy42dRUVkzmOHz0z
-         Grd1VhQfWXp8VdMnncAUiCmtYUupnbX465TTqu80Jgl3LMV1CJD5I3Z0d2tN8v+/QzFM
-         czTjWCbRrdbgdkr672wPFLUvw4eEQQRNxX/M3CT1bsZ1uY0NpGbWNA+TZdTL+AqYLsb4
-         jrMg==
+        d=ziepe.ca; s=google; t=1796998220; x=1797603020; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=Tka+RKIR+yxcKlqyobCvQolGmTMcjWboQFIAQ8vuw+3rZG8v++jRdjCCHBZdC5KBQO
+         jQHR6uxfvorU20Q1qTlbT8N8/WGCBseUwy4VMCiw+JS+wiuGKRmr7fxZ9fFs3fb8viJi
+         tIX9bgaSzH5QsLFZJTWHvy98ZrX6cWuxH3HKoo+CWANQk/KNVsXcBlwbGZAK9K8mXkiV
+         vuprglSIBmxtBJfO3WY2tO9pP6L4bGgirb2u+K8aV9NHmLrjZ9XoydvNptbNckA07+Tg
+         LZy/h8Yuc66P6g4eDNBeP2M5842+Lu2gfkwOH2AVT/tmRlbEpqqBb8RuiUfDrVd0sAme
+         Lbow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995658; x=1797600458;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nqS39Y29aNeH7UG7/VwmB0cT92ooOssSPqVv2YEmpU8=;
-        b=ewsP8g2nICs+AQ3J+CKl95v7SsXehHccwQxpKjHqdq1Se2UwmTHsc16kHqFJXVyRxe
-         5x9po1vGRtZZoiTx/basSxE6mr5C0c//f2MkbcBfa19Xy492Ikux1rmTaZ5ARFLQxbQD
-         fFc/AvzKZQVqCJ1o1yRNqxrCwDmWsk/jPcUZmSsQcfofzuN6MBjenEARqJBgSIR4UiRf
-         oPaio/zwX5ApU3d8gk/nDwOkzCUId7UHeY1uAkJA4MSJR1S169qf91Wr+q1VtZwQqBcm
-         m2X/M88BHsWYfnmUMhqpT5Z0gmSA4r7nw5Nz/9wAx8CFC2ehNl9xlHJsX+fqGxnKM+wt
-         9CkA==
-X-Forwarded-Encrypted: i=1; AL+hErGklGpFeF+QZyVzq4vnZAc/nv7b3sK+7oe05iVl19RNTAyHBE5+WgyKGa9rCpiNzcuhCWqcKk4bOFGNoQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/lUuDYGVTNhLCEM8WPNbt8h4uF9STTQu9UgOen/Ls04SO1bKIk
-	h0K3wS2oFnvsMlLb8kB3SelQa8gB9AjtxI3EH4sEtvKqPzhv5IQe+LMUaLSek9zVXe+9/bnzx2B
-	PXHc6ZJcjCwZm/h8xog==
-X-Received: from wrsx18.prod.google.com ([2002:adf:ffd2:0:b0:48d:eeb1:b11])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1d29:b0:4bb:e7b4:31f0 with SMTP id 5b1f17b1804b1-4bc277eeeb8mr51929585e9.0.1796995657839;
- Fri, 11 Dec 2026 05:27:37 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:27:23 +0000
-In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
+        d=1e100.net; s=20260707; t=1796998220; x=1797603020;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=dYhhM3kPlkIR8zwivRHs44Rwbr0YKQQIxlLqTB16ZXHqKJQEE09UQcY/80z7NZcny/
+         MWTQkz4rzS9iN34TR32HSlAgBOOwIa+/XNVyMe9U3zBsSsMuVkg0WlhcZYddd2LcS5Ax
+         aNcAtPi1GvNuuKQedjbdGVzr48z3AjZkgAif7AlBdDw/DCX6b54G6KWa0BGRh2AZ22rE
+         Xu6optqMpgvyV1fVb3Mzs7ZhJqsKpP/Fq6/0zfJmZhjlmqSKZu1QOV9yGzelL7fOqjjP
+         b2eiLg+4kOoie65TF6MZ63/VFj2fOkqmExod0z5leeUM2iVVRkuL9YJL26sU89DyK2tB
+         7hWQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/FKDttvUTm5GiLCgAutFL6J6BcH7snDcVNxkUz2KDXILQO3THvKPO0YNYkJpewU/gDjOoEAJ6sz4FNg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9oph7SMOFYPxkqQivfGS4rA1Z5oLcPwNjxwWxmnEF20ZddDbV6
+	1s7ctS16xil4RuV3ZVF+62SYMrJAEUfkS6MVqK2kFp4A87R5V/CORJZzUamxqtK0T6Y=
+X-Gm-Gg: AZFdTZeFMZ2rJY9GAfpuWiwlqSAcmifR8QEcl1jR8DQ0EIi/MPZzELhndnpTCyte28p
+	0+m+vFBqmp1+ebhVLgPD2EresS75eDD6W8rILwK1WaKiU6vJFLHZ6UhAdCuBAK46qjW83S2Pmdv
+	PJVhi0T4qbSyFnybYPT6pP5HlXfTRbaS3EIJ/gijgTLaC4PihvnFuJghEdWPsUl3+dUUOiA5BXj
+	SY14YuKV3Sb/l9tvPKlT8GLCjhGAFFC/VUlow6I/75zy8RiQKgxrpSCJxWlHEcbjqeDTHOrpe+3
+	AqDde001eVS4ajIoNizyBvcRPYrPlss4/TnmxL3Mgs5kEJx9ti7XYWwBL95UOXryVH4x4qtYa19
+	0gyILNDlRNf+iLrzhsPYRoycpiLxPQ8qy7sqKiz5udWl17gd1RE6XUIf00Ys9e5I1iYuEENDTi6
+	VonD4ewEeO0HLReJ+FiLFeai2PkgBPqyKqL0UgFNnQudF3I21lfkSHeQbHPtECvA+mWhuYpdMem
+	XnAWxlHw3coXWnf4OYw9KJ2CFXX9egOeY393m8woQnN29jIBseuENAKvRYHCz5sNTX7D3bKWFpo
+	LwoSCG1cT9xBJCaIOC45oaJXLV7CK/c/DZE2/3USj+NkeYT72aNK/3O/U8S6rCummdAztgazT7j
+	0u2eOnRMwUn31Y91r4Lj3mII4Tv2tsac=
+X-Received: by 2002:a05:620a:4045:b0:949:698f:8beb with SMTP id af79cd13be357-94aece17608mr247268385a.5.1796998220094;
+        Fri, 11 Dec 2026 06:10:20 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c15f4asm246262885a.25.2026.12.11.06.10.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:10:18 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc1KD-0000000Cpjr-3DvZ;
+	Fri, 11 Dec 2026 10:10:17 -0400
+Date: Fri, 11 Dec 2026 10:10:17 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261211141017.GC2497031@ziepe.ca>
+References: <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+ <20261208133412.GV1074888@ziepe.ca>
+ <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+ <20261209130025.GB1074888@ziepe.ca>
+ <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -78,542 +126,85 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=20788; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=c77pRy222wdDQmAxikHtjyMl+cCWeqgWYAlX+5Biit8=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrG/pBbMxFLktjdWSFOTHs8H2ghqKT+uWMdc5TQ
- SdgACEsrBmJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaxv6QQAKCRAEWL7uWMY5
- RsbFD/9SQCYs4D4yVUWkNcBvW/IM3xkssqras7KITrZfs8e0XJ7bsBlBzcSx4ZWTuSSHylqIXN/
- s8qYds16QMwE+P/ExN/EM3lkMb+gYBZjnct1BZh/p/ZknfTxj0uMYgmaYf3poMLh8i/uQvfJGLy
- 29i1lWS3/CWZS5QehU9k+cdef0wkE+94hdV+9fKQfDD6BUIEm/ulvC+dr1G4WDNIE35dob/TXUx
- S/MvWFFZ/rqNMgTa0n7n/5cwfjtXoLcS/BLRFsziiG2kFydfYEWXJKh9aCOrLK8kevGB7VMIBcv
- jURhvsTesqBh7y1AqT6E4m7oCU8+0ukaXxwkGhT3jMxB1+X7lBNNMoPVHQydBfvtDtw7ZpSv12s
- BrkJThpFiHh19/sLZ+yw/xQbkGFCV1HMRTU9MGBBTSHluitqRpAN62SfhL1M5nd0ZHgPyiIu2dM
- t9JxR0bK9BQXIz4Ex6g+hR5t0UxLYyLK3T8wwE1Gnq7Kf9dv3qkJ0O/eLwPZQnWGQWz51awaNCB
- xxocSbUB+a1AVeybI9Hyw7+9AEhGUOo0qDZbQe05ES5wVYCwPuP9OHgvVTuHEHvk4sj1etFaYnX
- TDSLynG6ZrnnQwkE/ZuDHsgZG9TOYJrBDFuuG5KTExeFKUo4/J36qM3BT6w/nMRUF9seT++H2Te gRSatGP+MFbRALw==
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-rust-workqueue-v5-5-c9f03cb01d5b@google.com>
-Subject: [PATCH v5 5/5] rust: workqueue: add ScopedWork for non-'static work items
-From: Alice Ryhl <aliceryhl@google.com>
-To: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
-	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
-	Alice Ryhl <aliceryhl@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 
-From: Danilo Krummrich <dakr@kernel.org>
+On Fri, Dec 11, 2026 at 11:24:24AM +1100, Alexey Kardashevskiy wrote:
+> On 10/12/26 00:00, Jason Gunthorpe wrote:
+> > On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
+> > > > It is not multiple devices, nor is it locking "in flight" it is you
+> > > > cannot disturb the VM's context from the host.
+> > > > 
+> > > > The host cannot fetch measurements while a VM is running if that fetch
+> > > > will cause the VM state to be mutated. Very simple statement.
+> > > 
+> > > I get the statement. And the state is "digests". What I miss is how
+> > > the host can mutate the state to corrupt the guest. I am missing
+> > > some assumptions here or I badly misunderstand the specs.
+> > 
+> > Guest triggers a collection
+> > Host triggers a collection
+> 
+> Here Host should stop and wait until it sends the digest to the
+> guest.
 
-Add ScopedWork<T>, a work item wrapper whose destructor calls
-cancel_work_sync(), allowing T to carry non-'static lifetimes. Ownership
-of the data is not transferred to the workqueue; instead, the
-synchronous cancellation on drop guarantees the work function is not
-running when the data is freed.
+It can't, the guest is not required to issue only one digests call, it
+could do more than one and the digests are not allowed to change
+between calls. Right?
 
-The ScopedWork<T> abstraction must ensure that the non-reentrance
-conditions documented in Documentation/core-api/workqueue.rst are
-upheld, so that it can rely on cancel_work_sync() waiting for the work
-to finish. This is done by tying each ScopedWork to a single workqueue.
-There are a few ways to achieve that:
+> Because it is lot more likely that it is not Host but Guest#2 which
+> triggers the second collection.
 
-1. Refcount OwnedQueue and don't run its destructor until all
-   ScopedWork<T> instances are gone. Not used because we require
-   elsewhere that destroy_workqueue() waits for all work items.
-2. Store a &Queue inside the ScopedWork<T>, and use it in enqueue(). Not
-   used because it adds a lifetime parameter to Scopedwork<T>.
-3. Refcount OwnedQueue and wait for refcount to hit zero in
-   destroy_workqueue(). Inferior to approach 2 because most
-   ScopedWork<T> use-cases will store both in the same struct, so if
-   this approach works (i.e. doesn't deadlock), then approach 2 also
-   works without C-side changes.
-4. Store a *const Queue inside the ScopedWork<T>, and check it on
-   enqueue(). Has the disadvantage that you can pass the wrong &Queue to
-   enqueue(), but used in this patch to avoid the lifetime parameter
-   from appraoch 2.
+WTF is guest #2? See my email to Elena, it is fully broken if guests
+can cause digests of each other to change.
 
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-Co-developed-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
- rust/kernel/workqueue/mod.rs    |  13 ++
- rust/kernel/workqueue/scoped.rs | 429 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 442 insertions(+)
+Each and every function gets its own digests storage. That is
+essential!!
 
-diff --git a/rust/kernel/workqueue/mod.rs b/rust/kernel/workqueue/mod.rs
-index 3277284a5453..113257009224 100644
---- a/rust/kernel/workqueue/mod.rs
-+++ b/rust/kernel/workqueue/mod.rs
-@@ -212,6 +212,13 @@
- mod builder;
- pub use self::builder::Builder;
+> > No way, the device is free to change its measurements on every fetch,
+> > you can't guarentee the digests will match like this.
+> > 
+> > You must block host measurements once the guest can view the digests,
+> > or provide an API for the host to do a collection without updating the
+> > digests.
+> 
+> I see digests as 1) a trusted component of the measurements 2) an
+> optimization to know if measurements are still valid. Correct me if
+> there is more.
+
+It is not #2 at all.
+
+The only purpose of the digests are to provide an authenticated
+channel for the TSM data that flows through the host because of how
+DOE was designed.
+
+> When the measurements change on every fetch, why is the guest happy
+> with an old digest vs fetching the new measurements every time? I
+> struggle imagining such device and if we want to ... reattest it on
+> the go?...
+
+Measurements are really only a point in time thing, you capture them
+and use them. If you capture them again they can be different, but the
+first capture is supposed to constrain what could be in a later
+capture.
+
+> I remember your colleagues asking me if we can read new measurements
+> every time from the device, then the 2) goes away.
+
+You must always read fresh measurements, the guest supplies the nonce,
+the nonce is random every time.
  
-+mod scoped;
-+pub use self::scoped::{
-+    new_scoped_work,
-+    ScopedWork,
-+    ScopedWorkItem, //
-+};
-+
- /// Creates a [`Work`] initialiser with the given name and a newly-created lock class.
- #[macro_export]
- macro_rules! new_work {
-@@ -275,6 +282,12 @@ pub unsafe fn from_raw<'a>(ptr: *const bindings::workqueue_struct) -> &'a Queue
-         unsafe { &*ptr.cast::<Queue>() }
-     }
- 
-+    /// Obtain the raw `struct workqueue_struct` pointer.
-+    #[inline]
-+    pub fn as_raw(&self) -> *mut bindings::workqueue_struct {
-+        self.0.get()
-+    }
-+
-     /// Enqueues a work item.
-     ///
-     /// This may fail if the work item is already enqueued in a workqueue.
-diff --git a/rust/kernel/workqueue/scoped.rs b/rust/kernel/workqueue/scoped.rs
-new file mode 100644
-index 000000000000..ec8b15bf7941
---- /dev/null
-+++ b/rust/kernel/workqueue/scoped.rs
-@@ -0,0 +1,429 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! Scoped work items.
-+//!
-+//! Provides [`ScopedWork`] for work items that may borrow data with some non-`'static` lifetime.
-+//!
-+//! Unlike [`Work`]-based items, ownership of a [`ScopedWork`] is not transferred to
-+//! the workqueue. Instead, its destructor calls `cancel_work_sync()`, which guarantees that the
-+//! work function is not running (and will not run) once the destructor returns. This is what
-+//! allows the inner data to carry non-`'static` lifetimes.
-+//!
-+//! Creating a [`ScopedWork`] is `unsafe`, because the above guarantee only holds if the destructor
-+//! actually runs: the value must not be forgotten, and must be dropped before any lifetime in the
-+//! inner data expires. Once created, a [`ScopedWork`] can be enqueued onto its bound workqueue
-+//! using the safe [`ScopedWork::enqueue`].
-+//!
-+//! # Examples
-+//!
-+//! ```
-+//! use kernel::workqueue::{
-+//!     new_scoped_work,
-+//!     Queue,
-+//!     ScopedWork,
-+//!     ScopedWorkItem,
-+//! };
-+//!
-+//! struct MyWork<'a> {
-+//!     value: &'a u32,
-+//! }
-+//!
-+//! impl ScopedWorkItem for MyWork<'_> {
-+//!     fn run(work: &ScopedWork<Self>) {
-+//!         pr_info!("value = {}\n", work.value);
-+//!     }
-+//! }
-+//!
-+//! let queue = Queue::new_unbound().build(c"my-wq")?;
-+//! let value = 42;
-+//!
-+//! // Define `my_work` outside the `unsafe` block.
-+//! let my_work = MyWork { value: &value };
-+//! let work = KBox::pin_init(
-+//!     // SAFETY: `work` is not forgotten and is dropped before `value`.
-+//!     unsafe { new_scoped_work!(&queue, "MyWork", my_work) },
-+//!     GFP_KERNEL,
-+//! )?;
-+//!
-+//! work.enqueue(&queue);
-+//!
-+//! // Dropping `work` calls `cancel_work_sync()`, ensuring the work item has finished or been
-+//! // cancelled before `value` is dropped.
-+//! drop(work);
-+//! # Ok::<(), Error>(())
-+//! ```
-+
-+use crate::{
-+    bindings,
-+    container_of,
-+    prelude::*,
-+    sync::LockClassKey,
-+    types::Opaque, //
-+};
-+
-+use super::Queue;
-+#[cfg(doc)]
-+use super::Work;
-+
-+use pin_init::Wrapper;
-+
-+use core::ops::Deref;
-+
-+/// Trait for types that can be used as scoped work items.
-+///
-+/// Implementers define the work function that executes when the item is dequeued by a workqueue
-+/// thread. Because `&Self` is shared with the workqueue worker thread while the work item is
-+/// executing, implementers must be [`Sync`].
-+///
-+/// The callback receives a reference to the containing [`ScopedWork`], which provides access to
-+/// the inner data via [`Deref`] and can be re-enqueued from within the work function using
-+/// [`ScopedWork::enqueue`].
-+pub trait ScopedWorkItem: Sized + Sync {
-+    /// Called when the work item is executed.
-+    fn run(work: &ScopedWork<Self>);
-+}
-+
-+/// The payload of a [`ScopedWork`].
-+///
-+/// # Invariants
-+///
-+/// - `queue` is the address of the [`Queue`] bound to the enclosing [`ScopedWork`]. It is used
-+///   only for pointer equality checks in [`ScopedWork::enqueue`] and is never dereferenced.
-+/// - `work` is an initialized `work_struct` whose work function is [`ScopedWork::run`] and is only
-+///   ever enqueued onto a [`Queue`] whose address equals `queue`.
-+/// - An `Inner<T>` only ever exists inside a [`ScopedWork<T>`].
-+#[pin_data]
-+struct Inner<T: ScopedWorkItem> {
-+    queue: *const Queue,
-+    #[pin]
-+    work: Opaque<bindings::work_struct>,
-+    #[pin]
-+    data: T,
-+}
-+
-+/// A scoped work item that cancels synchronously on drop.
-+///
-+/// `ScopedWork<T>` is bound to a single [`Queue`] (identified by its address) and contains a
-+/// `work_struct` and the user data `T`. Its destructor calls `cancel_work_sync()`, guaranteeing
-+/// the work function is not running when the data is dropped.
-+///
-+/// This allows `T` to carry non-`'static` lifetimes. Because `ScopedWork<T>` only stores the
-+/// address of its bound [`Queue`] as a raw pointer and checks equality in [`ScopedWork::enqueue`],
-+/// it does not carry a workqueue lifetime parameter and does not require the [`Queue`] to outlive
-+/// the `ScopedWork<T>`.
-+///
-+/// Construct via [`new_scoped_work!`], which returns an `impl PinInit` suitable for embedding
-+/// in-place inside other pinned structs. Because the soundness of [`ScopedWork::enqueue`] relies
-+/// on the destructor running before the memory is reused or any lifetime in `T` expires,
-+/// [`ScopedWork::new`] is `unsafe`.
-+///
-+/// # Examples
-+///
-+/// Self-re-enqueueing from within the work function:
-+///
-+/// ```
-+/// use kernel::sync::atomic::{Atomic, Relaxed};
-+/// use kernel::sync::Completion;
-+/// use kernel::workqueue::{new_scoped_work, Queue, ScopedWork, ScopedWorkItem};
-+///
-+/// #[pin_data]
-+/// struct RequeueWork<'a> {
-+///     queue: &'a Queue,
-+///     counter: &'a Atomic<u32>,
-+///     #[pin]
-+///     done: Completion,
-+/// }
-+///
-+/// impl ScopedWorkItem for RequeueWork<'_> {
-+///     fn run(work: &ScopedWork<Self>) {
-+///         if work.counter.fetch_add(1, Relaxed) < 2 {
-+///             work.enqueue(work.queue);
-+///         } else {
-+///             work.done.complete_all();
-+///         }
-+///     }
-+/// }
-+///
-+/// let queue = Queue::new_ordered().build(c"requeue_wq")?;
-+/// let queue_ref: &Queue = &queue;
-+/// let counter = Atomic::new(0u32);
-+/// let counter_ref = &counter;
-+///
-+/// // Define `requeue` outside the `unsafe` block.
-+/// let requeue = pin_init!(RequeueWork {
-+///     queue: queue_ref,
-+///     counter: counter_ref,
-+///     done <- Completion::new(),
-+/// });
-+/// let work = KBox::pin_init(
-+///     // SAFETY: `work` is not forgotten and is dropped before `queue` and `counter`.
-+///     unsafe { new_scoped_work!(&queue, "RequeueWork", requeue) },
-+///     GFP_KERNEL,
-+/// )?;
-+///
-+/// work.enqueue(&queue);
-+/// work.done.wait_for_completion();
-+/// drop(work);
-+///
-+/// assert_eq!(counter.load(Relaxed), 3);
-+/// # Ok::<(), Error>(())
-+/// ```
-+#[pin_data(PinnedDrop)]
-+#[repr(transparent)]
-+pub struct ScopedWork<T: ScopedWorkItem> {
-+    /// The whole payload is wrapped in [`Opaque`] on purpose: while the destructor waits in
-+    /// `cancel_work_sync()`, a worker thread may still be executing [`ScopedWorkItem::run`] with a
-+    /// shared reference to this value (and e.g. calling [`ScopedWork::enqueue`]), concurrently with
-+    /// the `&mut Self` held by `drop`. [`Opaque`] opts out of the uniqueness guarantee of that
-+    /// `&mut`. Wrapping individual fields would not be enough, since the `&mut Self` would still
-+    /// claim exclusive access to `queue` and the padding bytes.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// - `inner` is always initialized.
-+    #[pin]
-+    inner: Opaque<Inner<T>>,
-+}
-+
-+// SAFETY: A `&ScopedWork<T>` only hands out `&T` (via `Deref`, where `T: Sync` via
-+// `ScopedWorkItem`), compares `queue` for pointer equality without dereferencing it, and accesses
-+// the `work_struct` only through the thread-safe C workqueue API.
-+unsafe impl<T: ScopedWorkItem> Sync for ScopedWork<T> {}
-+
-+// SAFETY: `queue` is an opaque address that is never dereferenced, and the `work_struct` is only
-+// ever accessed through the thread-safe C workqueue API. Moving `ScopedWork` transfers ownership of
-+// `T` (so `T` may be dropped on the destination thread), which requires `T: Send`, while a worker
-+// thread may concurrently access `&T` in `ScopedWork::run`, which is sound because
-+// `T: ScopedWorkItem` implies `T: Sync`.
-+unsafe impl<T: ScopedWorkItem + Send> Send for ScopedWork<T> {}
-+
-+impl<T: ScopedWorkItem> Deref for ScopedWork<T> {
-+    type Target = T;
-+
-+    #[inline]
-+    fn deref(&self) -> &T {
-+        // SAFETY: `inner` is always initialized (type invariant), and `data` is only ever accessed
-+        // through shared references.
-+        unsafe { &(*self.inner.get()).data }
-+    }
-+}
-+
-+impl<T: ScopedWorkItem> ScopedWork<T> {
-+    /// Creates a pin-initializer for a new scoped work item bound to `queue`.
-+    ///
-+    /// Use [`new_scoped_work!`] to automatically provide the lock class key.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must ensure that the destructor of the initialized `ScopedWork<T>` runs
-+    /// before the memory it lives in is reused and before any lifetime in `T` expires.
-+    /// In particular, the value must not be leaked, e.g. via [`core::mem::forget`] or by leaking
-+    /// the allocation that contains it.
-+    #[inline]
-+    pub unsafe fn new<E>(
-+        queue: &Queue,
-+        name: &'static CStr,
-+        key: Pin<&'static LockClassKey>,
-+        init: impl PinInit<T, E>,
-+    ) -> impl PinInit<Self, E> {
-+        let queue_ptr = core::ptr::from_ref(queue);
-+        // INVARIANT: `inner` is initialized with a legal value of type `Inner<T>`.
-+        try_pin_init!(Self {
-+            // INVARIANT:
-+            // - `queue` stores the address of the `Queue` bound to this `ScopedWork` and is never
-+            //   dereferenced.
-+            // - `work` is initialized via `init_work_with_key` with `Self::run` as the work
-+            //   function and is only ever enqueued onto a `Queue` whose address equals `queue`.
-+            // - This `Inner<T>` is constructed directly inside `ScopedWork<T>`.
-+            inner <- Opaque::pin_init(try_pin_init!(Inner::<T> {
-+                queue: queue_ptr,
-+                // Initialize `data` first so that `init_work_with_key` is not called if `init`
-+                // fails.
-+                data <- init,
-+                work <- Opaque::try_ffi_init(|slot| {
-+                    // SAFETY: `slot` is a valid pointer to uninitialized memory for a
-+                    // `work_struct`, and `Self::run` is a valid work function for a `work_struct`
-+                    // embedded in an `Inner<T>` that is embedded in a `ScopedWork<T>`.
-+                    unsafe {
-+                        bindings::init_work_with_key(
-+                            slot,
-+                            Some(Self::run),
-+                            name.as_char_ptr(),
-+                            key.as_ptr(),
-+                        )
-+                    };
-+                    Ok::<(), E>(())
-+                }),
-+            }? E)),
-+        }? E)
-+    }
-+
-+    /// Enqueues this work item on its bound workqueue.
-+    ///
-+    /// `queue` must be the same [`Queue`] that was passed to [`ScopedWork::new`]. If a different
-+    /// workqueue is passed, this emits a kernel warning and returns `false` without enqueueing the
-+    /// work item.
-+    ///
-+    /// Returns `false` if the work item is already pending on the workqueue (or if `queue` does
-+    /// not match the bound workqueue).
-+    ///
-+    /// The work item will be submitted using `WORK_CPU_UNBOUND`.
-+    #[inline]
-+    pub fn enqueue(&self, queue: &Queue) -> bool {
-+        if crate::warn_on!(!core::ptr::eq(queue, self.raw_queue())) {
-+            return false;
-+        }
-+
-+        // SAFETY:
-+        // - `queue.as_raw()` is a valid `workqueue_struct` pointer because `queue` is a live
-+        //   `&Queue`.
-+        // - `self.raw_work()` is a valid `work_struct` initialized with `Self::run` (type
-+        //   invariant).
-+        // - `self` is only ever enqueued onto a `Queue` whose address equals `self.raw_queue()`.
-+        //   Since `Queue` is non-ZST, two simultaneously live `Queue`s have distinct addresses, so
-+        //   `self` cannot be migrated across live workqueues. If an `OwnedQueue` at that address
-+        //   is dropped and a new `OwnedQueue` is later allocated at the same address,
-+        //   `OwnedQueue::drop()` calls `destroy_workqueue()`, which drains all pending and running
-+        //   work items before freeing the old workqueue; thus `self` cannot still be pending or
-+        //   executing on the old workqueue when enqueued onto the new one. Therefore non-reentrance
-+        //   holds, `cancel_work_sync()` in `PinnedDrop::drop` is guaranteed to wait for any
-+        //   running execution of `Self::run` to complete before `drop` returns, and
-+        //   `ScopedWork::new` guarantees `drop` runs before the backing memory is reused or any
-+        //   lifetime in `T` expires.
-+        // - `T: ScopedWorkItem` guarantees `T: Sync`, so sharing `&T` with the worker thread is
-+        //   sound.
-+        unsafe {
-+            bindings::queue_work_on(
-+                bindings::wq_misc_consts_WORK_CPU_UNBOUND as ffi::c_int,
-+                queue.as_raw(),
-+                self.raw_work(),
-+            )
-+        }
-+    }
-+
-+    /// Returns the raw pointer to the bound [`Queue`] (for pointer equality checks only).
-+    #[inline]
-+    fn raw_queue(&self) -> *const Queue {
-+        // SAFETY: `inner` is always initialized (type invariant) and `queue` is never mutated
-+        // after initialization.
-+        unsafe { (*self.inner.get()).queue }
-+    }
-+
-+    /// Returns a raw pointer to the `work_struct`.
-+    #[inline]
-+    fn raw_work(&self) -> *mut bindings::work_struct {
-+        // SAFETY: `inner` is always initialized (type invariant).
-+        unsafe { Opaque::cast_into(&raw const (*self.inner.get()).work) }
-+    }
-+
-+    /// The work function registered with the C workqueue.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `ptr` must point to the `work` field of the `Inner<T>` of a live `ScopedWork<T>`.
-+    unsafe extern "C" fn run(ptr: *mut bindings::work_struct) {
-+        // SAFETY: `Opaque<T>` is `#[repr(transparent)]`, and by the safety requirements `ptr`
-+        // points to the `work` field of an `Inner<T>`.
-+        let inner =
-+            unsafe { container_of!(ptr.cast::<Opaque<bindings::work_struct>>(), Inner<T>, work) };
-+
-+        // SAFETY: `Inner<T>` only ever exists inside a `ScopedWork<T>` (type invariant), and
-+        // both `Opaque` and `ScopedWork` are `#[repr(transparent)]`, so `inner` is also a valid
-+        // pointer to the containing `ScopedWork<T>`. By the safety requirements it is live;
-+        // its destructor calls `cancel_work_sync()` before the memory is released, so it stays
-+        // live for the duration of this call. Moreover, `Self: Sync` (from `T: ScopedWorkItem`),
-+        // so passing `&Self` on the worker thread is sound.
-+        T::run(unsafe { &*inner.cast::<Self>() });
-+    }
-+}
-+
-+#[pinned_drop]
-+impl<T: ScopedWorkItem> PinnedDrop for ScopedWork<T> {
-+    #[inline]
-+    fn drop(self: Pin<&mut Self>) {
-+        // SAFETY: `raw_work()` returns a valid `work_struct`. Because `work` is never migrated
-+        // across live workqueues (type invariant), `cancel_work_sync()` is guaranteed to wait for
-+        // any running execution of `Self::run` to complete before returning. If the bound
-+        // `OwnedQueue` was already dropped, `destroy_workqueue()` already drained `work` before
-+        // freeing the workqueue, and `cancel_work_sync()` safely returns without accessing the
-+        // freed `workqueue_struct`.
-+        unsafe { bindings::cancel_work_sync(self.raw_work()) };
-+
-+        #[cfg(CONFIG_DEBUG_OBJECTS_WORK)]
-+        // SAFETY: `raw_work()` returns a valid `work_struct` that has been cancelled and will not
-+        // be used again.
-+        unsafe {
-+            bindings::destroy_work_on_stack(self.raw_work())
-+        };
-+
-+        // SAFETY: `inner` is initialized (type invariant), no longer accessed by the work
-+        // function, and never accessed again after this point. `Opaque` does not drop its
-+        // contents, so we have to do it here.
-+        unsafe { core::ptr::drop_in_place(self.inner.get()) };
-+    }
-+}
-+
-+/// Creates a [`ScopedWork`] pin-initializer with a new lock class.
-+///
-+/// This macro expands to a call to [`ScopedWork::new`], which is `unsafe`, so the invocation must
-+/// be wrapped in an `unsafe` block.
-+///
-+/// # Safety
-+///
-+/// The caller must uphold the safety requirements of [`ScopedWork::new`]: the destructor of the
-+/// initialized `ScopedWork` must run before the memory it lives in is reused and before any
-+/// lifetime in the inner type expires.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// use kernel::workqueue::{
-+///     new_scoped_work,
-+///     OwnedQueue,
-+///     Queue,
-+///     ScopedWork,
-+///     ScopedWorkItem,
-+/// };
-+///
-+/// struct MyWork {
-+///     value: u32,
-+/// }
-+///
-+/// impl ScopedWorkItem for MyWork {
-+///     fn run(work: &ScopedWork<Self>) {
-+///         pr_info!("value = {}\n", work.value);
-+///     }
-+/// }
-+///
-+/// #[pin_data]
-+/// struct MyData {
-+///     #[pin]
-+///     work: ScopedWork<MyWork>,
-+///     wq: OwnedQueue,
-+/// }
-+///
-+/// fn init_data() -> impl PinInit<MyData, Error> {
-+///     // Define `my_work` outside the `unsafe` block.
-+///     let my_work = MyWork { value: 7 };
-+///     try_pin_init!(MyData {
-+///         wq: Queue::new_unbound().build(c"my-wq")?,
-+///         // SAFETY: `MyData` is only ever pin-initialized, and `MyWork` is `'static`.
-+///         work <- unsafe { new_scoped_work!(wq, "MyWork", my_work) },
-+///     })
-+/// }
-+/// # pin_init::stack_try_pin_init!(let data =? init_data());
-+/// # data.work.enqueue(&data.wq);
-+/// # Ok::<(), Error>(())
-+/// ```
-+#[macro_export]
-+macro_rules! new_scoped_work {
-+    ($queue:expr, $name:literal, $init:expr $(,)?) => {
-+        $crate::workqueue::ScopedWork::new(
-+            $queue,
-+            $crate::c_str!($name),
-+            $crate::static_lock_class!(),
-+            $init,
-+        )
-+    };
-+}
-+pub use new_scoped_work;
+> Anyway, the PSP fix I am thinking of now is modifying the PSP's
+> DEV_MEASUREMENTS to take a TDI context (in addition to the DEV_CTX)
+> and store the digest in there (+special case of TDI_CTX=0 to say "it
+> is the host's digest"), this should do, right?
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+That broadly makes sense and matches the API that ARM has so I'm
+confident it will get things much further along.
 
+But there is this 'tsm provided nonce' flow we haven't worked out yet
+as well. Hopefully next year I will learn more about this.
+
+Jason
