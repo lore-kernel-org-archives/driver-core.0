@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016343;
-	b=LLARoBVbTNaVwUxHZw0Xvf8C7rrLb8k/t7DhYGLvRnnIhtIWNTVeImBtpSJ/aD0FggmQ
-	 3mQcaARMm7bWcvVriAY7Y14MIlvIBqi4jzEiY7We0vwuioNkJw+9RFJYUd3CDVP2M8kj1
-	 NsAHI4uFba3QiGFxVl5pbDa0g/RW6sChB/zXGnI4CuvxJqDf01UBFyW3OIRFPpYcGU3Ub
-	 P7WfuHZjbYf0lyIRkZVNA/LRl/Z+G2KAy4lAJJzK/Ys4+fuRuJdpWRvWIhxUXSZ9vcBq0
-	 oJTvnVYBvvAUfpD7ijvDArA+ISvfopAZJM/D+9ngPUrcl7BTjb3hyTZjNMq3pSt2YxQ==
+	t=1797019224;
+	b=pBBvExBCSBzY72zNEp9nNYZR3b7QnMLMpfaL6zIf+T6bKgGNIyZk7FSnbj239hn4dSvs
+	 SSwGCI6Zlt8mx40m/4Gm5nhBL2sbP9GpBJMbu3bDpfcodrPIG4RDjweecRLpXbPE/2AXU
+	 HZzm7txzwd+i0nxApZqOB/99WAeaPtBVkYqOfkZ06a07syWi3O+W2uiAOD6ak78syRYvc
+	 7ijhMYNcwvxevqlLI5KwGMaoJ6hUMgI9qA7ffnDmiH+zwDaH3Iq3nSrQgkDKzqlzcvJlb
+	 NIV/cDtunTvxFyYwKmE3go/o8A2IL1XHLQ3aEdy9XAAWSOmGB/NewTBo7KR1PltlPcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016343;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
-	b=y7UTF/jD1MJ9rt8Nj7FS3Wa9/zRc9EvE1E7pj1ArnYrRbEXlHBCEBSP4RCvgotciFpHf
-	 17+67SOS2gDiq1iD4pQO0h3pjkdK4eZd/g2VtvvIC3J8/ISdniSz0p/JxsggiX+9fbWNP
-	 0gp1KhaFLPaEN9DeAuoOo7uTS7pyMQvkmoFjsdlU4JtFzSbbgCVSxk3VZaFIbqC8rlpb6
-	 rTc/Yxdv/6obTbu/F1v/LNTZcvPB89zV/rlEab2XLsCB193yue8FtaC+CEZ82PwzFtPll
-	 35NkWIbm94iEkO5OWzsLEa7YS27Ff7EhUTTrDyI7VzY5k2p7S/wBeyrM/76QYLlrC/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797019224;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zQ249i17jCtZBo5eWYnc6xyXUzKqCdZT08DLUVx3BOg=;
+	b=W4qx5RemQ9YAWPU0ayZ/YDpr09smDkWtPYtsUl5k9NZn0Mg83x3XovTPw9xAlXz0tuH+
+	 LX5q83/+ggZ7I0fXporxU+ih9lYmSPCe6+KprDWr0I6mJyibOp4pS9Q+N3OpucLQ1vzar
+	 rRdI8w7YJYhmCpXVT62GKmZMOXM8dm0NmablJzmAtEm8dEWziP1b+RZULB0PW/WcMJvxH
+	 VKJ6WYs6s2xLwAozaOv7GAjGD0DvKBbJEJiP8keXLeIGa6OMBHFZAXEJ+lEfN4WOHEtOK
+	 kCWNp61wcnzl0hXUI9a3B3jgCoVTb8BADB+lNUnYK6BQ/JOcsbFOZ7iAjEYml7rgJbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onurozkan.dev;
-	spf=pass smtp.mailfrom=onurozkan.dev;
-	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D783A606A327
-	for <driver-core@lists.linux.dev>; Fri, 11 Dec 2026 19:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D783A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3647606A31D;
+	Fri, 11 Dec 2026 20:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3647606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=qfHWa10U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
-	s=protonmail2; t=1797016339; x=1797275539;
-	bh=3NK+EdsHme0fKMbB0Soa0ZE5pInrZEANbXTS+Vr3isc=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=qfHWa10U197gfkViABR6yclHz94NUuH/62gJ+KH73G8N4pWpN96c9HYw2JYjoFsTf
-	 ezft8S4NSk3Kje5lxO1qgjpD8D11zT3ZclrVTKQO+CGiSDEZ4IetVtiJme/9Gu6sVj
-	 8MHTzIw271+03EeHepfXRMwRVTbB7WzRpTmNwbLaypBTUwGyOt632Gqcja81rzWCKs
-	 sZjXR/MUWk7JnEyRBDYPqkWyEUyhpSqmhiskFg8H4dO5HHqNOuxDpk2jnJ5SAl6OdA
-	 L37tG17H6F90jllCYjXFR6L5bFn4gvFXhMMTvs2A+Q2M6fo9xLt/z2Jq8OokMsDOP2
-	 fYrXpvRpzYsJw==
-X-Pm-Submission-Id: 4jmK2Q5QK4z1DDrM
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-Subject: Re: [PATCH v5 0/5] workqueue: OwnedQueue and ScopedWork
-Date: Fri, 11 Dec 2026 22:12:10 +0300
-Message-ID: <20261211191212.27752-1-work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
-References: <20261211-rust-workqueue-v5-0-c9f03cb01d5b@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AcbcsFvo
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ECEB01476;
+	Fri, 11 Dec 2026 12:00:19 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4D2053F7B4;
+	Fri, 11 Dec 2026 12:00:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797019222; bh=z4l++JNGYTOVXkXredrk9GrmOqHV2n6K7v4u/Kvf0pI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AcbcsFvo+UKsICniF4LQn1Xce5O5CKx6/5Rwb8ddJU+xq48LLxYIh570V7mYr+2H/
+	 7sFJl1vwuwqpomcHuT7BmePNe1c469GtcKyIi6WrNyReG/OlTfHvCc2XeKANlgievf
+	 wwzmVspKD9bsX/VZymun23LmgqNwoaMu4JYEhQ88=
+Message-ID: <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+Date: Fri, 11 Dec 2026 20:00:16 +0000
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -82,146 +53,107 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+To: Jason Gunthorpe <jgg@nvidia.com>, Nicolin Chen <nicolinc@nvidia.com>
+Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
+ Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
+ Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, driver-core@lists.linux.dev,
+ Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+ shameerali.kolothum.thodi@huawei.com
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <179675319894.947151.6138163221081549696.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 13:27:18 +0000=0D
-Alice Ryhl <aliceryhl@google.com> wrote:=0D
-=0D
-> This series extends the Rust workqueue bindings with the ability to creat=
-e=0D
-> custom workqueues (OwnedQueue), and introduces ScopedWork, a work item=0D
-> type that cancels synchronously on drop, allowing drivers to use=0D
-> workqueues with lifetime-bound data.=0D
-> =0D
-> This is a continuation of Danilo's v2 [4], which picked up my earlier=0D
-> series [1] and Onur's ScopedQueue work [2].=0D
-> =0D
-> Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with=0D
-> system_{percpu,dfl}_wq", is a fix that was sent separately [3] and=0D
-> landed upstream in v7.4-rc1. The ordered workqueue cancellation fix=0D
-> series [5] also landed upstream in v7.4-rc6.=0D
-> =0D
-> [1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c3=
-8f@google.com=0D
-> [2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.de=
-v=0D
-> [3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c=
-018b8f870f9@google.com=0D
-> [4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org=
-=0D
-> [5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9aff=
-e@google.com=0D
-> =0D
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>=0D
-=0D
-The whole series LGTM, thanks.=0D
-=0D
-Reviewed-by: Onur =C3=96zkan <work@onurozkan.dev>=0D
-=0D
-> ---=0D
-> Changes in v5:=0D
->   - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation=
-=0D
->     fix [5])=0D
->   - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with=0D
->     IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack=
-()=0D
->     calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping=0D
->     rust_helper_destroy_work_on_stack()=0D
->   - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) t=
-o=0D
->     fix -Wmissing-format-attribute warning reported by kernel test robot=
-=0D
->   - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw=0D
->     *const Queue pointer and take &Queue in ScopedWork::enqueue(), checki=
-ng=0D
->     pointer equality with warn_on!() (removing ScopedWork::queue() and th=
-e=0D
->     drop-order requirement between ScopedWork and OwnedQueue)=0D
->   - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4=0D
->   - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-70=
-7c68994940@google.com=0D
-> =0D
-> Changes in v4:=0D
->   - Rebase on v7.4-rc3=0D
->   - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and=
-=0D
->     replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work=
-=0D
->     item cannot be migrated across workqueues=0D
->   - Add patch to pass object_is_on_stack() in init_work_with_key() and=0D
->     call destroy_work_on_stack() when Work is dropped=0D
->   - ScopedWork: call destroy_work_on_stack() on drop for=0D
->     CONFIG_DEBUG_OBJECTS_WORK support=0D
->   - ScopedWork: initialize data before work_struct in ScopedWork::new() s=
-o=0D
->     init_work_with_key() is not called if the data initializer fails=0D
->   - ScopedWork: add INVARIANT comments in ScopedWork::new()=0D
->   - ScopedWork: require Sync on ScopedWorkItem=0D
->   - Add Queue::as_raw()=0D
->   - Pick up Reviewed-by tag from Philipp=0D
->   - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea=
-7c74d02068@google.com=0D
-> =0D
-> Changes in v3:=0D
->   - Rebase on v7.3-rc7=0D
->   - Split out the system_wq patch and send it separately as a fix [3];=0D
->     this series no longer depends on it=0D
->   - Drop ScopedQueue: with the ScopedWork changes below it is no longer=0D
->     needed to enqueue non-'static work items, and it has no other user=0D
->   - ScopedWork: make ScopedWork::new() unsafe instead of=0D
->     Queue::enqueue_scoped(), which is now a safe method accepting=0D
->     &ScopedWork<T> on any queue=0D
->   - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the=0D
->     public ScopedWorkRef type; embed the work_struct directly with a=0D
->     dedicated callback, and keep the Opaque-wrapped payload private=0D
->   - ScopedWork: drop T on drop (Opaque does not run destructors)=0D
->   - ScopedWork: propagate the initializer's error type from new()=0D
->   - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;=0D
->     remove the now pointless percpu() modifier=0D
->   - Pick up Reviewed-by tags from Daniel=0D
->   - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr=
-@kernel.org=0D
-> =0D
-> Changes in v2:=0D
->   - Merge scoped_work.rs and scoped_queue.rs into scoped.rs=0D
->   - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to=
- avoid=0D
->     &mut aliasing in drop=0D
->   - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-en=
-queue=0D
->   - Add Deref<Target =3D Queue> for ScopedQueue; remove duplicate enqueue=
-_scoped()=0D
->   - Add Send + Sync for OwnedQueue=0D
->   - Fix stale workqueue::system() references in docs=0D
->   - Drop Work::cancel_work_sync()=0D
->   - Make sysfs() available on ordered workqueues=0D
->   - Add #[inline] annotations throughout=0D
-> =0D
-> ---=0D
-> Alice Ryhl (4):=0D
->       rust: workqueue: support stack-allocated work items=0D
->       rust: workqueue: restrict delayed work to global wqs=0D
->       rust: workqueue: create workqueue subdirectory=0D
->       rust: workqueue: add creation of workqueues=0D
-> =0D
-> Danilo Krummrich (1):=0D
->       rust: workqueue: add ScopedWork for non-'static work items=0D
-> =0D
->  MAINTAINERS                                    |   1 +=0D
->  rust/helpers/workqueue.c                       |  12 +-=0D
->  rust/kernel/workqueue/builder.rs               | 370 +++++++++++++++++++=
-++=0D
->  rust/kernel/{workqueue.rs =3D> workqueue/mod.rs} |  90 +++++-=0D
->  rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++=
-++++++=0D
->  5 files changed, 893 insertions(+), 9 deletions(-)=0D
-> ---=0D
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364=0D
-> change-id: 20261012-rust-workqueue-658cd0fbe770=0D
-> =0D
-> Best regards,=0D
-> -- =0D
-> Alice Ryhl <aliceryhl@google.com>=0D
-> =0D
+On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
+>> [ ... 14 lines skipped ... ]
+>> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
+>> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
+>> will have IOVA's that are not valid in T=0.
+>>
+>> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
+>> such region is the MSI doorbell RMR that the VMM creates for an accelerated
+>> vSMMU. The core then refuses the blocking domain for that device, and the
+>> IOMMU fails to register. At release, the core also moves such a device to
+>> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
+>> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
+>> Keep require_direct as reported by firmware, for a future paging domain.
+> 
+> This argument gets a bit lost.
+> 
+> We need to decide what RMR even means for a CC device. IMHO RMR is
+> supposed to mean a translation that is continuously in effect from
+> boot and into the OS. The only translations that could possibly meet
+> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
+> as well.
+> 
+> It has to be this way because the T=1 translation MUST be blocked
+> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
+> on the T=1 space.
+> 
+> Thus if RMR only applies to T=0 traffic, by our definition, then we
+> should ignore it in the vIOMMU driver that handles only T=1 traffic.
+
+At least in Arm CCA terms, I would go as far as loudly rejecting any 
+RMRs associated with a Realm SMMU at all as a firmware bug. If the 
+physical device does have some pre-existing dependency on some 
+Non-Secure memory reservation then we're clearly never going to give 
+that memory to a Realm anyway, so there's not even anything meaningful 
+to describe. And while boot firmware _within_ a Realm (e.g. EDK2) might 
+choose to trust a device and do DMA for itself prior to starting Linux, 
+once Linux takes over ownership of memory, I don't think it has any 
+obligation to agree with EDK2's decision until it has been able to make 
+its own attestation, therefore it should be free to stop and reset any 
+device if that wasn't done already. Especially when there _isn't_ a 
+stage 1 SMMU to offer any intra-Realm isolation.
+
+Thanks,
+Robin.
+
+> With that explanation your prior approach to just fully ignore it
+> (don't read it, don't set require_direct) looks better. When I looked
+> at the last version I was thinking we'd want to set the RMR back up on
+> the T=1 flow.. But I can't defend anyone doing that..
+> 
+>> Reject sysfs domain changes, driver-managed group attachment, and any PASID
+>> attachments that would install a translating domain. The state is uniform
+>> across each group, since all devices on a confidential IOMMU bypass it now.
+> 
+> I think this will not last, we need a way to set the target domain
+> policy before we set the trust level and bind a driver. That should be
+> done through this sysfs.
+> 
+> But, I think that can wait for another series which should more
+> broadly make it so the iommu domain is left at blocking until a driver
+> is bound. The default domain would still be allocated and can still be
+> manipulated.
+> 
+>> [ ... 155 lines skipped ... ]
+>> @@ -4268,8 +4315,9 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+>>   		return ret;
+>>   
+>>   	mutex_lock(&group->mutex);
+>> -	/* An IDENTITY domain must pass through */
+>> -	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY) {
+>> +	/* An IDENTITY domain or a confidential vIOMMU passes MSI through */
+>> +	if (group->domain && group->domain->type != IOMMU_DOMAIN_IDENTITY &&
+>> +	    !dev->iommu->iommu_dev->cc_private) {
+> 
+> I would reword this comment
+> 
+> An IDENTITY domain must pass through. A device in a CC VM must always
+> use T=0 for MSI, and T=0 is always identity if a private IOMMU is
+> present.
+> 
+
