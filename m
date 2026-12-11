@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972782;
-	b=SW+kFImzDnRiugzDbFuJA08BBAasuRfX2tUHAS99RUx3QpToiNaL3mdHmnSUifyztO/9
-	 Ty1C9Qpqgp5A6gxsk59zQthMNGImHIVu8x+pHinz5HhOShsVFG2PAP1uvBp+kam3wX8OU
-	 HMaoWRKe/vpcQKwBzGoWVvxZovE7zXCFiUT0+fXT1ET4k8SvKNVPyKk6Owkc8RCI+tBG4
-	 t+tf6aQpPfu3IOM1JHFT5m3Ji5oK9W3RvhX8V/qGY2yiF32FA6za/vpwwVqkB2K6t53dV
-	 fyFJtOFKrUs43fSz6aR7mfWtdOOWrUkVvA6/C6sWPGgboXbyil3cdU8T/DnbUaEM8Ng==
+	t=1796972787;
+	b=tAnr3ifiQ4hDCJtC5n37nxUXoO9wmDlckYdOFfzObI3rVo34jFx+itt+S6oI5YqpX1yD
+	 1z++RLO19wWfDI0WZDVWb95hwIZ8XB2zkAQ/JeTtN2McYWlPpGXdzavCvx8bhLXSZHkIy
+	 EmEGniKgvliV6zeMiy8GLkvhJYXdx4MbODRXnyorzFDI1OXDekF+uPiUxfG2D22I+Escz
+	 uXC85XXGDZilXtchmIjZz7sewY0WjyVww72KpHs/iWAViGhU3BZ+Xtb/IQMfZGz1U6BBt
+	 duMDWefojZ0wNAtfhXRaC7TIX6ZprfguBJ2ckRK8Dm6fkCgnFttk5968zKSDL8R8iFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972787;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
-	b=rk616w7QeTbkrV3Sc1Nv/Fu6DUthlIjJh66rzjEUClJLebWE7UDD36A1J7dyduXNjYtU
-	 C57D7tIo8RQ8OvG11nNhNENH2muK2MDSxlw9XkDw81sQ4J83MtwB4ghhkMvx8E2+SD6Vt
-	 yc+dcUZFMVHx5vgZVbLSswxZ639dUX0RVjjXnmB6HDLfdmvXkjEOWBojy4AAR1RtP/pzq
-	 +0MiYZv2HCE+tOOFG3C/B4/1mc+OqKrjEzyD5n5345SHv8Da7wG+uz+qjiAhl3TM/vGBV
-	 z8mLZbUVq6rjgUCszfbZvddaRsHFIU5JCt9a26uzbgzLIZX6IQT8W1Zimq3WQEoRItQ==
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	b=NEgmBA80dCrWhi1ZZgCTFUo7WWDvcJlGhoHE9vDlYX6TOJX4/fgs7emDBbGlIRJtZtQG
+	 2dxN+zGGVeoYViROWbxm5OUjjza3nGnZQJTRhpWpFVr5oLgCUJI3Gxioi86qK0+nmg4vx
+	 b6LaC3674bmAOa0KRlj3t2ctIxv/Q0DD96iEjGyY7MHMmO30jvwlZXPNiOb+CjYqwKvad
+	 gz3fLivjsmeKATpeeJ06Tbgw2+TkT+ikbmqKEH72itQORAp2MV3UJzOuhYnmL5PjG4upP
+	 j0uomICfXKKrip3vPpNACc/XsiHc32pK6cIsDjYeggYC4HDzXBDrKa3+bh4053iVyQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6YC7W53;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0678860785CF;
-	Fri, 11 Dec 2026 07:06:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4376079B92;
+	Fri, 11 Dec 2026 07:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6YC7W53
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gs8zmo93
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972781;
-	b=hikxVe9xQ7qXR4r1oC3TR3RPS7uaOr4qF2E2ep7iAS90YdkqfgsV5m4Gm2RXWFp/vJWx
-	 sANKjOVyolUcTbvRWKOMzXoNNV71xKPpl59MK8bEQ8puUC7zgNvJG9U2hMfwq1AxzYczx
-	 I+gyRL03PH42vYNePBG7+mCtpnZTbepo1hJ2E1qHz0JEPOdK3lQxXtzResxZtoxe8a1D3
-	 NbbVx/lENlJX0BEb/HEuIkZLh79BE7hlFI1dM1as/6Iw8Qo5aT/prhnQQZh7shnGrnPkl
-	 KaimMNaonljcd/PhJEksjDqxjMO/46EqSj97gnq6ZVItdZ5bZXySi/9X/J6s7Y19pFA==
+	t=1796972787;
+	b=IzugE0V+PEJmczSTyHfAGKpbaZuYQ0D6+5ldj4ePT5SW81QjYSkGgfecxXV1TZzDXZ1g
+	 JP4CY7f5besIwR7/oWGiF2dW527qpsoXX9JxPFleQQgVwLtFvVKHSh+3uw1RyfQLgqofc
+	 qObV14D1SgrTK4Dix0U4TR+2PY7a9MMOY/p7T0QnVnA8AGhAENYT3P2ZFVnxqvgr18r5C
+	 J9r6nDn0tYoPI/MUcYnSXhfeWuTSPfK+m9mbZcDs9d35wzrp9gNkshahw4sVBdRPjEN/c
+	 hEyl/r8TOU4UqK6UwKuMpXBqshczdLKA9982x7mf3KcrF74j1Q06eBZdFdovgU7y3Gg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972781;
+	c=relaxed/relaxed; t=1796972787;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
-	b=jzKN9X/Xj/Af3fadtM0zNywCFj/H09lSetiEOdzgVaxsCFiXEL8OsIGbNr4OMqP/QZLR
-	 YOHZJrX7BsG+s7tdGj3nhgMkbPZ3CnXA64IGkufZjGDrkE5reyC06qCG1E6aib4fX+MP0
-	 49/TOAIvJWV/BBCK2t9qYodJkgN9t+HXyPCT+wiIjr6NjLS6bQ1bE0DegRe+PSs7BeRdQ
-	 M/fOzD/gnCsrK58y27ibBGHz6JDDtnF5oBQFRKLkZvaxlgid9TCpUXBGKGetN/jvH1DwZ
-	 C+Kp9ZM0vRUMh4M9fgSmoS6lXCI/IIq/bn2Vk+026S3Q4KxsOWnnhhYeM5qKHL1VcKA==
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
+	b=HW7+6P/7N3WUZ/bCvzv+4giOUrS/3pJo7Xv7/ak5JPKOpowfIQVFp34QInImXFYv9KDR
+	 vS9Mo+O4G7wXYwD4J8vVqVTK5GLj+5jiG/pIWuKS7qVT77L4uSz3t/cMCMWtxsshEkng1
+	 znGnMY2yZJGaei/zJBNOEOMgQEvqMaX5/QhcslRo4SQSHSajxKSUURrBD1DHs5c/+yK3t
+	 tvjB7XydkF+yLdS1CK+Pc91aylNERk8DIFIBQUKka0723MIEOHGJVw/AAX0L4ZmZt2F2u
+	 mVor888p0qsTSRzR/mkqqHRbSgMccW3hLsVcnEMSc4ljIOgfgxOQYlzc8fgXRbO0IuA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5630B1F0181A;
-	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2159C1F00ACB;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972781;
-	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
+	s=k20260515; t=1796972787;
+	bh=Ih4wsG5CiNSaRZMbeHGCcs8JEnHJ2de2SE5xklXyGpc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n6YC7W53/eJw3OkrRmutLe7c8Qs9VleMT/tfjERkEdXTZboXmTdgaWi1wHee8UbQl
-	 /CoVj1WrdAX0xLjcgsDvnWgRepTdACcg2cd8GHJmiEhm1EajYXTdqSPCtJsQh6wDQF
-	 pQE7rNnVLxWTTNY9zxlO1JMS20FSEQGDAYv7Ls0sqWf90lC4tdc6h4kzaOEFWTK1MP
-	 x4EdbzvyyLFNYIlQiU5a4iN2/Pp/PLa/T30+0EWqqIKpuKmYlUfPDyKnsdzAKvNBwH
-	 hMLWno4fiJibWVqbJaR9wpwnMpiNR9GdBzg599K1ulBmOfWtpSY45UOZZCc5iK8uJk
-	 Bjw6F2O5BKiNQ==
+	b=gs8zmo93ztoRfbadKq7iQUqgh4W+TkfAZcF26XjvFpJq5i9sYLVxjta133Kt+knGW
+	 NUyPHYVL4IOKzDqIdxS4TCCT/sVC1vmLSGWrrzaSeWJa5kHl3SexssrKKMusgUBKRm
+	 ekgdofpWO8EZpAaLWMRAShhSxycK4dgWBH2JEdqDRgh7jOCSoqdD3SuadODDeF8ltX
+	 mLG7wXoZTtWrkQ6KUyQAf8f/Gem1NjLdPNTwktITu5wH4LWcHlBSN7rF/u33FBO0l5
+	 Ln7rItT5YX7V0WPGyzanjd+UsCLLXyFoC9FW3pl+IxfR+YzRIpqfWXDpBK6e/XDDbg
+	 gB5GRR0xlkdEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0CDD15269F;
-	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 14EEC526B3;
+	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:38 -0500
-Subject: [PATCH v7 52/65] mm/page_alloc: give reclaim-capable private nodes
- watermarks
+Date: Fri, 11 Dec 2026 02:05:43 -0500
+Subject: [PATCH v7 57/65] mm: restrict explicit migration to
+ N_MEMORY_MEMPOLICY
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=3143;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2835;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=JTClHhcZ8IitUMCjD2WFS3/y1Y9NxWOOOpXifzfdnWg=;
- b=R79biW9Km3E/f5/4H70yns8myxtoVrD3UxXnm9FkzYXN43BOYlSA1KpqDXERWrgqwQ2WeE9F8
- 3nymr5I17UiAUfGN2y3hTM+/2bkzikaWqeX3bFFW2h/FA0+Ics0rTme
+ bh=0+Y7fjQkHqv6/in+0kGUgUMDdPIygutNNHDvF2u/zhc=;
+ b=SoSYuX65zYjSLs8h82r8foq4P1OV428Pt/OMEo/MFwqGDDRov2ZvNkaQ9OH/lVSMqlPdvYrG4
+ st84mL0EjQCBSX/XQMZ5D6SFu689YibEpoFGuvGvqB45ZSSe14b64xw
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,86 +160,83 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Private zones have zero watermarks, because no kswapd ran to restore
-them. Private nodes that permit reclaim now run kswapd, so give their
-zones low and high watermarks again, as kswapd thresholds.
+mbind(MPOL_MF_MOVE), migrate_pages() and move_pages() act only on folios
+on common memory.
 
-Their minimum watermark stays 0, because private memory holds no
-emergency reserve.
+N_MEMORY_MEMPOLICY nodes are the nodes memory policy and explicit
+migration may target - so let them act on those private node folios.
 
-A non-zero minimum would only be a band that private __GFP_HIGH or
-realtime requests could dip into, and it would throttle direct reclaim
-on a private ZONE_NORMAL node to protect a reserve that no one can use.
+Add folio_allows_mempolicy(), which requires the folio's node to permit
+memory policy, and use it instead.
 
-Private nodes without N_MEMORY_RECLAIM keep zero watermarks.
+Memory on other private nodes is still left alone:
+ - move_pages() refuses to migrate it.
+ - mbind(MPOL_MF_MOVE) and migrate_pages() skip its folios.
 
-Leave private zones out of si_mem_available()'s low watermark sum,
-which bounds the common page cache and slab that must stay.
+Cpuset migration still never acts on private nodes. It is not explicit
+migration but a side effect of a cgroup write, and it passes only
+common source and destination nodes, so it never queues private folios.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 15 +++++++++++----
- mm/show_mem.c   |  7 +++++--
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ mm/internal.h  | 7 +++++++
+ mm/mempolicy.c | 4 ++--
+ mm/migrate.c   | 2 +-
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a70fe2961d21..a092b719bb70 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6809,7 +6809,7 @@ static void __setup_per_zone_wmarks(void)
- 	 */
- 	for_each_zone(zone) {
- 		if (!is_highmem(zone) && zone_idx(zone) != ZONE_MOVABLE &&
--		    !node_state(zone_to_nid(zone), N_MEMORY_PRIVATE))
-+		    node_state(zone_to_nid(zone), N_MEMORY_COMMON))
- 			lowmem_pages += zone_managed_pages(zone);
+diff --git a/mm/internal.h b/mm/internal.h
+index 4904aa1e4f98..1d346dac7853 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -110,6 +110,13 @@ static inline bool folio_allows_reclaim(struct folio *folio)
+ 	       node_state(folio_nid(folio), N_MEMORY_RECLAIM);
+ }
+ 
++/* May userspace NUMA operations act on this folio's memory? */
++static inline bool folio_allows_mempolicy(struct folio *folio)
++{
++	return !folio_is_zone_device(folio) &&
++	       node_state(folio_nid(folio), N_MEMORY_MEMPOLICY);
++}
++
+ /* mm/vmscan.c */
+ unsigned long zone_reclaimable_pages(struct zone *zone);
+ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 1e3a39e2cced..42afffa0e740 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned long addr,
+ 		return;
  	}
- 
-@@ -6817,8 +6817,8 @@ static void __setup_per_zone_wmarks(void)
- 		u64 tmp;
- 
- 		spin_lock_irqsave(&zone->lock, flags);
--		/* No kswapd runs for a private node to restore watermarks. */
--		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
-+		/* Nodes that reclaim does not serve carry no watermarks. */
-+		if (!node_state(zone_to_nid(zone), N_MEMORY_RECLAIM)) {
- 			zone->_watermark[WMARK_MIN] = 0;
- 			zone->_watermark[WMARK_LOW] = 0;
- 			zone->_watermark[WMARK_HIGH] = 0;
-@@ -6829,7 +6829,14 @@ static void __setup_per_zone_wmarks(void)
+ 	folio = vm_normal_folio_pmd(walk->vma, addr, pmdval);
+-	if (!folio || !folio_is_common_memory(folio))
++	if (!folio || !folio_allows_mempolicy(folio))
+ 		return;
+ 	if (!queue_folio_required(folio, qp))
+ 		return;
+@@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigned long addr,
+ 			continue;
  		}
- 		tmp = (u64)pages_min * zone_managed_pages(zone);
- 		tmp = div64_ul(tmp, lowmem_pages);
--		if (is_highmem(zone) || zone_idx(zone) == ZONE_MOVABLE) {
-+		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON)) {
-+			/*
-+			 * Private memory holds no emergency reserve: only
-+			 * private requests reach it, and they are denied
-+			 * reserves. LOW and HIGH remain as kswapd thresholds.
-+			 */
-+			zone->_watermark[WMARK_MIN] = 0;
-+		} else if (is_highmem(zone) || zone_idx(zone) == ZONE_MOVABLE) {
- 			/*
- 			 * __GFP_HIGH and PF_MEMALLOC allocations usually don't
- 			 * need highmem and movable zones pages, so cap pages_min
-diff --git a/mm/show_mem.c b/mm/show_mem.c
-index 1ff750df3df3..218877a0dbf1 100644
---- a/mm/show_mem.c
-+++ b/mm/show_mem.c
-@@ -56,8 +56,11 @@ long si_mem_available(void)
- 	unsigned long reclaimable;
- 	struct zone *zone;
+ 		folio = vm_normal_folio(vma, addr, ptent);
+-		if (!folio || !folio_is_common_memory(folio))
++		if (!folio || !folio_allows_mempolicy(folio))
+ 			continue;
+ 		if (folio_test_large(folio) && max_nr != 1)
+ 			nr = folio_pte_batch(folio, pte, ptent, max_nr);
+diff --git a/mm/migrate.c b/mm/migrate.c
+index f7177cf024de..64c8245dbb3d 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2347,7 +2347,7 @@ static int __add_folio_for_migration(struct folio *folio,
+ 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
+ 		return -EFAULT;
  
--	for_each_zone(zone)
--		wmark_low += low_wmark_pages(zone);
-+	/* Only common zones bound the page cache and slab that must stay. */
-+	for_each_zone(zone) {
-+		if (node_state(zone_to_nid(zone), N_MEMORY_COMMON))
-+			wmark_low += low_wmark_pages(zone);
-+	}
+-	if (!folio_is_common_memory(folio))
++	if (!folio_allows_mempolicy(folio))
+ 		return -ENOENT;
  
- 	/*
- 	 * Estimate the amount of memory available for userspace allocations,
+ 	if (folio_nid(folio) == node)
 
 -- 
 2.56.1
