@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079642;
-	b=pzLPA6f4oEJxEcpGdy90//ZRw96NGDwpK67QaoN1nWjBdw7M2fj7JUNojjFdyjCIcD/4
-	 AFSwyaQEtfL0arFjVWFmWhDUPIgZRSFHQzoDC3U9QOz8HEsQHTxJtNSKbMxAAS+L4RuqJ
-	 YchRoLE2R1UQBotpOLEKpNXJyTm4+vz9QnAq8DCrfw850qW/OW6xyp3r+2QBSAg5NcRTJ
-	 eJFjTxKSh2t/a8jdfLuMOi8dslAC7zc94/f1ldFoBygNyynujPCMab2OOr1Niqzzw5TVP
-	 V0o50jmv+MAYQYctFH05S98cEiUl9JvKfa+vXY3qhT9IYs4rmq9NwN2pN2dcyQYBMBg==
+	t=1797079643;
+	b=fcApF304kjd54fE3YCPT2irARp9at495bABJo+ayGI25nFLHJt6kgQqlsgR5ylnG9weJ
+	 ekkhHCRSiKBLh8Pw/y9M7SNCJ0c6MkfzESZaVan8TPkOdVEIQP6KAOZg8aXFjZQzzDe17
+	 X1PONOj3FAbQwlQMYilEXE65i/wrs1ZIEFaDlQS8O8mZANDppvRAaFkKb8bgy7TKPUJV/
+	 6ksVi4AemSeEge8VSVglUl5ZiEh1yUixHF3244HkEbRs6/dmMeOcy89RxmAiGGftL1kwz
+	 RKKE30NgG5ldG5p96+tWjhMuHcjaxUN7d7OWEWIbvXJEJnHVocGAJAtjrvmSYxnhsfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079643;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=cEVLLyEyxBLvh+tlvPYcjZzbVgMTTSXIur+o2G05A+0=;
-	b=lMD5QxC3ULLueIvwWfQ90Wbl2U5LHMLuXwBHvrqAISNY1QbhXrJxRSeeetXefr6yDDyX
-	 ERzWqUSgZHcMID70KPYhdXtyHzM8kMBqkIOOo+D3IKqprmjfJk05joq8W7zksitL0sCSu
-	 MIjA7W+xF6yFQIyMFTtmAaCTgsZIf2/oJ+g3M94Jy9LLYBzNPGWQy8k2AO1o5DkwsB4eB
-	 Gdut8M5rmXw5AqR+fThVIdXDcDJIQjdv7BvZDpSKUkOF+kPoPMMIJW6VhuokjdtIH/70g
-	 w1bZpWzcj17d3n6DpimbBnk57BJKeXgmPUIoklyiW2sbV6FLnQV/v7gKYK8CK62m2yA==
+	bh=GZj/+k5GyzFbyb4GnlsvoazPapnSbdZu8k4UwsC3XQo=;
+	b=SW75RbquJOjks5m9/yfGDm66PWunb5bPstvQM7mBnmO1IfZyNU7xFwIEbxxSEIsfkZJb
+	 LlxNPlra4nlojl2W2OWRZhncmhX9T3zyC8a/VSe7KmdchAwli6PTjvrp4bCXPaLCAyd6x
+	 pRz8jm2H7+ipfqB91VWVWv5lVaRjZOxXge4V5F3jB8Lhxqbgdo6coDWuFhHYXYxxwZbdi
+	 K2OMDOxRFjlBT1lKYF0oOQuLLFuz6VpYNijJH7C+LDxzVcnsu/jhGiFBt0jeNNVhksv12
+	 ME3nJyi8oBMzEESsYNIYvhsCr0F3HWyD0oSrngoRTedRLsKjCfFM+6xOlhpZ8UdfrAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qPJimXdh;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tNFNuDRA;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 752F5606A33C
-	for <driver-core@lists.linux.dev>; Sat, 12 Dec 2026 12:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752F5606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57449606A691
+	for <driver-core@lists.linux.dev>; Sat, 12 Dec 2026 12:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57449606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qPJimXdh
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tNFNuDRA
 Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 916FB20B7168; Sat, 12 Dec 2026 04:47:16 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 916FB20B7168
+	id 684D220B716D; Sat, 12 Dec 2026 04:47:17 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 684D220B716D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797079636;
-	bh=cEVLLyEyxBLvh+tlvPYcjZzbVgMTTSXIur+o2G05A+0=;
+	s=default; t=1797079637;
+	bh=GZj/+k5GyzFbyb4GnlsvoazPapnSbdZu8k4UwsC3XQo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qPJimXdhoH8g5xvT/d54dYQjSu/NZnBdGJqDTcbPjNrfZh1G2qyX4iB0W+Fqds/v7
-	 +kSJRgTShjXPp6wDFAtnWIPBUxhpZ2znz07k5ULjwwGbGkxk4PdQ6PFqkrqocrXWWd
-	 fLeGXgFSvi5SGrqjy93+et/s0pCPErbrZmKfh05M=
+	b=tNFNuDRAPwv5OhsxE1BvhSVutDRTaGPWI0rAGo4tDk46fn6fGnPuNEC9aBHYIDqkt
+	 HNknbawti+SiXdYUuzzpnNrvlbL98WdwkOGdQvcl4lC9izY2og57ZAIsgl7FyU6p87
+	 E4+zR+mU8u58wB+6Qqsh/m4REQKR3y2E4VfJhkt0=
 From: Saurabh Sengar <ssengar@linux.microsoft.com>
 To: Thomas Gleixner <tglx@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>
@@ -74,9 +74,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	will@kernel.org,
 	tatashin@kernel.org,
 	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [RFC PATCH 2/7] x86/PCI: Enable IO ECS on all CPUs in parallel
-Date: Sat, 12 Dec 2026 04:46:10 -0800
-Message-ID: <20261212124607.1623011-11-ssengar@linux.microsoft.com>
+Subject: [RFC PATCH 3/7] x86/mce: Set up the online hotplug state on several CPUs at once
+Date: Sat, 12 Dec 2026 04:46:11 -0800
+Message-ID: <20261212124607.1623011-12-ssengar@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
 References: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
@@ -89,46 +89,102 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1564; h=from:subject; bh=jaVy18dXxh5Pi7n8ok+j/jyRiVDnlZHEWdDpoVUbBic=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlncTudL6bsU+93p/11hMfk4AzR1W0Of/9UIh/u77w3Zfd NZtOdZSyMIhxMMiKKbL0rcw601H7vzjo1CxPmDmsTCBDGLg4BWAiBxcx/HcO6Pcpy+2aefnoZs1Uxr Lrx096B+3+fXhDk0xK9TY9KTtGhgOXVBJVyxYLl171zAhJWbNCeH5J5Jz4NWXZHNdb0lKzGAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3904; h=from:subject; bh=mA/Lgw8Ev9oNR/6bbgShaO8qtAJB7ThhFLY+BtuftFQ=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlncSn8FXdenStssT2wltjTn7t0NzX3T7vL7oejzYPuL73 /aSdHaUsDGIcDLJiiix9K7POdNT+Lw46NcsTZg4rE8gQBi5OAZjIDn2G/8lxG/krStKXJ3FtSzvPfj VyfniLddh21/ry5IXPNTQbahkZHjTOCxLX5EjfwJUUzHtqIuflaYzl3vYuCy4rPVZITvXmAwA=
 X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
 Content-Transfer-Encoding: 8bit
 
-pci_io_ecs_init() sets up a hotplug state whose startup callback enables
-access to the extended config space through IO ports on the CPU it runs
-on. While setting up the state, the callback runs in the hotplug thread
-of each CPU in turn. The callback itself only reads and maybe writes an
-MSR, so most of the time goes into waking up the hotplug threads and
-waiting for them, one CPU after the other. In a VM with 640 vCPUs this
-takes about 40 ms.
+mcheck_init_device() sets up the hotplug state whose startup callback
+creates the machinecheck device of a CPU and enables MCE thresholding
+and the polling timer on it. While setting up the state, the callback
+runs in the hotplug thread of each CPU in turn, which takes about 90 ms
+in a VM with 640 vCPUs.
 
-The MSR is NB_CFG, which can be shared by the cores of a node. But the
-callback only ever sets the same bit in it, and nothing else in the
-kernel writes NB_CFG while the callbacks run, so the callback can safely
-run on several CPUs at the same time. Use cpuhp_setup_state_parallel()
-to run it on all CPUs at once. In the same VM, the time drops to less
-than 10 ms.
+Apart from creating sysfs files, the callback only works on the CPU it
+runs on, so it can run for several CPUs at the same time. Use
+cpuhp_setup_state_parallel() to do that. Creating the sysfs files takes
+kernfs_rwsem for writing, so running the callback on many CPUs at once
+mostly adds contention on that lock. Limit it to four CPUs at a time,
+which is meant as a conservative value rather than one tuned for a
+particular machine.
+
+On AMD, mce_threshold_create_device() also creates the sysfs files of
+the threshold banks. It formats their names in the static buf_mcatype[]
+and sets up the shared default_attrs[] for each block before adding its
+kobject. Add a mutex so that CPUs doing that at the same time don't step
+on each other. Removing the kobject of a block walks default_attrs[] as
+well, so also hold the mutex while removing the banks already created
+when creating one fails. At the end, the function may also set the
+global mce_threshold_vector, so only drop the mutex after that.
+
+In the same VM, mcheck_init_device() then takes about 40 ms.
 
 Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
 ---
- arch/x86/pci/amd_bus.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/x86/kernel/cpu/mce/amd.c  | 12 ++++++++++++
+ arch/x86/kernel/cpu/mce/core.c |  8 +++++---
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/pci/amd_bus.c b/arch/x86/pci/amd_bus.c
-index 342371081f60..6ebc334e2c2a 100644
---- a/arch/x86/pci/amd_bus.c
-+++ b/arch/x86/pci/amd_bus.c
-@@ -388,8 +388,9 @@ static int __init pci_io_ecs_init(void)
- 	if (early_pci_allowed())
- 		pci_enable_pci_io_ecs();
+diff --git a/arch/x86/kernel/cpu/mce/amd.c b/arch/x86/kernel/cpu/mce/amd.c
+index 35c6fe425112..e46ce1edff26 100644
+--- a/arch/x86/kernel/cpu/mce/amd.c
++++ b/arch/x86/kernel/cpu/mce/amd.c
+@@ -230,6 +230,15 @@ static const struct smca_hwid smca_hwid_mcatypes[] = {
+ #define MAX_MCATYPE_NAME_LEN	30
+ static char buf_mcatype[MAX_MCATYPE_NAME_LEN];
  
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "pci/amd_bus:online",
--				amd_bus_cpu_online, NULL);
-+	ret = cpuhp_setup_state_parallel(CPUHP_AP_ONLINE_DYN,
-+					 "pci/amd_bus:online",
-+					 amd_bus_cpu_online, NULL, 0);
- 	WARN_ON(ret < 0);
++/*
++ * Creating the sysfs files of the threshold banks uses buf_mcatype[] and
++ * default_attrs[], which are shared by all CPUs. Removing the banks again
++ * when that fails walks default_attrs[] as well, and setting up a CPU
++ * may also set the global mce_threshold_vector. Serialize all of this, as
++ * mcheck_init_device() sets up the CPUs online at boot in parallel.
++ */
++static DEFINE_MUTEX(threshold_mutex);
++
+ struct threshold_block {
+ 	/* This block's number within its bank. */
+ 	unsigned int		block;
+@@ -1273,11 +1282,13 @@ void mce_threshold_create_device(unsigned int cpu)
+ 	if (!bp)
+ 		return;
  
- 	pci_probe |= PCI_HAS_IO_ECS;
++	mutex_lock(&threshold_mutex);
+ 	for (bank = 0; bank < numbanks; ++bank) {
+ 		if (!(this_cpu_read(bank_map) & BIT_ULL(bank)))
+ 			continue;
+ 		if (threshold_create_bank(bp, cpu, bank)) {
+ 			__threshold_remove_device(bp);
++			mutex_unlock(&threshold_mutex);
+ 			return;
+ 		}
+ 	}
+@@ -1285,5 +1296,6 @@ void mce_threshold_create_device(unsigned int cpu)
+ 
+ 	if (thresholding_irq_en)
+ 		mce_threshold_vector = amd_threshold_interrupt;
++	mutex_unlock(&threshold_mutex);
+ 	return;
+ }
+diff --git a/arch/x86/kernel/cpu/mce/core.c b/arch/x86/kernel/cpu/mce/core.c
+index 875099790ea9..be3680aea3b4 100644
+--- a/arch/x86/kernel/cpu/mce/core.c
++++ b/arch/x86/kernel/cpu/mce/core.c
+@@ -2829,10 +2829,12 @@ static __init int mcheck_init_device(void)
+ 
+ 	/*
+ 	 * Invokes mce_cpu_online() on all CPUs which are online when
+-	 * the state is installed.
++	 * the state is installed. Do that on up to four CPUs at once.
++	 * Creating the sysfs files takes kernfs_rwsem, so more CPUs
++	 * mostly add contention.
+ 	 */
+-	err = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "x86/mce:online",
+-				mce_cpu_online, mce_cpu_pre_down);
++	err = cpuhp_setup_state_parallel(CPUHP_AP_ONLINE_DYN, "x86/mce:online",
++					 mce_cpu_online, mce_cpu_pre_down, 4);
+ 	if (err < 0)
+ 		goto err_out_online;
+ 
 -- 
 2.43.0
 
