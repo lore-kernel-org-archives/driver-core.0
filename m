@@ -1,85 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079646;
-	b=Z2uStppveEqBWH/NrEcu2P1fBCBhcveJgfr67XqZBXAo5U/L2yIMOVBgmRC3pYlH2bSb
-	 ErsJmKJkAhFAbUFhmTX9/fzjd/LUVhilLOSUVRDKQRsZP720ugYFAflqPuLvTb3TwZC+z
-	 bqbr0lAxXxJJcs/6ChXsQx5OZRy3hzJkqyrW8mIV8IUwMTcS/Eqxhoo7xPOEW7NNdGCIh
-	 P4MlYt1iHHHfbok4XpdRLMOwf+LusnuHVgpF38VYiEFUXNit4fso4BavmhyqvFRWdTYru
-	 tDe/XZXOn9m3Ic/MVqrxEazjbkGxhY2/Ysz9ubKBJMsrVNnjzxVJswylziIdWkUuKjA==
+	t=1797089336;
+	b=shTm84RNo2P68n/SezHsvlMWD1jMYP2l30MEOSyo9X31H4yPvrX380CWYQsWie5qtEF0
+	 xZcWhaAe0VtCf+eWFQNvualuGjZ3seRh3ceDfWmCQ/PWyvr463dSA6ZrKRfUwckz8oDdu
+	 8jEoCvzFVN/lQGfP4Y7tR66YN+KyYGrMpAWTMUK/V4vroyjaWRvEjHFmzvPBRmxX0E6oc
+	 TS1bw7c/h5Wvxb2jVxiD9kCvt9+OTOhgFcmdslv81dXBxDvs6KKOQaMa86VLuK/fwqZpL
+	 8P9CcCoxjV9vTduyBDhUjbeFhhHXjqEbXGIqHpAjcxkzOUFqe3djFu/EXmuRvUcZq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079646;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=Axv8pZXVAx7RHkud4/Ot86tBW6IxiPDfqVBZCfdQLMI=;
-	b=lOBiewMmtAVY+RpWiCikZg+spZSS+KDSlHr4kjKVtlXqnwY7UuHq5SFAPjtI201Qm0Ak
-	 oJAPmFp4E5jpmxcw37XaJ0ng+QwpGPd3fNFtFlv5rAH+4MpdswCHGH61vOaiBavB6amAG
-	 EDuDoYXea9xrzi7mkfJY4XkPsnFJ/6Wx80+h5b0F9Uxc+VuFcaVKL7w4NuNwpGjCrLynJ
-	 ubJnYPKKeQ4JdLvUn02yMYjKR0bpyZIYVbObP3EfQt/bTdoyqy52g1mdWzsVpVdhpn5s2
-	 9kBIoalu7GTvBerrXNCcy7P04xG+9mS3a3bSeT/oYbEzNTtZ5AVPJB5S54MO/UnZjZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	b=wMQyvgorX7c8CdBBecajJFALsjl8me9b5LoX8nyuTF0NPpCXCWKJNhBQheKiOgtiBjAj
+	 ps6kcKfqWZ+h6mlMT4OXio/iHJMgmlv7UTRjABeSMQa/5e3ioPMHZGf7HoRwsBwYgo8FC
+	 DLaodGqijt9Z1AMvIr2fYuTyztLAZoM0rm3cP1eEj1N9slwP8K3c5Jkzh3vBePeiVevLB
+	 9aooju9FlgEMBQgiE3wtvvu1hu/I8t3sbuq0zCClumWL8vDUMWwDHaVDlqdEZ6iSBpuuZ
+	 ijvswWDzgFNrb/uThJWLVLZ/4L/J62JT/QDO5UzsoG8DhKn1bisF5wAkY5ZMsy1f+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OetaukU3;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 600D660A2616
-	for <driver-core@lists.linux.dev>; Sat, 12 Dec 2026 12:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600D660A2616
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B10606A33E;
+	Sat, 12 Dec 2026 15:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OetaukU3
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 59C4720B716E; Sat, 12 Dec 2026 04:47:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 59C4720B716E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797079641;
-	bh=Axv8pZXVAx7RHkud4/Ot86tBW6IxiPDfqVBZCfdQLMI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=OetaukU3vKho4AAnYe3wkD2PzNNMcPM4499yMck443jk/HaGuQ9Ebd2rPSp/YoFoY
-	 g1evMJwW/oOp+SwQb3JslYVNvABGtql4y3uxkiZ3NPjdKg5EGNQLnuBa36JJB2LYnU
-	 BDPT7DwqetwGRlWpcSK0FleTkdUrmei/U+O8saBc=
-From: Saurabh Sengar <ssengar@linux.microsoft.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	ssengar@microsoft.com,
-	srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com,
-	dwmw2@infradead.org,
-	epetron@amazon.de,
-	will@kernel.org,
-	tatashin@kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [RFC PATCH 7/7] Drivers: hv: vmbus: Use cpuhp_setup_state_parallel()
-Date: Sat, 12 Dec 2026 04:46:15 -0800
-Message-ID: <20261212124607.1623011-16-ssengar@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
-References: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fb5b1h+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845701F00936;
+	Sat, 12 Dec 2026 15:28:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797089336;
+	bh=dwThVCITnVeMcP9VQf2Ji3YU2MPib8foS0UihKWhcRo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fb5b1h+p+7QKt212YPNVojbOrDCxUdUkpY8uxnAnDJaDMCYgzxf++MvOcCDBdJq8/
+	 AMW59txOspTHbYqhdKwBKQ3uex1qe+fky/LfNWhv2vjcFcL1OEKx0Id3DoW1iog+gZ
+	 nuU7/tCVGXnjTd5ep7zXPNuepysTT5GbAFdaY24mcagOCFM5YkaGZFcbOeikSonQKa
+	 oqxoUDPi+UEFaLgOPpB4P3WbBI17s2LIFl5jITMLV5iQUP9uOHReTO1j5gOnmUXS3j
+	 NLozfAgYK/MjEkOgbpbd4ScnqEyUWNd0PeRLNsWOlsm+F/htxubd4OlsJLIjxwZPjT
+	 58qkEApBIseOA==
+Date: Sat, 12 Dec 2026 16:28:47 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -89,101 +70,76 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3435; h=from:subject; bh=x+8y/HK61vNlGcMTIvk2g7rtprwCJhtfXLaSDnOq60E=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlnaQtnvlIXOn+Elh9yMTJx+an2N01Kwpmyz1YG19SdSzu s+j8jlIWBjEOBlkxRZa+lVlnOmr/FwedmuUJM4eVCWQIAxenAEzkbhvD/3hZ/z11mStCtRgLD1Rck3 kgWJw4yXxmX6Zy5laWgLz5KowMPS8mTXXLKpESOs6+8QV/3v0r7Fq7snbo18lPmz4zKKSNCwA=
-X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kqk5htd3kjchfvjj"
+Content-Disposition: inline
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-vmbus_alloc_synic_and_connect() initializes the SynIC on all online
-CPUs by queuing a work item on each CPU and then waiting for all of
-them. Commit 87c9741a38c4 ("Drivers: hv: vmbus: Optimize boot time by
-concurrent execution of hv_synic_init()") added this because doing it
-on one CPU after the other made hv_acpi_init() take about 3 seconds on
-a system with 1780 CPUs. The hotplug state for CPUs coming online later
-is then registered without invoking the callbacks.
 
-cpuhp_setup_state_parallel() now provides the same thing: it registers
-the hotplug state and invokes the startup callback at the same time on
-all online CPUs that have reached the state, which are the CPUs
-cpuhp_setup_state() would invoke it on. Use it instead of the
-open-coded version. hv_synic_init() now runs in the hotplug thread of
-each CPU, which is also where it runs when a CPU comes online later.
+--kqk5htd3kjchfvjj
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax1nWvlI-uZIE6DF@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+MIME-Version: 1.0
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-This doesn't change the boot time. In a VM with 640 vCPUs and the VMBus
-driver built in, hv_acpi_init() takes about 13 ms before and about 14 ms
-after this change.
+Ping^2
 
-The conversion also avoids leaving the SynIC enabled when registering
-the hotplug state fails. Previously, hv_synic_init() had already run on
-all online CPUs at that point, and hv_synic_free() freed the message and
-event pages while the SynIC still pointed at them. On arm64, the per-CPU
-VMBus IRQ was also left enabled when vmbus_bus_init() freed it, which
-triggers a WARN in free_percpu_irq(). cpuhp_setup_state_parallel()
-doesn't invoke the callbacks when it can't register the state.
+Hi Kees, Andy, Steven,
 
-Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
----
- drivers/hv/vmbus_drv.c | 39 ++++++---------------------------------
- 1 file changed, 6 insertions(+), 33 deletions(-)
+Are there any issues with the patch set?  Or is it just lack of
+maintainer/reviewer's time?
 
-diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index c8330fffb138..dceae9af8588 100644
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -1400,48 +1400,21 @@ static irqreturn_t vmbus_percpu_isr(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
--static void vmbus_percpu_work(struct work_struct *work)
--{
--	unsigned int cpu = smp_processor_id();
--
--	hv_synic_init(cpu);
--}
--
- static int vmbus_alloc_synic_and_connect(void)
- {
--	int ret, cpu;
--	struct work_struct __percpu *works;
-+	int ret;
- 
- 	ret = hv_synic_alloc();
- 	if (ret < 0)
- 		goto err_alloc;
- 
--	works = alloc_percpu(struct work_struct);
--	if (!works) {
--		ret = -ENOMEM;
--		goto err_alloc;
--	}
--
- 	/*
--	 * Initialize the per-cpu interrupt state and stimer state.
--	 * Then connect to the host.
-+	 * Initialize the SynIC on all online CPUs in parallel and register
-+	 * the callbacks for CPU online/offline. Then connect to the host.
- 	 */
--	cpus_read_lock();
--	for_each_online_cpu(cpu) {
--		struct work_struct *work = per_cpu_ptr(works, cpu);
--
--		INIT_WORK(work, vmbus_percpu_work);
--		schedule_work_on(cpu, work);
--	}
--
--	for_each_online_cpu(cpu)
--		flush_work(per_cpu_ptr(works, cpu));
--
--	/* Register the callbacks for possible CPU online/offline'ing */
--	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN, "hyperv/vmbus:online",
--						   hv_synic_init, hv_synic_cleanup);
--	cpus_read_unlock();
--	free_percpu(works);
-+	ret = cpuhp_setup_state_parallel(CPUHP_AP_ONLINE_DYN,
-+					 "hyperv/vmbus:online",
-+					 hv_synic_init, hv_synic_cleanup, 0);
- 	if (ret < 0)
- 		goto err_alloc;
- 	hyperv_cpuhp_online = ret;
--- 
-2.43.0
+I wouldn't normally be concerned with my patch taking time to get
+merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+about it (I don't want to be blocking Bartosz's work).
 
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--kqk5htd3kjchfvjj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdaC8ACgkQ64mZXMKQ
+wqmdew/+LoiDeqt99ZNF62XIUN6EmJLPNMzjw+H0p5w8WiJlZNcFLcpe4Icsstg+
++k/UuFLq8KXSPFDpXkfamvIC9xf/Ssi04ryDsRGohKNNjoRdPzQXzvXkpdlghLJt
+O2WsnhiLlGshIvEId/6lBn2BS3henMm5s4jN3S9yKcNgmhHCgeKbWNmKMsvFcwZQ
+3Hq2+nn2Ae+pW7FNRRLQovzugBf03HGBZ7bEauF9vtzkKJufjByoUcf38MEpBh2e
+zZqRcd7R8ctXhEDZIe/lx8kLQtl45zru0Eirk6mQ8NAyzQtwxkidi5K3Q2zavsBm
+Aa//dHJ7VTe6Tj4dyoovsPcDXF61i0EhNPSJ/VFoSvlYpLcuXZymyj+pp3j0Y0OL
+FZVp2buFElWrwgt2mCkNkLx8OGfZtnLzjJGhL9ivSezN9svq1zVnAOwldHUwO7X5
+/JA2t1pwX5RDrYYj7nI4qg95Rtv12gqCSoK4hj7HFGvA+WalreKpIp6vkCxez5CT
+Btv0te+dleRJZISaK1iL12AKgo9QeaHw+rSvLabbRKRZWOepQ0TEoqXGhIdP/0Ap
+5k5pKWI24ZJqHWUH93LO3HwZotLSu6gtW4TQbg9Nfmi1TuZYfR5pomiWtsJO9G38
+Ni3AaHzr/MakT2vEF4/SYhOaF0FlJMOB6d72sWMvRyO26UKv2rI=
+=vB3c
+-----END PGP SIGNATURE-----
+
+--kqk5htd3kjchfvjj--
