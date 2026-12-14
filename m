@@ -1,45 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247352;
-	b=lbFOyn0Pvj9eilRPACeuDRq85J9w8Bh7mfLBM1317IdFxoSsXGEC1eDfNVmy1wEjHOUK
-	 FN95eeZH2QdC/pBoEHK78TFR5WA9Q9kGAqfaRIXZdCLpFvJm2besJdLAAxpaBaWB7BoZH
-	 zfp/Pg8h8RmSzS0ZLMreA9zhOoaIT6I48v6FiiWOIEyLZ8XD9XOkmH40T+nm2RCXawYOn
-	 mGdys2l9ki4R2my0olmk0JzH5H3HtF6EAIiG+agtSewUHx9N7dLBsiZPtFowRn/omXSIl
-	 gvwqJApttH3BF1zgCiaTHDIqgB+t+XEMrz5G+O4pm4qbw7l1M4mRfIJWMDDwchkBQUA==
+	t=1797253048;
+	b=jXDUw+KrvTmEGxR2US9vxg1FKNdmxcaJ9YDldIND3TxrY66pyAYDqeQgkQLhTXaQTfm3
+	 lBPBN7c9zudSy3F0xUwYkdNg9ZvSAuqbfDGhgExJ95XeK0sa/K9XIejcoDMouRaN57bt3
+	 N3KlGHFJ+Jdvwxi87rx2hpQDYXe6YCePTd00NAKy5NJze94jf21s7INwhju2NsFxwSFFN
+	 2Ja4T3h46OKmwpYxTA1SFcXsjecgyCrjKqCLJMon0idFDa7cVPdYcf2lUaqkk4cHX5ghG
+	 jqtjdQlylB7SsLrahucAvVVRpzvN8tfTK6NfDhi4lNiTjGKLl0xhsuhs4njcQkV0wFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247352;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253048;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
-	b=Zs0uqFSF79eCv+ei6l5fM3rtE1tuJVnmXtJyDDddlZiiwPld2+HL0eQ5UiQQXEMCxvYC
-	 lL0HW9+TADcxFUVRbyia2hKKJap1q7I/w2rvH8S3BNKZUFt892c9U9vCq94h6cuHCtMn8
-	 SykuQs7eIU29bmtUKwnnowNbVgoWpIp59vmjbAdSr3k5cxTbZAcrOWGqtetSLA+NhDm1u
-	 SJrqLIjtF9U9X90W6QX53qrCIrUk4sGc7W2mzk2KOTP43S0q9ty6+xzcLgB0iJWnYScr3
-	 CZ3/wDWrM7+y4NUg5/f8+941ClOTlv7P/u7PzkIHLrvy2Cy3UXqll26s4Ztb0Y30n9A==
+	bh=txhbTI2qQnJSrZczWJ3C0gorkFdZotmSzZ7g3v+ciqs=;
+	b=YNdxTySRIoKMONn1WnjOyswPsWBnOSbgAPcZwkMarr2rzNz/nPUtNbnpUGJC6IlhHO3A
+	 ce2SBDOoDDylaY4f+ABB8DNedjvJ+wA3uiTgVwLwUN+SfoAsofOBHS/iouQ1/tS9ii8XF
+	 70oSRzL9ep2y0JgqjmAvc2DjkNrTthGIHvoxlWfY1lDjpFoJpFamSR2Vg4IOapmWZ0Qwl
+	 ibeD0nOqy6a8HyOsxeQJPGOY/CKoMwUqTTahul1dq2EqRobnYxsz6iKzl0qU3eBOBbO01
+	 6zEWncPYnB5DNS+exmvr+cEOZD/SgvKLwDWeifqlJDIV6aOYf5ZoGomxui7+3jUk14g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/PQU9Dj";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wKoTCpnL;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B72A606A693;
-	Mon, 14 Dec 2026 11:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF9D606A327
+	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 12:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF9D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/PQU9Dj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C741F01569;
-	Mon, 14 Dec 2026 11:22:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247351;
-	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=L/PQU9DjdQHAtJO0lIYxpTMiOkTo1ZxlP4TYHxwlQv/9X7FO5pTTpfV/xjrJ0LmsV
-	 sykQz2bZ9KiepQdw+tvk5NZPzlp5/GckaaDxqW4AcwokLQvzOEwLHiC4TYv0EM8x1j
-	 2U5ufP4KpRcXZ2diH8F8RTiu59qGYSG1Iqpdf6uDCxkcHUtai8+wCvUrW5mLk+pxM7
-	 3Gkip2UmBQNYCBJ1N/b+J2ZgIWIU9TXOui7uMWI68OpqHFltllOBkk6QPbPBtpC/N4
-	 htNzCYxIz2vpKue6EzQ3K6SEq7Nmbtm5P5XtEVA2LFttmc3J6IBi4nta9AFKnXZrCW
-	 tjzl0fIVIhv0w==
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wKoTCpnL
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id EA0AC177;
+	Mon, 14 Dec 2026 13:54:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797252877;
+	bh=EeuUS1pazmsJ652LOdNVvJw2+UI/bf1lEGxF2xVcIEA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=wKoTCpnLrBlK5sCbezYDMWaxZmHuNpuW4QjhnEOIqarZkWsLe4H0kDk1ZN2oDDNW1
+	 nVVFB75/1z/whCIpeQfVroA1cXd2Ks3byDDQvh6UZz8/GpcVWA/DHjcMD9nXdGFIP/
+	 SjaH7iRdDX+kPqQwq4EYpR8BkMHjwq8pL6Pn/RaI=
+Date: Mon, 14 Dec 2026 21:57:21 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <20261214125721.GJ2111496@killaraus.ideasonboard.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <20261214093856.GI2111496@killaraus.ideasonboard.com>
+ <2026121433-sliver-foam-c656@gregkh>
+ <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,111 +74,101 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 12:22:26 +0100
-Message-Id: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
- "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-gpio@vger.kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>, "Johan Hovold"
- <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261207033612.161242-1-tzungbi@kernel.org>
- <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <20261214093856.GI2111496@killaraus.ideasonboard.com>
- <2026121433-sliver-foam-c656@gregkh>
-In-Reply-To: <2026121433-sliver-foam-c656@gregkh>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
 
-On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
-> On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
->> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
->> > [ +CC: Laurent and Jason ]
->> >=20
->> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
->> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
->> > > > Tzung-Bi Shih (4):
->> > > >   revocable: Revocable resource management
->> > > >   revocable: Add KUnit test cases
->> > > >   gpio: Leverage revocable for accessing struct gpio_chip
->> > > >   reset: Leverage revocable for accessing struct reset_controller_=
-dev
->> > >=20
->> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio=
- and reset
->> > > can go next cycle?
->> >=20
->> > I don't think this is ready yet. The interface and implementation does
->> > not have any Reviewed-by tags and the macros that change control flow
->> > stand out a mile.
+On Mon, Dec 14, 2026 at 12:22:26PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
+> > On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
+> >> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> >> > [ +CC: Laurent and Jason ]
+> >> > 
+> >> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> >> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> >> > > > Tzung-Bi Shih (4):
+> >> > > >   revocable: Revocable resource management
+> >> > > >   revocable: Add KUnit test cases
+> >> > > >   gpio: Leverage revocable for accessing struct gpio_chip
+> >> > > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> >> > > 
+> >> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> >> > > can go next cycle?
+> >> > 
+> >> > I don't think this is ready yet. The interface and implementation does
+> >> > not have any Reviewed-by tags and the macros that change control flow
+> >> > stand out a mile.
+> 
+> I did have a look at it over the weekend and used it to synchronize a char dev
+> against driver unbind in a class device implementation; please see more below.
+> 
+> >> > My concerns were mostly with the API and implementation, but I haven't
+> >> > had time to look at the reworked interface since the revert.
+> >> > 
+> >> > Others had more fundamental issues with the idea, not sure if anything
+> >> > has changed on that front since the updated interface. If the impression
+> >> > was that this is not going to go anywhere, that may explain why people
+> >> > haven't really paid attention to this yet.
+> >> 
+> >> For anything exposed to userspace, I think this API is a bad idea. And I
+> >> still haven't heard any convincing explanation why it would be better
+> >> than proper reference counting at the cdev level.
+> >
+> > But this is not _just_ a reference count issue, it's a "provide access
+> > to a reference counted device that is around in memory still, yet the
+> > backing device is gone" issue.  It wraps the complexity of using rcu for
+> > this (which is what rcu is good at), in a way that _should_ be simple
+> > for a subsystem to use.
+> 
+> Exactly, a reference count does not help to deal with a bounded lifetime model
+> that the driver model implies, we have to synchronize against driver unbind.
 
-I did have a look at it over the weekend and used it to synchronize a char =
-dev
-against driver unbind in a class device implementation; please see more bel=
-ow.
+That's what I meant. Sorry, I'm tired of repeating the same thing over
+and over again without anyone apparently listening. Every time the
+explanation gets shorter. Have you read previous discussions on the
+topic ?
 
->> > My concerns were mostly with the API and implementation, but I haven't
->> > had time to look at the reworked interface since the revert.
->> >=20
->> > Others had more fundamental issues with the idea, not sure if anything
->> > has changed on that front since the updated interface. If the impressi=
-on
->> > was that this is not going to go anywhere, that may explain why people
->> > haven't really paid attention to this yet.
->>=20
->> For anything exposed to userspace, I think this API is a bad idea. And I
->> still haven't heard any convincing explanation why it would be better
->> than proper reference counting at the cdev level.
->
-> But this is not _just_ a reference count issue, it's a "provide access
-> to a reference counted device that is around in memory still, yet the
-> backing device is gone" issue.  It wraps the complexity of using rcu for
-> this (which is what rcu is good at), in a way that _should_ be simple
-> for a subsystem to use.
+> Let's assume we have a class foo, then drivers want to be sure that after
+> calling foo_device_unregister() the subsystem guarantees that there are no more
+> callbacks from the class (i.e. fops callbacks) reaching into the driver.
+> 
+> For this, foo_device_unregister() would simply call
+> 
+> 	revocable_revoke(&fdev->revocable)
 
-Exactly, a reference count does not help to deal with a bounded lifetime mo=
-del
-that the driver model implies, we have to synchronize against driver unbind=
-.
+It unfortunately can't be that simple. At unbind/remove time you need to
+split this in two parts. First, a call is required to ensure that no
+*new* call from userspace can reach the driver. Then, drivers need to
+proceed to unblock ongoing userspace calls that may be waiting (for
+instance by stopping the device, synchronizing interrupts, and signaling
+wait queues or completions). Finally, a call is needed to wait for
+ongoing userspace calls to complete.
 
-Let's assume we have a class foo, then drivers want to be sure that after
-calling foo_device_unregister() the subsystem guarantees that there are no =
-more
-callbacks from the class (i.e. fops callbacks) reaching into the driver.
+> and all struct foo_device_ops callbacks can be guarded using revocable, for
+> instance:
+> 
+> 	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+> 	{
+> 		struct foo_file *ffile = file->private_data;
+> 		struct foo_device *foo;
+> 	
+> 		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
+> 		if (!foo->ops->ioctl)
+> 			return -ENOTTY;
+> 	
+> 		return foo->ops->ioctl(foo, ffile, cmd, arg);
+> 	}
 
-For this, foo_device_unregister() would simply call
+This part needs to be implemented at the cdev level where possible.
 
-	revocable_revoke(&fdev->revocable)
+> The other accessors, such as revocable_try_access_or_return_void(),
+> revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
+> 
+> Of course, this can also be implemented with raw SRCU etc., but this API makes
+> it more convinient.
 
-and all struct foo_device_ops callbacks can be guarded using revocable, for
-instance:
+-- 
+Regards,
 
-	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long a=
-rg)
-	{
-		struct foo_file *ffile =3D file->private_data;
-		struct foo_device *foo;
-=09
-		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
-		if (!foo->ops->ioctl)
-			return -ENOTTY;
-=09
-		return foo->ops->ioctl(foo, ffile, cmd, arg);
-	}
-
-The other accessors, such as revocable_try_access_or_return_void(),
-revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
-
-Of course, this can also be implemented with raw SRCU etc., but this API ma=
-kes
-it more convinient.
-
-Thanks,
-Danilo
+Laurent Pinchart
