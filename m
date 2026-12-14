@@ -1,48 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240566;
-	b=lhTa2iL2bRFPHvrVdmNGse9OLXrhkyaDu81rbWDDQAVxXSIdXHo49UkdlN/hN8sOFMwZ
-	 xxF+oDKQDaN5KzrGLa0wQuXLAi2aRWmmODWc3SGIShQQQlXZ5OWvBuT/8X4pBCy2IEnbP
-	 jUUDs64/VqS4y8f3PCgWL1Se+wdKM/MFlenOFqH9RhfsgZ5FNSz2EH4xjCc6Ay05go2CH
-	 ISn1lvk3kxQFO6ALP6bLZtRtGmLoN+xOl1H7EGbGmfUwch+CWnIXBDRRw2DrDBaoLjCL2
-	 KKvGFO7rs8BH3eFEAvwSaoW+WOO/OiY8EcB4f5V6JhqkjPtONUxlww6GY6gJeOdyVFg==
+	t=1797241143;
+	b=sChYuxdn9bVmF70yx7IcgTPRgr9aobXEBIyqqsPQGeyfU09UNAwqF8kKVt1P1GLIn5/p
+	 NXpVf0k+C7ptVJYO/spc5UTebyZBLjA6ExZPyWywmXdYgymVV3gyzw1veUgBFoBqxiu6O
+	 elcZLzjGibw2RP0b664tLPDwJ9eVWGvcuwB8k9j6K3OUEn8R1KderGs+RQM8xrsy2enxH
+	 MIofsrIReN67W+Gg5DrQao7JzY0uHqnzhnrrkJPwwO+1BoXWIvW9Djw7TmtQLqTlwFOT4
+	 infhzmN48rK8mr0oa2LYAABt57eXcYwjcDrrgbRwV08GIt8xO0BY6yt6XtthzjtsQPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240566;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YyWghKO3jMCOUKsif4qrVPx7+o/7SUBkCD21B0tQtP8=;
-	b=Z3NwaC+LTBuR8BovTECwP3GBEK4sAUi5ekFpIpLah/ye3foMVmwvXRFNlnjCNRYFaGHu
-	 O6RRNucSlqBi7BHeRclWOQTeXtfl/opEp//K8Gmu2tiWhn16jmGsm0c0ByxyfHg4POUMv
-	 RswG1SQ37hvg0eSCinAPPAgf92pd8GrlCcFB6HN2Fg+tlrXGSi8mueV5l8XZBRIaaVWQL
-	 8JMuD640wyCIDdcf9liu5AK+4OMzK9/epIkX007rfxWLRDOe2+zIeot8Iri8NQyw/xMWf
-	 f60gcby6qJuTrWjxqyMoS8/h5gskqmjLjUPA3AUcCEs1Qz+ej25ZLyo4RoZzlpKFULw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241143;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=IWIYn2NcUGbN0kND5A36lCsCEorIDNVRL/b23Ass0Fc=;
+	b=OzwYfCS8qnQtWiRi7ylLysGUDtb6x4kRGPkeyY/JNymnuHySTWEWF+8CH42zKT5rKk5M
+	 asZekM8jptwqW1pR49Pnw9iJ/KRiJdHMh7IEgvGIH/Jx4Mgo19HY8Buz4Ar2QVrF6aveW
+	 ZgNKS4HGm1TheoCg9KZxwRNpZ9p7h+868ZygOYby3+0mWxfejiZn587Q3QNNWXgBw9JTs
+	 /v+1mk9u4c4HdNvHoR47NsCIpbS8BzmP0eqXe2kbqN9W06pVU0Du+e19T4lPEf5WN4P37
+	 IO+5iTLv4uUzpCGoBLV+hKhKOzzKhDVhGMZsZsq2FCxlvHXIP0lZQ3M4nqfXG485EJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ilDtXePw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAE3606A31D;
-	Mon, 14 Dec 2026 09:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8967606A327
+	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 09:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8967606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ilDtXePw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82E01F01563;
-	Mon, 14 Dec 2026 09:29:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240565;
-	bh=YyWghKO3jMCOUKsif4qrVPx7+o/7SUBkCD21B0tQtP8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ilDtXePwLyqiHpDuYA+taNws7MdJAv0ANsKpEI7H8ITnB1Y0JaBbGVwQmJkx06GWT
-	 vu004KYFtWE0xExnhHtNIOhwn+INuUTo0ePuQNVfBAWLL5fMl44DOs+fAd8cUlwtgm
-	 eiv//sc1gUUUAIYRMtTV7czMV9x/pAOYPGl4bZKsNoqqjT1YmXKrE3NVD4itjtpmIo
-	 qMZ++BM79sugh4NCp/eIDpHEtB7/pIrJjyWdB//EataWyrOhuyC65WQA0V5NRCEEMk
-	 oto9pNYfgJQYhkoVaaF88mHBSN0zCZvB8oifGwdeYiwcLfL2g1o0BGggqyPVh6oGXf
-	 FeUdwQr28HLsA==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Mon, 14 Dec 2026 10:29:19 +0100
-Subject: [PATCH v6 1/2] PM: runtime: add additional suspend/resume metrics
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cS61bDHF
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 271CAC59;
+	Mon, 14 Dec 2026 10:36:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797240972;
+	bh=FXI37JUcm8biHgQV0LjUwQ0/KNRv0CuMNMWBW+nDHt4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=cS61bDHFpk79ogWb5t9XKc5yRJyVirzMzZ1YSdTyrTd/Em1yDa9g4FWy+r/t48eDm
+	 26uFYkc619vbQoIFknOMpqIDuiveHhxOH+aoWZ1N3SZS1e4fm+l1KWsazzIn/p2v9c
+	 7YeSveEckH654EMGlMtzEZQpQ76mFN1tUcHiqR0E=
+Date: Mon, 14 Dec 2026 18:38:56 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Johan Hovold <johan@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <20261214093856.GI2111496@killaraus.ideasonboard.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -52,215 +71,41 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-pm-runtime-summary-v6-1-838be855a575@kernel.org>
-References: <20261214-pm-runtime-summary-v6-0-838be855a575@kernel.org>
-In-Reply-To: <20261214-pm-runtime-summary-v6-0-838be855a575@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Samuel Wu <wusamuel@google.com>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797240562; l=7130;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=TuZBp9OnCaqraGCWWk2fKLdwm1wwFiWVU/QJJah0dZs=;
- b=3r7ix2Nz511eqTsaN9rdv6sLfQEgY+0VA5D/dWMaoSJNCbQ+1fpES8DeXUM9OqcBQ0INJb1uJ
- JfZlrl0jaxUAtlB1YW6dfKuLy5pvLJUdqUr0brjgjR8F1QklzxWoCCO
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 
-The current runtime PM accounting only tracks the total accumulated time
-a device spends in the suspended or active states.
+On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> [ +CC: Laurent and Jason ]
+> 
+> On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> > > Tzung-Bi Shih (4):
+> > >   revocable: Revocable resource management
+> > >   revocable: Add KUnit test cases
+> > >   gpio: Leverage revocable for accessing struct gpio_chip
+> > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> > 
+> > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> > can go next cycle?
+> 
+> I don't think this is ready yet. The interface and implementation does
+> not have any Reviewed-by tags and the macros that change control flow
+> stand out a mile.
+> 
+> My concerns were mostly with the API and implementation, but I haven't
+> had time to look at the reworked interface since the revert.
+> 
+> Others had more fundamental issues with the idea, not sure if anything
+> has changed on that front since the updated interface. If the impression
+> was that this is not going to go anywhere, that may explain why people
+> haven't really paid attention to this yet.
 
-Add tracking for the following metrics under CONFIG_DEBUG_FS, so they can
-be exposed through debugfs while avoiding overhead on systems without
-debugfs, and pack the tracking flags into the existing bitfield in struct
-dev_pm_info to avoid extra alignment padding:
-- resume_count: number of successful runtime resume transitions
-- suspend_count: number of successful runtime suspend transitions
-- last_suspended_time: duration of the most recent completed runtime
-  suspension cycle (ns)
-- min_suspended_time / max_suspended_time: shortest and longest completed
-  runtime suspension cycle durations to help detect power thrashing (ns)
-
-Update transition counters and suspension cycle tracking directly on
-runtime suspend/resume completions rather than on generic status updates,
-so in-flight transitions racing with pm_runtime_disable() are still
-accounted, failed callbacks and redundant pm_runtime_set_suspended() calls
-do not corrupt suspension residency, and initial probe resumes before any
-runtime suspend do not poison min_suspended_time.
-
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
----
- drivers/base/power/runtime.c | 62 ++++++++++++++++++++++++++++++++++++++++++++
- include/linux/pm.h           | 26 +++++++++++++++++++
- 2 files changed, 88 insertions(+)
-
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index 4e9c23059a40..de7ffaccb26a 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -103,6 +103,63 @@ static void update_pm_runtime_accounting(struct device *dev)
- 		dev->power.active_time += delta;
- }
- 
-+#ifdef CONFIG_DEBUG_FS
-+static void rpm_account_suspend(struct device *dev)
-+{
-+	dev->power.suspend_time = dev->power.suspended_time;
-+	dev->power.suspend_count++;
-+	dev->power.suspend_tracked = true;
-+}
-+
-+static void rpm_account_resume(struct device *dev)
-+{
-+	u64 duration;
-+
-+	dev->power.resume_count++;
-+
-+	if (!dev->power.suspend_tracked)
-+		return;
-+
-+	duration = dev->power.suspended_time - dev->power.suspend_time;
-+	dev->power.last_suspended_time = duration;
-+
-+	if (!dev->power.has_suspended_time ||
-+	    duration < dev->power.min_suspended_time) {
-+		dev->power.min_suspended_time = duration;
-+		dev->power.has_suspended_time = true;
-+	}
-+
-+	if (duration > dev->power.max_suspended_time)
-+		dev->power.max_suspended_time = duration;
-+
-+	dev->power.suspend_tracked = false;
-+}
-+
-+static void rpm_account_set_status(struct device *dev, enum rpm_status status)
-+{
-+	if (status == RPM_ACTIVE)
-+		dev->power.suspend_tracked = false;
-+}
-+
-+static void rpm_init_debugfs_metrics(struct device *dev)
-+{
-+	dev->power.resume_count = 0;
-+	dev->power.suspend_count = 0;
-+	dev->power.suspend_time = 0;
-+	dev->power.last_suspended_time = 0;
-+	dev->power.min_suspended_time = 0;
-+	dev->power.max_suspended_time = 0;
-+	dev->power.suspend_tracked = false;
-+	dev->power.has_suspended_time = false;
-+}
-+#else
-+static inline void rpm_account_suspend(struct device *dev) {}
-+static inline void rpm_account_resume(struct device *dev) {}
-+static inline void rpm_account_set_status(struct device *dev,
-+					  enum rpm_status status) {}
-+static inline void rpm_init_debugfs_metrics(struct device *dev) {}
-+#endif /* CONFIG_DEBUG_FS */
-+
- static void __update_runtime_status(struct device *dev, enum rpm_status status)
- {
- 	update_pm_runtime_accounting(dev);
-@@ -704,6 +761,7 @@ static int rpm_suspend(struct device *dev, int rpmflags)
- 
-  no_callback:
- 	__update_runtime_status(dev, RPM_SUSPENDED);
-+	rpm_account_suspend(dev);
- 	pm_runtime_deactivate_timer(dev);
- 
- 	if (dev->parent) {
-@@ -954,6 +1012,7 @@ static int rpm_resume(struct device *dev, int rpmflags)
- 	} else {
-  no_callback:
- 		__update_runtime_status(dev, RPM_ACTIVE);
-+		rpm_account_resume(dev);
- 		pm_runtime_mark_last_busy(dev);
- 		if (parent)
- 			atomic_inc(&parent->power.child_count);
-@@ -1403,6 +1462,7 @@ int __pm_runtime_set_status(struct device *dev, unsigned int status)
- 
-  out_set:
- 	__update_runtime_status(dev, status);
-+	rpm_account_set_status(dev, status);
- 	if (!error)
- 		dev->power.runtime_error = 0;
- 
-@@ -1870,6 +1930,8 @@ void pm_runtime_init(struct device *dev)
- 	pm_suspend_ignore_children(dev, false);
- 	dev->power.runtime_auto = true;
- 
-+	rpm_init_debugfs_metrics(dev);
-+
- 	dev->power.request_pending = false;
- 	dev->power.request = RPM_REQ_NONE;
- 	dev->power.deferred_resume = false;
-diff --git a/include/linux/pm.h b/include/linux/pm.h
-index ef3f1310e749..b11c16fbf9a8 100644
---- a/include/linux/pm.h
-+++ b/include/linux/pm.h
-@@ -730,6 +730,10 @@ struct pm_subsys_data {
-  *   autosuspend rather than a normal suspend when the timer expires.
-  * @memalloc_noio: Indicates memory allocation during runtime PM transitions
-  *   must avoid I/O (GFP_NOIO).
-+ * @suspend_tracked: Indicates whether a runtime suspension cycle is currently
-+ *   being tracked for duration accounting.
-+ * @has_suspended_time: Indicates whether at least one runtime suspension cycle
-+ *   duration has been recorded.
-  * @links_count: Number of device links that require runtime PM coordination.
-  * @request: Type of pending runtime PM request (valid if request_pending is
-  *   set).
-@@ -747,6 +751,16 @@ struct pm_subsys_data {
-  *   state.
-  * @accounting_timestamp: Timestamp in nanoseconds of the last runtime PM state
-  *   accounting update.
-+ * @resume_count: Number of successful runtime resume transitions.
-+ * @suspend_count: Number of successful runtime suspend transitions.
-+ * @suspend_time: Snapshot of @suspended_time when the device entered
-+ *   %RPM_SUSPENDED via runtime suspend.
-+ * @last_suspended_time: Duration in nanoseconds of the last completed runtime
-+ *   suspension period.
-+ * @min_suspended_time: Shortest completed runtime suspension duration in
-+ *   nanoseconds.
-+ * @max_suspended_time: Longest completed runtime suspension duration in
-+ *   nanoseconds.
-  * @subsys_data: Subsystem-specific power management data.
-  * @set_latency_tolerance: Callback for setting latency tolerance.
-  * @qos: Per-device PM Quality of Service (QoS) constraints.
-@@ -806,6 +820,10 @@ struct dev_pm_info {
- 	bool			use_autosuspend:1;
- 	bool			timer_autosuspends:1;
- 	bool			memalloc_noio:1;
-+#ifdef CONFIG_DEBUG_FS
-+	bool			suspend_tracked:1;
-+	bool			has_suspended_time:1;
-+#endif
- 	unsigned int		links_count;
- 	enum rpm_request	request;
- 	enum rpm_status		runtime_status;
-@@ -816,7 +834,15 @@ struct dev_pm_info {
- 	u64			active_time;
- 	u64			suspended_time;
- 	u64			accounting_timestamp;
-+#ifdef CONFIG_DEBUG_FS
-+	u64			resume_count;
-+	u64			suspend_count;
-+	u64			suspend_time;
-+	u64			last_suspended_time;
-+	u64			min_suspended_time;
-+	u64			max_suspended_time;
- #endif
-+#endif /* CONFIG_PM */
- 	struct pm_subsys_data	*subsys_data;  /* Owned by the subsystem. */
- 	void (*set_latency_tolerance)(struct device *, s32);
- 	struct dev_pm_qos	*qos;
+For anything exposed to userspace, I think this API is a bad idea. And I
+still haven't heard any convincing explanation why it would be better
+than proper reference counting at the cdev level.
 
 -- 
-2.47.3
+Regards,
 
+Laurent Pinchart
