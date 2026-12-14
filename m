@@ -1,68 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242156;
-	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
-	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
-	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
-	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
-	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
+	t=1797242411;
+	b=nx3yY9dFoiasllEJCDxk9Ru7TpicSymD8rNxZ8BLeAfgabdYam4cy8kXyMAdq8u37fiV
+	 HDAO5UAQs/PQhxkMH0P/hVK2opo/XqW8OIpaqQJDjZIJu9Vs5eqjRCANLoba0Vm2y92v9
+	 oETT2A/3n8OJECx/x9HE9QG38ec7rGc/Rg9XfZ03+8MI/7FVAcWCWiFkdzpi4S5adg7YS
+	 kGGzlR/17+rfxjzl2croLEmqy7Z242X99bXr/9oQPJxQ7fp3Nplp51UGcZaSvTjAwWyeI
+	 w0LJ5txAFqx9GGNhXt0JIXZjLnvMu+1c8VuX8K+s05xRr6oNDl50W7m/w1k4r1vY+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242411;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
-	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
-	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
-	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
-	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
-	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
+	bh=m76FmsxP6meLQNKLMmbTu7pN5fr2bim6Nbl+PXiVtrY=;
+	b=IFU6mMWYJ8kUN2a2TxGh5kdW8yRgR98eSeFvKycg7C2ePbRVqOW5l8qEP6O40bh1/JNT
+	 9R2CkVSpy041i5A3Yn55s8BXc23Sh3rfMlKl9Km0SOO4onimlOYJr54LxVQQeyidPFeII
+	 xAECeTyLhy2NgcOQStv5YgBTV9n+EYP+IHvDYy1wHf/PV+dB6b7M4Hvp6n1usJ9nDslCt
+	 PaZ0MPt8xFFapzvNbYBosEeLbFq+2qbO2nKc2rjfTdu1jrlVjFcRUmJfNOFMww80kiciG
+	 78SBFDVD21e6PHjM+JrpJ6sghNbqMCKk5UmsD4noD3zJO0ztnjk/r/kQpcLIl+o3oxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ObC7010r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B53606A338;
+	Mon, 14 Dec 2026 10:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
-	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242155;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ObC7010r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D394C1F00936;
+	Mon, 14 Dec 2026 10:00:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797242411;
+	bh=m76FmsxP6meLQNKLMmbTu7pN5fr2bim6Nbl+PXiVtrY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
-	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
-	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
-	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
-	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
-	 6Kk6Cb2d6QQnA==
-Date: Mon, 14 Dec 2026 10:55:46 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+	b=ObC7010rPidxc8f7RqhKulIxD0BnRE8VxClw29gyBxLKN/Dn0g6y4oBC367wG1tBQ
+	 uO4txEWKTy9QEM5VCw5tnlvB9HsGmYbWKV3whpjwU3uqVDUu5t+dsQDVRt1CPxOIlZ
+	 hEE0WkJEFhAasFMqNujFP87oCK07QHlg+agxBb4k=
+Date: Mon, 14 Dec 2026 10:59:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Johan Hovold <johan@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <2026121433-sliver-foam-c656@gregkh>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <20261214093856.GI2111496@killaraus.ideasonboard.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -72,99 +65,47 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+In-Reply-To: <20261214093856.GI2111496@killaraus.ideasonboard.com>
 
+On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
+> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> > [ +CC: Laurent and Jason ]
+> > 
+> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> > > > Tzung-Bi Shih (4):
+> > > >   revocable: Revocable resource management
+> > > >   revocable: Add KUnit test cases
+> > > >   gpio: Leverage revocable for accessing struct gpio_chip
+> > > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> > > 
+> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> > > can go next cycle?
+> > 
+> > I don't think this is ready yet. The interface and implementation does
+> > not have any Reviewed-by tags and the macros that change control flow
+> > stand out a mile.
+> > 
+> > My concerns were mostly with the API and implementation, but I haven't
+> > had time to look at the reworked interface since the revert.
+> > 
+> > Others had more fundamental issues with the idea, not sure if anything
+> > has changed on that front since the updated interface. If the impression
+> > was that this is not going to go anywhere, that may explain why people
+> > haven't really paid attention to this yet.
+> 
+> For anything exposed to userspace, I think this API is a bad idea. And I
+> still haven't heard any convincing explanation why it would be better
+> than proper reference counting at the cdev level.
 
---wzd7rtqapn2zxogp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-MIME-Version: 1.0
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+But this is not _just_ a reference count issue, it's a "provide access
+to a reference counted device that is around in memory still, yet the
+backing device is gone" issue.  It wraps the complexity of using rcu for
+this (which is what rcu is good at), in a way that _should_ be simple
+for a subsystem to use.
 
-Hi Bartosz, Kees,
+thanks,
 
-> Date: 2026-12-14 09:47:32+0100
-> From: Bartosz Golaszewski <brgl@kernel.org>
->
-> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
-> > Ping^2
-> >=20
-> > Hi Kees, Andy, Steven,
-> >=20
-> > Are there any issues with the patch set?  Or is it just lack of
-> > maintainer/reviewer's time?
-> >=20
-> > I wouldn't normally be concerned with my patch taking time to get
-> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-> > about it (I don't want to be blocking Bartosz's work).
-> >
->=20
-> I think it's not clear from the cover letter what the merging strategy
-> is for this series.
-
-I don't know about merging strategies.  I've only contributed a few
-patches here and there in the kernel.
-
-> I'd suggest an Ack from Kees and have it go through
-> the driver core tree but it's not explicitly said anywhere.
-
-Thanks!!  I'll resend the series with that information, adding
-driver-core@.
-
-Kees, would you mind reviewing the patch set?
-
-
-Have a lovely day!
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---wzd7rtqapn2zxogp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
-wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
-2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
-U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
-PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
-GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
-3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
-3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
-+ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
-zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
-YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
-TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
-=qbqk
------END PGP SIGNATURE-----
-
---wzd7rtqapn2zxogp--
+greg k-h
