@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276799;
-	b=wp4RZViZvFstDU/Fb+VaTQSeCT1FOPnxl+q0kmLKMuF/y5mdWhIgDfamROAPsZVlHymx
-	 ilATQ7yvGoy8DJRX2RMYed8g1F/R23ZqjchMsEEM7Da61BZR6DxafROs1uB0GBaHzbQTw
-	 hjWqlFuYsHIKD8FU+lAkYLI0/aE+8ROx83FGe+WHWEu50lS2A0YZBl87dzUrVCbmwULdK
-	 mw++TyyoXye+cr2PfQHaivQkbna2vMaCMSxScHQmUTVYu7mFs6rkTD8zVEAlBs7eZGhRa
-	 0+AxXIv+QfV09fQQK+bhTXne00NzZFSgCIFvxENbvyHm/33QG/2+ekB/z0qFFGzlbtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276799;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797283223;
+	b=qB1gCF8r+bsBaEQEQoyOPwYph7D2CEUHJnvfyIJS0DudDD1QwedheyaO9b4rt9kMkpTn
+	 KWIyRw26/IC3lsWnb8Gfm6m9fIdYgiJii6bor4IboZEP6d0mvMBrY10GyqSVAeXF+cXB0
+	 3hK9qdrVLhBgyC/qV8oHrGLTCk2ZpByItUmvlswM4fqj2C7m1pA7kkkFB8E9lB1lpYN8X
+	 yHDLFHrPgQFwJhCa1sNRM+vOziIgzupC2/d9hl5u5MW5dh0yi8oq9NNF2S917khKIEKbw
+	 Q3N3tlWkzJTkamCbkWRdfRl4OegmKL27MCpABRsRVeH7Fge1ZbDf6g/ylAVIQ2OkXCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-	b=R3RoJXrolt1F58EUjvOcs6oT4LF3GSCFnb5SX/E5SZRikeMM6lNoiC9WzY2KKFy912b7
-	 bderu9U0HBSQrV85HcYKAEZJBOytm0izl47a0AYt7i68wb06lGR8uMIt1bFFEspl80TYs
-	 FDwVmnMWk/HLNHkR4s/ueEE6ycolY5DXZy90O9oITw0vyRLV4wwmhd4ibkYLTOpzSrCsh
-	 fwpZD3yaiCIYopEw2Z5CNzIqEw/AcMpf/gPTprHEvdXiYfnfwDYOBDMTsanYNOX+W0vDN
-	 tFcEJgyd/zhHAoCl6y6HjA5dczLToifzppuo+fVsfjycuySeYwL8uhrxprX+2Yejdjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+	b=tuRsilP8iOrHPPCy8VdY7TRxthQ1lTKCTMFvYFB/0s5YUJmH3nJxh0QkuzcbWduIM1Zc
+	 azgMEwDzc4daV/bwCWXMogMadGLw12I5EqHzFMzfuc4vYFt5RAeOdOHGQHj5KAiIWazDs
+	 fuJE2pYwAEyawzGHTCqP5cewOfoycBs9jZGqYxhACTdqMUcWPWMhIkd2ZJhZpdQnaKOXP
+	 A/WlscbCwzAEOLXhDbPVDj0mMs7i2sSIUg0bgEZgMeeFjtVkbSAKF5JX2cW6zwK5V2LKW
+	 Guv52+zpfIRuP2+pZscwNi6p+pgABiAVaHxIq+WaI5VLrfCDJpop+KHL/qj6PqvTZFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vbCHI3nf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e54qZzMC;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF5D606A31F
-	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 19:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF5D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451DE606A324
+	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 21:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451DE606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vbCHI3nf
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c344258d79so424113e87.0
-        for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 11:33:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276797; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dj87KiHEg3X3jWH07PtGLBhGjrO0g0lvmVIUKONJB33vYeqbLRxU03HagFataC01rH
-         me3FDt1935WQY0gk8wZe7oKHKmwF3x2h8ervyBq29meBR87RTn3laYPP+EN75egjO9Bu
-         0ylSU9tXIi/nWoPL5e1xY83z6AmjLZmXzYT6RGpcMnXHo658wGIT+DPIwD8ZLzbN9tXW
-         if5RKzO6AH7TzgZ9OdPjVVVFIL2HB2tENIFK90k4Ij2mkcdp4gFfu3EhHcLU0/ge/X7n
-         xf5IYAMhJthJ/Lfec57Rp8Y1tVsZ978oG+/HXKwqPQENXCgpu8dwXaA/2s0HZFKkzkkS
-         bLkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        fh=OBTxXUfj6rhWMkJtHb35G96SMKBDea75fNQakjMUDsE=;
-        b=qIPn5wR3TZ4yaLaZThPW7UBWHUuRgyuafijZtBdYCU/Naaxv/e2yLjM9wRr90bx/Ip
-         Ns5NKwjryA3C0chemR3MBxkUx63AkfZRYuPUZ7GnDTES7STNEwsvjhcuZD/nRuPv9Y10
-         XwVbgFRiVryBvY62rRCxfCU2IURigPIwtLZ36eLqCIEMksANwRNqyCXx9wJJx1rSivoQ
-         vsFmTPqY2njF4IL1waKV+UTNqC7LicacN+O97A5asJ5kgWtoitMjI5ZlM15thUj3U3cU
-         3lV4pmzMgL/I5SdlJOKuI1MFThtVNHbW+rtAIucSO8WH/5GDCrhk++fHr2/3TPHwTAF9
-         dLXg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e54qZzMC
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so744095e9.3
+        for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 13:20:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276797; x=1797881597; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797283222; x=1797888022; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        b=vbCHI3nfHnpNrZsVPBoC3VLCvWm3H/XEWpfqcP71IWz93Jy5qErUc/0+jLuTLiC4yw
-         /qkeO/Xh6DGFZbASAYA2jmiZxFzi7ReM7IslsRNoeuNVlA13qtUKLcXDQ40r/uxTXlhr
-         tYX+T8gtKhfkrbbOdU4IUXvcW9k8+Yliul3jJZcpysQGweIKHwZi68WIIAqKtazXCuoE
-         bJtzFXcQUXC8NillptiKvYipty0jjiewFB6tbbV3bXze8y2kHq02OpIoPxyxuoGsIU9V
-         KE5jEWv3Qqhh+/q29jGMxYMN+SubSvMgTT+76foRVmwi+vtCd3QQgKRaDYE6GT0W46CX
-         JXLw==
+        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+        b=e54qZzMCRXY5me1yEOCY3Bs7E3lYQttzy2FXFyqjPFPosBF++NiWFP08gA2MzwjTsf
+         MizUgkpeY4bBvDOmil59eUZm//3B1rAoelRtTkJWuLUnKgvY/ymYzt4C16rsMP/9qGmi
+         rw8viX3dmPwb0+y19DFeMtDy51HzNY5zb1LRhbFsJcJMCK7QfO9tEdw0kR+wBL+NfSGs
+         CGxpZ95r0OQXr0Brwt2upSZWSXqMbhrgkeDfUTCx+iq4g7A8muFlyxgJ+amiqMxRB7x1
+         hjIidRWagelr0dsISPfOXlky//L5A9+ftU3wYDfXKsHWfotWweV7TcVw6/QElogOJZpx
+         KTsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276797; x=1797881597;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797283222; x=1797888022;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iDP4sKJePHxOr3f+C+77c9g4XNB+GuJyuNksMTcoHbk=;
-        b=sQ46uhZa1gQiqHC5XmKiIXaTukIDZtk0W8geibhEn+hSW53olsJD8/R1eUKJ0WrmP7
-         h8UHaL5XUXO5efOKfbLs8Pggx1BKxWmFUHNkzKrQT5DBtGcijP3VDVjkIZEMyvz3X1iK
-         W11Vnk0COGWrTKxrjy3FvivOi9cQ8EIZcJA1na3kySwLnNZwaGNDZ05COvkLiR55vTta
-         At53l1i779N7/uwAl18txkCpUq/LE9GPNM15gDysjqPa1/6q9kgtOr2hsTIUhdxf+dlP
-         ygtRNeUOY0iw8lxxoL7mMBHyeyhy8BmBoi11ry1vtP2pdjIV5OlRmrtXQ5nCBS4FKURw
-         XHVw==
-X-Forwarded-Encrypted: i=1; AL+hErF4GYO6/C08dzbCS5wMPcLSCPEi3fx0ZELu4LfraOifQ55BJi+l4MF8hwgwtRas4ApJAvtT095mQx0GZA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFw3GXq5thX3efRer4D9d1grwieWxffJwGmFzv4LOOL+iGO9i7d
-	FNrIJYYXK9VwXu+KEo7NJTgBY855b4xpBWAo+RIuLsfb3UESSqQmd4uus8pX2u6G69xLBNOQDzl
-	Qsugdkw8sHI1V2kJqX6Q1IH0HkYNL13U=
-X-Gm-Gg: AZFdTZdBMK+M6Cti9EDAl/l8XJHPTn566bcj1Sf1KYC/nkF6ZasgzvxQT20yLAtMVD5
-	gEHk/QppXVPt9Xsp6X2BwEf9JJXynnzQSluKU6s8Nzn18kKU9Jwy4cKpfUpmBWfKnJFADcSRiCW
-	mEV/Lks16wifey8oL3a6Xj20qrvFgpeunfCcf5HhJVADeTtcfbiWomRMCRku0ws9b2EY37NGfVZ
-	2mlXrCkyRHzSF8Pey6GU713rv9ixPTeB/VzC1xRI27kXmEh1VKnfYTjjBEybsx9jX0L93eRqanZ
-	anMoAXxLoQmRuQu5NV0W7ZHD6tA0LfxnkxPdlQF8WHc6ubqizNxVHfqCYOdvfcaj0hHJJzP0htR
-	LOD1IP5BO0rZgW5N3ZZecFMd4CvMJvoxRgoSATFtQZWQ+X/frQZYZkmXx0gi/PsZqGz2zCZpyCl
-	ns0bVlEjLidMdobsAwGqdEvtGmHk17LF4kHKZPw1gGbGSCBl4QUIQ/3f3xSdgyn2TRaKSf
-X-Received: by 2002:a05:6512:ac1:b0:5c3:a4f0:a70f with SMTP id
- 2adb3069b0e04-5c53e8bee14mr6623e87.8.1797276796705; Mon, 14 Dec 2026 11:33:16
- -0800 (PST)
+        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+        b=nqy3Q8oE+iWEW65xy9IXW6490lQHdqtvyAnWCV5ByPUxsA8hym+eofyvJpzoR3Opt5
+         noR8evaIoSl2TRqvXzzNngdSORZPbjJbWLTkbVzQn2SOP4pJrSfn5i+Dt2MzBD+j8tAo
+         7bKvxO4+sh1O0S0nxIfjrbEjmzPzhjZ+rrez4YFjSZJh8PCrvRPpn9hC4UHrqwb+aWff
+         0optu+Q07DgvThg1GiP3pU6YgkbyXUxfKeW8aB2bw0Bf6GIjSWF+SaMfo0JFUVoGJHZv
+         wo2LR9g2f4GViBhtfFi+u6TjxpnOIHsB2D/ka/GVy6Mz+4OjSlXslcpb5LbwJnwnK8FK
+         9RaQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+rYdghGqyNWzqgJXD9pzTpZ8vND/rSxHIcOLQlEtDofhRFt0zoSVijMvPLU9W4pWpXjXAua9FWjyiwg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9yyO8s9VBo6zssTYDJrO6f0ap8vRkNF86yjXe+i+LyvB2y3RoH
+	pGY3tliTZYvbD0zShL41AEpPmQGPj/DbQzUXo4nWrMrs4eMnvirg3Ril
+X-Gm-Gg: AZFdTZdQGURAVqFiDmtJtUYHq/LxjTLbNZQZ1OefO95TGffL4e1sx2Yv8MFBrynJhWO
+	YANG0bXpA7exfQkvGufPYSMp4guCaRDqsB5+ZrHlYGbEJlqoPgXViwz6Xlf0FcmKlkP4W8GLysD
+	PhwvV3OzffF9UcPEkm0+8rrUDANEYiOSjBcLN+y0S+9z7+AB7dayqlToGJFeQjWMVAPvlDFVie+
+	CnuHcRRukviqrgA9Wh76F87VNXMoxFsCVKzX0jvW+YEzyBFruYG5DQ+4mQ0xWtYglvlf7rb/+Dy
+	6DIpMGgqiF32rujV5/xJUTMqKvRLQhpcJSOgjblYLRV1wWZfBm/0Dhy4ECO2Z+UBh8wbW3R9+Uh
+	j1jj/fk5KEh9wIR/V1qR3x6dMqbJBJRU1hAgwHMIguzyISPM1mIDszpcTRsvbDheUbbs5YxeRP9
+	PmTJCiu/SWdJU6ibRxBH7ubumShKuJsKoLnL3K/2m8Arc6z9opkQHmEKTZubwswCkEdXkcvKPNn
+	ev5fzxyhwDVezfNdSifesFGHAKB5M1kZEf8smq2qcrNWAh1oHEtjZfXEVnIfA9dDoMPoFTZohlg
+	q4F/LzsKUGZsHsUh7r7Y81XPUIHH8nZXpM2hPIKFEe7ZzFf/FzDezrYEA43yc8dlwQ==
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr125804635e9.20.1797283221198;
+        Mon, 14 Dec 2026 13:20:21 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm24967075e9.6.2026.12.14.13.20.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:20:20 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:20:19 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261214212019.596f77d8@pumpkin>
+In-Reply-To: <20261214165931.3288986-1-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+	<20261209112535.1abd1229@pumpkin>
+	<20261214165931.3288986-1-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -105,50 +110,71 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214104354.200832-1-sshegde@linux.ibm.com> <20261214104354.200832-9-sshegde@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-9-sshegde@linux.ibm.com>
-From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 14:33:04 -0500
-X-Gm-Features: Aa3M54oLIwqXpxFXLXud_jHduqYUPtvXPEP3MtsecIvneUd-HHQYn1QE-WCYtKg
-Message-ID: <CAEdQ38E0=UcSrYWYeAOGqNZzFnMmNCp85zvc3sowpeBxZVs1_g@mail.gmail.com>
-Subject: Re: [PATCH v4 8/9] powerpc/cacheinfo: Move to generic cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
-	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
-	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
-	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
-	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org, 
-	venkat88@linux.ibm.com, samir@linux.ibm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 5:45=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
-com> wrote:
-> @@ -6,10 +6,11 @@
->   * Copyright (C) 2010 IBM Corporation
->   */
->
-> -
->  #define pr_fmt(fmt) "mobility: " fmt
->
-> +#include <linux/cacheinfo.h>
->  #include <linux/cpu.h>
-> +#include <linux/cpuhplock.h>
+On Mon, 14 Dec 2026 08:58:50 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-<linux/cpu.h> already includes <linux/cpuhplock.h>. The removed blank
-line above pr_fmt is unrelated to this patch.
+> On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 14:23:33 -0800
+> > Usama Arif <usama.arif@linux.dev> wrote:
+> >  
+> > > Let the opener set the size of the first buffer and have sysfs ask for
+> > > PAGE_SIZE, so that the default can shrink without every sysfs read on
+> > > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> > > seq_preallocate(), the buffer is still allocated by the first read or
+> > > seek, so sysfs files that are opened only for writing, or never read,
+> > > don't pay for it.
+> > >
+> > > [...]  
+> >
+> > If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+> > code can go away for readers.
+> > That would let a whole lot of 'slightly dubious' duplicated code
+> > be deleted.  
+> 
+> seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
+> ->open for every open, including O_WRONLY ones, so an "echo foo >" to  
+> most sysfs attributes goes through sysfs_kf_seq_open().  If it
+> allocated, each of those opens would also allocate a PAGE_SIZE read
+> buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
+> Today those opens allocate no read buffer.  Checking FMODE_READ would
+> avoid that, but for readers it only moves the same single allocation
+> from the first read to open, which is what seq_preallocate() does.
+> 
+> seq_preallocate() is in next, from Christian's procfs work.  Moving
+> kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
+> ->prealloc was added so md's userspace metadata handler can write its  
+> sysfs files without allocating.  Reads share that buffer only for
+> consistency, so the write side stays either way.
 
-> @@ -367,20 +367,20 @@ void post_mobility_fixup(void)
->        * We don't want CPUs to go online/offline while the device
->        * tree is being updated.
->        */
-> -     cpus_read_lock();
->
-> +     cpus_read_lock();
->       /*
->        * It's common for the destination firmware to replace cache
+Wasn't the write-side buffer size and allocate added earlier.
+I thought the pre-alloc was done for reads and always (currently) uses
+the default buffer size (probably explicitly).
 
-This separates the comment from the cpus_read_lock() call it
-describes. I think the original layout should stay.
+In any case being able to request the buffer be allocated would solve
+the problem the prealloc code fixed without requiring a separate interface.
+(But I haven't tried to code it.) 
+
+Maybe I need to re-read the code - especially if there are changes in 'next'.
+I had some ideas to make it all a bit more 'driver friendly'.
+It particular auto-removing trailing list separators and adding a final '\n'.
+But annoyingly I found one place that puts binary data through path that
+usually uses sysfs_emit().
+
+David 
+
+> 
+> > Once the buffer is allocated (by open for pre-alloc, or the first read
+> > otherwise) it isn't freed until close - so it doesn't really make much
+> > difference to the amount of kernel memory a user process can keep allocated.  
+> 
+> Right, the series doesn't try to change that bound.  What it changes
+> is the cost of each open and read: 64K allocated, and zeroed with
+> init_on_alloc, for files like /proc/<pid>/stat that return a few
+> hundred bytes. 
+> 
+> Thanks,
+> Usama
+
