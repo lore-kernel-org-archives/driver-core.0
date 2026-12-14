@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258244;
-	b=au/S+gXzwlct+REuY5lbnkarRNTPPLSZuU555wJeq/JfO3iYqzxshfZ5IrO0VkRsKClL
-	 zzBgDde72NUc+oKxesf9zT6RR4N219ILMK77XVVM8qZDE3Pn9LzQt2qPdCBqz66PPyD9y
-	 IzkFqA6A1FqVDl6wqHRWIFXePWn+AFpYu5JkC5m8u0bsdONMKAQdrg+yp7dMn6OhqJ5Em
-	 3j14HrFP9jx5EhFiAXD9d2wcGgig7E+fmzWeXoK+m5+Xq38G4/vKnHgSg2/hewweb6izw
-	 IKTnyt0q+IHKjZx5mxN6KNWlbCUiShLPlAgqMAjC5Ll2om7Qkp5zhvuJVMwLupLVIoA==
+	t=1797259033;
+	b=yom8k3aIr/bycN9cZ+dIO2wc6Mr05EEe6CDR9gQf0CYvmoZHKCMIHYbWwXIT6ecnI5cn
+	 kDJQcjwqGfHEPZ+7VzXidTbDgLwb1xJ6StLV61pgjygdKkjHIg1TPgFh85vb1GAiRWDP3
+	 +gYfO4GUtiIsdgL9UwCu7XWgDsKL2+mcu8fWCg7rCRa1qFxqb/pCqzUXM8eKs3nMzgDrX
+	 gGpGUuxZdAwfGAzCiotyi9r2YeUQJJPpOWHXOiQmTERiPLg9fevrbEamLleYJ9UcGtCBr
+	 9dmK2laeKd7uhucLnNf/zJreXlF9LX2MqX1XVSAI5kbWnSBfP7DiDjRVQa+QhogDbzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259033;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
-	b=MHGLvozxOL6wUbmVc0H8DALfjW1TDSN5iLiRHaNL4SCBdjriogtvjimnoIgeEQg+Enqu
-	 uzYIkXGdWyTA1hUkRYdNCfraUzZwVDIjdKUUyZbStPtXTjc2vaO3ggnRbTxrp0gEVDzp5
-	 uW2qdWGzJvpC3vRHHqVDj3ccDP6rcIBuN2jW136ocH/4AduEbpmKazQLaWd5Mp7JQFe88
-	 EOU5GPIt7zaiw4hlJw7VULBZJC24TtyY4qypeDJvDTf6ZLNTBqc1HUhuqsZEMqgFKEahg
-	 ISTLjYGtkGBBVwdm6NSRAF4scCMGIB75U2UX5BzgVHo7C7jDHaFkssOqiG2d4MVPbXA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+	b=muZqj+6jVciqgpIIUMeFiiJKXnfVp8irW+Ebv89fepX7fMDURXXwGfwYTBvSMK26bfu7
+	 Tu3nFW6KADP1GJ/cnlcCn1JKLdGQmd25Srz1fgnW0wCqrxmG7lY8ErxfXnff97Ync6y2f
+	 XZrLpyf8UlSvOgxOjpraEsGpOdF4Hc+alxCp0f3zXtAIz9nhwGT67KDlM+YsE7IiyDBYD
+	 s6YB8sxSRRpE3ygMzf+t+q/4UDLpLvXeGJSSv5cbViiqv+OlObZT/SzEfwo9Uw9qAMqZ8
+	 84MLDWI+WVy2/bak/n20mKjOoxh7CHsHHfnCTs2KgMBzocLgzNx4UhoWGXNVRzO/BZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxC8R7Y5;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paTFYJt8;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6095A606A338
-	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 14:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6095A606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECC4606A327
+	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 14:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECC4606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxC8R7Y5
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso2536434f8f.0
-        for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 06:24:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=paTFYJt8
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so25162335e9.2
+        for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 06:37:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797258241; x=1797863041; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
-        b=xxC8R7Y5OdG5O2OYHvCAZJeau0eaoYdoW90e0dpp2UfKQMIYZVXWg/yYqvYcgFyeHN
-         MNROBoGwQipFeBe+umCANLeSVze54q311yN0aqnzoRepTqlueVx91SnTE0uG0iHEZTuV
-         e5ysfSV6Q58hoyDSOSdCj6C2QUjZCxkMlHYL3HFRAcj7hF8Zo6CkWd9KbzgLqtlPJSkc
-         JHSqGbwvCK6jqVkOo+w+FmTpSiT7A5mMSvaiu1RWETEABJTA49b0Q5m7djcJSBG1ADuE
-         6QP5kDaNEawSJZqlgjl/+N/uJisidhs+GpmDWXOTUmcJTC7P5wvZ9TVD/Xe/nZy8vvTx
-         R8XA==
+        d=gmail.com; s=20260707; t=1797259031; x=1797863831; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+        b=paTFYJt8F+Yj8aoxljTXTrWy7brgEhOm0ZLMEDDmVcsg/YrXZke4gmvUb9IuOM24FG
+         HWXZwNdBMAvppMbxHmwKZQ9j0EH0SZjuUK3olskCpfPDp81wiEzxNcV6zDsg5D27NSEY
+         4yE1Btcfc+vlgVy5mVa9fIWVHPGq0Cee52F5FAW0/Hwb/Pwen8bsYkUYL45A7R6iV7nW
+         Uqx6WOYMuASrIt3vxXukCiAP2g7r/etU/i5YoyDrrfdrr0ejo6412sjroZ1a0cfxblTN
+         NdF7d2wO5Q/n3CVr7Ium6PgQuOwvmS0vEvD9gS1Ly+JDndlCkPkpeUKlejlJ8zM2eOvw
+         gjwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258241; x=1797863041;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=98tipYnpB9h9aaKsffUg/HWpayW1DS1eHXpEvlhppnY=;
-        b=Cy0yKmJI5By6c1TjpP+L0HLjkonjX18O9BNEtOo8ClJQerzxHWzjcbkIPVXGpKZn61
-         gb9vhsAGHag2TFRFNbra272ebbyBserElwj4lM8/gfHK95Fp7oam71jTSIVzFbNFelpl
-         tDsxcBa7uHLHC9jqghVtwG//ITfReQwFLP7GB6ifLhsMrcRfC0b2rdjfpKfEcipuAMpw
-         1X0chH2x/vzgl0jRLfzD11/SsLxky31HXF6NFC/k568/mMRALLnqGd6a0omGtVeD5lcL
-         EGw+v3GesCWyXC1jvuHLJzQAqmGYaiALAtqVUYhDMqL0vbH5GeaWTyRL3giPO3XGpfS3
-         l+5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYWDRRGm6UZejEXRvLFPgsGwG7hrgkH8+ge0784gDCIkrzjKRMbKyR93iLA25nAQ8RRVhICktEq6Kqmw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEkO53UIAy5s3G6+jW7Pj5NFJC0yLxG71COp71/6PrULEQGwCA+
-	UsFLC+OQc9NfB1de4ah2FvjU0y8tnYWPFBpcLHZpxQiHRcA1q2X/7VOV
-X-Gm-Gg: AZFdTZcYHWwTG+cgJl7n72tyFiZpf8o/cc3JywSR5eqFL0Zb2SdxbwdPW0IEF0WOh93
-	14/JyAbkZjnBadVPaw31iyXEp2hmgfHQHFnpMnS0vYhkDjDrO3G58lySb3/0FFW8XrMNciR1LeD
-	gCmXCAYagdnuJPk0kzAquD9DWoZtHVukf6edhRAftQM2DKY49+nqqGezSGvOvw3rVUzIHY1YgNN
-	KrivnUUs2A1ZRUN9Sto+PpD+ulnJ9zdgH7QPzC/8aeAvywujXiWIRlXIt/SrC6nQx+fYNacD6tQ
-	du7NfXUzIk60aNXmuwhfIUwBCxoJOzqkAyMHkvAXdyJnoD2NzHmeJr762eKPCqw+NgxqsgaVQvR
-	FsHvUiLJWIVB1E8yW4lJaRQS7XgTBwmlNJN2f8Xdsk2ch7KevGv6Yqrs3traVBWOgjUc2CWfxxg
-	834lkIxGR4MOjUd8Vw++QoSCgBTTkX5tVwtl/HDiyomvlkAxj1vCbK+0oM9qDCiZ51UiwX9wa6a
-	OygAaAvgvXhx6i3Mly6WP2SGSsOXRARFK5fg4eh+j3ConwpctyD9BkdFiPOu+cu8gRqcBcVbrF3
-	0xZp73zzpNmAfWxMRTt6IUWvRJQ+KbflhRH63se6GweOFLdkuMEXYyrXk4AeVvimeRA=
-X-Received: by 2002:a05:6000:2484:b0:4d0:6857:b96a with SMTP id ffacd0b85a97d-4e55824026dmr9559149f8f.16.1797258240680;
-        Mon, 14 Dec 2026 06:24:00 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a15289dsm11000448f8f.2.2026.12.14.06.23.58
+        d=1e100.net; s=20260707; t=1797259031; x=1797863831;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fnt5LaP2iQ8nNv9aYwoo2lm1R3DrzUq4Cm+l1ObeP1M=;
+        b=r8hceD7YWyqdT9RuXxdc5O0eXhixcpxuPc8hImCVmgfWu3ADJcicHTEDSnNE0gS3d3
+         NykL79BE9lyTy4vy87Bu/BeD17VkTdxfHt891Oe0ybMvtPl0WPuF+wS7U2R/6D1H+mV2
+         mPUSzTF6wm7STNvQhOITSVZj0Ljkp/yyCsI9v4b/majjb8XFrOQFu7thMv9Vi25t1f7u
+         W0tERY2elxqm10k2ttwN9dNxUf1TuGQSmYFveP+8qDKmE6YuFsywkN5om3yHtxUr6ZId
+         5HJEhUf1LyKaE3DP2qTz+5SHDRE0BH6EKZ29DXy9daVaRzhoW4PM9qdtaemRHwWlZBop
+         +Zww==
+X-Forwarded-Encrypted: i=1; AL+hErFv1uy4oX1qJ0DYl9tz8t7lPvp4m+ff6+eGkpmBDkEi/jYO3d/alPbnrdM3Qb3xYNUL2u9dIoT4vkY2AQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z80IYhK96El/UuWNW7RtrDG7cYC3ibatqOIFF97KJZT8A9h4kRw
+	59S9XwiKATQgjNaGYXr/r8+B/WD+NdAkCoX2c3Wfvgq7qZObqvhOt5B4
+X-Gm-Gg: AZFdTZf8qg5zp6bT+pi3wo4QXsev/sDePjDlJSMeMpORM32IVn7QpdoZdiQ5kYcLQgn
+	g7hq3aK1EN2zZSQ7njv88l+yPT+JjLLcplZz5u5oHRbSGCo2K3T2OxyhBDDJPZ+FNQ4oKYRFutq
+	CwKvM+U8XUOBakvJEAjHvmaxgXOK5ThaBWAuLybEv7xYNcgEQxvGOZds1B/cm6cGwxnioebKZRx
+	eUL6JDnElh3j2lEBuT0/iFWGq2kHetSl3B5oN2yrXVNlhLX1gM47+B89bL1rzV+XBoDyP7uP+xZ
+	hU4GSpSXiYzGHJYGG93L80MfGsfNHHMM1qwiNmK03uzKOfNq7GKHwMdIuQn8Q7fz0s5iRpLGyPj
+	7Y0WpxKaaU3OwdMdVknjGUJeqaBuoi1cSAQn+Kw/F2N2VGWBZ4aPCoXm+J0q+Guxz9w5LXg3g+B
+	rQXV5p9mjIT3eQlqRnFsvDThzACpN+QqdPdqs7Is7X4aaM46hyThevfu3itgjIbxjjPYEHmcv7U
+	X2x70Rzf8Jma3/4+Jub/nMNdTQsFzTxtzkVgb4dXvyXj9E2d0jfjrvnRbJeMNxpttNTPL2f6uKR
+	aJ9FDXFa/DlQa9eULLWEUds=
+X-Received: by 2002:a05:600c:83c7:b0:4bc:355e:a1e7 with SMTP id 5b1f17b1804b1-4bc36818cebmr112368405e9.4.1797259030832;
+        Mon, 14 Dec 2026 06:37:10 -0800 (PST)
+Received: from buildbot ([2a00:1098:3142:e::8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm3834695e9.4.2026.12.14.06.37.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:24:00 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	driver-core@lists.linux.dev,
-	rust-for-linux@vger.kernel.org,
+        Mon, 14 Dec 2026 06:37:10 -0800 (PST)
+Date: Mon, 14 Dec 2026 14:37:08 +0000
+From: Dom Cobley <popcornmix@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>, Pavel Machek <pavel@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: device: property: mark trivial FwNode wrappers as inline
-Date: Mon, 14 Dec 2026 17:23:57 +0300
-Message-ID: <20261214142357.1678-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+Subject: Re: [PATCH 1/2] PM: sleep: Do not mark devices without PM callbacks
+ active on resume
+Message-ID: <ax//FEXqGfWk0NfO@buildbot>
+References: <20261102-b4-pm-sleep-hibernation-fixes-v1-0-51fac96d080d@oss.qualcomm.com>
+ <20261102-b4-pm-sleep-hibernation-fixes-v1-1-51fac96d080d@oss.qualcomm.com>
+ <CAJZ5v0i4ZpQJQ_9kgfdT=h=UQj6L83G4d3_eqtxLGhjidwLr-A@mail.gmail.com>
+ <CAJZ5v0g3zU51Q4sQvmTNH-Jtycu1D5Qm9c6r2t_DCp03ePzV-g@mail.gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -110,140 +105,34 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJZ5v0g3zU51Q4sQvmTNH-Jtycu1D5Qm9c6r2t_DCp03ePzV-g@mail.gmail.com>
 
-When building the kernel with CONFIG_RUST=y using the kernel.org
-llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-trivial FwNode and FwNodeReferenceArgs wrapper symbols are emitted
-in rust/kernel.o:
+On Fri, Nov 6, 2026 at 9:05 PM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+> So yeah, smart_suspend should not be set for devices with existing
+> runtime PM callbacks even if they have no system-wide PM callbacks.
+>
+> Please try the attached patch (untested).
 
-  - FwNode::is_of_node
-  - FwNode::property_present
-  - FwNode::get_child_by_name
-  - FwNode::property_read_bool
-  - FwNode::from_raw
-  - FwNodeReferenceArgs::as_slice
-  - <FwNodeReferenceArgs as Drop>::drop
-  - <FwNode as AlwaysRefCounted>::inc_ref
-  - <FwNode as AlwaysRefCounted>::dec_ref
+We hit the same problem on suspend-to-RAM on a Raspberry Pi 5 with the
+pcm512x codec (HiFiBerry DAC+), which has only runtime PM callbacks:
+https://github.com/raspberrypi/linux/issues/7844
 
-These methods are thin wrappers around C fwnode_*() functions or
-trivial field accessors (the six C wrappers compile to 9-byte
-endbr64 + jmp trampolines). Mark them and the remaining trivial
-accessors (FwNode::as_raw, FwNodeReferenceArgs::len, and
-FwNodeReferenceArgs::is_empty) as #[inline] so callers invoke the
-underlying C functions directly.
+The codec is runtime suspended when the system suspends. On resume
+device_resume_noirq() sets it to RPM_ACTIVE without running
+pcm512x_resume(), the next runtime suspend fails with "unbalanced
+disables for 3v3", runtime_error is left set, and every later open of
+the sound card fails with -EINVAL. direct_complete doesn't help here,
+presumably because the sound card device, a consumer of the codec, has
+system sleep callbacks.
 
-After applying this patch, none of the symbols listed above are
-emitted in rust/kernel.o.
+The same pattern is in a number of other I2C/SPI codecs (wm8804,
+da7213, max9860, cs35l33/34, cs43130, ...), so fixing it in the core
+looks better than patching each driver.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
----
-Tested on rust-next (c8346416f) with LLVM 23.1.7, rustc 1.100.1,
-bindgen 0.73.2, and CONFIG_RUST_DEBUG_ASSERTIONS=y: rustfmt --check,
-LLVM=1 CLIPPY=1 build of rust/kernel.o and rust/doctests_kernel_generated.o
-all pass with zero warnings, and all 9 trivial wrapper symbols listed
-above are no longer emitted in rust/kernel.o.
+Your patch fixes it: repeated suspend/resume cycles with the codec
+idle, playing, and just after playing all work, with no warnings.
 
- rust/kernel/device/property.rs | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/rust/kernel/device/property.rs b/rust/kernel/device/property.rs
-index 5aead835f..f4690a78d 100644
---- a/rust/kernel/device/property.rs
-+++ b/rust/kernel/device/property.rs
-@@ -44,6 +44,7 @@ impl FwNode {
-     /// - They relinquish that increment. That is, if there is only one
-     ///   increment, callers must not use the underlying object anymore -- it is
-     ///   only safe to do so via the newly created `ARef<FwNode>`.
-+    #[inline]
-     unsafe fn from_raw(raw: *mut bindings::fwnode_handle) -> ARef<Self> {
-         // SAFETY: As per the safety requirements of this function:
-         // - `NonNull::new_unchecked`:
-@@ -59,11 +60,13 @@ unsafe fn from_raw(raw: *mut bindings::fwnode_handle) -> ARef<Self> {
-     }
- 
-     /// Obtain the raw `struct fwnode_handle *`.
-+    #[inline]
-     pub(crate) fn as_raw(&self) -> *mut bindings::fwnode_handle {
-         self.0.get()
-     }
- 
-     /// Returns `true` if `&self` is an OF node, `false` otherwise.
-+    #[inline]
-     pub fn is_of_node(&self) -> bool {
-         // SAFETY: The type invariant of `Self` guarantees that `self.as_raw() is a pointer to a
-         // valid `struct fwnode_handle`.
-@@ -97,12 +100,14 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-     }
- 
-     /// Checks if property is present or not.
-+    #[inline]
-     pub fn property_present(&self, name: &CStr) -> bool {
-         // SAFETY: By the invariant of `CStr`, `name` is null-terminated.
-         unsafe { bindings::fwnode_property_present(self.as_raw().cast_const(), name.as_char_ptr()) }
-     }
- 
-     /// Returns firmware property `name` boolean value.
-+    #[inline]
-     pub fn property_read_bool(&self, name: &CStr) -> bool {
-         // SAFETY:
-         // - `name` is non-null and null-terminated.
-@@ -201,6 +206,7 @@ pub fn property_read<'fwnode, 'name, T: Property>(
-     }
- 
-     /// Returns first matching named child node handle.
-+    #[inline]
-     pub fn get_child_by_name(&self, name: &CStr) -> Option<ARef<Self>> {
-         // SAFETY: `self` and `name` are valid by their type invariants.
-         let child =
-@@ -322,6 +328,7 @@ pub enum NArgs<'a> {
- pub struct FwNodeReferenceArgs(bindings::fwnode_reference_args);
- 
- impl Drop for FwNodeReferenceArgs {
-+    #[inline]
-     fn drop(&mut self) {
-         if !self.0.fwnode.is_null() {
-             // SAFETY:
-@@ -336,6 +343,7 @@ fn drop(&mut self) {
- 
- impl FwNodeReferenceArgs {
-     /// Returns the slice of reference arguments.
-+    #[inline]
-     pub fn as_slice(&self) -> &[u64] {
-         // SAFETY: As per the safety invariant of `FwNodeReferenceArgs`, `nargs`
-         // is the minimum number of elements in `args` that is valid.
-@@ -343,11 +351,13 @@ pub fn as_slice(&self) -> &[u64] {
-     }
- 
-     /// Returns the number of reference arguments.
-+    #[inline]
-     pub fn len(&self) -> usize {
-         self.0.nargs as usize
-     }
- 
-     /// Returns `true` if there are no reference arguments.
-+    #[inline]
-     pub fn is_empty(&self) -> bool {
-         self.0.nargs == 0
-     }
-@@ -361,12 +371,14 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
- 
- // SAFETY: Instances of `FwNode` are always reference-counted.
- unsafe impl crate::sync::aref::AlwaysRefCounted for FwNode {
-+    #[inline]
-     fn inc_ref(&self) {
-         // SAFETY: The existence of a shared reference guarantees that the
-         // refcount is non-zero.
-         unsafe { bindings::fwnode_handle_get(self.as_raw()) };
-     }
- 
-+    #[inline]
-     unsafe fn dec_ref(obj: ptr::NonNull<Self>) {
-         // SAFETY: The safety requirements guarantee that the refcount is
-         // non-zero.
--- 
-2.53.0.windows.1
-
+Tested-by: Dom Cobley <popcornmix@gmail.com>
