@@ -1,95 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245168;
-	b=a64bR/txY8rNiO6hNg00PANcHXlMEbNm5/ru4zDdWi/Yr/N0x3+a20RxfEbe8qYyFBzc
-	 hHugDq+KV612TswOGo7/kuLN3Jkq2QBRyA2NHunW/dErqXkKmUHoqwlK9FvvOqqY0B0ex
-	 v3l5H5vJt3t7j4Dl18+ww6vexTZXvVr+4lxXa08IHocO0J1ucerIxKTkdidmX2TUXNHSM
-	 NeqBr6GwE9KCEycBnyCxC9yyS/wKYpXRtWCp80bmmxw47YkhJnhGiQr5aasOVGnnLu6jD
-	 IyD5mx9amgymMyXiUtuUxyeannhrk+c27+RzkLTrVGURbIhLgtjWdmZMiWLnkYNRy/A==
+	t=1797247352;
+	b=lbFOyn0Pvj9eilRPACeuDRq85J9w8Bh7mfLBM1317IdFxoSsXGEC1eDfNVmy1wEjHOUK
+	 FN95eeZH2QdC/pBoEHK78TFR5WA9Q9kGAqfaRIXZdCLpFvJm2besJdLAAxpaBaWB7BoZH
+	 zfp/Pg8h8RmSzS0ZLMreA9zhOoaIT6I48v6FiiWOIEyLZ8XD9XOkmH40T+nm2RCXawYOn
+	 mGdys2l9ki4R2my0olmk0JzH5H3HtF6EAIiG+agtSewUHx9N7dLBsiZPtFowRn/omXSIl
+	 gvwqJApttH3BF1zgCiaTHDIqgB+t+XEMrz5G+O4pm4qbw7l1M4mRfIJWMDDwchkBQUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245168;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fm+PGOfCtipI+wVuxgd8aZ6YMyhqwWq+xvdcFzfw1hQ=;
-	b=iN2be2vt7K2mQo27uqrO4YHAFf3aNS33D4v8jSNPN6Zw0hGWXc3hZ04Kj4KMueU9ybTv
-	 Gja5R4kmOBn3SmlME7N6ZppzgR+xQQYbN2owpZeYM4xN8AUomkVSJBFRS8A7L7zUsxACf
-	 qTftsmzu6/daFAm1+209nu0P8opByj69l3uuQxxYBBOeIJAgIUUvOGCqVeANW28xnjIh7
-	 bWB64MfkwlcJ73nMZoo7g3ibp8eH+iCCMv2vrla+OrtxwhLrx5APLQ3nYNCHEedm2vAd7
-	 JxYUchQ3a/dSaPIO/+PQBgpYjP9D1Iu6tg1mev4FZUW66FKVLIJeubn2qMCQzlHmLRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247352;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
+	b=Zs0uqFSF79eCv+ei6l5fM3rtE1tuJVnmXtJyDDddlZiiwPld2+HL0eQ5UiQQXEMCxvYC
+	 lL0HW9+TADcxFUVRbyia2hKKJap1q7I/w2rvH8S3BNKZUFt892c9U9vCq94h6cuHCtMn8
+	 SykuQs7eIU29bmtUKwnnowNbVgoWpIp59vmjbAdSr3k5cxTbZAcrOWGqtetSLA+NhDm1u
+	 SJrqLIjtF9U9X90W6QX53qrCIrUk4sGc7W2mzk2KOTP43S0q9ty6+xzcLgB0iJWnYScr3
+	 CZ3/wDWrM7+y4NUg5/f8+941ClOTlv7P/u7PzkIHLrvy2Cy3UXqll26s4Ztb0Y30n9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jyzIvr3g;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/PQU9Dj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EEC606A32C
-	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 10:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EEC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B72A606A693;
+	Mon, 14 Dec 2026 11:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jyzIvr3g
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7Wqh1908845;
-	Mon, 14 Dec 2026 10:45:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=fm+PGOfCtipI+wVux
-	gd8aZ6YMyhqwWq+xvdcFzfw1hQ=; b=jyzIvr3g/t3kHNIObrB9sR9KtcJw7lhj0
-	diZczYGBvtShpYa0hR4YpaanpkhlTfAJOjJCFTbyt7sI6814cYy1cfX1jgBlrY3R
-	4sMmW+zATxDd4AoXb/3FyG0JZdAHCnFfFpJaaDFWXMRR0kN/DxyBRea+Kcds2ON9
-	SkHPrWINCKfEbDAMw5dvUoIR3WuqumrHZdZYNPmhsjtLsMNTy2z1ZavyXKzpDm6P
-	0TsT9P/xBx9jtBwzBpHXfcJcrUSpsMDYkCh/lEHggAKzvO4gRA0BBHtGUfCwMtUL
-	Rb0YyBhISDzn7GhbN5YY1FkAo1KNEy/KNqm5l5hzWa0T6VgLZY/cA==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb8c41-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 10:45:53 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YJaZ3630130;
-	Mon, 14 Dec 2026 10:45:52 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgcca4-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 10:45:52 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEAivLA18874882
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 10:44:57 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 157F858067;
-	Mon, 14 Dec 2026 10:45:51 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7A88F58063;
-	Mon, 14 Dec 2026 10:45:40 +0000 (GMT)
-Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.28.127])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 10:45:40 +0000 (GMT)
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org
-Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com,
-        srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com,
-        ritesh.list@gmail.com, jhladky@redhat.com, blum@kernel.org,
-        mattst88@gmail.com, venkat88@linux.ibm.com, samir@linux.ibm.com
-Subject: [PATCH v4 9/9] sched/topology: Remove stale comment around llc_bytes on powerpc
-Date: Mon, 14 Dec 2026 16:13:53 +0530
-Message-ID: <20261214104354.200832-10-sshegde@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/PQU9Dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C741F01569;
+	Mon, 14 Dec 2026 11:22:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797247351;
+	bh=BzOp+S1nkRVYD2opI7l6EpNfawl66x+A4rLtc8NTEAY=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=L/PQU9DjdQHAtJO0lIYxpTMiOkTo1ZxlP4TYHxwlQv/9X7FO5pTTpfV/xjrJ0LmsV
+	 sykQz2bZ9KiepQdw+tvk5NZPzlp5/GckaaDxqW4AcwokLQvzOEwLHiC4TYv0EM8x1j
+	 2U5ufP4KpRcXZ2diH8F8RTiu59qGYSG1Iqpdf6uDCxkcHUtai8+wCvUrW5mLk+pxM7
+	 3Gkip2UmBQNYCBJ1N/b+J2ZgIWIU9TXOui7uMWI68OpqHFltllOBkk6QPbPBtpC/N4
+	 htNzCYxIz2vpKue6EzQ3K6SEq7Nmbtm5P5XtEVA2LFttmc3J6IBi4nta9AFKnXZrCW
+	 tjzl0fIVIhv0w==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -98,69 +48,111 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: SRwoWcoAGWTNPX_hlYfVCHrw6iiP8mnD
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1fc8e2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Do6pITyv6I5m7piumJAA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX7z9Dn0+Ff4oU
- kgpqDYlTXWe4PMh9x2AIlEP14MQhBGF5/6Tjc4sLsSBnkJkKC0taTIHQoKRSXCZC22m4RQ6V8Bx
- glHi+Yu+krvIkAYYsCzv0nl/TPl8nQIZrRkHdbZH2Rsi7AVAYYo7/v8mLvAPnVNWzSdYm1FRirn
- FSt51fowQWZmwxO8kx/1YW1x7qFcUQkMI8rSp5bci2udvfbYo5qmjJX3WahA904rx9RBALjCEFB
- 49Z2wmmXk4E9X1Ln/I4cAD+ur16J7wMtkOKKYdVRjcZ3ttdz6wbWrDS/cGfJRtdAbFZMt8e7wQs
- D55nDgjGPgozUgpmhKguM0DUc4yxRUVRGCaPFV/cpkb1oZgK9kpUvjllCa0+BLwSjGOnSq7Gk2H
- XkP+VuT0dmlwglMBPaQ0k4c3s+45KEg2up2mJz4+toTbqFC+YbiXCdZLYYy61hGcn4WMg5d3o2/
- kTPKeMSuuvLjgEhTOgA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MSBTYWx0ZWRfX7i4cPejh1og0
- NysqoJQ32RTkxhd8KmNz/FEw/cOPgzlbrS0ZqgApx44FcUQUjLqccbIf9Is2j+v5/SfzZ/gi7yj
- 1GnV5ljuT7r8p981Kmw+59MafgsN6hw=
-X-Proofpoint-GUID: XrtcAKcwPEVFbi1iVx2_krKv50DBVdgu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140041
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 12:22:26 +0100
+Message-Id: <DNKF0GWWJC5I.3TVSDQAJKB4AQ@kernel.org>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, "Jason Gunthorpe" <jgg@nvidia.com>
+To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>, "Johan Hovold"
+ <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <20261214093856.GI2111496@killaraus.ideasonboard.com>
+ <2026121433-sliver-foam-c656@gregkh>
+In-Reply-To: <2026121433-sliver-foam-c656@gregkh>
 
-PowerPC now populates generic cacheinfo, allowing
-get_effective_llc_bytes() to obtain the LLC size.
+On Mon Dec 14, 2026 at 10:59 AM CET, Greg Kroah-Hartman wrote:
+> On Mon, Dec 14, 2026 at 06:38:56PM +0900, Laurent Pinchart wrote:
+>> On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+>> > [ +CC: Laurent and Jason ]
+>> >=20
+>> > On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+>> > > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+>> > > > Tzung-Bi Shih (4):
+>> > > >   revocable: Revocable resource management
+>> > > >   revocable: Add KUnit test cases
+>> > > >   gpio: Leverage revocable for accessing struct gpio_chip
+>> > > >   reset: Leverage revocable for accessing struct reset_controller_=
+dev
+>> > >=20
+>> > > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio=
+ and reset
+>> > > can go next cycle?
+>> >=20
+>> > I don't think this is ready yet. The interface and implementation does
+>> > not have any Reviewed-by tags and the macros that change control flow
+>> > stand out a mile.
 
-Remove the comment stating that get_effective_llc_bytes() always
-returns zero on PowerPC.
+I did have a look at it over the weekend and used it to synchronize a char =
+dev
+against driver unbind in a class device implementation; please see more bel=
+ow.
 
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
----
- kernel/sched/topology.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+>> > My concerns were mostly with the API and implementation, but I haven't
+>> > had time to look at the reworked interface since the revert.
+>> >=20
+>> > Others had more fundamental issues with the idea, not sure if anything
+>> > has changed on that front since the updated interface. If the impressi=
+on
+>> > was that this is not going to go anywhere, that may explain why people
+>> > haven't really paid attention to this yet.
+>>=20
+>> For anything exposed to userspace, I think this API is a bad idea. And I
+>> still haven't heard any convincing explanation why it would be better
+>> than proper reference counting at the cdev level.
+>
+> But this is not _just_ a reference count issue, it's a "provide access
+> to a reference counted device that is around in memory still, yet the
+> backing device is gone" issue.  It wraps the complexity of using rcu for
+> this (which is what rcu is good at), in a way that _should_ be simple
+> for a subsystem to use.
 
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 6b9f8292f641..1545ef35febd 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -999,15 +999,8 @@ void sched_cache_active_set(void)
- 
- /*
-  * Update the bottom sched_domain's llc_bytes for @cpus sharing a physical
-- * LLC. Called from cacheinfo_cpu_online() or
-- * cacheinfo_cpu_pre_down() with cpu hotplug lock held.
-- *
-- * Note: get_effective_llc_bytes() returns 0 on PowerPC.
-- * thus cache aware scheduling is disabled on PowerPC for
-- * now. PowerPC does not use the generic cacheinfo framework --
-- * it has its own cacheinfo with a separate struct cache hierarchy
-- * and does not populates the per-CPU struct cpu_cacheinfo array
-- * that get_cpu_cacheinfo_llc() reads.
-+ * LLC. Called from cacheinfo_cpu_online(), cacheinfo_cpu_pre_down(),
-+ * cacheinfo_rebuild_all(), cacheinfo_teardown_all with cpu hotplug lock held.
-  */
- void sched_update_llc_bytes(const struct cpumask *cpus)
- {
--- 
-2.52.0
+Exactly, a reference count does not help to deal with a bounded lifetime mo=
+del
+that the driver model implies, we have to synchronize against driver unbind=
+.
 
+Let's assume we have a class foo, then drivers want to be sure that after
+calling foo_device_unregister() the subsystem guarantees that there are no =
+more
+callbacks from the class (i.e. fops callbacks) reaching into the driver.
+
+For this, foo_device_unregister() would simply call
+
+	revocable_revoke(&fdev->revocable)
+
+and all struct foo_device_ops callbacks can be guarded using revocable, for
+instance:
+
+	static long foo_ioctl(struct file *file, unsigned int cmd, unsigned long a=
+rg)
+	{
+		struct foo_file *ffile =3D file->private_data;
+		struct foo_device *foo;
+=09
+		revocable_try_access_or_return(&ffile->mdev->revocable, foo);
+		if (!foo->ops->ioctl)
+			return -ENOTTY;
+=09
+		return foo->ops->ioctl(foo, ffile, cmd, arg);
+	}
+
+The other accessors, such as revocable_try_access_or_return_void(),
+revocable_try_access_or_skip_scoped(), etc. are very convinient as well.
+
+Of course, this can also be implemented with raw SRCU etc., but this API ma=
+kes
+it more convinient.
+
+Thanks,
+Danilo
