@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335386;
-	b=jqUrSduDdhHVPAZXHwfYjnVM3YtA1Lz3w7sHKAVWZ7IL322nTjDY77auONQnIyAS4VFB
-	 UP394KK0EnqFz1UU3+6Md50hJl2c0fbHeLOv3qH2oCeQSd25IMlF/cm6dW05irvEIkQIT
-	 jyozKPrght0pQ09lHSn1bJ/P/9CsDFbrNCuV3K9llcWZTS86a4noBz2XiyKnWBNqJ5b+f
-	 +dPqfkBAV9HmJ7xDNQVLv7wby7U6nI913BmrP1sfE3SidHYDDgfcBWEfT5YMq/meogyP6
-	 U6Ds2dCx5sPcJRsLrAHFKeo+6gvJ2/ONgn+2tl0kvmCAHtz1jGGRgHFN499dWM97sWg==
+	t=1797335857;
+	b=MiSUvDkzn9tAJvucNHSYWU7BmUOPd69BQsrf70kaKla9N7CrkEqReOQQU5RY9c79Cyta
+	 rD88Q9vimRdqLN/e1mWvGsq9XDF3alm/nb6ENQQJJZfNOi9XBA2pyBGfcE+3O6AX1VR4Z
+	 qvrmHHx2vfcfCPOi3dQCaJH8fUtI7VpshYGwY2mQP2yUhvNH+aVoT0CuLFZVTFzz7jQv3
+	 zZyUlut/Saa0EVXx8r9jZkFySLQhPDTXEyY6bGsbQUkX/P7q7XNPoWylHB/Cc3grGzLHu
+	 BDCrV66gXdxGI4JV9yge87aoXIqhtm+hqJ1pxBrKDMTV1B0T8zBCH+mtr0S1Sk9YMqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335386;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
-	b=LnEAxUF81HxLQJOTAig9kOW/Y3+o8tquAEgEMvamgQi1btsOcpIdyUqkJvObGRfXcgSS
-	 GqJFQi38MEHSWadUUJ/xLqfCmPks5rrFVryBICRfsrCjHp/j54x3W/zqj1y+34bHPyTkj
-	 3nhoyqG9ogJSwE1kF9Kwlmj0fBoX/hkFWZ5uZboiupmvZiQRrq+TzEfvkOlY9emt6UwIR
-	 5TfNrBexu51uFUlNAWVxDzk7sYYsUvyqa7GDDcIdPqaMm6wW0fbfJH6xIuktB5S3UcBxD
-	 irHd09R6qWwAOXdbRHbVPnSFsx7th8BNd7SkQ6Pr60osGyg5L/qMKioqwgtMYxwNDgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6yMnbKoSDxJ3hhE1Gn1hp81i22QAYJlVn8K/oCBn7MI=;
+	b=R3BGFFWgUyuJ9j/JMtCtBGJ38ff7pcSb7Pz2jFx4xq8FJfcDGMDKaXAYjsoPGtxXGM2n
+	 xqMnTPe4zQ87abCfYOadgNe28vPOUj2Ilq/CPRlw2ylX3WoMFExruDOhbskxtFu9nWCmA
+	 QIE8Zcfim3NauSUOntdFYDPTLAHIO87pdUnWs1E0Wi8FNnqQGKjUx7/n+lVp1cYF6UcTT
+	 KsvJIzXRGPhsRudsZzXfVUpFmXTOkpskjLyFbx4D4LYZBzMdmCEx9TA+7ztwPHvqPgCiw
+	 cO2Xn/Vns+OaCSS6K0QftWAaZh8qoS7kH/hYZeH1DK7VB9HG1ad1i0XOtmT6ZC2Nhlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="e2s/HVyT";
+	arc=none smtp.remote-ip=209.85.221.72
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF7A606A322;
-	Tue, 15 Dec 2026 11:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A0B606A33A
+	for <driver-core@lists.linux.dev>; Tue, 15 Dec 2026 11:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A0B606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFCF1F01805;
-	Tue, 15 Dec 2026 11:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335386;
-	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QNkQWb6fc3tVz65dlLcNK/pLLamJzbKlD4xtIGQRj7tvtqEic1VsmL7Qlq75bmiEe
-	 7lKqkiu16VsvR/0Hpyf+IF8Q3ILPi6QGhAfRtiuG80oVswgmPLY+1EZ2gfNPwfs8UJ
-	 Mafz6EZVYbJ359jnaf7q2RIOrkWhpo4cUyH0GYiXU98+pZfe5zme71epRtlaTsTam6
-	 MQ6SgJCtvOiJdjEn7t9FWztqI6sOOyQ3a2ELb1HBSVbJ1c4EwYbXtaRWGbzUBqQTB2
-	 t/fQORnISPmQiy9FJJxWfGnC/uASO8uqGtiXzkI4hCy0a/7+78hN3S6UDLCULQMHnu
-	 kMWgUr8FqEuSA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Tue, 15 Dec 2026 12:22:09 +0100
-Subject: [PATCH v24 5/5] rust: add `OwnableIntoShared` and
- `OwnableTryFromShared`
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2s/HVyT
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48c6a1d4034so585021f8f.0
+        for <driver-core@lists.linux.dev>; Tue, 15 Dec 2026 03:57:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797335855; x=1797940655; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6yMnbKoSDxJ3hhE1Gn1hp81i22QAYJlVn8K/oCBn7MI=;
+        b=e2s/HVyTdxKgAYF73SWEkMv6z6XYx+tazhs7uhWdOO2OuwqcL7dyWdGyfM+W94dlsL
+         07XiCktt1Wz/g5yDrmqK6duVgQcsPsiyQRdsvRMguCw6R5BX2tYCksfbP7nDdSwzZw49
+         c42TH5cmw/rnZItYXyXwgoIFyTkeCJ40gNzJPyqjpzSBaMoJMT+T0NsGXHUVACJTM9rv
+         tpvg4VG72Xp2MonHq2Nhk7zg/QA2xQL4B9mcq3Ap/saKNeIcpM5DIK58QlhxUMjUFZE9
+         MPghZQQmjeDgncWX5k3nogrgJ+xeXE+DHnUJvbUQfubHZSdFqghVAtlYKyAISyXKspAv
+         si5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797335855; x=1797940655;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6yMnbKoSDxJ3hhE1Gn1hp81i22QAYJlVn8K/oCBn7MI=;
+        b=B+2JYCnzlp2OKLPtfOgfrwYOYPU1CNXnYbC3VeiZ1xDSfnBxasnBjszlJdtKjiPXDL
+         RTu9Q9OKzAWNst45lGCbQSqg/M0OOmLy1f7dAbbqrM/F23JpUXFJHhnVz+n6Yd7uoqBj
+         g+G6MW/DgQApgJZpB2q0Y2ojMqmjlHBZAuYi73fGx+endb/Nx2VXh1KNZO8ZQZFUnraS
+         lGD04x2ApJ8EVLz4LXQQkXcgBjhmt6zyh3jZjubFq+ai39oPC15DfD7//7PdRZiQSb+U
+         7CzKr0Wt8QjYUxS4g7mFOsYKlnSu2IfzcsM/KlEgQ1MK40aqsOQ29VqKzO6nemU5nY70
+         8pig==
+X-Forwarded-Encrypted: i=1; AL+hErHpHPnUFO578ek5WIFDJ1y+oTC7rolmXvwIZtIiGgsTN7yYkul8eqRPHg2IPL2AKKHmAikj5dljXkkysQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFgfWwGUiY7uw1YMvUSCMWQkdUj/9YS3FV82if9PbU18aVknMbf
+	1xrwdNl0Z9MlOnAqriSujb36XOJtqfcWF/z9hLsCmICYJSy4cqVgC5yNlfqsmS/9Gr4aaceijwm
+	8FdqSmvT2JCQjJGLtqw==
+X-Received: from wrol14.prod.google.com ([2002:adf:f48e:0:b0:4a6:aeba:be4a])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a5d:5d0d:0:b0:4cc:56b4:20db with SMTP id ffacd0b85a97d-4e559d46cd8mr14541861f8f.34.1797335855026;
+ Tue, 15 Dec 2026 03:57:35 -0800 (PST)
+Date: Tue, 15 Dec 2026 11:57:22 +0000
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -52,358 +78,178 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIACMrIWsC/2XOy07DMBQE0F+pvMbRteMnq/4HYpE4N4mVNoabB
+ 6Aq/45TISrIcjQ6o7mxCSnixJ5PN0a4ximmMQfzdGKhr8YOeWxyZhKkESAkp2Wa+Uei4X3BBbn
+ RLjTQ1mgtsIzeCNv4eR98ec25pXTlc09Y/c6AAyuMlloWpVPeWc0Fb6qBzgPSiJciUbdP9XGaE
+ 33dr63lPvjzQsL/F2vJgWNlg1VNro07dyl1FyxCurL9xqoeXgh/8Cp7CzYY573yCg5eP7wU4uB 19sG3UIYaRKPrP37btm+HykqbaAEAAA==
+X-Change-Id: 20261012-rust-workqueue-658cd0fbe770
+X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6479; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=xI1jSkZ80rQ48+jKxVXx+i/9QI3UVKRzivzlQjmVSoY=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrISsoUUxdjzL7GzlmS3bI/KA8vW9HCAJYSVrF/
+ sbC7V00DomJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayErKAAKCRAEWL7uWMY5
+ RnZDD/0W9ZezpwUudEZjaJh3oCPwGYjUJPkkZxZ8y7z5qAUnu0a0NJvhzf2/B1V695RINoTdLoX
+ lhIcJbGdTETaUfBjAEuEXa/mbBO6EXIzFaf56kjLZE81HccPiUlNfzfNSGyjlalOn4NjCVFh+SJ
+ 00LHQEJr16dRrm+fjDgnzTjeo26S8XuBR5ova/EUk6YNrxuKOigwyNF1wRuEYgb23i6GHJIJQd3
+ Bq8xku41n66fA8+R+KsZ+G+6H+NX77O+KIy1nasXsgY6cgCE8Egt5r+P1NriIQ7QFCKyCXYIdSd
+ Z99Iw8s6gfNidvMZ7mRvGBmfT2KXKaiFh7y2PQlkWUIIT8kO70RiSmtwZv+o1xvpx3SFIMy0obn
+ 4mwHDp5+aO+tsmXZTdTJAEF60AjjtdQ6Ci0yU+PzNGtHvx5zEPOXGxUiOlIv02tbRezMgDM2vTW
+ 4NdTnutCfhN9ud+zdQ2+w/BA64ExoelzODknwkMRyfiG9/nnhh2a3RpQhb8h8Ii/C7YN68mYHXq
+ K6suqmDlIruj+scs1FYL087akOO8u159YDw2kDsPo45t4TYSUNIOOapiu87pYDvydmr3hitAFlx
+ Z5b4vW9bJVXr2O2qCjUdYk+vsqJkTp15zYFe3J57tauPPPjk1ElRNh8YAfzR0Tk7Zp+pNHs6m02 yFmVQZSZZUL7l8A==
+X-Mailer: b4 0.14.3
+Message-ID: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
+Subject: [PATCH v6 0/5] workqueue: OwnedQueue and ScopedWork
+From: Alice Ryhl <aliceryhl@google.com>
+To: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+	Alice Ryhl <aliceryhl@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-unique-ref-v24-5-ceae387e3f20@kernel.org>
-References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
-In-Reply-To: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Lyude Paul <lyude@redhat.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
- Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, 
- Oliver Mangold <oliver.mangold@pm.me>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- =?utf-8?q?Beno=C3=AEt_du_Garreau?= <benoit@dugarreau.fr>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, driver-core@lists.linux.dev, 
- linux-block@vger.kernel.org, linux-security-module@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-serial@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12176;
- i=a.hindborg@kernel.org; h=from:subject:message-id;
- bh=X/gasBYe5iQIfTZb6mZaJkz7ABmdE2heSP8xllY5zAs=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLug4CjiSoRon3AvRZdeA7AG5wxHM1IG15X6
- 4eMSy7LOYSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi7gAKCRD6UCkIqsW9
- 0FNFD/sG8+VnCciuTcCuWklBfrEaw2d58GWPgU9m7jiFncdK6Qvh4RHxpI6IM4SZ64HgeL9SbZO
- YB+s4E65WIIy8QAs8fIWser/06eEiMxnk98NSP2RyFjvfk+Ft0Hcam9IaR0g9yjc0ra+VNSs5LS
- 2pbq9w0HLjvXLE1QrLeq0XTOtWeP9yYKTmGhof1bZVRt33IngBJGoMLF54lY2EUrWOn7XeM/QMJ
- gFSSFedGSZuHh9X0IGta5GaqStgve4dtKCpGPL9ctaqJYnoNZWX/lGuPSoJgXloT8vsXPRIvqJH
- EhPUgYdI+Y6/tDR2YbtgKjyssFEbb02ObqjOs1ecklL7biYrNGTxxRS+43VK2OICIyhXwvhhmeZ
- nqlgs8RQ1j4lEPJS6FAMBDUEnzT4VyR4zrovQVkV2TWshaxqSVmmxT+0PFBsRYFmRq8VpvPHptB
- Nn73wfm5p3VgEVGTbBTkzSyeCut5IvRceIUmORIvAOzw5VVzzJe+Gd26bBpiCdrKK4K3Geu6wm7
- QUC1G4fcqbzUBjCrTTKf1LYXHAO8xwoTjd+9O2vmZzaDqCERAvulRwAj+RQ3lo33ioURGChkEMv
- Og5y5rk2qpk6zePTYfLpiZ8zuzFF169M7eStmI6Z2zst2/rWgWmFHgC9RBlesKZvuNmChTwYVxA
- eGiY99SM78WjnFw==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Content-Transfer-Encoding: quoted-printable
 
-From: Oliver Mangold <oliver.mangold@pm.me>
+This series extends the Rust workqueue bindings with the ability to create
+custom workqueues (OwnedQueue), and introduces ScopedWork, a work item
+type that cancels synchronously on drop, allowing drivers to use
+workqueues with lifetime-bound data.
 
-Types implementing these traits can safely convert between an `ARef<T>`
-and an `Owned<T>`.
+This is a continuation of Danilo's v2 [4], which picked up my earlier
+series [1] and Onur's ScopedQueue work [2].
 
-`OwnableIntoShared` provides the infallible conversion from `Owned<T>`
-to `ARef<T>`. `OwnableTryFromShared` provides the fallible conversion
-from `ARef<T>` back to `Owned<T>`, which succeeds only when no `Owned<T>`
-exists for the object and the requirements for creating one are
-satisfied. For a type that does not allow other references to exist
-together with an `Owned<T>`, this means that the `ARef<T>` must be the
-only reference to the object.
+Patch 1/6 of v2, "rust: workqueue: replace deprecated system_wq with
+system_{percpu,dfl}_wq", is a fix that was sent separately [3] and
+landed upstream in v7.4-rc1. The ordered workqueue cancellation fix
+series [5] also landed upstream in v7.4-rc6.
 
-The two conversions are provided by separate traits because not every
-type can provide both. Some types can never become unique again after
-having been shared, and such types can implement `OwnableIntoShared`
-only.
+[1] https://lore.kernel.org/all/20260312-create-workqueue-v4-0-ea39c351c38f=
+@google.com
+[2] https://lore.kernel.org/all/20260617144645.253444-1-work@onurozkan.dev
+[3] https://lore.kernel.org/all/20261014-rust-workqueue-system-fix-v2-1-c01=
+8b8f870f9@google.com
+[4] https://lore.kernel.org/all/20260807165252.3849875-1-dakr@kernel.org
+[5] https://lore.kernel.org/r/20261118-ordered-wq-cancel-v1-0-916e01f9affe@=
+google.com
 
-This is useful for types which generally are accessed through an `ARef`
-but have methods which can only safely be called when the reference is
-unique, such as `block::mq::Request::end_ok()`.
-
-Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-[ Andreas: Fix formatting, update documentation, fix error handling in
-  examples. Split `OwnableRefCounted` into two traits. ]
-Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- rust/kernel/owned.rs     | 169 ++++++++++++++++++++++++++++++++++++++++++++++-
- rust/kernel/sync/aref.rs |  18 ++++-
- rust/kernel/types.rs     |   2 +
- 3 files changed, 185 insertions(+), 4 deletions(-)
+Changes in v6:
+  - Patch 4: Split rust_helper_alloc_workqueue() into
+    rust_helper_alloc_workqueue_str() and rust_helper_alloc_workqueue_fmt()
+    with literal "%s" and "%pA" format strings to fix the Clang 24
+    -Wmissing-format-attribute warning reported by kernel test robot
+  - Patch 4: Add trailing newlines to pr_info!()/pr_warn!() doctest calls
+    in builder.rs
+  - Patch 4: Restrict Builder::cpu_intensive() to per-CPU workqueues
+    (TypePercpu and TypePowerEfficient) and update its doctest
+  - Patch 5: Clarify ScopedWork::new() safety contract that leaking is only
+    forbidden for non-'static T
+  - Patch 5: Reorder ScopedWork::new(queue, init, name, key) and make the
+    name optional in new_scoped_work!() via optional_name!()
+  - Patch 5: Reword ScopedWork::enqueue() SAFETY comment to clarify
+    workqueue address uniqueness
+  - Pick up Reviewed-by tag from Onur =C3=96zkan across all patches
+  - Link to v5: https://lore.kernel.org/r/20261211-rust-workqueue-v5-0-c9f0=
+3cb01d5b@google.com
 
-diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
-index 6f08515ac2c6..c32e880bb0c6 100644
---- a/rust/kernel/owned.rs
-+++ b/rust/kernel/owned.rs
-@@ -15,7 +15,13 @@
-     ptr::NonNull, //
- };
- 
--use kernel::types::ForeignOwnable;
-+use kernel::{
-+    sync::aref::{
-+        ARef,
-+        RefCounted, //
-+    },
-+    types::ForeignOwnable, //
-+};
- 
- /// Types that specify their own way of performing allocation and destruction. Typically, this trait
- /// is implemented on types from the C side.
-@@ -28,7 +34,9 @@
- ///
- /// Note: The underlying object is not required to provide internal reference counting, because it
- /// represents a unique, owned reference. If reference counting (on the Rust side) is required,
--/// [`RefCounted`](crate::sync::aref::RefCounted) should be implemented.
-+/// [`RefCounted`] should be implemented. [`OwnableIntoShared`] should be implemented if conversion
-+/// from unique to shared (reference counted) ownership is needed, and [`OwnableTryFromShared`] if
-+/// conversion from shared back to unique ownership is needed.
- ///
- /// # Access model
- ///
-@@ -323,3 +331,160 @@ unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a>
-         unsafe { Pin::new_unchecked(inner) }
-     }
- }
-+
-+/// A trait for types that support converting a unique reference [`Owned<Self>`] into a shared
-+/// reference [`ARef<Self>`].
-+///
-+/// The conversion consumes the [`Owned`], so it cannot fail. Implementing this trait does not make
-+/// the opposite conversion available. Types that can become unique again after having been shared
-+/// can implement [`OwnableTryFromShared`] in addition.
-+///
-+/// # Examples
-+///
-+/// A minimal example implementation of [`OwnableIntoShared`], [`OwnableTryFromShared`],
-+/// [`Ownable`] and its usage with [`ARef`] and [`Owned`] looks like this:
-+///
-+/// ```
-+/// # #![expect(clippy::disallowed_names)]
-+/// # use core::ptr::NonNull;
-+/// # use kernel::alloc::{flags, kbox::KBox};
-+/// # use kernel::sync::aref::{ARef, RefCounted};
-+/// # use kernel::sync::atomic::Acquire;
-+/// # use kernel::sync::Refcount;
-+/// # use kernel::types::{Owned, Ownable, OwnableIntoShared, OwnableTryFromShared};
-+/// // An internally refcounted struct for demonstration purposes.
-+/// //
-+/// // # Invariants
-+/// //
-+/// // - `refcount` counts the live references to the object, so the object is valid while
-+/// //   `refcount` is non-zero.
-+/// // - `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
-+/// //   `Owned<Foo>` exists, `refcount` is 1 and no `ARef<Foo>` exists.
-+/// struct Foo {
-+///     refcount: Refcount,
-+/// }
-+///
-+/// impl Foo {
-+///     fn new() -> Result<Owned<Self>> {
-+///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
-+///         // not actually a C-allocated object.
-+///         // INVARIANT: We initialize `refcount` to 1, counting the reference held by the
-+///         // returned `Owned<Foo>`. No `ARef<Foo>` exists for the new object.
-+///         let result = KBox::new(
-+///             Foo {
-+///                 refcount: Refcount::new(1),
-+///             },
-+///             flags::GFP_KERNEL,
-+///         )?;
-+///         let result = KBox::into_non_null(result);
-+///         // SAFETY:
-+///         //  - We just allocated the `Self`, thus it is valid until the refcount drops to zero.
-+///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
-+///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
-+///         //    sound, and it can be used from any thread that `Foo` can be used from.
-+///         //  - The `Foo` is not moved until it is freed in `dec_ref`.
-+///         Ok(unsafe { Owned::from_raw(result) })
-+///     }
-+/// }
-+///
-+/// // SAFETY: We increment and decrement the refcount each time the respective function is
-+/// // called, and only free the `Foo` when the refcount reaches zero.
-+/// unsafe impl RefCounted for Foo {
-+///     unsafe fn inc_ref(&self) {
-+///         self.refcount.inc();
-+///     }
-+///
-+///     unsafe fn dec_ref(this: NonNull<Self>) {
-+///         // SAFETY: By requirement on calling this function, the refcount is non-zero,
-+///         // implying the underlying object is valid.
-+///         let refcount = unsafe { &this.as_ref().refcount };
-+///         if refcount.dec_and_test() {
-+///             // SAFETY: The refcount reached zero, so by requirement on calling this function
-+///             // no reference to the object remains and it will no longer be used. We can
-+///             // reclaim the allocation by passing ownership back to the [`KBox`], which frees
-+///             // the `Foo` when dropped.
-+///             drop(unsafe { KBox::from_raw(this.as_ptr()) });
-+///         }
-+///     }
-+/// }
-+///
-+/// impl OwnableIntoShared for Foo {
-+///     fn into_shared(this: Owned<Self>) -> ARef<Self> {
-+///         // SAFETY: By the type invariants of `Foo`, an `Owned<Foo>` holds the only reference
-+///         // (refcount 1). We consume the `Owned<Foo>` and transfer the reference to the new
-+///         // `ARef`.
-+///         unsafe { ARef::from_raw(Owned::into_raw(this)) }
-+///     }
-+/// }
-+///
-+/// impl OwnableTryFromShared for Foo {
-+///     fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>> {
-+///         // `this` is a live reference, so the refcount cannot drop below 1, and it can only
-+///         // grow through an existing reference. Thus observing 1 means that `this` is the only
-+///         // reference to the object. The `Acquire` ordering synchronizes with the release
-+///         // decrements of references dropped on other threads.
-+///         if this.refcount.as_atomic().load(Acquire) == 1 {
-+///             // SAFETY: The `Foo` is valid and `this` holds the only reference to it, so we
-+///             // can transfer this last reference to the returned `Owned<Foo>`. No other
-+///             // reference to the `Foo` exists, so this is the only `Owned<Foo>` and access
-+///             // through it is sound. The `Foo` is not moved until it is freed in `dec_ref`.
-+///             // INVARIANT: `refcount` is 1 and we consumed the only `ARef<Foo>`.
-+///             Ok(unsafe { Owned::from_raw(ARef::into_raw(this)) })
-+///         } else {
-+///             Err(this)
-+///         }
-+///     }
-+/// }
-+///
-+/// impl Ownable for Foo {
-+///     unsafe fn release(this: NonNull<Self>) {
-+///         // SAFETY: Using `dec_ref()` from [`RefCounted`] to release is okay, as the refcount is
-+///         // always 1 for an [`Owned<Foo>`].
-+///         unsafe { Foo::dec_ref(this) };
-+///     }
-+/// }
-+///
-+/// let foo = Foo::new()?;
-+/// let foo = ARef::from(foo);
-+/// {
-+///     let bar = foo.clone();
-+///     assert!(Owned::try_from(bar).is_err());
-+/// }
-+/// assert!(Owned::try_from(foo).is_ok());
-+/// # Ok::<(), Error>(())
-+/// ```
-+pub trait OwnableIntoShared: RefCounted + Ownable + Sized {
-+    /// Converts the [`Owned`] into an [`ARef`].
-+    fn into_shared(this: Owned<Self>) -> ARef<Self>;
-+}
-+
-+/// A trait for types that support converting a shared reference [`ARef<Self>`] back into a unique
-+/// reference [`Owned<Self>`].
-+///
-+/// The conversion can only succeed when no [`Owned`] exists for the object, and when the
-+/// requirements for creating one are satisfied, so it is fallible. For a type that does not allow
-+/// other references to exist together with an [`Owned`], this means that the [`ARef`] must be the
-+/// only reference to the object. See the *Access model* section of [`Ownable`].
-+///
-+/// Not all types that implement [`OwnableIntoShared`] are able to become unique again after having
-+/// been shared, so this capability is provided by a separate trait.
-+///
-+/// # Examples
-+///
-+/// See the example for [`OwnableIntoShared`].
-+pub trait OwnableTryFromShared: RefCounted + Ownable + Sized {
-+    /// Checks if the [`ARef`] can be converted to an [`Owned`] and converts it if that is the case.
-+    /// Otherwise it returns an [`ARef`] to the same underlying object.
-+    fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>>;
-+}
-+
-+impl<T: OwnableTryFromShared> TryFrom<ARef<T>> for Owned<T> {
-+    type Error = ARef<T>;
-+    /// Tries to convert the [`ARef`] to an [`Owned`] by calling
-+    /// [`try_from_shared()`](OwnableTryFromShared::try_from_shared). In case the conversion is not
-+    /// possible, it returns an [`ARef`] to the same underlying object.
-+    #[inline]
-+    fn try_from(b: ARef<T>) -> Result<Owned<T>, Self::Error> {
-+        T::try_from_shared(b)
-+    }
-+}
-diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-index a0b9ec8b89e9..ff62559e66df 100644
---- a/rust/kernel/sync/aref.rs
-+++ b/rust/kernel/sync/aref.rs
-@@ -26,7 +26,11 @@
- 
- use crate::{
-     prelude::*,
--    types::ForeignOwnable, //
-+    types::{
-+        ForeignOwnable,
-+        OwnableIntoShared,
-+        Owned, //
-+    }, //
- };
- 
- /// Types that are internally reference counted.
-@@ -40,7 +44,10 @@
- /// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
- /// internal reference count and provides only shared references. If unique references are
- /// required, [`Ownable`](crate::types::Ownable) should be implemented, which allows types to be
--/// wrapped in an [`Owned<Self>`](crate::types::Owned).
-+/// wrapped in an [`Owned<Self>`](crate::types::Owned). Implementing the trait
-+/// [`OwnableIntoShared`] allows converting a unique reference into a shared one (i.e.
-+/// [`Owned<Self>`](crate::types::Owned) into [`ARef<Self>`]), and implementing
-+/// [`OwnableTryFromShared`](crate::types::OwnableTryFromShared) allows converting back.
- ///
- /// # Safety
- ///
-@@ -220,6 +227,13 @@ fn from(b: &T) -> Self {
-     }
- }
- 
-+impl<T: OwnableIntoShared> From<Owned<T>> for ARef<T> {
-+    #[inline]
-+    fn from(b: Owned<T>) -> Self {
-+        T::into_shared(b)
-+    }
-+}
-+
- impl<T: RefCounted> Drop for ARef<T> {
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that the `ARef` owns the reference we're about to
-diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
-index b23e1d60cdd6..b27ef9c7cf33 100644
---- a/rust/kernel/types.rs
-+++ b/rust/kernel/types.rs
-@@ -20,6 +20,8 @@
- 
- pub use crate::owned::{
-     Ownable,
-+    OwnableIntoShared,
-+    OwnableTryFromShared,
-     Owned, //
- };
- 
+Changes in v5:
+  - Rebase on v7.4-rc6 (which includes the ordered workqueue cancellation
+    fix [5])
+  - Patch 1: Guard __init_work(work, object_is_on_stack(work)) with
+    IS_ENABLED(CONFIG_DEBUG_OBJECTS_WORK) and guard destroy_work_on_stack()
+    calls with #[cfg(CONFIG_DEBUG_OBJECTS_WORK)], dropping
+    rust_helper_destroy_work_on_stack()
+  - Patch 4: Annotate rust_helper_alloc_workqueue() with __printf(1, 0) to
+    fix -Wmissing-format-attribute warning reported by kernel test robot
+  - Patch 5: Replace the 'wq lifetime on ScopedWork<'wq, T> with a raw
+    *const Queue pointer and take &Queue in ScopedWork::enqueue(), checking
+    pointer equality with warn_on!() (removing ScopedWork::queue() and the
+    drop-order requirement between ScopedWork and OwnedQueue)
+  - Pick up Reviewed-by tags from Gary Guo on patches 1, 3, and 4
+  - Link to v4: https://lore.kernel.org/r/20261119-rust-workqueue-v4-0-707c=
+68994940@google.com
 
--- 
-2.54.0
+Changes in v4:
+  - Rebase on v7.4-rc3
+  - ScopedWork: bind ScopedWork<'wq, T> to &'wq Queue at construction and
+    replace Queue::enqueue_scoped() with ScopedWork::enqueue() so a work
+    item cannot be migrated across workqueues
+  - Add patch to pass object_is_on_stack() in init_work_with_key() and
+    call destroy_work_on_stack() when Work is dropped
+  - ScopedWork: call destroy_work_on_stack() on drop for
+    CONFIG_DEBUG_OBJECTS_WORK support
+  - ScopedWork: initialize data before work_struct in ScopedWork::new() so
+    init_work_with_key() is not called if the data initializer fails
+  - ScopedWork: add INVARIANT comments in ScopedWork::new()
+  - ScopedWork: require Sync on ScopedWorkItem
+  - Add Queue::as_raw()
+  - Pick up Reviewed-by tag from Philipp
+  - Link to v3: https://lore.kernel.org/r/20261020-rust-workqueue-v3-0-ea7c=
+74d02068@google.com
 
+Changes in v3:
+  - Rebase on v7.3-rc7
+  - Split out the system_wq patch and send it separately as a fix [3];
+    this series no longer depends on it
+  - Drop ScopedQueue: with the ScopedWork changes below it is no longer
+    needed to enqueue non-'static work items, and it has no other user
+  - ScopedWork: make ScopedWork::new() unsafe instead of
+    Queue::enqueue_scoped(), which is now a safe method accepting
+    &ScopedWork<T> on any queue
+  - ScopedWork: drop the WorkItem/WorkItemPointer/HasWork impls and the
+    public ScopedWorkRef type; embed the work_struct directly with a
+    dedicated callback, and keep the Opaque-wrapped payload private
+  - ScopedWork: drop T on drop (Opaque does not run destructors)
+  - ScopedWork: propagate the initializer's error type from new()
+  - Builder: new_power_efficient() uses WQ_PERCPU | WQ_POWER_EFFICIENT;
+    remove the now pointless percpu() modifier
+  - Pick up Reviewed-by tags from Daniel
+  - Link to v2: https://lore.kernel.org/all/20260807165252.3849875-1-dakr@k=
+ernel.org
+
+Changes in v2:
+  - Merge scoped_work.rs and scoped_queue.rs into scoped.rs
+  - Introduce ScopedWorkRef<T> and wrap it in Opaque inside ScopedWork to a=
+void
+    &mut aliasing in drop
+  - Pass &ScopedWorkRef<Self> to ScopedWorkItem::run to enable self-re-enqu=
+eue
+  - Add Deref<Target =3D Queue> for ScopedQueue; remove duplicate enqueue_s=
+coped()
+  - Add Send + Sync for OwnedQueue
+  - Fix stale workqueue::system() references in docs
+  - Drop Work::cancel_work_sync()
+  - Make sysfs() available on ordered workqueues
+  - Add #[inline] annotations throughout
+
+---
+Alice Ryhl (4):
+      rust: workqueue: support stack-allocated work items
+      rust: workqueue: restrict delayed work to global wqs
+      rust: workqueue: create workqueue subdirectory
+      rust: workqueue: add creation of workqueues
+
+Danilo Krummrich (1):
+      rust: workqueue: add ScopedWork for non-'static work items
+
+ MAINTAINERS                                    |   1 +
+ rust/helpers/workqueue.c                       |  19 +-
+ rust/kernel/workqueue/builder.rs               | 371 +++++++++++++++++++++
+ rust/kernel/{workqueue.rs =3D> workqueue/mod.rs} |  90 +++++-
+ rust/kernel/workqueue/scoped.rs                | 429 +++++++++++++++++++++=
+++++
+ 5 files changed, 901 insertions(+), 9 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261012-rust-workqueue-658cd0fbe770
+
+Best regards,
+--=20
+Alice Ryhl <aliceryhl@google.com>
 
