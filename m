@@ -1,106 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283223;
-	b=qB1gCF8r+bsBaEQEQoyOPwYph7D2CEUHJnvfyIJS0DudDD1QwedheyaO9b4rt9kMkpTn
-	 KWIyRw26/IC3lsWnb8Gfm6m9fIdYgiJii6bor4IboZEP6d0mvMBrY10GyqSVAeXF+cXB0
-	 3hK9qdrVLhBgyC/qV8oHrGLTCk2ZpByItUmvlswM4fqj2C7m1pA7kkkFB8E9lB1lpYN8X
-	 yHDLFHrPgQFwJhCa1sNRM+vOziIgzupC2/d9hl5u5MW5dh0yi8oq9NNF2S917khKIEKbw
-	 Q3N3tlWkzJTkamCbkWRdfRl4OegmKL27MCpABRsRVeH7Fge1ZbDf6g/ylAVIQ2OkXCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283223;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-	b=tuRsilP8iOrHPPCy8VdY7TRxthQ1lTKCTMFvYFB/0s5YUJmH3nJxh0QkuzcbWduIM1Zc
-	 azgMEwDzc4daV/bwCWXMogMadGLw12I5EqHzFMzfuc4vYFt5RAeOdOHGQHj5KAiIWazDs
-	 fuJE2pYwAEyawzGHTCqP5cewOfoycBs9jZGqYxhACTdqMUcWPWMhIkd2ZJhZpdQnaKOXP
-	 A/WlscbCwzAEOLXhDbPVDj0mMs7i2sSIUg0bgEZgMeeFjtVkbSAKF5JX2cW6zwK5V2LKW
-	 Guv52+zpfIRuP2+pZscwNi6p+pgABiAVaHxIq+WaI5VLrfCDJpop+KHL/qj6PqvTZFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e54qZzMC;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797301502;
+	b=aHDJ6BGNcBrxhVjcPPyrYBu7ShxJuluAt0fSV7UsRCahlnPTsXvmMimUd3aer3B/GH9u
+	 T+oFfszXMcJ/9Ef/B5ccVQlHNNlpH93JxMXm5mNFAgyVC4OgpNDRpHOmNHQmJAvrDD7sg
+	 BkzaTEXo4W4QcHdyONf7190LEhRzzf4n+YW7orK5/dyDRH5oxapAbDcsCOXJmSIRJwfpF
+	 NtWuHXcMSGqJIqOwgrykY2OKf0+NQfmdy/OvIOuuH3XoakIxtcw/Tn19WqGV1SCm07Mln
+	 wHismFaplw5p97kG77Alq9zhF9ilC1/86bkBpnAvrips9SntBoRGJYVUc8MIsDg6qiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301502;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+	b=rKCUqWeOSfbE4ehqbg6X3aszbELwdSkX7BndIzLVUnSI0LXuMI820+Sq6j4C7+b/ILqa
+	 20MEOcTOnreC1koArYJQFaivqtYRIcoZGSCeRapM/F8k4zBwxNBUnVQXFjUAQ2TW/rDGD
+	 blPntB1lRsISppXoZGDkO+eHVveyIgRSYTwAeTG4p1/XljHAnx71Sfq3moNso75gjL0HZ
+	 vUbubcmR+DtcO847MuSGYSG4z6R2qGbTwm2tDt7NPy82yRnXSfnrV0MgTS6yI/DPGCJ3x
+	 hdZlt8AYgcVTItWnyTWqlsOjpXZKvaTpqsSil80ukGwWAshmX4xbdDqSsfOShFD+J6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KGBXpNeE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.58
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012058.outbound.protection.outlook.com [52.101.48.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451DE606A324
-	for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 21:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451DE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E97606A31F
+	for <driver-core@lists.linux.dev>; Tue, 15 Dec 2026 02:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E97606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e54qZzMC
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so744095e9.3
-        for <driver-core@lists.linux.dev>; Mon, 14 Dec 2026 13:20:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797283222; x=1797888022; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-        b=e54qZzMCRXY5me1yEOCY3Bs7E3lYQttzy2FXFyqjPFPosBF++NiWFP08gA2MzwjTsf
-         MizUgkpeY4bBvDOmil59eUZm//3B1rAoelRtTkJWuLUnKgvY/ymYzt4C16rsMP/9qGmi
-         rw8viX3dmPwb0+y19DFeMtDy51HzNY5zb1LRhbFsJcJMCK7QfO9tEdw0kR+wBL+NfSGs
-         CGxpZ95r0OQXr0Brwt2upSZWSXqMbhrgkeDfUTCx+iq4g7A8muFlyxgJ+amiqMxRB7x1
-         hjIidRWagelr0dsISPfOXlky//L5A9+ftU3wYDfXKsHWfotWweV7TcVw6/QElogOJZpx
-         KTsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283222; x=1797888022;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
-        b=nqy3Q8oE+iWEW65xy9IXW6490lQHdqtvyAnWCV5ByPUxsA8hym+eofyvJpzoR3Opt5
-         noR8evaIoSl2TRqvXzzNngdSORZPbjJbWLTkbVzQn2SOP4pJrSfn5i+Dt2MzBD+j8tAo
-         7bKvxO4+sh1O0S0nxIfjrbEjmzPzhjZ+rrez4YFjSZJh8PCrvRPpn9hC4UHrqwb+aWff
-         0optu+Q07DgvThg1GiP3pU6YgkbyXUxfKeW8aB2bw0Bf6GIjSWF+SaMfo0JFUVoGJHZv
-         wo2LR9g2f4GViBhtfFi+u6TjxpnOIHsB2D/ka/GVy6Mz+4OjSlXslcpb5LbwJnwnK8FK
-         9RaQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+rYdghGqyNWzqgJXD9pzTpZ8vND/rSxHIcOLQlEtDofhRFt0zoSVijMvPLU9W4pWpXjXAua9FWjyiwg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9yyO8s9VBo6zssTYDJrO6f0ap8vRkNF86yjXe+i+LyvB2y3RoH
-	pGY3tliTZYvbD0zShL41AEpPmQGPj/DbQzUXo4nWrMrs4eMnvirg3Ril
-X-Gm-Gg: AZFdTZdQGURAVqFiDmtJtUYHq/LxjTLbNZQZ1OefO95TGffL4e1sx2Yv8MFBrynJhWO
-	YANG0bXpA7exfQkvGufPYSMp4guCaRDqsB5+ZrHlYGbEJlqoPgXViwz6Xlf0FcmKlkP4W8GLysD
-	PhwvV3OzffF9UcPEkm0+8rrUDANEYiOSjBcLN+y0S+9z7+AB7dayqlToGJFeQjWMVAPvlDFVie+
-	CnuHcRRukviqrgA9Wh76F87VNXMoxFsCVKzX0jvW+YEzyBFruYG5DQ+4mQ0xWtYglvlf7rb/+Dy
-	6DIpMGgqiF32rujV5/xJUTMqKvRLQhpcJSOgjblYLRV1wWZfBm/0Dhy4ECO2Z+UBh8wbW3R9+Uh
-	j1jj/fk5KEh9wIR/V1qR3x6dMqbJBJRU1hAgwHMIguzyISPM1mIDszpcTRsvbDheUbbs5YxeRP9
-	PmTJCiu/SWdJU6ibRxBH7ubumShKuJsKoLnL3K/2m8Arc6z9opkQHmEKTZubwswCkEdXkcvKPNn
-	ev5fzxyhwDVezfNdSifesFGHAKB5M1kZEf8smq2qcrNWAh1oHEtjZfXEVnIfA9dDoMPoFTZohlg
-	q4F/LzsKUGZsHsUh7r7Y81XPUIHH8nZXpM2hPIKFEe7ZzFf/FzDezrYEA43yc8dlwQ==
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr125804635e9.20.1797283221198;
-        Mon, 14 Dec 2026 13:20:21 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm24967075e9.6.2026.12.14.13.20.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:20:20 -0800 (PST)
-Date: Mon, 14 Dec 2026 21:20:19 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
- size
-Message-ID: <20261214212019.596f77d8@pumpkin>
-In-Reply-To: <20261214165931.3288986-1-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-3-usama.arif@linux.dev>
-	<20261209112535.1abd1229@pumpkin>
-	<20261214165931.3288986-1-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KGBXpNeE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qX91Usc/VpYnOuQDLNtH/4N5we3niIKwQPmN2JmzldS8Z/IdU7x3ilfrlLuVzOMnuG8uGqn+KxE3fJt1WuVdsUKnwqFbm9OwbK+efol15tE33hz30zk4SKTv17ctxvDhYQdgxvjWJy99pSZfv0ufP170ortFNGkzZfftI7xeErdAHgy+MKasRKqBfsYBV/2DzlSxbbm93el4uwY8g8KMsmr879jYvLPzaE65qojzFtXSwpJPSdcEh+JLM75Y8ZkFbt/lZspXxoiyiFFUibfLqd8r5H9UwjdhvKAjwHCw26CCFjV0RNg+vZlQyFpr6jk36x2ChPIn0vK0DV+oyU/FKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+ b=t+wU7kLp+S3QDpCaMyLFtV5tGn3ex3b1RVdjeNVG4Cq5Myl7nYqgw+dBfDRMw5rI+pIAz52LYAkXUZZKnlW9nDBb7qaPpYPrwDjKWpsiEfKjR9/N+raBXg9J33pvn2N9+ur6xOgHg6wLzCIjUGQEkVBGfWYcHIjzpp2SI66QUexAAutrOpl8GIV7jEvUST6JAecAGY6+stjZsABgyjMXcd08LOHjegQCi/lX/8/pnit2opBrlaA6m7BC1ETXLECPikiUVWdBBW3hIuVCxEtUVsmSQwnrLBjNiSSOc/iFY2ktbIScErukPUsHEJO+HJ1AwH/DsfjEYsuYqguDeWp5Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NY0xs9Kr7NW/A74i+IctuCTOKec68aItYKMQoZQRy40=;
+ b=KGBXpNeEukS/UiUeYfay6xDluVrIvUDsd1uCbUFXnO6vke4CAaXzPKDBMBytntVkbbA+0YNIZQJRcZVldlxQiQsUpL3UnQlKgRmDPaAGkVTmMYLAD8ORJewupbuXwAOlDhcHn66+anFX02ID0jZFzg0ni63fn/NekwgAegM+SQ6OcAjjbTJN85Fxjj9XB5ua40kQFuMRJjeBY/xTzn55NzD9loG31hFWODt2OYoKiW/29HhdxF6WcfQ66r6VlJYuqNAQGXTCS+ugD+XBLKWWRgRyQhrn+ovEeGT1OC8nVB/orSwdyDV4XK0GkPzpxzqIyi4neNY7ZxBF3HMzwTQ0hg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SJ2PR12MB9005.namprd12.prod.outlook.com (2603:10b6:a03:53d::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 02:24:52 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 02:24:51 +0000
+From: Yury Norov <ynorov@nvidia.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <ynorov@nvidia.com>,
+	Yury Norov <yury.norov@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Ilya Leoshkevich <iii@linux.ibm.com>,
+	Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-s390@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: [PATCH v2 0/6] Harden preferred CPU management against hotplug
+Date: Mon, 14 Dec 2026 21:24:42 -0500
+Message-ID: <20261215022449.1757605-1-ynorov@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BN0PR04CA0036.namprd04.prod.outlook.com
+ (2603:10b6:408:e8::11) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -110,71 +127,119 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB9005:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe12da09-e864-48d9-a8dd-08df5a529934
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|7416014|376014|18002099003|10067099003|261021121427099003|261022075727099003|261026140227099003|261028144727099003|261022113327099003|261021123027099003|261026121527099003|261022105027099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	AX09Gsz2xLTCS/c/rYrbJBdFkNGz6rNEJKbuWR9W8xgQZOCVWfD5MRrEF485bakSkHJxuuZajfh7hkKb4sUubbn8VYgd0SfE1X2pQ3G4EKJCTNaypJeVhki/H+wxvj8E2Pba1jm9CcXqsyVUC2ifggcymt7kpFIgyu+z5w5/0McKKMNt7sYLcJHAKlaA+dFZW/jQulF3dTMtNlUBJ82OHkXLlXG+gE/iSH0yk9918y+zmUYLCWTIL5xzM3qZvdWI8OOpWR9YEzAstrUWH0TqHbSvWEoXihOZRZgIRSmj9i8Pgez95PpfxiOZJNWcvW3Q+f33Ik31ZrOMrKIOHRFzUDtnpjifOzB0zmyCLny2pRzbr9XsybCrBT5ljBleXBX/BIAOkSLoVzbxlE1FhZ/AS1BjmqWtL2djmQ/zk/WHW+x5bEgMPeTSpOihKk1BSVUldRsaH69YHSsj+epaczRABufyuH5O2Y3bVdEKKs8wam1QxDTyvFfzPaDF0cL79qf8l6cYug8czozWBKOsZmJmV9SOnpDH5v5JYTo4MY4+gP4+2893WO9roFfGN0h2AmZA01TAMOa5fWbXX6MSLyxP8ro/MmFsvsI7hLOoel+1By5Zh8S1HQiXSkZ8KopYuBCK3gEomrSTfMTMR/Xt8DqjDUHXwOuPeGwd2iJ5DZ6fAUE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(7416014)(376014)(18002099003)(10067099003)(261021121427099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022113327099003)(261021123027099003)(261026121527099003)(261022105027099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?VcJfIFIVa+j3/3QQY5cdRHfr4NLzzbr8Lm7/8nMFStmQ7fHEc41MUSNP9LYm?=
+ =?us-ascii?Q?jDRe3v/xmV/IloiFrBoxLf9EviEMINtRT78QpZJ9CuH0yNPv1hta/YI1Xui7?=
+ =?us-ascii?Q?k9VHp9fdh7/4aY1+W9vSc1Cg2KH2H3oJ7UTFQHHB0DVHtH8NZOxsTa5iz6Io?=
+ =?us-ascii?Q?PdjBHCSATG4v2o9xvTobIkEOp2Jl6HWxec9Cuai72KayMK3G6dEkhGN33K11?=
+ =?us-ascii?Q?GKnHlBhvDS78DfX7XYWEcMQOSTn6QUZW3Sec07llDZmjA8HVtAC52LOf3uif?=
+ =?us-ascii?Q?6ZJdGJLfmBgdeU851grmoMko0jhatirCC16OFl2vS35s6j6eHysDc+348UUQ?=
+ =?us-ascii?Q?hFRDwggSlrhj+8mAas1BL9WXY/jZ/MnlMCLcUVkbnaBRyJ6m7/CfiOOWLmeg?=
+ =?us-ascii?Q?/jgkmlJgIGCb3OnjeJAet8/yfOaFEkcmNdtYd0Y++VLn0qnGjCMPBNtxHXk4?=
+ =?us-ascii?Q?l92r6exoiZKDhVqClEWQ1lnDImn5L/kf4t5DhsXvwoO6R9WdGZZZ5u8mejvo?=
+ =?us-ascii?Q?stfJHsw362QCqFVXYHMc16M6nbCtYXWqctH+uEjLxX8i7oEvAEcIN3Xltiqj?=
+ =?us-ascii?Q?Lv1fT8qG5uT7dUZ33Dfwhqdwq8kNDWVS3iqmUbS2Ym9uBncFOob9i3qPMmlA?=
+ =?us-ascii?Q?e6psVsqhSyyEbRH1nNn8aB2odIpODFumVbeJf/0K1D2Ztrh+uiG8Rx7bIb3N?=
+ =?us-ascii?Q?H5p2fRCqwD1GefDUertrbZow4IM0Gp/iNYNYRtun7F+Lh3R0HhZY29ytEn0H?=
+ =?us-ascii?Q?ARA5bWlY1fC1COg4qIz+9lInVAR9YFRTql72185qV7plNkeyRe4zLJBc6eJK?=
+ =?us-ascii?Q?Wej6jLknZqfY16u/nyC6gaBp7EjLBnvfoS2DAqQT4jpBeE1R0iN5ejoRuqGH?=
+ =?us-ascii?Q?M7f+p6K6JUZgjH+scmsJ5zRdJyhZ3+FVPsNT4ojTr10xuR6Qpwe6uel8gI/M?=
+ =?us-ascii?Q?iYIyW5FCJmREPVb7N8zscTOYlAQY0FyTSGvX7zoh1Pbt9Ler5efrtdojkW3q?=
+ =?us-ascii?Q?1VtmC2LulJbNlDRwhuJ7fI+XGnEk+rum1dqV/piHOK2UeomiIjHxc7OL+qsM?=
+ =?us-ascii?Q?3CePUvWAzZM2xDmt3c0bDuqxOqRSKNzoQki2wQgoHExrC3Y53aRQOII8L008?=
+ =?us-ascii?Q?kHZtfP8OcZyT2PhHrRtN3jMNAQj0h5dHIs1/FnopDEgTtYOa8VfRbq7mEGsY?=
+ =?us-ascii?Q?iOKbsYRnYyrfzEuVQKAYQPwNTfm7Hh5L15tUWdAQMpOG+lednn4m2LKo8UFd?=
+ =?us-ascii?Q?SMLi+4RkGkUkxwNLOgZjYxFc/gVyP47wEenSOOPKYv3E4eRpjtrSZnuqrenL?=
+ =?us-ascii?Q?Rlg5dEkh2Z1n4R2GwKCpQg2zarQRAusJfH57OMlO6JRw8AV9Jurj4rU/n/nS?=
+ =?us-ascii?Q?qhmsjUzFDrWI26K74afPG3/yWHpDqE+N1T/b/NO56ZKSL6dC5rWjcVmHjsnA?=
+ =?us-ascii?Q?uUzEpfoKOzZqYWBXNtclR4uAwjWcNl4mW5YgiaybhoGkoLRtajPcoWNJcJkb?=
+ =?us-ascii?Q?T20pwkGdHmGoAPw6rYZAdYlMe8GSKQP2njz8Hb1jvNWC3I9XcqR39D6BRrIR?=
+ =?us-ascii?Q?vGPaJxF2CDYlF2fSkVapx4mXWyYOPFClXUCveDOXFOJrEFp7RNT5zfaqOi8W?=
+ =?us-ascii?Q?codKc2p57Uk8kpKimWimFkeD6kIQUPGoISzIDWdP9tM669ydU6sccxLTiN3/?=
+ =?us-ascii?Q?Q9tYlm0lgQG+LFMDtTAjifQlpf8hbHvUP08sn6conbympampRtbHPgDnUHR3?=
+ =?us-ascii?Q?EwK2x7S/bkXZJlR7LMrQG9ivCOIPG9pJc9uvuXgjexJu/ghD1UUY?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe12da09-e864-48d9-a8dd-08df5a529934
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:24:51.7643
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: i+eAz4LKgvc3UgbTBYZP4msazF5rf26J8pI30u92O7hDF2oD0DAG+kEpFXhYpDSuNv2JwU7127NZruFN97L6fA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9005
 
-On Mon, 14 Dec 2026 08:58:50 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
+On top of tip sched/core.
 
-> On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 14:23:33 -0800
-> > Usama Arif <usama.arif@linux.dev> wrote:
-> >  
-> > > Let the opener set the size of the first buffer and have sysfs ask for
-> > > PAGE_SIZE, so that the default can shrink without every sysfs read on
-> > > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> > > seq_preallocate(), the buffer is still allocated by the first read or
-> > > seek, so sysfs files that are opened only for writing, or never read,
-> > > don't pay for it.
-> > >
-> > > [...]  
-> >
-> > If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
-> > code can go away for readers.
-> > That would let a whole lot of 'slightly dubious' duplicated code
-> > be deleted.  
-> 
-> seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
-> ->open for every open, including O_WRONLY ones, so an "echo foo >" to  
-> most sysfs attributes goes through sysfs_kf_seq_open().  If it
-> allocated, each of those opens would also allocate a PAGE_SIZE read
-> buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
-> Today those opens allocate no read buffer.  Checking FMODE_READ would
-> avoid that, but for readers it only moves the same single allocation
-> from the first read to open, which is what seq_preallocate() does.
-> 
-> seq_preallocate() is in next, from Christian's procfs work.  Moving
-> kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
-> ->prealloc was added so md's userspace metadata handler can write its  
-> sysfs files without allocating.  Reads share that buffer only for
-> consistency, so the write side stays either way.
+Fix races between preferred CPU management and CPU hotplug.
 
-Wasn't the write-side buffer size and allocate added earlier.
-I thought the pre-alloc was done for reads and always (currently) uses
-the default buffer size (probably explicitly).
+Patches 1-2 address the case where offlining the last preferred CPU
+leaves the preferred mask empty, effectively disabling fair load
+balancing until the steal governor restores the mask. Make the
+scheduler restore it immediately.
 
-In any case being able to request the buffer be allocated would solve
-the problem the prealloc code fixed without requiring a separate interface.
-(But I haven't tried to code it.) 
+Patch 3 fixes a race between CPU hotplug and the governor while it
+samples steal time, updates the preferred mask or validates the
+result. Serialize the entire governor loop against CPU hotplug.
 
-Maybe I need to re-read the code - especially if there are changes in 'next'.
-I had some ideas to make it all a bit more 'driver friendly'.
-It particular auto-removing trailing list separators and adding a final '\n'.
-But annoyingly I found one place that puts binary data through path that
-usually uses sysfs_emit().
+Patches 4-5 prevent CPU hotplug between samples from distorting the
+calculated steal ratio and triggering unnecessary changes to the
+preferred mask.
 
-David 
+The last patch cleans up the driver and warns if the preferred mask
+is invalid now that the scheduler handles CPU hotplug.
 
-> 
-> > Once the buffer is allocated (by open for pre-alloc, or the first read
-> > otherwise) it isn't freed until close - so it doesn't really make much
-> > difference to the amount of kernel memory a user process can keep allocated.  
-> 
-> Right, the series doesn't try to change that bound.  What it changes
-> is the cost of each open and read: 64K allocated, and zeroed with
-> init_on_alloc, for files like /proc/<pid>/stat that return a few
-> hundred bytes. 
-> 
-> Thanks,
-> Usama
+This series incorporates the hotplug-related changes from [1]. The
+preferred CPU write interface and policy ownership changes are left
+for a separate series.
+
+v1: https://lore.kernel.org/all/20261113184257.621707-1-ynorov@nvidia.com/
+v2:
+ - Focus the series on CPU hotplug fixes. Defer cpu_preferred_mutex
+   and the preferred CPU policy ownership interface to the sysfs
+   follow-up (Shrikanth).
+ - Restore the preferred mask before printing the hotplug notice.
+ - Explain why cpus_read_lock() must cover the entire governor loop
+   (Shrikanth).
+ - Drop the duplicate empty-mask WARN_ON() in decrease_preferred_cpus()
+   (Shrikanth).
+ - Use system_percpu_wq for both mod_delayed_work() calls, matching
+   the workqueue used by schedule_delayed_work() (Sashiko).
+ - Add QEMU/KVM measurements demonstrating the steal ratio distortion
+   caused by CPU hotplug (Shrikanth).
+ - Drop "stopping" from the error messages because CPU hotplug can
+   restart sampling.
+ - Reorder patches to put sampling serialization before the elapsed-time
+   cleanup and the warning cleanup after the sampling restart.
+
+[1] https://lore.kernel.org/all/20261101192203.6979-1-ynorov@nvidia.com/
+
+Yury Norov (6):
+  cpumask: add reset_preferred_cpumask() helper
+  sched: restore preferred CPUs when hotplug removes the last one
+  virt: steal_governor: serialize sampling against CPU hotplug
+  virt: steal_governor: remove the minimum elapsed-time check
+  virt: steal_governor: restart sampling immediately after CPU hotplug
+  virt: steal_governor: warn on invalid preferred CPU masks
+
+ drivers/virt/steal_governor.c | 77 +++++++++++++++++++++--------------
+ include/linux/cpumask.h       | 13 ++++++
+ kernel/sched/core.c           |  8 ++++
+ 3 files changed, 68 insertions(+), 30 deletions(-)
+
+-- 
+2.53.0
 
