@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356557;
-	b=01ByFcVr2hSXA0owrDZ+95unBE2pnRZpOpv3xh3rF/PtVRSr/J9QcrIKQjBCLEzGWJNZ
-	 faekKd389RpPkbHvunFBWnqZD3XwvtuoiMaySHcy4uzuTe9h13AP/Eakm1NgWs6dR2Ixz
-	 GQGBAEsSsQd2PwbQIRyeWt2GdPQl4sErcHjHzmL1ecLQAcogXsGwE82sHndVpR61aKv4F
-	 uhdJ1crVcE68TxnkKWKqQyD4BcVZSZMUT1oWNk35REGP1JXWRnc8L8+BwH6k606DCxjVX
-	 DfbN8/Avmo5Jyo8F1xrBL/zL9aINC9oAJ8RLA/HbZSNvPOgShHmmveHZ4/OpDYyucbw==
+	t=1797357751;
+	b=MW3AbRWoDA6aB+KhYELCVCosckhvbWXn8gxOUWSwF4TXPn+WCZMfUSdjtRJp4ZeTBwRL
+	 4Gs0zIC2s96grn9sIqbtE4A6lPT++Li7s177/p5MAEYc9x4djrIXFAVHFDZ3CkVqsZJf5
+	 tWu/3uVspKb975NtB0FzNPyHdEu5bbcnQLzLtWyVmIZMwc8DBFnDL/s08WKXAcOiqpkyo
+	 8a30qV/6BD1aJsnic4UKcmSyQ5VFbdF3Cbn4hecH028pM4VTlJWyO3a4yocdENjJOprQq
+	 UZsiMJLnYTUdw6OCRrnbWQZPfcujY2j2XIwop9CbLOHB/pZyZ2BkyoQ61qzzGnE9Zpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356557;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=39FeXvKDQVLX2f5jIDPWh2dRctRs85sR0b5pdj+4FjM=;
-	b=d5+7Om803WU/lor/Q1uAm56jJwqcDusFPJcjUgkhAG01UlyRJqJDuXzmxTGQezaeX+Jx
-	 9A9R9M3VkC4wYnXfIUqsQ/0Q0egPxu4qOp6Gx/dAlDd8dOZd+J/Fn0cTVwV4n8EacLnIq
-	 SgzgXpZ7/2l67c4dQk1L6gYxX0h19UKiwmimxHGLzDEIeB32iF8RMjE96eIU+i/dshNdf
-	 zKnQkrpKJxKi/EBuwHS2BwpDzsgm7v/ot84VNVDAqKHCjAMdZ1OQsjQPa7bMR9hc+qXbg
-	 iZ3pycMNz4LWA9f6NfoLPRZVRxMY1ujUI7+IGqBwc6imAX5E+G80feQJ091UDQ50iNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357751;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=sSE/KRvu4bjie9Dl3YuKGfaXmnXB6yeOlOWt6GBAyt8=;
+	b=0fH6pA1PShV/sPdV8WdcrQbM9e/h6FUuX2t7YzhWO7io8iSaQoUSiwuAnvLVcKzFzeDo
+	 fCB0DjVCFxGUoncabFH9/ZcQR7Nyh3sKW38ONO0E5Qg7LavHLJY+xUJaBJcaguESb8fzg
+	 XsOl2USZEWNX9nj/wR/fCTnlrUZezEluYL/wsMMoBEqIn6iOnRcYYlp/3mERqBW66o3cR
+	 cw7pRVIkpwG3kI8Chv7tVkM5axUc+lkFY4H/glvMLHefzumKbwFYJfQ29+GbHZhrcixTk
+	 VnYRolmmQYuW/K+fEEnm5lXDnlnEQJ/5hPXl0xWBr79OnyoaKtMGYAGh99u98aR31YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhH23VBp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1B6606A31D;
-	Tue, 15 Dec 2026 17:42:37 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eWDxh6x0;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D78F0606A324
+	for <driver-core@lists.linux.dev>; Tue, 15 Dec 2026 18:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D78F0606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhH23VBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377051F00936;
-	Tue, 15 Dec 2026 17:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356557;
-	bh=39FeXvKDQVLX2f5jIDPWh2dRctRs85sR0b5pdj+4FjM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IhH23VBpJAU/tEy9siMJ5rcrRQz0zQCcXDSKqn2s1l6hUEq+1fBeqhnCybHXOHO2f
-	 SFdVkDZywfyFBEJNGb34kqXl3OyazpqQmty+o1OmXX2kIB/6ADTfX3vXFtvP+Q7Y7A
-	 QF12lMUhCg2y6Kpk5vI1jVGYbyF+8bvNSGmzBhFaqUjzsHwuo2j6Tc9TizAb0lPDOp
-	 OTIYkjytgTfifRUzluiaX4UxPZIKJqGuZ/FWcTXOTHG6QxYNkyW/56/p00dqokf6rN
-	 qknnd82k+TlKHsLE7cTwNf9k7s6T3EA3zmrICnuwLN3s3j2sxvGxX2s0IqW+GEGFQg
-	 Vr+KU9D77ASLg==
-Date: Tue, 15 Dec 2026 17:42:31 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eWDxh6x0
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 7146420B716C; Tue, 15 Dec 2026 10:02:17 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7146420B716C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797357737;
+	bh=sSE/KRvu4bjie9Dl3YuKGfaXmnXB6yeOlOWt6GBAyt8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=eWDxh6x0R5zHS50671Rlhg+vcQwORu4BkwOY4NNJYPGHBBKvPn//OMTP5ltD+eRj/
+	 mHHIiCTRuUA7PcssosGSZE07I5JTj7aOhqFCnAsD8z3RJ+PlYz+WLPsA0WFxL8Z70l
+	 87kVScc7bdOTMkqHASsYIrMGVRM7m6uMH/KDn9bQ=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Johan Hovold <johan@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
-	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <20261215174231.GD87716@kernel.org>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
- <axabBlp2kJ_nSuip@ashevche-desk.local>
+	driver-core@lists.linux.dev
+Cc: ssengar@microsoft.com,
+	srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com,
+	epetron@amazon.de,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [PATCH] cacheinfo: Update the data slice and LLC sizes once at boot
+Date: Tue, 15 Dec 2026 10:02:07 -0800
+Message-ID: <20261215180206.2250996-2-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -68,50 +64,139 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axabBlp2kJ_nSuip@ashevche-desk.local>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5338; h=from:subject; bh=ze1ASgWe+3s+PIiCNODDhpPPXFKruJZrVlXhnTRtgPU=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLIVG+a5JTck2Hca7Cy7WXrzduqBqqKFHSurd0/XvevJy/tP oGxeRykLgxgHg6yYIkvfyqwzHbX/i4NOzfKEmcPKBDKEgYtTACZySZXhv3dUycTCHWwnzn12i/+08u 7b0lNrN0ufvuUwvzL+ROoKEUZGhq9enw9f1F8y6QBP7L7QZb2+ipPnmm7dbBfR0LXqTLm4Ih8A
+X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026, Andy Shevchenko wrote:
+Commit 5cec4eb7fad6 ("mm and cache_info: remove unnecessary CPU cache
+info update") made cacheinfo_cpu_online() recompute the data cache
+slice size of all the CPUs that share the LLC with the CPU coming
+online, and call setup_pcp_cacheinfo() for each of them, which updates
+PCPF_FREE_HIGH_BATCH in the PCP of every populated zone. And
+commit 3cb0243767fd ("sched/cache: Refresh LLC capacity across CPU
+hotplug, to fix capacity underestimation bug") made it recompute the
+LLC size of their sched domains as well.
 
-> On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
-> > mfd_add_device() attaches cell->swnode before calling
-> > platform_device_add(), but mfd_remove_devices_fn() calls
-> > device_remove_software_node() before platform_device_unregister().
-> > 
-> > If the child driver propagates dev_fwnode() to a sub-device (for
-> > example, i2c-designware sharing its fwnode with the i2c_adapter
-> > device on Intel LPSS), removing the software node first clears
-> > fwnode->secondary while the sub-device is still registered. When
-> > platform_device_unregister() subsequently tears down the child,
-> > software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> > sub-device and skips cleanup, leaking a swnode reference and
-> > leaving a stale sysfs symlink that triggers a warning on rebind:
-> > 
-> > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> > 
-> > Move device_remove_software_node() after platform_device_unregister()
-> > so the secondary software node link stays intact until the child
-> > driver and any sub-devices have been torn down, while still detaching
-> > cell->swnode synchronously before mfd_remove_devices() returns rather
-> > than deferring to platform_device_release().
-> > 
-> > With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> > acpi_unbind_one() moves the secondary node attached by this device
-> > onto dev->fwnode and clears the shared fn->secondary, so the
-> > subsequent device_remove_software_node() drops the reference taken in
-> > mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> > so device_remove_software_node() clears the secondary node directly.
-> 
-> > This change strictly depends on "driver core: swnode: only release
-> > owned secondary software nodes"; without it, reordering leaves a
-> > shared ACPI primary node with a dangling fn->secondary
-> > (use-after-free on rebind).
-> 
-> This paragraph is not required inside the commit message and can be
-> moved to the comment block after '---' line below.
+After boot that's needed, because a CPU going online or offline
+changes the LLC shared_cpu_map of its siblings. But at boot,
+cacheinfo_sysfs_init() runs the online callback for all CPUs one after
+the other, so each CPU is updated again for every CPU that is added to
+its LLC, and only the last update counts. On a Hyper-V guest with 640
+vCPUs on AMD EPYC 9965, with 32 CPUs per L3 and 12 populated zones,
+that's 640 * 32 * 12 = 245760 PCP updates, each taking the pcp lock,
+and 640 * 32 = 20480 LLC size updates, where 7680 and 640 would do.
 
-Agreed.  Please resubmit.
+So skip these updates while cacheinfo_sysfs_init() adds the CPUs, and
+update each online CPU once after all of them have been added. Until
+then, PCPF_FREE_HIGH_BATCH and the LLC size of the sched domains keep
+the values they had before cacheinfo_sysfs_init() ran. If adding a CPU
+fails and the CPUs added before it are removed again, skip the updates
+there as well, so the values are left alone rather than computed from
+partly torn down LLC maps.
 
+The CPU hotplug lock is held across both steps, so no CPU can come or
+go in between. Memory hotplug only takes that lock for read, though.
+It can change pcp->batch, which PCPF_FREE_HIGH_BATCH depends on as
+well, and it frees the pagesets of a zone when it offlines all of the
+zone's memory. So also keep memory hotplug out while the PCPs are
+updated, as CPU hotplug does after boot by holding the CPU hotplug
+lock for write. CPUs brought online after boot are handled as before.
+
+On that guest, cacheinfo_sysfs_init() takes 245 ms instead of 298 ms
+at boot (mean of 3 boots each).
+
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+---
+ drivers/base/cacheinfo.c | 49 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/base/cacheinfo.c b/drivers/base/cacheinfo.c
+index 7a47a392568a..938e160cc3c0 100644
+--- a/drivers/base/cacheinfo.c
++++ b/drivers/base/cacheinfo.c
+@@ -15,6 +15,7 @@
+ #include <linux/cpu.h>
+ #include <linux/device.h>
+ #include <linux/init.h>
++#include <linux/memory_hotplug.h>
+ #include <linux/of.h>
+ #include <linux/sched.h>
+ #include <linux/sched/topology.h>
+@@ -1030,6 +1031,16 @@ static void update_per_cpu_data_slice_size(bool cpu_online, unsigned int cpu,
+ 	}
+ }
+ 
++/*
++ * Set while cacheinfo_sysfs_init() adds the CPUs that are online at boot,
++ * and while it removes them again if adding one of them fails. Adding or
++ * removing a CPU can change the LLC shared_cpu_map of the CPUs that share
++ * its LLC, so rather than updating their data slice size and the LLC size
++ * of their sched domain each time, cacheinfo_sysfs_init() updates all the
++ * CPUs once at the end.
++ */
++static bool cacheinfo_boot_setup __ro_after_init;
++
+ static int cacheinfo_cpu_online(unsigned int cpu)
+ {
+ 	int rc = detect_cache_attributes(cpu);
+@@ -1040,7 +1051,8 @@ static int cacheinfo_cpu_online(unsigned int cpu)
+ 	rc = cache_add_dev(cpu);
+ 	if (rc)
+ 		goto err;
+-	if (cpu_map_shared_cache(true, cpu, &cpu_map)) {
++	if (!cacheinfo_boot_setup &&
++	    cpu_map_shared_cache(true, cpu, &cpu_map)) {
+ 		update_per_cpu_data_slice_size(true, cpu, cpu_map);
+ 		sched_update_llc_bytes(cpu_map);
+ 	}
+@@ -1060,7 +1072,7 @@ static int cacheinfo_cpu_pre_down(unsigned int cpu)
+ 		cpu_cache_sysfs_exit(cpu);
+ 
+ 	free_cache_attributes(cpu);
+-	if (nr_shared > 1) {
++	if (nr_shared > 1 && !cacheinfo_boot_setup) {
+ 		update_per_cpu_data_slice_size(false, cpu, cpu_map);
+ 		sched_update_llc_bytes(cpu_map);
+ 	}
+@@ -1070,8 +1082,35 @@ static int cacheinfo_cpu_pre_down(unsigned int cpu)
+ 
+ static int __init cacheinfo_sysfs_init(void)
+ {
+-	return cpuhp_setup_state(CPUHP_AP_BASE_CACHEINFO_ONLINE,
+-				 "base/cacheinfo:online",
+-				 cacheinfo_cpu_online, cacheinfo_cpu_pre_down);
++	unsigned int cpu;
++	int ret;
++
++	cpus_read_lock();
++	cacheinfo_boot_setup = true;
++	ret = cpuhp_setup_state_cpuslocked(CPUHP_AP_BASE_CACHEINFO_ONLINE,
++					   "base/cacheinfo:online",
++					   cacheinfo_cpu_online,
++					   cacheinfo_cpu_pre_down);
++	cacheinfo_boot_setup = false;
++	if (ret)
++		goto out;
++
++	/*
++	 * Memory hotplug can change pcp->batch, which PCPF_FREE_HIGH_BATCH
++	 * depends on, too, and it frees the pagesets of a zone when it
++	 * offlines all of its memory. When a CPU comes online later, the CPU
++	 * hotplug lock is held for write, which keeps memory hotplug out.
++	 * Here it's only held for read, so keep memory hotplug out explicitly.
++	 */
++	get_online_mems();
++	for_each_online_cpu(cpu) {
++		update_per_cpu_data_slice_size_cpu(cpu);
++		setup_pcp_cacheinfo(cpu);
++	}
++	put_online_mems();
++	sched_update_llc_bytes(cpu_online_mask);
++out:
++	cpus_read_unlock();
++	return ret;
+ }
+ device_initcall(cacheinfo_sysfs_init);
 -- 
-Lee Jones
+2.43.0
+
