@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339855;
-	b=l1e/jtLOO5idWhBe/UoklVxm6lVGzq50GspaAvk7OK6OTVvxKBB5mJuZ15/t8EGXFPJv
-	 cmTu3W++cDr4WzIuJn0/Nlv8FBphX9zuYzTlJkLJb3hb0rQyfaFSfnhiZvEHZ/6e77gzz
-	 E9Nf3z86yQ9XDLbUuxd9V/PVNxt0R4epHSGSXYgSPjKKMl0maN0ohYPcm8s4tHaEU6TvP
-	 LJUKQUBIsa8Z+tNv04wy4F5CGvMvwR/2jdfIcvIDKYRlHTVcZPsb+yn4yQ1aHusEUYEip
-	 t/n1umQkp8bYhpQC4T9AITlGWuc8FHtcylYlWHT1EhHPtelK+JediuE/rgpM8izh1nQ==
+	t=1797342735;
+	b=LLMFcK2Hlow3Rr2AySsXRMcHxK7uajxAloBRq2vpqCjYYmPrhTe9nVp4ij7laFVlcUny
+	 BO7seUJQpEgN0uH9zzJwuQvGFi9t9Mb4B3H6kk2BH4Mp2teDOZlSIPm5uzqM1narNOLSl
+	 OHcYVXcB48H6kHaKi1QAotIRL5oBU5c2LpKyb615IJY2V9ecUBesvPIV6vh53vDwZjsm+
+	 vwnf/O7XaCs5bj5QH/H2BZI9vK63POqwhcBhQG8gGoDFFnNUPO72fCqZZgX0w61/JrqZo
+	 jDyIESldytEdvZCi6FF1rh71YBRQtvM9ADRTUC0dLg+mU3QTBh4bLj1cssRzySYJzCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339855;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=urKbY9v8Jxjuv/6docVPkgrUjRwUUTwPA7dXFE+qMd0=;
-	b=BRImyE5EBsQsSO8zciC2TK3RMGEgl6t7BSRrRLU5SA1QWLsk/CiA30/ENv9v1WQpK+cX
-	 qThtdDubdqt+Y0xq+oukaqsKDZdy79RrbC875thGWjmaIu3J0bWQO2pMkH8a4gTl91FWg
-	 kjR/7MAzZxkLhVxfc1mGfzgZ/b+J7xfcTNVq2zUnnh9YvoPD48LHwfBBKvYfJv4uyl26J
-	 NnjBDz64eMjKX0j7TG1aD9soAjSKNtFvuOJ37jkMmxYO5NcmRyoOJLqeSc4Sv31PVjx+W
-	 f083dXpCp8FWddAgNuPwVXRhxiiMsMWscaxQR7rI9GeAS9JYLtks8uq/PUUFYGL380Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342735;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=kM3y3KRK3jurEXww54iCSFRqTOWt76YqaikADuDbfPI=;
+	b=f4jvCslrPqYvwjMe4i/noZt5XA0daLFgAMVso8JXMv101nQcw5jDonT0Tc1n9IjL3oiw
+	 Hf2pAZHEKJALsjssXR42psecmhKvvbaQtXM94wVpBNEtGERPLbJMJlnTZFqKtB1aACGZy
+	 IqhOuFu1li39gx2NmOr5AStdvlFhm1trYTznEobp8sGb3xOmPUv/aVV0d+LdW1O+QVN5h
+	 zj9CDw2X8DcL8AIEjE5HTKPI95WlFlO29ak3gAqQ60r4OGUFEYdxKzmrTpUkuS5neQ+Ze
+	 SXt7bAsZsfvLGP9b0M6wqoovPaKTMYXxc/9iN6D7OF7kPxYfv/tMxGJMO09IkwYd2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr;
-	arc=none smtp.remote-ip=91.218.175.82
-Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv4ma8GX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E637E606A322
-	for <driver-core@lists.linux.dev>; Tue, 15 Dec 2026 13:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E637E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66732606A685;
+	Tue, 15 Dec 2026 13:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QswSSscr
-X-Envelope-To: driver-core@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=xeQQKuGeZHfcQAXNpzvaonIa2BAyDWKFJDnww+POJ8E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797339851; v=1; x=1797944651;
- b=QswSSscriOyO0R6xJTSs03qoYjW7rfAKVoEVB1iT1T7CKPiEYSs66HSStljgAJgt7NV/KHQl
- Ufwivrfa3F2sLQl+OeQOG/IfWR86er/V2ByCL8QgxIW/RIwUoKALxnMaeqcediXrkAP4UO0n5JW
- L7rDxYVxfUQe0ojR6mJO3Hy0=
-X-Envelope-To: driver-core@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 68bf40a72f28cbce;
-	Tue, 15 Dec 2026 13:04:11 +0000
-X-Mizu-Trace-ID: 68bf40a72f28cbce
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1420ab1e-f7aa-4eca-ad47-4cff983aae37@linux.dev>
-Date: Tue, 15 Dec 2026 13:04:09 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv4ma8GX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154E71F01564;
+	Tue, 15 Dec 2026 13:52:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342735;
+	bh=kM3y3KRK3jurEXww54iCSFRqTOWt76YqaikADuDbfPI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Hv4ma8GX9uSENwzlKDjueBkmcmO0NlfJ764bF4JkPj76pejChGPReFldTVJdv/3By
+	 q0e27jHWC/F+hc5IEyBXhZ7uuG3W3g5lz/6uDkDJAFwmgF8AXXtN0gyx6Iugczitgb
+	 sUPx8IC7+WBIo+3kQ19cJPwYvtL/HEsgWAkLDJRpLD7YM3p2nxNrWZ+oCX3hBpcFsa
+	 87nBOfl6WOsbeoYtIK5+2u4lW5YhUGdfn40DKHKvLYptehi0Sgp4fXQuTnjdbRlIt3
+	 WCcNL7W71O9Dx1vkJIvI1FB6su7grEgLg4pgZFh6bVXT4DDmT3sVBHSTFx0DMHr0cW
+	 8lhqcwoSIstxA==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux PM <linux-pm@vger.kernel.org>
+Cc: Linux Driver Core Development <driver-core@lists.linux.dev>,
+ Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>, Dom Cobley <popcornmix@gmail.com>
+Subject:
+ [PATCH v2 2/2] PM: sleep: Rename no_pm_callbacks flag to no_s_r_callbacks
+Date: Tue, 15 Dec 2026 14:52:01 +0100
+Message-ID: <14156513.uLZWGnKmhe@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
+In-Reply-To: <4784375.LvFx2qVVIh@rafael.j.wysocki>
+References: <4784375.LvFx2qVVIh@rafael.j.wysocki>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -58,53 +61,92 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] seq_file: start with a 4K buffer regardless of
- PAGE_SIZE
-To: Christian Brauner <brauner@kernel.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-References: <20261208222408.67218-1-usama.arif@linux.dev>
- <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261215-auspacken-wenden-teppich-bc6ae50a2770@brauner>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+
+Setting the no_pm_callbacks flag means that the given device has no
+system-wide suspend-resume callbacks, but it may have hibernate
+callbacks or runtime PM callbacks, so its name is confusing.
+
+Rename it to no_s_r_callbacks to address that.
+
+No functional impact.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/base/power/main.c |   10 +++++-----
+ include/linux/pm.h        |    4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+--- a/drivers/base/power/main.c
++++ b/drivers/base/power/main.c
+@@ -1141,7 +1141,7 @@ static void device_resume(struct device
+ 		 * Allow new children to be added under the device after this
+ 		 * point if it has no PM callbacks.
+ 		 */
+-		if (dev->power.no_pm_callbacks)
++		if (dev->power.no_s_r_callbacks)
+ 			dev->power.is_prepared = false;
+ 
+ 		/* Match the pm_runtime_disable() in device_suspend(). */
+@@ -2251,7 +2251,7 @@ static int device_prepare(struct device
+ 	dev->power.wakeup_path = false;
+ 	dev->power.out_band_wakeup = false;
+ 
+-	if (dev->power.no_pm_callbacks)
++	if (dev->power.no_s_r_callbacks)
+ 		goto unlock;
+ 
+ 	if (dev->pm_domain)
+@@ -2294,7 +2294,7 @@ unlock:
+ 	 * applies to suspend transitions, however.
+ 	 */
+ 	dev->power.direct_complete = state.event == PM_EVENT_SUSPEND &&
+-		(ret > 0 || dev->power.no_pm_callbacks) &&
++		(ret > 0 || dev->power.no_s_r_callbacks) &&
+ 		!dev_pm_test_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
+ 
+ 	spin_unlock_irq(&dev->power.lock);
+@@ -2460,7 +2460,7 @@ void device_pm_check_callbacks(struct de
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&dev->power.lock, flags);
+-	dev->power.no_pm_callbacks =
++	dev->power.no_s_r_callbacks =
+ 		(!dev->bus || (pm_ops_is_empty(dev->bus->pm) &&
+ 		 !dev->bus->suspend && !dev->bus->resume)) &&
+ 		(!dev->class || pm_ops_is_empty(dev->class->pm)) &&
+@@ -2468,7 +2468,7 @@ void device_pm_check_callbacks(struct de
+ 		(!dev->pm_domain || pm_ops_is_empty(&dev->pm_domain->ops)) &&
+ 		(!dev->driver || (pm_ops_is_empty(dev->driver->pm) &&
+ 		 !dev->driver->suspend && !dev->driver->resume));
+-	dev->power.no_any_callbacks = dev->power.no_pm_callbacks &&
++	dev->power.no_any_callbacks = dev->power.no_s_r_callbacks &&
+ 		!(dev->bus && has_hibernate_callbacks(dev->bus->pm)) &&
+ 		!(dev->class && has_hibernate_callbacks(dev->class->pm)) &&
+ 		!(dev->type && has_hibernate_callbacks(dev->type->pm)) &&
+--- a/include/linux/pm.h
++++ b/include/linux/pm.h
+@@ -688,7 +688,7 @@ struct pm_subsys_data {
+  * @work_in_progress: Asynchronous PM operation in progress.
+  * @wakeup_path: Device is in the wakeup path or can wake the system up.
+  * @syscore: Device participates in syscore power management operations.
+- * @no_pm_callbacks: Device has no system-wide suspend-resume callbacks.
++ * @no_s_r_callbacks: Device has no system-wide suspend-resume callbacks.
+  * @no_any_callbacks: Device has no system-wide or runtime PM callbacks at all.
+  * @smart_suspend: Driver requested smart-suspend behavior.
+  * @must_resume: Device must be resumed during system resume.
+@@ -778,7 +778,7 @@ struct dev_pm_info {
+ 	bool			work_in_progress;	/* Owned by the PM core */
+ 	bool			wakeup_path:1;
+ 	bool			syscore:1;
+-	bool			no_pm_callbacks:1;	/* Owned by the PM core */
++	bool			no_s_r_callbacks:1;	/* Owned by the PM core */
+ 	bool			no_any_callbacks:1;	/* Owned by the PM core */
+ 	bool			smart_suspend:1;	/* Owned by the PM core */
+ 	bool			must_resume:1;		/* Owned by the PM core */
 
 
-
-On 15/12/2026 04:30, Christian Brauner wrote:
-> On Tue, Dec 08, 2026 at 02:23:31PM -0800, Usama Arif wrote:
->> Patch 1 fixes xt_hashlimit, whose ->show() fails reads with EPERM
->> instead of letting the buffer grow once a hash bucket prints more than
->> the first buffer.  That already happens at 4K with 4K pages, and would
->> happen at 4K everywhere after patch 3.  It can go through the netfilter
->> tree, as long as it lands before patch 3.
-> 
-> I think 1/3 could go through netfilter right away? That seems like a bug that
-> should be fixed.
-> 
-
-Yes.
-
->> Patch 2 lets the opener choose the first buffer size and has sysfs ask
->> for PAGE_SIZE, which sysfs_kf_seq_show() needs.  Patch 3 makes 4K the
->> default first buffer for the rest, as kernels with 4K pages already do;
->> larger records grow the buffer by doubling, as they do there.  Patches 2
->> and 3 are for the VFS tree; patch 2 also covers the SYSFS_NO_SPLICE ops
->> from vfs-7.5.kernfs.
-> 
-> It's pretty late in the cycle so I'm going to put this onto vfs-7.6.seqfile.
-> You don't need to resend unless there's any big disagreement.
-
-Sounds good, Thanks for queueing it!
 
