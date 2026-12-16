@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442911;
-	b=JNJD5EF4wjrHsaWsGougQN913NaCATU4/jZw3yFAycAQfxwJZz56xPt5wH499eSZwPvJ
-	 U9LW3WUyxkvVwF3IXzeDI+CobvGDi2AVhINteJQgllDz+DTIg2hoaqBUqbGEaFV4/cf2I
-	 T7p1jo4BG6a1eLO1VhbrVl4E7/Zg7TC5cfrXuwpMS7oqneqXjZNvxiasWap1T1HTYevtu
-	 WYahZKQ0daDVOLSilIi/lc5r6B5Hz6jaS2mM16daVVmaf35/SOR8rkn7UIjpOrhE47Z7d
-	 LlIUX5DKM36NUTOPVRkdJA/pGTsLHUYPAg5VyDF6phtHRfm7moKWbsxufsI4AmgOZQg==
+	t=1797442917;
+	b=n1yx/8Un/JjkNYfUNO17UQqhH4l/UZptfdwjYpvF1So6GSzp+9N9ZjygwEAHuXhCEMo4
+	 wyZtURv//PxJIFq5o8u2ixD5DAjE/qHONmUc39FfUtrBehoxqd8SS5ECiLpBLPgZocVxH
+	 NjskL54u34FsQCpODU77GY8RD2A/GWgmDIp/LYs3wlbfrwkJ4QI8Myr4oWKTYuXszfeij
+	 zZweKwiv7I0n52ZCO+r6R8S4zucnvW4N+xIxKRPBDAB79oVm7L69c8EsRIWeB8Lt/BUnS
+	 qExXywm/JY1YfmHPs15lJVFNjLWx0b/WEEG+I06WfmI7j+BGsBoZ/MpAc3ZC5ja7Z0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442917;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=d2hwEvwGC1HJtxOdcCqPeKqLTLa+4CPk3OfaV7f4qao=;
-	b=La/2U1K013Fw0wXJ9y6Arv+epOMjh+dP2LyqzqRqi/Bvt4WONpKA8dupsIOOuQpXWnh8
-	 IPQqw07XM+gq4fNm59cZZhsgxJ2dCZpTE5HAxjs5WMfsOojzEr8NiA1OFlkK7UmIOX+dg
-	 r0YveXXYZdnaxOPyI6rM0hYRcdbu6zOImUnqNInqcHp7dCYg42C00HqpMhw6hsiJvAQM0
-	 b4PwQCtCjY3blLHhg99Jht2nsAVqg5KnfEJxiZp+LIFsMsNYCbxArgOGIqyHOZrPJHay5
-	 NN9YbIzXhTXngNd/bst6uJ8NDyNuvFdb7izDnTX240PAUIR5puP+5TSndxl0cX2tUjw==
+	bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
+	b=XBoh2slNBCLDpVZyrsqfYVY0Pluiw56a4MwSDNBARPI80UabhyM4EHQv82TMykTKWYTL
+	 +6v3Bwz1E79nsu3/7yEJ7gR3E9H3aR/KpbWKYSfeVYcq2S+JA1MrLphV8JxZ8p5vhBrr5
+	 VpAsXBXTb5M7wwYx0Ei277lCU6F4z8ev7A6jidNaEygDNdn0UokCLix2NcGzeXEkvo8LQ
+	 EXZDYh1zn7iJHbAJOSRhaZaFPv8tHYAY7tfiRV5PqG//cC2SUP0JJuaiMRcSB+LIsLU3i
+	 tjH3REAdln9EKsSTNr9b9iWsJ8o6Xtk3wiQjULVstauXhy4NqRKOwcbiIVQSnpjiH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JZFMmSEz;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9AD606A32F
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9AD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCF2606A329
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCF2606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JZFMmSEz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442910; x=1828978910;
+  t=1797442917; x=1828978917;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=d2hwEvwGC1HJtxOdcCqPeKqLTLa+4CPk3OfaV7f4qao=;
-  b=JZFMmSEztVy2b4URRIQZkkBOmbSSXHU7qkdkeY9PNmXWG17CkAqhc1I0
-   +FObNViOg44VVK1SjmdCmFE7ZK9NQLU/aEq+fln7G9BSnscm0gDJR702U
-   5vUNh9uZ50CNT6m2A+OlJd4+RwNVQjcwq6LweyYclgWeqr/GPlY3giXfU
-   RqsNynK6apHrm9aaihvUsW5z7Zp7vaB7Vt+Fugn9IMkYP0N5lvIDBIRqX
-   4QZoUhpQ76TQCOr3eDOA6Y9VMYulAQGrCLrrC24hCgM6X0r5qnIQgN1ur
-   hZnAuzpWQVUrsf63akUGVxcTW0Yc7Jqlnd9rRsDwOmesnskNo6H/rayfP
-   g==;
-X-CSE-ConnectionGUID: ZKpmOscFQDCkPlGQkOHU0A==
-X-CSE-MsgGUID: aLI5SaBtSpygQW7rki7C/Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551331"
+  bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
+  b=DqF+0Wp9YiiVyGhgM0ueCECi/9NHT/en5f+6lXGTnNtyBeidJ1UhVNyl
+   L3m4KAHXk1bmrOtTFndkyK3DuS8HiWc9WJTJCrFCYIuzGHYgzKa0nkbwX
+   bwRtccQXiJyVsWU4P8h8+UBivu2bj9C7290sIXcQcOBoEGYW/6W/O9L0E
+   98/Ehn5QsJ6VgzPfBXil5FcvB2dssVVKFNwTEJ/qz1tdQUlLDksZDkS/K
+   1G08MLJ7cMHZNRoIwPu66A0XYEoTTguiHwmSMf9pjZ+UoHmJz8ItSMRJx
+   bvXdtiTgTl6iNvKZ1CV5mwjJwfgT1jljA0l0nud2dQXDkXag4kXIFZX69
+   w==;
+X-CSE-ConnectionGUID: IB9Jv9g2SXe3C6LgvrpgJQ==
+X-CSE-MsgGUID: +w6hIP1URkqZvzEZhqhvPA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551374"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551331"
+   d="scan'208";a="6551374"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:49 -0800
-X-CSE-ConnectionGUID: RiQZNwzzRdy9PTeU047k6w==
-X-CSE-MsgGUID: FCwlQ5QHTTOanHdkvJOtyQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:57 -0800
+X-CSE-ConnectionGUID: Y31VhBwfSPyNWrXlHa7Oqg==
+X-CSE-MsgGUID: FqGimSiQRXeWGSqmZlWQ/w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517341"
+   d="scan'208";a="17517362"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:43 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:50 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 13/14] perf/x86/intel/pt: Stop and restart the event across syscore suspend
-Date: Wed, 16 Dec 2026 19:39:57 +0200
-Message-ID: <20261216173958.102826-14-adrian.hunter@intel.com>
+Subject: [PATCH V2 14/14] perf/core: Stop task events at reboot
+Date: Wed, 16 Dec 2026 19:39:58 +0200
+Message-ID: <20261216173958.102826-15-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,196 +111,147 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-For S3, hibernation and kexec jump, all CPUs except one are taken
-offline, which stops their events.  The CPU that stays online keeps its
-Intel PT event active, even though its Intel PT MSRs may be reset when
-power is removed, or left set by the boot kernel on hibernation restore.
-Tracing has then stopped without the driver knowing.
+The perf reboot notifier was added so that kexec does not start the new
+kernel with counters still running.  It removes the events of each CPU's
+CPU context, but leaves task events alone.  Tasks keep running until the
+CPUs are stopped, so their events stay active, and can still be
+scheduled in, enabled, inherited or opened, through device_shutdown(),
+syscore_shutdown() and, for kexec, up to machine_kexec().
 
-The driver can later restart tracing by setting TraceEn without
-reprogramming the output MSRs, so with IA32_RTIT_OUTPUT_BASE at its
-reset value of 0.  Depending on the output mode, Intel PT then writes
-trace data to page 0, or to wherever the entries of a ToPA table read
-from page 0 point, corrupting physical memory.
+PMU state can survive kexec.  For example, an Intel PT event of the task
+calling kexec is still tracing when machine_kexec() jumps to purgatory
+and the new kernel, and can keep writing into its old output buffers
+after the new kernel has taken that memory over.  The other CPUs are
+halted by machine_shutdown() without touching their PMUs, so the events of
+whatever task each was running are likewise left programmed.
 
-The paths that restart tracing that way are:
+The system is going away, so task events do not need to be removed.  It
+is enough that nothing is left on the hardware and nothing can get back
+on.  So make perf_reboot() do the following:
 
- - pt_event_start() with PERF_EF_RESUME
- - the restart in pt_event_snapshot_aux()
- - intel_pt_handle_vmx() after VMXOFF
- - the unthrottle of a snapshot-mode event
+ 1. Set a flag that makes ctx_sched_in() return before it schedules in
+    any groups, so that no more events go on the hardware.
 
-pt_event_stop() and pt_event_snapshot_aux() also compute the AUX head
-from the reset output MSRs.
+ 2. Send an IPI to each online CPU to reschedule its CPU context and
+    current task context with ctx_resched().  With the flag set, that
+    takes all their events off the hardware.
 
-perf_restore_processor_state() invalidates the cached MSR values, so a
-full pt_event_start() would reprogram the MSRs, but nothing restarts the
-event.
+ 3. Remove CPU events, as before.
 
-Add syscore ops, which run on the CPU that stays online, with interrupts
-disabled, late in suspend and early in resume.  Before suspend, stop the
-event with PERF_EF_UPDATE while the hardware state is still valid, so
-that the trace so far is kept.  On resume, start it again, which
-reprograms the MSRs from software state.
+Task events, including software and tracepoint events, now stop counting
+and sampling at the notifier, as CPU events already do.  This applies to
+restart, halt and power-off as well as kexec.
 
 The rest of this message covers design choices and side effects.
 
-Throttled snapshot-mode event:
-A throttled snapshot-mode event is stopped, but still has its AUX
-transaction open.  If the transaction stayed open across suspend, the
-unthrottle would restart tracing via pt_config_enable(), without
-reprogramming the output MSRs.  So end the transaction at suspend.  The
-unthrottle then does a full start, which reprograms them.
+Why task events are not removed:
+Walking every task to remove its events would be expensive, and would
+race with fork and with new events being opened.
 
-Ordering against perf_restore_processor_state():
-S3, hibernation and kexec jump all call save_processor_state() and
-restore_processor_state() between syscore_suspend() and
-syscore_resume(), so the restart comes after
-perf_restore_processor_state() has invalidated the cached MSR values.
+Why the flag is checked in ctx_sched_in():
+The check comes after the context state has been updated but before any
+groups are scheduled in.  Contexts then stay consistent, they just have
+nothing on the hardware.  All sched-in paths end in ctx_sched_in():
+context switch, ctx_resched() (enable, install, enable-on-exec,
+perf_pmu_resched()), cgroup switch and putting the guest context.  The
+exception is perf_rotate_context(), but that only acts when
+rotate_necessary is set, which scheduling out clears and only
+ctx_sched_in() or the rotation itself sets again.
 
-Ordering against the local APIC, TDX and KVM:
-Register the ops from pt_init(), an arch_initcall.  Syscore suspend
-callbacks run in reverse registration order and resume callbacks in
-order, so this suspends before, and resumes after, the local APIC
-(core_initcall, restores LVTPC).  TDX (subsys_initcall) and KVM (at run
-time) register later, so their VMXOFF comes before the stop, and their
-VMXON after the restart.
+Why step 2 reschedules, and does not only schedule out:
+The contexts are still scheduled back in, so their state is as after any
+other sched-in.  Only scheduling them out would leave states that
+nothing else creates while CPUs are running:
 
-NMIs while the event is stopped:
-They do nothing, as after any other stop.  pt_event_stop() clears
-handle_nmi, pause_allowed, resume_allowed and snapshot_allowed, and with
-no AUX transaction open, an AUX sample is zero-filled.  A pause or resume
-meanwhile still updates aux_paused, which pt_config_start() honours when
-the event is restarted.
+ - a current task whose context is inactive, for which event_function()
+   warns and runs without ctx->lock
 
-irq_work:
-Ending the AUX transaction can queue irq_work, for a wakeup or for a
-deferred disable.  Its self-IPI does not survive S3 or hibernation
-restore, but syscore_resume() raises it again afterwards with
-irq_work_resend(), added by "irq_work: Re-raise pending irq_work after
-system resume".  A deferred disable is then processed after the restart,
-as it would be without suspend.
+ - a CPU context with events but no EVENT_TIME, for which ctx_sched_in()
+   warns when putting the guest context
 
-kexec jump and hibernation restore:
-This also stops the CPU that stays online from tracing the other kernel
-during a kexec jump.  A Linux kernel would otherwise find TraceEn set at
-boot and not use Intel PT.  Likewise, on hibernation restore, an event of
-the boot kernel is stopped before swsusp_arch_resume() copies the image
-into place, so trace data cannot be written over the restored image.
+A sched-in already in progress:
+Sched-in runs with interrupts disabled, so one already in progress on a
+CPU completes before the IPI there, and any later one sees the flag.
 
-s2idle:
-Not affected.  s2idle does not run syscore ops, and does not lose PMU
-state.
+PMUs with a pmu->scope:
+perf_event_clear_cpumask() migrates their events to another CPU during
+the notifier, possibly one that has already been handled.  The flag stops
+those events from being scheduled in again.
 
-Example showing page 0 corruption with S3:
+What still works for task events:
+Unlike CPU events, task events are not removed, only left inactive, so
+what does not need them scheduled in carries on.  Side-band records, such
+as mmap, comm, fork, exit and context switch records, are still written
+to their buffers.  And task tracepoint events opened on a specific CPU
+still count tracepoints that name their task with __perf_task(), such as
+sched_waking and sched_stat_sleep, when other tasks hit them on that
+CPU.  Neither involves the hardware.
 
- After S3, Intel PT event may unthrottle which restarts the trace
- without amending the configuration - but IA32_RTIT_OUTPUT_BASE is 0.
-
- # cat /sys/power/mem_sleep
- s2idle [deep]
- # dd if=/dev/mem bs=4096 count=1 | od -t x1 -A x
- 000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
- *
- 001000
- # perf record -C 0 --aux-sample -c10000 -e '{intel_pt//,cycles}' -- rtcwake -m mem -s 10
- rtcwake: wakeup from "mem" using /dev/rtc0 at Mon Oct 26 19:17:35 2026
- [ perf record: Woken up 6 times to write data ]
- [ perf record: Captured and wrote 2.781 MB perf.data ]
- # dd if=/dev/mem bs=4096 count=2 | od -t x1 -A x
- 000000 bc 9c 1e 59 1e 22 59 1f 08 59 20 06 4d 20 c4 97
- 000010 96 06 4d b0 9f 56 96 59 21 18 5d 8b c3 5f 96 01
- 000020 53 8a 77 73 59 11 6d 80 00 20 96 ff ff 02 43 00
- 000030 30 88 00 00 00 e0 90 80 04 59 12 e0 8c 59 13 de
- ...
-
-Fixes: 52ca9ced3f70 ("perf/x86/intel/pt: Add Intel PT PMU driver")
+Fixes: c277443cfc29 ("perf: Stop all counters on reboot")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
 ---
- arch/x86/events/intel/pt.c | 55 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 54 insertions(+), 1 deletion(-)
+ kernel/events/core.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 41ef215ca4cb..9e1311828ae9 100644
---- a/arch/x86/events/intel/pt.c
-+++ b/arch/x86/events/intel/pt.c
-@@ -18,6 +18,7 @@
- #include <linux/slab.h>
- #include <linux/device.h>
- #include <linux/kvm_types.h>
-+#include <linux/syscore_ops.h>
- 
- #include <asm/cpuid/api.h>
- #include <asm/perf_event.h>
-@@ -1978,6 +1979,54 @@ void intel_pt_reset_cpu_state(void)
- 	}
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 3f66e3184d80..7af1f8ef92d0 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -4268,6 +4268,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
+ 		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
  }
  
-+static struct perf_event *pt_suspended_event;
++/* Set by perf_reboot() to keep all events off the hardware */
++static bool perf_shutting_down __read_mostly;
 +
-+/*
-+ * For S3, hibernation and kexec jump, the CPU that stays online may lose its
-+ * Intel PT MSRs. Stop its event while they are still valid, and start it again
-+ * on resume, after perf_restore_processor_state() has invalidated the cached
-+ * MSR values, so that the MSRs are reprogrammed.
-+ */
-+static int pt_syscore_suspend(void *data)
-+{
-+	struct pt *pt = this_cpu_ptr(&pt_ctx);
-+	struct perf_event *event = READ_ONCE(pt->handle.event);
-+
-+	if (!event)
-+		return 0;
-+
-+	/*
-+	 * Restart only a running event. A throttled snapshot-mode event is
-+	 * stopped but still has its AUX transaction open, so end that too, and
-+	 * leave the restart to the unthrottle, which then does a full start.
-+	 */
-+	if (!(READ_ONCE(event->hw.state) & PERF_HES_STOPPED))
-+		pt_suspended_event = event;
-+
-+	pt_event_stop(event, PERF_EF_UPDATE);
-+
-+	return 0;
-+}
-+
-+static void pt_syscore_resume(void *data)
-+{
-+	struct perf_event *event = pt_suspended_event;
-+
-+	pt_suspended_event = NULL;
-+
-+	if (event)
-+		pt_event_start(event, 0);
-+}
-+
-+static const struct syscore_ops pt_syscore_ops = {
-+	.suspend	= pm_sleep_ptr(pt_syscore_suspend),
-+	.resume		= pm_sleep_ptr(pt_syscore_resume),
-+};
-+
-+static struct syscore pt_syscore = {
-+	.ops = &pt_syscore_ops,
-+};
-+
- int is_intel_pt_event(struct perf_event *event)
+ static void
+ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type)
  {
- 	return event->pmu == &pt_pmu.pmu;
-@@ -2041,7 +2090,11 @@ static __init int pt_init(void)
- 		intel_pt_validate_hw_cap(PT_CAP_num_address_ranges);
+@@ -4320,6 +4323,10 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
+ 		is_active ^= ctx->is_active; /* changed bits */
+ 	}
  
- 	ret = perf_pmu_register(&pt_pmu.pmu, "intel_pt", -1);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	register_syscore(&pt_syscore);
++	/* No events go on the hardware once perf_reboot() has run */
++	if (unlikely(READ_ONCE(perf_shutting_down)))
++		return;
 +
-+	return 0;
+ 	/*
+ 	 * First go through the list and put on any pinned groups
+ 	 * in order to give them the best chance of going on.
+@@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
+ 	return 0;
  }
- arch_initcall(pt_init);
+ 
++/*
++ * Reschedule this CPU's CPU context and current task context, for all PMUs.
++ * With perf_shutting_down set, this takes all their events off the hardware,
++ * but still leaves the contexts scheduled in, so their state stays as usual:
++ * the contexts are active and the task context is cpuctx->task_ctx.
++ */
++static void __perf_reboot_resched(void *info)
++{
++	perf_pmu_resched(NULL);
++}
++
+ static int
+ perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
+ {
+ 	int cpu;
+ 
++	/*
++	 * Tasks keep running until the end, so removing CPU events is not
++	 * enough. Stop all events from being scheduled in, then reschedule
++	 * every CPU, which takes whatever is active off the hardware, including
++	 * task events. A sched-in already in progress on a CPU completes before
++	 * the IPI there, and any later one sees the flag.
++	 */
++	WRITE_ONCE(perf_shutting_down, true);
++	on_each_cpu(__perf_reboot_resched, NULL, 1);
++
+ 	for_each_online_cpu(cpu)
+ 		perf_event_exit_cpu(cpu);
+ 
 -- 
 2.53.0
 
