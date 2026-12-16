@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442882;
-	b=pdjJTk75dmjEoFNph1L7922C5yKiSALAagyoBZgBnimcPdgWUKiBtv3FtuPmODZWOkVv
-	 3lfxxMjB3sRKllAC86YhtF1wwFues2jNCBV69wwbAdDi908JFKIB1rJ1zxrVabYsYqJQQ
-	 c2KFCcoXm9FzXHGyT0NlabVku0zW+G2nh+9IrCDzn4imM6iocpgVK4FwAH65MnA04d7oz
-	 8wSDfigwyK/ntdW728BKq6Tnqc4rbhppxdSJ6TrtRNuAXJEg5rrjH1wenaHWE7Rh8/lbM
-	 WqN0gl7Ns83MeCAU5WKeXI9/3ipZ037CdseKg0EFMsAzGPwAa/L6FqgrGrN8ByrJwzA==
+	t=1797442889;
+	b=0bagUJQ8RQ2FxOjC9Pw0EKb93aaKV+3zGiQmSKQudZICu1lck1GRiyyJl8gJl5woH1Kf
+	 kvRqubyJx+BMQPYNY5PEYx1s6uvtUHrmWTGtVsHRBKZX7z9eE5DRBNkNbm6+eZjMNbyH/
+	 3G//0b4+UXLNuNS/h/kNqCgbCPaRbfBIXI5qe98zhpgU93MA0pwhqRcrcbukQqxYbvwPY
+	 bZoluBbgqGdp9R2+rqJDini/LIn68/LEuIdvFVm7f6rKm26hWqFrCFInHgL+jjWwOGkBh
+	 7vhIZW0zL9up8/ueLiVYJs3Q9XF0STDYRf+wvTpwGxVJ9mc05tdES2mbrrY5fNEqzuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442889;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=wS64KYAvg46oZXmUFq/pXa+2Le+8Kzt6pSumWKQkprY=;
-	b=w+u5866LeEJyGcCfz6zVDL83WTevK9dsR0feiNRaUU3pNOfD1WKEgkFP0+oqmoR7c24U
-	 BRy3083JW9+3yc4Q4/9wsbcQJciG4DOIhPQfOv6+ikfH3r0+4SWFRivroNlISJekGgsjf
-	 jlKy/OdWdb+W0CR4/iVhkUAsdvSjpxZyp6qB4Zry2zT2vU6so4tFUIrJy7pjk1lfRZDXs
-	 6LrLHiwUSrPl/rtHzlceyMJ8z4SIiXG1PpmtY7O/d9S9XdMUg42uL58Pq4jvKtGB4oUJe
-	 KHeUfngedrZhyAiqeUCLKguJTmKFlMsZryf+F7lW6pF90yKobfxFW5ZXLzCPgykIxwQ==
+	bh=V65mOR99V5rAL7FGfzEN4pWHXvNzQVKCVy/o1RyC5fQ=;
+	b=TPhbDn9bCSAusZ9Rrj9t5uySvMzwyv0+k4dncwtd+RwwU5/WuZq3TPFMUEoAvhCWwbJq
+	 NWW1YbCAJJ/elV2jTGrUByrdgMTJEqHpu+YXKjeu+n1jMHmvmRISyP9c56dArrR1qZ9R7
+	 U8EKxE93X2JGj3tVJ+w8+AkgaZvSyslBCbygQP7/3+CpfEd8vMx6H/zPDN2PSdHHm4l64
+	 nuioxHMOKoc4kh6Cdoy4dKNPx5xAjPTcX9Qo3D7eD9zaRDLV7woJki/BGofed9zD6Bzhz
+	 yYezyPTLKOS2TU40saSJxZ7hc3tIM3geth3VHI6G3lY18U4X0tHuKsDN/kfwvKoj03g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBCXqLbs;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=av638oUM;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40258606A334
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40258606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1B3606A320
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E1B3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DBCXqLbs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=av638oUM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442882; x=1828978882;
+  t=1797442889; x=1828978889;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=wS64KYAvg46oZXmUFq/pXa+2Le+8Kzt6pSumWKQkprY=;
-  b=DBCXqLbsT8CM/cvslkJpz9giKs/K76QsJv8TPP3+0H6hk6CqWgFH8sqf
-   mLovFLl6zhXY3J2b6lbajt42BP8CJRNX7NRw0BC6lexil38kpembmkrAq
-   pkLl9BMDJTEgBPcr+dN1iS+zYVxnHKFYmzGZSGKfNgNJm2hZR1JJrXcTb
-   dn9SgS3YsrW42qVU+nNB/YRiUNSyAar6BiwN3w8+w3ZJ5GMcmz6dK1gD5
-   Zkkk7FnkWNwSRLhn69sf+HjKKAuOhv40th8PLEoqVx/PwxosHy87tBiVs
-   sz6w1R4gosgj4UemTQGDDbRy7Yzff97+KZlWV2MD8BlBxVuezfEzWTX+N
-   g==;
-X-CSE-ConnectionGUID: ASvxSjTYQJOYqPw5izZHOQ==
-X-CSE-MsgGUID: ClW1hqV0S7yh3OHVFJRoNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551241"
+  bh=V65mOR99V5rAL7FGfzEN4pWHXvNzQVKCVy/o1RyC5fQ=;
+  b=av638oUMiQ9RpQaH1YUiWXipoVMJjq7LQ8emEIOUTI2eQQU+Ig1N9VxH
+   3uFT9/APuvGfwGUZG/aZbejxI4aQMevvabgJq3YlG+Inv2qZi3oZca/dW
+   +PNYjIbA60cohunRv6p01AErdWU4xF04gRzSv73doX1LGts2rzub+IH2I
+   xXh0qRiSVUkFnCCHE4HbpaeJ+GvN8GA4U1BBM3ub4UOIOUCFnxyBtx3dT
+   5kEG86MkmqXrnR2KaTb42CzFqz0WltJsn32yhJLsV+NHze3diq6/KEOki
+   qLL5bKW9QPie2/+MKO6f4p3FFggTmVBCjZXjnVwLfLptmbrI2HRLDqufK
+   w==;
+X-CSE-ConnectionGUID: 8YS5bvZ+QCqJkShwzKwkJw==
+X-CSE-MsgGUID: OsDtQosLSheoZ7TxxnbhUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551262"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551241"
+   d="scan'208";a="6551262"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:21 -0800
-X-CSE-ConnectionGUID: ZqYA5Xz+SDuovlcm+xkADw==
-X-CSE-MsgGUID: 6U9IfLtITHKJb27qE4xM/g==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:28 -0800
+X-CSE-ConnectionGUID: JuFVuuIrTWy5RFtKjsP5Lw==
+X-CSE-MsgGUID: 6gqUrypcRjqxXf8yFpuSYw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517244"
+   d="scan'208";a="17517265"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:15 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:22 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 09/14] perf/x86/intel/pt: Fix AUX sample NMI racing with event start and stop
-Date: Wed, 16 Dec 2026 19:39:53 +0200
-Message-ID: <20261216173958.102826-10-adrian.hunter@intel.com>
+Subject: [PATCH V2 10/14] perf/x86/intel: Add perf_restore_processor_state()
+Date: Wed, 16 Dec 2026 19:39:54 +0200
+Message-ID: <20261216173958.102826-11-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,159 +111,124 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-To take an AUX sample, pt_event_snapshot_aux() reads the output MSRs
-(RTIT_OUTPUT_BASE and RTIT_OUTPUT_MASK_PTRS), and updates the buffer's
-position (buf->cur, buf->cur_idx and buf->output_off), the cached MSR
-values and data_size.  pt_event_start() and pt_event_stop() use the same
-state.
+restore_processor_state() calls perf_restore_debug_store() to restore
+the boot CPU's DS area after S3, hibernation or kexec jump.  Intel PT
+needs to reset per-CPU state there too, but that is an Intel PMU
+implementation detail which should not be exposed directly to
+arch/x86/power.
 
-A hardware sampling event's overflow is an NMI, so an AUX sample can be
-taken in the middle of either function.  That goes wrong in 2 cases.
+Add a single x86 perf hook, perf_restore_processor_state(), declared in
+<asm/perf_event.h>, that restores all perf state lost across suspend and
+resume, and call it instead.  For now it only invokes
+perf_restore_debug_store(), which as a result no longer needs a public
+declaration in <linux/perf_event.h>, and can be moved into the x86 perf
+internals.
 
-Case 1: pt_event_start() while the output MSRs point to a freed buffer
+No functional change.
 
-After an AUX munmap, perf_mmap_close() stops the event and frees its
-ToPA tables and data pages, but the event stays scheduled in, and the
-output MSRs still point to them.  If the AUX area is mapped again and
-perf_event_stop() then restarts the event (address filter update, or
-exec or mmap with file filters), the sampling event keeps counting
-during pt_event_start():
-
-  pt_event_start()
-    perf_aux_output_begin()
-    pt_buffer_reset_offsets()    position is in the new buffer
-    <NMI>
-      pt_event_snapshot_aux()
-        pt_read_offset()         position is in the freed buffer
-        pt_update_head()         reads the freed ToPA table
-    </NMI>
-    pt_config_buffer()           position matches the MSRs: no write
-    pt_config()                  tracing starts
-
-Trace is then written to the freed pages, or to wherever a reused page
-now points.
-
-Case 2: pt_event_stop() with PERF_EF_UPDATE in snapshot mode
-
-  pt_event_stop()
-    pt_update_head()
-    local_xchg(&buf->data_size, ...)    data_size is the buffer size
-    <NMI>
-      pt_event_snapshot_aux()
-        pt_update_head()                data_size is the trace position
-    </NMI>
-    local_xchg(&buf->data_size, 0)      size for perf_aux_output_end()
-
-PERF_RECORD_AUX then reports the trace position instead of the buffer
-size, or is not emitted at all if the position is 0.
-
-In both cases, the sampling event has to overflow inside
-pt_event_start() or pt_event_stop(), so it has to count in kernel mode,
-which needs perf_event_paranoid <= 1 or CAP_PERFMON.
-
-Add a per-CPU snapshot_allowed flag, like pause_allowed and
-resume_allowed.  Unless it is set, pt_event_snapshot_aux() fills the
-sample with zeroes, which decode as PAD packets.  pt_event_start() clears
-the flag before perf_aux_output_begin() and sets it only after
-pt_config_buffer().  pt_event_stop() clears it before reading the MSRs to
-end the transaction.
-
-The following need no change:
-
- - intel_pt_interrupt(): an AUX sample cannot interrupt it, because both
-   run in the same NMI.  If it fails to open a new transaction,
-   pt_event_start() clears the flag before the next one.
-
- - A stop without PERF_EF_UPDATE in snapshot mode, as for a throttle: it
-   leaves the transaction open and the flag set, so the overflow that
-   caused the throttle still gets its AUX sample.
-
-Fixes: 25e8920b301c ("perf/x86/intel/pt: Add sampling support")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
 ---
- arch/x86/events/intel/pt.c | 26 ++++++++++++++++++++++++++
- arch/x86/events/intel/pt.h |  2 ++
- 2 files changed, 28 insertions(+)
+ arch/x86/events/intel/core.c      | 10 ++++++++++
+ arch/x86/events/perf_event.h      |  2 ++
+ arch/x86/include/asm/perf_event.h |  3 +++
+ arch/x86/power/cpu.c              |  3 ++-
+ include/linux/perf_event.h        |  6 ------
+ 5 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index ca7d88308dd7..6db104fdd888 100644
---- a/arch/x86/events/intel/pt.c
-+++ b/arch/x86/events/intel/pt.c
-@@ -1685,6 +1685,14 @@ static void pt_event_start(struct perf_event *event, int mode)
- 		return;
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index e752111f5ecd..c7c1bda59146 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -6578,6 +6578,16 @@ static void intel_pmu_cpu_starting(int cpu)
  	}
+ }
  
-+	/*
-+	 * Until pt_config_buffer(), the output MSRs may still point to a
-+	 * previous, possibly freed, buffer, so pt_event_snapshot_aux() must not
-+	 * read them.
-+	 */
-+	WRITE_ONCE(pt->snapshot_allowed, 0);
-+	barrier();
++/*
++ * Restore the boot CPU's perf state after S3, hibernation or kexec jump.
++ * Unlike the other CPUs, it is not hotplugged, so intel_pmu_cpu_starting()
++ * is not run for it again.
++ */
++void perf_restore_processor_state(void)
++{
++	perf_restore_debug_store();
++}
 +
- 	buf = perf_aux_output_begin(&pt->handle, event);
- 	if (!buf)
- 		goto fail_stop;
-@@ -1698,6 +1706,9 @@ static void pt_event_start(struct perf_event *event, int mode)
- 	hwc->state &= ~(PERF_HES_STOPPED | PERF_HES_UPTODATE);
+ static void free_excl_cntrs(struct cpu_hw_events *cpuc)
+ {
+ 	struct intel_excl_cntrs *c;
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index 20642560f965..9d129f97a42c 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -1867,6 +1867,8 @@ void init_debug_store_on_cpu(int cpu);
  
- 	pt_config_buffer(buf);
-+	/* The output MSRs now point to this buffer */
-+	barrier();
-+	WRITE_ONCE(pt->snapshot_allowed, 1);
- 	pt_config(event);
+ void fini_debug_store_on_cpu(int cpu);
  
- 	return;
-@@ -1766,6 +1777,13 @@ static void pt_event_stop(struct perf_event *event, int mode)
- 		if (WARN_ON_ONCE(pt->handle.event != event))
- 			return;
- 
-+		/*
-+		 * Stop pt_event_snapshot_aux() from updating data_size while
-+		 * data_size is used to end the transaction.
-+		 */
-+		WRITE_ONCE(pt->snapshot_allowed, 0);
-+		barrier();
++void perf_restore_debug_store(void);
 +
- 		pt_read_offset(buf);
+ void release_ds_buffers(void);
  
- 		pt_handle_status(pt);
-@@ -1822,6 +1840,14 @@ static long pt_event_snapshot_aux(struct perf_event *event,
- 	if (!buf->snapshot)
- 		return pt_output_zeroes(handle, size);
- 
-+	/*
-+	 * This may be an NMI that has interrupted pt_event_start() or
-+	 * pt_event_stop() at a point where the output MSRs must not be read,
-+	 * or data_size updated.
-+	 */
-+	if (!READ_ONCE(pt->snapshot_allowed))
-+		return pt_output_zeroes(handle, size);
+ void reserve_ds_buffers(void);
+diff --git a/arch/x86/include/asm/perf_event.h b/arch/x86/include/asm/perf_event.h
+index 5c92d43bbef8..49130b28a21a 100644
+--- a/arch/x86/include/asm/perf_event.h
++++ b/arch/x86/include/asm/perf_event.h
+@@ -828,6 +828,7 @@ struct x86_guest_pebs {
+ extern struct perf_guest_switch_msr *perf_guest_get_msrs(int *nr,
+ 							 struct x86_guest_pebs *guest_pebs);
+ extern void x86_perf_get_lbr(struct x86_pmu_lbr *lbr);
++extern void perf_restore_processor_state(void);
+ #else
+ struct perf_guest_switch_msr *perf_guest_get_msrs(int *nr,
+ 						  struct x86_guest_pebs *guest_pebs);
+@@ -835,6 +836,8 @@ static inline void x86_perf_get_lbr(struct x86_pmu_lbr *lbr)
+ {
+ 	memset(lbr, 0, sizeof(*lbr));
+ }
 +
- 	/* Prevent pause/resume from attempting to start/stop tracing */
- 	WRITE_ONCE(pt->pause_allowed, 0);
- 	WRITE_ONCE(pt->resume_allowed, 0);
-diff --git a/arch/x86/events/intel/pt.h b/arch/x86/events/intel/pt.h
-index 135a03a21206..0b4a4eb78e4b 100644
---- a/arch/x86/events/intel/pt.h
-+++ b/arch/x86/events/intel/pt.h
-@@ -116,6 +116,7 @@ struct pt_filters {
-  * @vmx_on:		1 if VMX is ON on this cpu
-  * @pause_allowed:	PERF_EF_PAUSE is allowed to stop tracing
-  * @resume_allowed:	PERF_EF_RESUME is allowed to start tracing
-+ * @snapshot_allowed:	pt_event_snapshot_aux() is allowed to read the trace
-  * @output_base:	cached RTIT_OUTPUT_BASE MSR value
-  * @output_mask:	cached RTIT_OUTPUT_MASK MSR value
-  */
-@@ -126,6 +127,7 @@ struct pt {
- 	int			vmx_on;
- 	int			pause_allowed;
- 	int			resume_allowed;
-+	int			snapshot_allowed;
- 	u64			output_base;
- 	u64			output_mask;
- };
++static inline void perf_restore_processor_state(void) { }
+ #endif
+ 
+ #ifdef CONFIG_CPU_SUP_INTEL
+diff --git a/arch/x86/power/cpu.c b/arch/x86/power/cpu.c
+index f44ebe2fe099..67782714dfe7 100644
+--- a/arch/x86/power/cpu.c
++++ b/arch/x86/power/cpu.c
+@@ -29,6 +29,7 @@
+ #include <asm/microcode.h>
+ #include <asm/msr.h>
+ #include <asm/fred.h>
++#include <asm/perf_event.h>
+ 
+ #ifdef CONFIG_X86_32
+ __visible unsigned long saved_context_ebx;
+@@ -278,7 +279,7 @@ static void notrace __restore_processor_state(struct saved_context *ctxt)
+ 	tsc_verify_tsc_adjust(true);
+ 	x86_platform.restore_sched_clock_state();
+ 	cache_bp_restore();
+-	perf_restore_debug_store();
++	perf_restore_processor_state();
+ 
+ 	c = &cpu_data(smp_processor_id());
+ 	if (cpu_has(c, X86_FEATURE_MSR_IA32_FEAT_CTL))
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index 90d1189f4acb..9edaddef9af5 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -2060,12 +2060,6 @@ static inline int perf_allow_tracepoint(void)
+ 
+ #endif /* !CONFIG_PERF_EVENTS */
+ 
+-#if defined(CONFIG_PERF_EVENTS) && defined(CONFIG_CPU_SUP_INTEL)
+-extern void perf_restore_debug_store(void);
+-#else
+-static inline void perf_restore_debug_store(void)			{ }
+-#endif
+-
+ #define perf_output_put(handle, x)	perf_output_copy((handle), &(x), sizeof(x))
+ 
+ struct perf_pmu_events_attr {
 -- 
 2.53.0
 
