@@ -1,77 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435943;
-	b=NqcIRsOzDF9bLq7R2qbk/zZrFiWbaqaY0VgpJISYxYVyht1dwbxezOWflAH2xlaHzmI1
-	 vBl4T0zkx4GMUsWaOGeRf+z5kCEQ9l804TUyOQPRbcStHuiUE+2SFMIKmAlkkJtwFvX5l
-	 /NcEQv5fr7TsdWWC3U1Er0biUtPiyONItf+2wZ9vgr+s9PSYZXf1sDRJdSVWdt4RldgPw
-	 d7vinbImy1pNj5a3z8l9lnvXKl00s7/EJ0QoZEa9ZI2QhvtherAb6AaH5Ic36+LdKidfi
-	 bX0MLO8V+gpJVuVFOV+hZ+N0qEEqqOFWYp49A/Fu1bU9LDFR6mEoegR3Qyj0ONa+Okg==
+	t=1797436258;
+	b=tWfvkplylNX6utU0bU0S9nZP8FvJW4P2BhXvbww9wGq2nUXWriLioMmYJGSf0oXj6yGV
+	 pQuZ7SN9HlDREqKAUGNNHd685HNg8Q/SlxwHlVKt7VWaebZMSAbbdKUli3UQgO1kFLt7w
+	 QTdz4o3eImJ8FwcxHMw5b25cYv1hCGoQSfoJcHLsYcMK1+iFcyKCfmrLYhqfGJvS+8AmL
+	 G+JhDINyxmjOyg+ukX1F68E+HcGBCMgBX7nKtMnWX+6+c3WDwH1owpxM3Ktihaqn8zdpN
+	 NaY7xs4ykvm0sEuzIwqud0lVuGdviXuMaXr+hN/hQ6mkr0PDq+TNbTohIBox/F9TWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435943;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
-	bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
-	b=s9b9hGWieYlvXycC/1qpOWis8AuxZCNzbgdaJUoXnd4ara+UGs9cf6Z2KW9syjS3+l09
-	 wVozFY/kC0/jHFoXNNsI10SBfJ/3Rs5DCNlGc0kIAQl3pV6CSoRfP8O1aBYeZITT9WgY9
-	 83loz/wVxFVtKNgil0XJ46L/mdg1CVRq/Kx4WaRjLS5kVRdy8dCbj6jxkSPHC2vQibHJy
-	 t5BMlCFsl/fzDQjItJu6gJBPnkCCmcPd0ntcGQayBAuH+jNTF/Gh5yWDH6S006nG3dVUn
-	 DLWUMJ6fc7M7XuV20iCp91n0Iu/DtQrdnO/C0ZOGRSxH4Q8pi6AHg8zRKujuov0yBZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436258;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
+	b=Mz+vI6i4KKQUMG0vqXNxorohn27jLXQGG5kVwQJQQk3m+lbNOhKaqqlu5tqo2yiAbaES
+	 Fk/mBKU4aReYFwFwb0xJ7liVrERVlWBt0doGX5OjStPmSvsahuWgeNuQck0J1r2NFuHxh
+	 RWX8lBTk7Mu6YOvyJjs2FUQIhwH9aCdO0wSYf8exqx54s1w9TPHckm2w28Z7gQf938gdC
+	 4jDs8hD/g6AHb49rCdW98zewbCRbypG6h0MNaUI87nRY1JXg0tVZGeTdFSj8Si08kuyTQ
+	 AB86Q+kb+ED2U+9U66EiXHw87W3YwjqLcannUlGIz8RtcL823mjfWgGcfwYotmcrQ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CXdOma1K;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vn7vTc89;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC809606A326
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 15:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC809606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF9D606A32D
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 15:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF9D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797435939; bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
-	h=From:To:Cc:Subject:Date;
-	b=fHs0RNuNgIwNK7K21RkZge7eDTh8eZceJsXOPL1LnpmRZ5qjIWYhDvGZJc1knuGmQ
-	 giI+oSkljNpNrtRlhdrnl3e/oZlU806ldXDfae1k28ZdHbxSWjAN1hf8tqjg9k2l4y
-	 aAbdvYU7LeUMukDWk3THdoQArEkv3e9PiX+2nf7I=
-Received: from [127.0.0.2] ([58.247.23.192])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id B640B444; Wed, 16 Dec 2026 23:45:36 +0800
-X-QQ-mid: xmsmtpt1797435936tslycpx02
-Message-ID: <tencent_F4F49B820672885341ED9AAE8A72FFF57009@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznUYzJAzdxZL5YxhnZ2Rztx/A9xkfkC54HQgDRMVQ8lxvymlkje0
-	 Jogj8+/YuMk77Dnq1xQNvt/BguEDT+DN0iV9DxtUwHa/hsaXsdhw3oiG1CjyWcz+eAjmSSbfr6ND
-	 qlm+DaegugfnJm/pZtxlAo7usQN38PwgZV/kdMyLquUkUplZbahJ5OIw+qbyM0ezMOi1R7B3cuDU
-	 fOJdI/idklETernV/klZbNehj34JCiDogoJxWwPeL8VFNTDNao/51arTHF1wREGTxHF9dQxzNlZg
-	 C6+MCJzelLGJiY2xwadE6juwpyf8XB9FjiaEzhjeazjNU/jm4X0/NACw7cb/PTlctDraqF6kVRuu
-	 ovyuwTuQD4CObBvUduXoEZvRw8RJDO2oZfQ9VtE4p/smqZW5yHPL8hX/pLSkEKz4nGq3sFbKRURz
-	 epdD0eJzK8GbHQ47ln7u/Fsohn2GvjTbkliUP1TjfJgj1I9MRWpP7jRsj2yQXfz6GMjre3W7ts62
-	 YHCYBnYWYdBUJjZuR5Ww3kzkzeMNqf56aZEunqB+tCcMLrUx8eoxJh2h8iL8cX+lPqxVZhIwXSRi
-	 MqltNE1twKaIULEFcAmYlniF2qHgLHdfmL7Yga8r6ZzOzJM/AdwqVV+DZRe1vCWxZSaPKvMOQQ/4
-	 hetnGcmlDClhMxyGtw6Mv/EniTkV22zsnp5mBTEtFc215y1bzjOJFkwnzdFKx9qlIl/ZnsosKRQK
-	 NMDz1OOOC1OHnePTOBm1tNLdxO/Ogw/Yjx+hwf6ZkYtuZ4lZguUpW4NaHkbv3NrON65rdxa9YLAY
-	 4Umeh13jaFS7OdlOtosRXGcK6yin80qiDLDKt48SUFV5yaWuTAiCqUVwPLIc8GKG3uTZqY9axsPO
-	 3wHyyrwAnevV7U5kbGISxb2qkW+532EOVBX+Ctg7bm+nx9nx8i7yn+YKcOEhEV2DloTYlrMegkvQ
-	 XukO12q8FHms83xzfove6HN1EjAp0J6Sw6Xs3HAswiITABcNA5whhyuMh3rPthRAdVKh+9fEO9zW
-	 xxQOdUnuCaoDSTb0lhQA2VzX5Fwn8YbO9kQP7IYF6rJumw6tqUms3293jjRQaJc9tVA1lNRZ1+Rc
-	 2def0cD+im8bvBna0KT5BzbdBlhw==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Mingxuan Guo <gmx472@qq.com>
-To: Rafael J. Wysocki <rafael@kernel.org>,
-    Len Brown <lenb@kernel.org>,
-    Pavel Machek <pavel@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Danilo Krummrich <dakr@kernel.org>,
-    Johan Hovold <johan@kernel.org>,
-    linux-pm@vger.kernel.org,
-    driver-core@lists.linux.dev,
-    linux-pci@vger.kernel.org,
-    linux-arm-msm@vger.kernel.org
-Subject: [RFC PATCH] PM: wakeirq: Let genirq restore disabled level wake IRQs
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CXdOma1K;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vn7vTc89
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbLLE258930
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 15:50:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=; b=CXdOma1KJnLHfxuC
+	paXroRTLU+ZL68qccG4xjT87nZshZlNPGuSdbpH/aWMy43GTzZF9/DluaxkBvSi/
+	mrIP6HGSwpkfViiPTjukY03sZH+jIqgfJN2vFjfwIgAv2/Dc5WTKCRisOwyGzPrd
+	/WqSmfvlBZnN932Ptqh7eshHw4bKWYKM6oeKoXQFV1N+WuE3FjqSPt6RP6ELpTpr
+	vgIMT8u/9KFbGdviLX0Pxd62tWVtT+E2S072454kM4jUeBkiQVZsG8woWDIxk7PT
+	V7X+kHzDge506vw4k1QtHxL4Aaj17xGFExtBog7/nUyxAb29rFjd3bbZcT1PezLS
+	bE6uNQ==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0hgkv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 15:50:55 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1210f6638so183294e0c.0
+        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 07:50:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797436255; x=1798041055; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
+        b=Vn7vTc89EoKE7MYjkBt+qh6Wl7dB9hyAeqwHj+idrEdB59uv9/HFwVW04GV6eDGOSD
+         frAZNeLFQ37VtqxYKN9ueprK+duo8+dST5/ipJ/k9miv3mgtAymU28Pvem4ByvpjcM4O
+         ASxQ9JG79Rm/qKZWB+Ef8eCxWbwTZ4b+a1v+pkj9BLUYTNbR7DI9rgtrwyAYwMY2ACXz
+         wfrQqWAgcvw6Ys3zJrZVzS0I+l3lm18Rh6NJpmICSbJXIB3P65eSPLb+gyFkUUZHtb1b
+         BlR3VDxCjUOGUyj4ADCYXYyglw/O/HSBAO4dIkCwnNZwPjOVvcsDug895k0ggO3ELnNo
+         7bHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436255; x=1798041055;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WMZX2nxkrFx4KsWsYqcw7l3kHfj07zjZDtYL8PzS5hE=;
+        b=c+4taW6bHCXiCYxbR/0P9FSCz7vdgvH17uEfWBh49aM9A06lgTx7VEE5g6RsN/SKkf
+         RIk3upTzjlYxKpdJZ+0rzdtgGbFTZuiJo0S6ySVqiowPhUJIT46bMSCiErzsONC7F/EE
+         EAeopQWLZt7lNBmqtJmdyRAlYe1klj77aj8zICsHYiHDBulw+YPA1V/vkX0huHvxTkTF
+         ofI9+0NaBF6HhXxWvRwknWSMHpiOFifO/wqQ3bzdcBMTHARLGXKLO9X2Kr380qvn7tPH
+         2cPfmFo5kv/Cc1C0LJXYMdr5KSHILOE2W4ueuKgE0BBqYeDjQ8jKI1K49mxMG9rtHjwm
+         mV+g==
+X-Forwarded-Encrypted: i=1; AL+hErEB7dxB3I1zxwf54SrK2amfwnjMsWWc2d8D+XSEpwqnLthNRj0FPrz+JRFDhgM0EoxIGl0d7USKlwhc0w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEZ27oSzXZ0Nc5jDUWDWwStPMDMTK1ut9VYAP1cBZ+8Kmd+sa+7
+	Uh4maHQM/z07p2jcrwBpovlzjpTaa0WD4B//ad8tTPfFNpROFWVBszcIFnprUjy0QYgDxXj20ex
+	gAzMcSDI6JRxw/qTtsvrkvoYXIgXEbz1d+YdeTLIUqfgi2ovFKZFp1AwfzLRCjYIyZQ==
+X-Gm-Gg: AZFdTZfJzOFeE3DVFsl6NGl6i6nYzpfNuj3xfU1xYbEqNyfNha52js5PedyqQ1SnHWe
+	jIiPwuXFoMFeiIkblPgxfSYAR0Q0x+/bWv1uDwp7CcrchTKPB/GBsMNTLEZi3dKAhMQSuH/rPtC
+	s6O9mD2W7gdbqSAH4XYIkDiQ04JTXY/Olc46pHzxcZw0r3aHtBVi9EMfu54zdGOHYL/zZdcnWCD
+	BUz/LbO27IDRfdLUEeGkD/1Ycdqz372H4PS5ej5ceBYghOvnEjXp2Vj7Uo2kww1pSTh9kprQPDn
+	184Nz0TT/WrAZeSAulMRVXDbnXSBkq9bFGtJ9eZ8maP5RwfHqVO1iinF3E7Uq19I/of6Pn1iPuu
+	r5aFxySgnHQ3gPi2ORgEOc0AHJdUtgVUmNolFK2LLFNHgmvuLElldcXR3j+SOjBUQnGLXPseIZo
+	2VuNefAQ==
+X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1702660e0c.5.1797436255159;
+        Wed, 16 Dec 2026 07:50:55 -0800 (PST)
+X-Received: by 2002:ac5:cdb2:0:b0:5f0:3528:df2 with SMTP id 71dfb90a1353d-5f1ab6c0712mr1702620e0c.5.1797436254585;
+        Wed, 16 Dec 2026 07:50:54 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae2f2sm92471266b.9.2026.12.16.07.50.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:50:53 -0800 (PST)
+Message-ID: <95b99275-e63f-4bcc-9e40-c8680caf16f5@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 16:50:50 +0100
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -81,123 +116,97 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 2/2] remoteproc: qcom: pas: Unbind the remote
+ processors across hibernation
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>, Birk Skyum <birk.skyum@pm.me>,
+        driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
+ <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 23:45:35 +0800
-X-OQ-MSGID: <179743593589.3428578.1374325074875844039@qq.com>
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: T9saXtMHAIJ-fVtCIngVY_3OXMMhlPKy
+X-Proofpoint-GUID: T9saXtMHAIJ-fVtCIngVY_3OXMMhlPKy
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22b360 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=-6JnGd8Gj8usJDHp5KEA:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX8hyRK6uVgkYU
+ khsqTa8qXNakTg/pcOnUcI99tFMCYB0HKj0uNz0iZ9/cQDtV23xvPtd38DOhi7pM6gz7ooCs0Bg
+ SLMce5AGTK5KnMPPTyYiFgNsqyo9CWo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX+v59B6pfmVIK
+ N4bIdHWMk4jng/puPE2unrF3tXgd49ywPfNEAgtkJR3nIwZ3OcmjBWTe9wDZJS5uolh9R5lEif6
+ 4k4U4+l80p9v+xgTDqod0eW/O0qbRAGJriuhgb8iaPRl8Q4z4tLM0HS+Nkg/uYnWI51IxVHGFk2
+ 63TCoMBdJRu+8o9nPFgUviDoHotg/W4tUTRlltxRG48w325vNJmOJox7MPxS2Hof9tFQTmp46zj
+ dp3uAXTNo90PamWGW2SgPDFI467osE++7SpcUXek5tf07PfrTJc/qQDOraQLq5kv0ecCFZHYLbd
+ 4BJx6HR5iMj2dPlqPi7JKuCZHeziPp2czVq/iKlJPNjHVUYOrIM5hUrKlFzEE04ZK4XZvSPrE88
+ 4xay0ipu3R/nHOT43zwqX2KgnFS57ZrfPbB+rzeFXtDAvbLvOFa/KGlAHJdKu6QEOPA87RqfaLL
+ pmka0UwLnPo3zqNu+BQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160063
 
-On the Xiaomi Pad 6 Pro (SM8475), the PCIe WAKE# handler ran over
-20,000 times during a single resume. The root port uses a dedicated
-level IRQ. If WAKE# is still asserted when resume_device_irqs()
-re-enables the IRQ, it keeps firing until the PM core disarms it.
+On 12/7/26 5:17 PM, Abel Vesa wrote:
+> A hibernation image is restored after a power cycle, by a kernel that
+> may have started or attached to the remote processors itself. Neither
+> the processors nor the shared memory, smp2p and GLINK state they use
+> match what the image remembers, so the restored kernel cannot talk to
+> them, and cannot stop them either:
+> 
+>   qcom_q6v5_pas d00000.remoteproc: fatal error received: xport_smem.c:709:Assertion 0 failed
+> 
+> Make sure a hibernation image holds no session with a remote processor.
+> Before the image is created, and before the kernel that loads an image
+> jumps into it, unbind the remote processors. The ones we attached to
+> are detached from by the remove callback rather than stopped, once the
+> devices depending on them are unbound, so that they keep running. Once
+> the restored kernel runs again, or if the hibernation or restore fails,
+> bind them again.
+> 
+> If a remote processor cannot be detached from, or the devices to bind
+> again cannot be remembered, give up on the hibernation. A remote
+> processor that probes while the others are unbound is not bound, it is
+> probed again once the hibernation is over.
+> 
+> Unbinding rather than just stopping them matters for the devices that
+> depend on what a remote processor provides. fw_devlink makes the
+> remote processor the supplier of the consumers of nodes below it, like
+> the LPASS macros using the clocks of the ADSP, as those nodes only get
+> devices once the remote processor runs. Stopping the ADSP alone takes
+> those clocks away from under the macros and resets the machine, while
+> unbinding it unbinds the macros first and probes them again once it is
+> bound again.
+> 
+> The kernel that loads the image must not have attached to a remote
+> processor that it cannot restart, as that processor will not accept a
+> new GLINK session afterwards. For the same reason, a hibernation that
+> is given up on after the remote processors were unbound leaves such a
+> processor unusable until the next boot.
+> 
+> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> ---
 
-dev_pm_arm_wake_irq() enables the normally disabled IRQ before
-suspend_device_irqs() runs. This prevents genirq from recording
-that it needs to disable the IRQ again on resume.
+The idea seems good, but as Sashiko points out this implementation
+is a bit wobbly.. 
 
-For a dedicated level IRQ that is disabled at suspend, let genirq
-handle the enable and restore the original state if the irqchip
-supports IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND. Record when the PM core
-enables an IRQ so that disarm only undoes that enable. Keep the
-early enable for edge-triggered IRQs.
+I'm wondering if we could """"simply"""" use PM ops here?
 
-Signed-off-by: Mingxuan Guo <gmx472@qq.com>
----
-I compared two RTC wakeups on a 7.4-rc7-based kernel. In both
-traces the resume task entered resume_device_irqs() on CPU0 and
-the PCIe wake IRQ (GPIO96) was routed to CPU0.
-
-                                      Before       After
-    GPIO96 IRQ handler entries        20,621           0
-    Resume interval (ms)             421.621       1.595
-
-The interval covers only the gap between dpm_resume_noirq ending
-and dpm_resume_early starting.
-
-In two other runs without the patch, the resume task ran on a
-different CPU from the wake IRQ. The handler ran 16 and 15 times,
-respectively, and the interval was about 1.1 ms in both cases.
-With the patch, none of the three runs showed any handler entries.
-
-In all three runs with the patch, the RTC woke the system first.
-pm_system_irq_wakeup() still reported the PCIe IRQ during resume
-and Wi-Fi recovered. I haven't tested PCIe as the first wake
-source or an aborted suspend on this board.
-
-Could we miss a wakeup if the device asserts and deasserts the
-level between dev_pm_arm_wake_irq() and suspend_device_irqs()?
-Should we require an explicit opt-in from devices that hold the
-level until serviced?
-
- drivers/base/power/power.h   |  1 +
- drivers/base/power/wakeirq.c | 29 +++++++++++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
-index 8823ace..59c0282 100644
---- a/drivers/base/power/power.h
-+++ b/drivers/base/power/power.h
-@@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
- 					 WAKE_IRQ_DEDICATED_MANAGED | \
- 					 WAKE_IRQ_DEDICATED_REVERSE)
- #define WAKE_IRQ_DEDICATED_ENABLED	BIT(3)
-+#define WAKE_IRQ_DEDICATED_SYS_ENABLED	BIT(4)
- 
- struct wake_irq {
- 	struct device *dev;
-diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
-index ad23f0f..958a517 100644
---- a/drivers/base/power/wakeirq.c
-+++ b/drivers/base/power/wakeirq.c
-@@ -351,6 +351,25 @@ void dev_pm_enable_wake_irq_complete(struct device *dev)
- 	}
- }
- 
-+/*
-+ * For a dedicated level IRQ held asserted through resume, enabling it
-+ * here lets resume_device_irqs() retrigger the handler until disarm.
-+ * Let genirq enable it only while armed if the chip supports that.
-+ * Keep enabling edge IRQs early so a pulse before suspend isn't lost.
-+ */
-+static bool wake_irq_needs_enable(struct wake_irq *wirq)
-+{
-+	struct irq_data *data;
-+
-+	if (!(wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED) ||
-+	    (wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		return false;
-+
-+	data = irq_get_irq_data(wirq->irq);
-+	return !irqd_is_level_type(data) ||
-+	       !(irq_data_get_irq_chip(data)->flags & IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND);
-+}
-+
- /**
-  * dev_pm_arm_wake_irq - Arm device wake-up
-  * @wirq: Device wake-up interrupt
-@@ -364,9 +383,10 @@ void dev_pm_arm_wake_irq(struct wake_irq *wirq)
- 		return;
- 
- 	if (device_may_wakeup(wirq->dev)) {
--		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
--		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		if (wake_irq_needs_enable(wirq)) {
- 			enable_irq(wirq->irq);
-+			wirq->status |= WAKE_IRQ_DEDICATED_SYS_ENABLED;
-+		}
- 
- 		enable_irq_wake(wirq->irq);
- 	}
-@@ -387,8 +407,9 @@ void dev_pm_disarm_wake_irq(struct wake_irq *wirq)
- 	if (device_may_wakeup(wirq->dev)) {
- 		disable_irq_wake(wirq->irq);
- 
--		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
--		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
-+		if (wirq->status & WAKE_IRQ_DEDICATED_SYS_ENABLED) {
-+			wirq->status &= ~WAKE_IRQ_DEDICATED_SYS_ENABLED;
- 			disable_irq_nosync(wirq->irq);
-+		}
- 	}
- }
-
+Konrad
