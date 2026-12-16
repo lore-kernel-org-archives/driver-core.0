@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413609;
-	b=GPEawy9qJb2TuxwiEQIwgf/SlfrYGmJURFLUuygsyKNHgrXfH37m+hiO0NRiyGxkNz4l
-	 tmN5Ort9I2CznC1SeVuJ5ECTQSzvQZWPzLBH4+kJBLYDy21yU5vUM8hQyNdq2xkj7X+xC
-	 nTRK9PjScTnngc+greXH6O27S5cKeWwsOFP3ByI/5RpoX/udf4kkogl84H3EewlAiowRy
-	 gehQmvJwh1snaG4Rao0vvskW7pPpMhEQtzD6+RobhpkT16yWbcpXVyylfvY9AQKt/XZE2
-	 4n95cNgL3W/qvuhRjjcsyHpaq6Z4TR2eE+YQEPeotgWVdCCuNCzwV0SSSHRFb3OwnYQ==
+	t=1797414778;
+	b=GFbaEzg/wxPH1uyQKfyRpzaX0jRdbMsUSc0klrusGHWBRfZ9X0D89ICG23oeNSCG6UfQ
+	 LuIWyfojz0Lri3ykWYAs/X3/EwJzPi2ebqU9G+dxxTo0uQT+qXAXk1eGyO2BtVRcG8nqk
+	 IGeOghkTj17CMtklsbz8H0/ZszrSJxdV5c5FPEGAYjRigZRVWfgA5g1gLlDdmDeZBrCwa
+	 r7PTKqScqlw+comTME07e38gAAidUNgTAOltmBNHLW+MHJktpc7+i4bUvaWAvzsjzuVIo
+	 qds2NrpBMdjhfyylm68zGHf+CUqTvrt44E4b/RHOaLCu/kOvVONx5Mx2Lkkuf5rSc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413609;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LUgqN6o+clbVR1/o0W0F7jx8fbGYxjEVsHJFRbL8jxE=;
-	b=J2XYbkyjZnmNFIw8dFNDVkFr5sXHh1qo+++t9dWxY+4ritaCn5LaIhJcPZdY/ljjxK2B
-	 Olu2JjvAbtGxc3UJaMU2pes6RUHbWfkn3ashfhbUBMadlzoqaerqXqpr7p7RnAXkNpMJz
-	 fBEdZZdEMLL/HP5PC12r0dKCwTBrO2DTxVG15aWhv6kBv5aipWG7iyD7dt+5WMp83sFYw
-	 P1337LMUobEoCCEDLxe5hh7AgAjma8EDUBIwMkUXl7uTpLu8pvhWUWVG1fDueqidqxYlJ
-	 OOZ0k+InmCa6H7B5547OYxBnUcXRyvwR5/S+Ivxx3QQ9gRRdQat6b+9ajlY/hwCDLmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414778;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9/iH6JNvDlCli5VJS6rD+NEVS0Bv6mMwB+9/tF5y22s=;
+	b=yllzBllRcOzdVmkEN8sDjBtdoJn+SUdqKNVbCA+TcrRSp31sU/p4E1Tree8iy751jrRW
+	 /t0NvFN21nWeTwbBsiIcPS3yYat9AX9A87lAzjLwhhlHrafnkB8xu2NLC+ISLJ8dJZJdA
+	 roCsXzGm6/h/DxL8plWEx+9UQ4C8V8QN9lqU5j/pnKtYxAQuELwN14j0FX5+goftB5dO4
+	 zeSENM+SvvMoBSOpQalGMnhG+UIsptBifVsa8Pgz42yvRY1YdKedC1+WvC/3eYTJacIGv
+	 SvqGmNxPvjN7TSNcNvvNm0/oNSgJ7n8EmnLC62t5f1zZBS5IW03rjuOTnHwvVHQ8NJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sCue7Mya;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8406606A31F
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 09:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8406606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 734EF606A320
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 09:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 734EF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sCue7Mya
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UP3Y1533901;
-	Wed, 16 Dec 2026 09:33:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LUgqN6
-	o+clbVR1/o0W0F7jx8fbGYxjEVsHJFRbL8jxE=; b=sCue7MyaGCgvmDckRcuGHw
-	qRxa/sDMOAHdFVplcTsB8BG8gbq8vErwuaXI2Bx4ZkrVoiains9Rc8GK8s47IWqL
-	xG5nNPuZC3Yahd+SpkHcte9WhyuBzpUStFrYV5QHn8OFg1NZ/7PImrIJHZiiCd//
-	yGQLHOzUeEaY6dli3JdRZjbl1lZTEX1yaH2odsJmLZznubrjX6lQA3K8l26T96l8
-	bP8Gec47k+0Im6LN5aNYDeuByv2Hu1mTLN5BDVCku97TGvhHZn6VuvWXscFvwhJI
-	zSr/Dlv5Oufv3TVUom1CaJnDJNw/ruya5wUyfx0GL/4PmeLaYFzbwN5re7tALxQw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemn283-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 09:33:11 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JV3n1066661;
-	Wed, 16 Dec 2026 09:33:10 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k34veb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 09:33:10 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG9X5p141419158
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 09:33:05 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C689820043;
-	Wed, 16 Dec 2026 09:33:05 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8D81E20040;
-	Wed, 16 Dec 2026 09:32:58 +0000 (GMT)
-Received: from [9.39.28.232] (unknown [9.39.28.232])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 09:32:58 +0000 (GMT)
-Message-ID: <52e594c6-f96a-4cba-9848-d63b53dd90f7@linux.ibm.com>
-Date: Wed, 16 Dec 2026 15:02:57 +0530
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8F031143D;
+	Wed, 16 Dec 2026 01:52:52 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.93.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDB7B3F86F;
+	Wed, 16 Dec 2026 01:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797414775; bh=bt0JaQK2+fft3EbgaeBUx38DBE0bakM1fjX+uDB61tI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=g+80zifX3o2ACCZvY5uh/D1cvbLHJv0zO0mjbX1bBdsHgdvSQkDbjXuSKlfaIKydd
+	 zUaYuP4T9fNZ0u/tdJQlTJ8KGFSQeZ5GQYbizGrsPOUoQMBAtg26aWhQ552VwiIhLL
+	 ebWgip3X1VvgrHRAsqJqcMWMPlz5CL+hmaRGjgp0=
+Message-ID: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
+Date: Wed, 16 Dec 2026 09:52:46 +0000
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,122 +53,170 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/6] virt: steal_governor: remove the minimum
- elapsed-time check
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-5-ynorov@nvidia.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
+ DT platforms
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
+ <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
+ <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
+ <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
 Content-Language: en-US
-In-Reply-To: <20261215022449.1757605-5-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfX2y7J93QEJasf
- lpfRG++0/mwx6ybathH5VPp8Nes86z85fn8V+OsyTrvNMv6h3lB9xgguu/I7ZMAR2/Xp9AShT0G
- Ffoffw/eUEYLaDb2L2l7ot+kYZfy8Yo=
-X-Proofpoint-GUID: B2KWN0Ms8aoVDKHH942zNbe11K2F3zYB
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b225ad7 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=Ju6JnfByJVP8HGpHArIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: PlR4cJytm-aKsUJAOmPqLzwSd9UVXzl1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzNyBTYWx0ZWRfX4XAz0P322/cr
- fFW5ByDJOG/TdhijZhE4xAfk+VuUmdWwq76cb9KAsh2jTOPG5/PtUCFUBq2cJMXQhljCdXcK/ex
- 93gEE4sAYtIOj3g9NsAGRkPvNQPSYMBJITzuog4T9s0YV+DIZmbNoIABZJ0AwCZ9ST+5DZWT4P1
- YcufCWR8o0x83LqgJ8YC4w68jWjlykAcuWA5jEmwpotHFL7KVMPycEMFGOA385S5t1051mVzZJp
- id2Q+H8hTAfcZJLIkFUALsop0uB/cD+ag4+eGhimduFfQoay/wvoFQxDI042j4WOwXUjcfm7zo9
- cVP/zGVfe8YxMrfZe0DtrC9T9pzZtzxCPrrwOE2qgviLvLYKMBH6t87mYHhAh45RSoIM7dhyeZ8
- OaKlKo52QD++m2FupOjFuE4H4pihWoNSVEKLcqZ2KpIbVIwhrA52YEfLbVrRTA51UEOwy5HVYGG
- rp9g6luCm3h0JjcAqMQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160037
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Yury.
+Hi Yin,
 
-On 12/15/26 7:54 AM, Yury Norov wrote:
-> The governor queues its worker with a sampling interval of at least
-> 100ms, so its one-millisecond elapsed-time check is redundant. The
-> existing denominator clamp already prevents division by zero when
-> calculating the steal ratio.
->
-
-Thanks for cleanup.
-
-It was likely to never happen and but safe bailout instead of taking decisions
-on small interval.
-  
-> The following patch adds a hook on hotplug events. It may trigger this
-> error path pointlessly. Just drop it.
+On 16/12/2026 01:45, Yin Li wrote:
 > 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-
-
-Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-
-> ---
->   drivers/virt/steal_governor.c | 6 ------
->   1 file changed, 6 deletions(-)
 > 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index bd6aad75904e..311bd1ea0f20 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -220,11 +220,6 @@ static void steal_governor_loop(struct work_struct *work)
->   	now = ktime_get();
->   	delta_ns = ktime_to_ns(ktime_sub(now, sg_ctx.time));
->   
-> -	if (unlikely(delta_ns < NSEC_PER_MSEC)) {
-> -		pr_err_ratelimited("work scheduled too soon delta_ns: %llu\n", delta_ns);
-> -		goto requeue_work;
-> -	}
-> -
->   	curr_steal = get_system_steal_time();
->   	delta_steal = curr_steal > sg_ctx.steal ? curr_steal - sg_ctx.steal : 0;
->   	sg_ctx.steal = curr_steal;
-> @@ -251,7 +246,6 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -requeue_work:
->   	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
->   }
->   
+> On 12/15/2026 6:57 PM, Ben Horgan wrote:
+>> Hi Yin,
+>>
+>> On 14/12/2026 14:55, Yin Li wrote:
+>>> From: Shanker Donthineni <sdonthineni@nvidia.com>
+>>>
+>>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
+>>> cannot be probed yet.
+>>>
+>>> Add support to discover memory-controller MSCs from the device tree:
+>>> derive the component id from the NUMA node and create a 'memory' class
+>>> RIS, and treat a memory parent as accessible from all CPUs.
+>>>
+>>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
+>>> [ morse: split out of a bigger patch, added affinity piece ]
+>>> Signed-off-by: James Morse <james.morse@arm.com>
+>>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
+>>>    for component_id and compare against ~0U; drop the arm,mpam-memory
+>>>    handling (a phandle to an external memory node), unsupported by
+>>>    arm,mpam-msc.yaml ]
+>>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+>>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
+>>> ---
+>>>   drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
+>>>   1 file changed, 29 insertions(+), 15 deletions(-)
+>>>
+>>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>>> index bc8d45a3a392..51cb7e691e1a 100644
+>>> --- a/drivers/resctrl/mpam_devices.c
+>>> +++ b/drivers/resctrl/mpam_devices.c
+>>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>>                     u8 ris_idx)
+>>>   {
+>>>       int err = 0;
+>>> -    u32 level = 0;
+>>> -    u32 cache_id;
+>>> +    u32 class_id = 0;
+>>> +    u32 component_id = 0;
+>>>       struct device *dev = &msc->pdev->dev;
+>>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
+>>>       struct device_node *cache __free(device_node) = NULL;
+>>>       struct device_node *parent __free(device_node) = of_get_parent(np);
+>>>         if (of_device_is_compatible(parent, "cache")) {
+>>>           cache = of_node_get(parent);
+>>> +        type = MPAM_CLASS_CACHE;
+>>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
+>>> +        type = MPAM_CLASS_MEMORY;
+>>>       } else {
+>>> -        /* For now, only caches are supported */
+>>> -        cache = NULL;
+>>> -        return err;
+>>> -    }
+>>> -
+>>> -    err = of_property_read_u32(cache, "cache-level", &level);
+>>> -    if (err) {
+>>> -        dev_err_once(dev, "Failed to read cache-level\n");
+>>> +        /*
+>>> +         * For now, only caches and memory controllers are
+>>> +         * supported.
+>>> +         */
+>>>           return err;
+>>>       }
+>>>   -    cache_id = cache_of_calculate_id(cache);
+>>> -    if (cache_id == ~0U) {
+>>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> -        return -ENOENT;
+>>> +    /* Determine the class and component ids, based on type. */
+>>> +    if (type == MPAM_CLASS_CACHE) {
+>>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
+>>> +        if (err) {
+>>> +            dev_err_once(dev, "Failed to read cache-level\n");
+>>> +            return err;
+>>> +        }
+>>> +        component_id = cache_of_calculate_id(cache);
+>>> +        if (component_id == ~0U) {
+>>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> +            return -ENOENT;
+>>> +        }
+>>> +    } else if (type == MPAM_CLASS_MEMORY) {
+>>> +        err = of_node_to_nid(np);
+>>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
+>>> +        class_id = MPAM_CLASS_ID_DEFAULT;
+>>>       }
+>>>   -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
+>>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
+>>>   }
+>>>     static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
+>>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
+>>>       } else {
+>>>           if (of_device_is_compatible(parent, "cache"))
+>>>               get_cpumask_from_cache(parent, &msc->accessibility);
+>>> +        else if (of_device_is_compatible(parent, "memory"))
+>>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
+>>
+>> How does this work? I thought you were allowing the memory MSC to be at root level.
+>>
+> 
+> Hi Ben,
+> 
+> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
+> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
+
+What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
+memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
+the binding.
+
+Thanks,
+
+Ben
+
+> 
+> I missed the "memory" parent check. I'll drop it in v7.
+> 
+> Thanks,
+> Yin
+> 
+>> Thanks,
+>>
+>> Ben
+>>
+>>>           else
+>>>               dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
+>>>       }
+>>>
+>>
+> 
 
