@@ -1,114 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437938;
-	b=Ln9yiWznKagNPlmB3rUwv++DW13XSpk09n2GQJSdzPVGiGiq7fYZN7Iu81d+AFkwSAVi
-	 z/CzJbCFnptzPs3u8tOIu5riKD25Hud9BkFN4QtllFHRTwZ2h7WYWoZEIvGHIwsD0z9y6
-	 dNVXXTFu1Mh1BhiiOsFGGTChHLVCNHuOnj2Y/D8sRy9Ug3efF8UfR9UDjc1DRcMRuWcSc
-	 65eex2dv9yKkyUS3xCm889QjxVdeGCoFGAuDClx3rOREt55Y4Wi1Atm4QeqDX115OAJyh
-	 apwV1CipuM/RgARsGNArZ2lVO9BJCfarH6sxCm6dEbo0JE+uWlUJMLOiTCfuHfwd1UQ==
+	t=1797437941;
+	b=CXEyE8aa1kS+FKlnQOilwBIVtvUERuWCAvg0NisbK5PldrzioPTXwKq8A1VROtNT4kc4
+	 RC5GXpQ1A+MgM7N0wrxqzHeFMTWMLcS6ZqO0CYM6APkdlrmbcw+ZnJ0h4tA3JpJTSx8TQ
+	 u4n0YXgm+zI6wzDMnDQWuaKy0XnudgxXJTnrXNus4iHKwm93X9zp4KqoUdqNj8d+bNBaI
+	 Qj5H2q6wAvO+chXDA/BRgiN/ScaYfxWsF4v1m/7sPG0d1jm0w9opAyfejKcuVpzTvTmhY
+	 Ltg0eAAQbK9VTY4jTQqKyZqn1omLudvmy1j2HtGGWs26X9KXGcpBjPDGw9dQbRZFPAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437941;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UqRaL5B+JNpem5XvAiDjjPSSLMXwS2dGkyCrhRWybmY=;
-	b=Rz9/D3NRJb/1fQnEhBJkQYG2/wQIjwuQzqWpTLUNbfsIzYG0EIvAwI+SEtPThgYqbdwR
-	 y8QGzaL8gPGMlOn2MKpuw7XOG5AES/nXWU+ODQxKI6HFwzLhKGXsZaXkM6ySxKXIKRaEB
-	 bkFO4lizbGJEReF/Ousj8OWtt3eTwlRDNbMtQ3JUyq88hpeVi/IH+kHaSziL8VWPLJmEl
-	 rKPQbGP8rOFPHjyZTvEepJnSYCkTu6uuNcVU2LqMaKDrnL6A2QDXBmpDoOlvyv8viIIRy
-	 3J23FwUljghTr8Zm54SRZHjomMGKW5a0n479ccMnUMIVVIfQIS5VxNUm/ZdeE5Mcu3Q==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MGu9TuVeKBwCm6ukSFnizd4fopZmwWLlt0f5FG5vD+4=;
+	b=PWmkD3MFGAZ1SeT1As6V3sMwI5CB1YsSdo43ZQaQdUuwptA19BhbQkjrzE2E+2VtXDDi
+	 kwuyFprrqEjRGbb0LE6KvDi6j9ZroajYh++U66eftKNeEcrIdMtP3H+LKLhzjb6Qk74AI
+	 Ewx2SjuzobuKSri1RNpPMbnEiz6u7yYy0WeP8H2J+WEiQ6wFrVjgmqhQU1btlqp+NLPmr
+	 gvQDmtqKPmGKFgPDs+HvZrTNM7PcSwQNEzn0D3hOx3j+3pX0hCVkQjeoaN8JBrcyTtZ6h
+	 RTRWaPZyv4hGvYz6u2yDNNTzT2fpoOCD4gnXjgGuoS6O4IE2rA/SNnSByaZdT/KAnHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQ8FnBoQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PJS0cqFO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oge+dVmj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OIJ/zxa9";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58948606A32D
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58948606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA017606A69F
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA017606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQ8FnBoQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PJS0cqFO
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFp65U660724
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:18:57 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Oge+dVmj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OIJ/zxa9
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFou3T2893696
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:00 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UqRaL5B+JNpem5XvAiDjjPSSLMXwS2dGkyCrhRWybmY=; b=GQ8FnBoQSckA/oUG
-	qwsK6FZyYXAIfuOFRKT4OQLpvWfJ/5YSpkzNDIZlSNHCS5g9TqGkxNxY069wTESq
-	+WwsD6kZj2GhOigJAdiJ7cPP6N7Y5pjehNWYeUIOXnsFTUY5QnQz7GPjkx1IFb3e
-	/gb1R8eNFqvRwUolGBstkZ1W+DMpzLqa7OVnj0oBomRBxbJ31q6mewPmsYU1DAbW
-	/L14tWSsTqT/wj0xFN2vxbw8yMjpPcGi9g1agP2bNCaAH+MWIKjOwQER1zBllHHs
-	80leFiNqRIljwjcCBc++i8vyFcgA7LzRLJUXQ6EIfAtdlhXHZrOQ/DcciI5D9cBk
-	OuECPw==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs3jxf-1
+	MGu9TuVeKBwCm6ukSFnizd4fopZmwWLlt0f5FG5vD+4=; b=Oge+dVmj/fxMn0t/
+	0qB1QTlsQs9N0hs87e9qBFBxP+9eIPXuM4yoGS2KX04/BqmUXeecQ4IMDEWKh8eJ
+	s956wUZ75lP97YPo349ZaA2DjDmZPt1XjDz4LqIU5PAcB/wG8l54Ukqv9vElyOi2
+	pPpbhKxjy8LGNeFJOuddvX1Ploe3KfU1AeZQiSP2z26Rz4p7bsBLtcT7b6jdzc4O
+	apYeyMp3sNS6jzzoyKz2vI5JEE27dJqwkJf3WZgzqBmkuXcWW2JjbCautbSeodAQ
+	7uFRtwhdeGRHVmPytnkpfFz/fEjkY+hHwSa8aOJErr2G7aINTzk863Xa9cLHp7U+
+	fliniQ==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9crgh0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:18:57 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-98a829c43f3so535856241.1
-        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 08:18:57 -0800 (PST)
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:18:59 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc37ee6562so414195137.1
+        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 08:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797437937; x=1798042737; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797437939; x=1798042739; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UqRaL5B+JNpem5XvAiDjjPSSLMXwS2dGkyCrhRWybmY=;
-        b=PJS0cqFOL0ZaH17bit6vIc4J1EcvuO68pkll2OnpwNIhzVxGC25sG54nw+stNPZCHw
-         dTBjmkAj73T0QN2SLp2Po36X84IDQWgVu0m04Q1pTMHPpxglwlP/PLfFVuAceOUcV5s4
-         txtfn8v9vNjf/8yVK/XluTj1FKi63P7N8TMcHcfV7uo3+W+AVC1LqksnTM+6DN90PRoS
-         CWEEZDymtemsBp5YXXGgTm0+LqLWhOEUa4SwecwoAiTaQxNDw+JlmoKm832VuBGtYdRd
-         BpgWV4DrCVcnX1gDDfLB/Nf3DRQjIFedT/BdoFC+lnBHqBB/M12TeuE/MeUyWm52y9ak
-         yijQ==
+        bh=MGu9TuVeKBwCm6ukSFnizd4fopZmwWLlt0f5FG5vD+4=;
+        b=OIJ/zxa9mqiKX6qaot4UZPqo2LceOV5pQ2uIp4gayRoJuaPEG5JivikmDJF/XspsOe
+         L1sUSHiDtJMhdJeEE0SlgkdktZzx6FBIBY9QqphEMR7sr11AWIZuX1OQL7WEC7kzjNKw
+         9ThMatChRqmGWVUzriRC5+P29vCrsV/gb5hzIqY5R5Tpct/LlCvrZK5GUJZ/EBc9fJL7
+         wdj3c5qXPcIbQ+tAqKE8yeibPvlVLNWpoboaVVZgCj5qyZ6QJXnJTtUkkfl9BnN9gKA+
+         +oOUNIrgQmjI6IPAMspu933uTyg7gt20zP5fXecd5eRME7aKhTk/Ar34R9SLcTiubWIl
+         I9zQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437937; x=1798042737;
+        d=1e100.net; s=20260707; t=1797437939; x=1798042739;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UqRaL5B+JNpem5XvAiDjjPSSLMXwS2dGkyCrhRWybmY=;
-        b=RNgaY1JKDV1uOsZBfzHJulTztxC/C5MUr5O/gopV6NciRywpiPzn1JR6wS67zNjGS7
-         T5ikDpqkP55ELoZ0uwzNtG8eMoF6TO3qLm6PRfMrhYGsziUqKX60wq48gdtkE2lvx6hg
-         udZ6h3ntdrJnWQttTeL5+jNpHqiAcoEa0MG5NOYnbRxit2l+k5+/QsQFnkKgNmdlgJeb
-         ChnJmHwx+hnBU0HzuHkqSrhPZo2KqbnkXomPPxgiGJWQAd6o/7ykXeC3PI4opeG+fzs/
-         zywMxN+tSesA9Yb4PRw2UrBvz0aGUI9/gluGwm51f8iSc1Kv2vg0/Jtm3XT+ykBe3u7Z
-         vQPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmOoodXbTMRaPl8L7m/+0GlY703lShBkrthjuOOjhUaowW5ObMNy34R0ZhZZJzabzcsq/e12ou7tTP3A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHk00oWESPgBk5Y8BIWcmmzjCko88CSKmO/5OvrWO8Y0xZyv5Dl
-	SB4rlZ7JldRPNKi5DiQTELVWYvyx33caHm8b5mU/H+Jk2UvPYF3vNgzrMaUNy+CsKHpgKM/ANqa
-	a6B+UqZZznnRh1zlpngeWbjS17mZ2QzMYKT0wOFaPoTQ4DW2MFv3CZ1StqcGU3BSiXQ==
-X-Gm-Gg: AZFdTZeWfXvpI8Pjq0BBFH7vzOn9p2HRij1fgE+HOjPhHs+XQAMmYMv2CsBSf9/fFGl
-	khlOpl9YYL+cd60kJGWSMh8ZUqPXtOFg2huV+EpxCdl9LNs741BNHZ13viNcgLEdflN4e+nUS/Q
-	1zOfwNmkSRr9JYPnBOaOQXLiim4c+5wwPPgI1HoJpojWavfECF06EbsnbMPBL3Wxx4qSUtV4eBQ
-	tAPicQvuDdP7ZHAm8hRj/+fQV+yZj1EpsR+xkP3SwljnhEZ4oN1L6cVoVV8QcwDzhtlHy1lyZwL
-	rxSbN/e+0MIdNiR/yqcSKnSH2JPSX9dVGCqskJJNDiZRKfwcZaVyjm3m4BKrOYgnJC4mE4NGOTN
-	vzJtr7imftCemKUN9zh+vhFUY4I3ZHOYMln2P80XPzVXk1dqR8ADMJvgJA16s3ieJQnaxhgvGLt
-	Hio0HuvMSar/Gb8QvU8/8DGPsVftg/SqVh0BvQsITdzG2BHxNlmSY5XUAFOY0zFudHszq9DBsGk
-	A==
-X-Received: by 2002:a05:6102:15a4:b0:7db:177e:8279 with SMTP id ada2fe7eead31-7dbd257e6f6mr1249370137.16.1797437936741;
-        Wed, 16 Dec 2026 08:18:56 -0800 (PST)
-X-Received: by 2002:a05:6102:15a4:b0:7db:177e:8279 with SMTP id ada2fe7eead31-7dbd257e6f6mr1249349137.16.1797437936067;
-        Wed, 16 Dec 2026 08:18:56 -0800 (PST)
+        bh=MGu9TuVeKBwCm6ukSFnizd4fopZmwWLlt0f5FG5vD+4=;
+        b=IeAD59tLa8H5yDniynHDjiQw9R4iZDBqUwi849M4TJJpaY0kEcUit1dIbfKBVU6rxF
+         Tgo2haWy/8k9x4yqcT+WziswZYuu56rNU0WPCPGw13FfKEkCFgOZD7MJnhgKEWsqbyko
+         pckeS5njkKsV2D4KICawMA8JmUjEIzadAZjiqxvxKpQ79U7gNa8kNw6Xxp6U7Lz2oNJ7
+         gJC0tEh2y1PeIZ68WHYNImO94kvx3SPInqRY8hf1cFZAbGhXLUKUO+DxAPP44Hb+eZYd
+         g+/bCH/8lfvY1V86aT29bESRKxCDU177yYRvMbHRzGUN1CF0BpZVOB7AMlzqQtYqZR4v
+         5MGA==
+X-Forwarded-Encrypted: i=1; AL+hErHAO/eUvN6qxx1m1dWOx525lhSX9fMZXiIHn16MRYTGt67mNEfyq+3bjmnSeDOV/m6K27VXA+ldVAMfpQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGKcAj/vVO4pP0VSsqzVuO+V++UOsrm5fjdZtaKi88MruHNh1QZ
+	sGIB4NvJkss3lg06N7Iqr4q4OYNWxNkR4lFsG+LVGWhZRb64l6ZYoC5bnuEr53bS2ShWsaHe/GS
+	gtAKBXQKpgBBXu+0yt7MMrOV7TDlv4I+EzMYy7TtrMuXaCngHluwoKlFytIQ/vdtv6A==
+X-Gm-Gg: AZFdTZeHo31N3Kv5QK+PUsSvpUzvMmjpSjacd7sZ2NTnCA30kHHig+kEt0H+5F1trui
+	fJ3iW7dKqEwh0p5EvnavaR9SwJDDdTaCZg+10V4BaFd3k7dGAt/+6h5fV6WR39oqHmSEOm84P0t
+	6s+CHKqjblhYChXJ2Zk3d8OQkRo/6iVnfZU2Kjz4DLpM3CrqeKsd/S4klg60mnW27w/Rj6iPpxe
+	3BtYI/ETQ2omx57A2LJNWady7El+nIpwTLAL05BJdls8CzZiUx9+e3ZlaOPqKQD3dPTVZGKixb4
+	IZRS8gLwB0tvEW1B11gTnbBEi0yiYkT77W97NfVko9OQui1qxyN8VeG2pmAuW1o9zc77Wc7SRU+
+	wm96+P3iKu0fl3OGiY8D/ktoacZZvucwnAQI8MMpouhYtrWNUEnojBQsCCGkm430Z3WsC/rD7h9
+	7Fl1tu9hrA/TUqxJ981gsZiMJrltFu1pAxxRSjnLzLjFp/tTeyM55FWcPMbLShLcFHXO0IO2bTk
+	w==
+X-Received: by 2002:a05:6102:32cf:b0:7d6:5e38:3434 with SMTP id ada2fe7eead31-7dbd256f5d3mr935998137.30.1797437938779;
+        Wed, 16 Dec 2026 08:18:58 -0800 (PST)
+X-Received: by 2002:a05:6102:32cf:b0:7d6:5e38:3434 with SMTP id ada2fe7eead31-7dbd256f5d3mr935978137.30.1797437938263;
+        Wed, 16 Dec 2026 08:18:58 -0800 (PST)
 Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.18.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:18:55 -0800 (PST)
+        Wed, 16 Dec 2026 08:18:57 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 17:18:46 +0100
-Subject: [PATCH RFC v2 1/4] mm/slab: provide a krealloc() variant that
- doesn't free the old object
+Date: Wed, 16 Dec 2026 17:18:47 +0100
+Subject: [PATCH RFC v2 2/4] devres: use __krealloc_node_track_caller() in
+ devm_krealloc()
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -120,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-devm-krealloc-gfp-zero-v2-1-a0d88554d3ef@oss.qualcomm.com>
+Message-Id: <20261216-devm-krealloc-gfp-zero-v2-2-a0d88554d3ef@oss.qualcomm.com>
 References: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
 In-Reply-To: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -136,138 +136,187 @@ Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
         linux-mm@kvack.org, linux-kernel@vger.kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3900;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5158;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=qIpAw9TcUW+3etIcV66zJMNXdPAtRo7M20MUXtaaVik=;
- b=kA0DAAoBBZ0uy/82hMMByyZiAGsiueyiP1R1rUOa0iQ/1lJBxHshU3PjvVsKzaVtcNJl08AIr
- 4kCMwQAAQoAHRYhBJHlEy3ltUYde6Jl/AWdLsv/NoTDBQJrIrnsAAoJEAWdLsv/NoTD49QP/0Rq
- dHHLicotu+X21+SqdpxBiUiuhL4YIGGdKkMz2B3rMje/HJyhLeBYaQENUKCrAm60s+uiMtFGO1R
- FHS0EXQ+BZ7RIdjHfWyrjjU8gG9HO/B4e9NAJQm+2TN1/AO7+gQZpTzIoZs0tXohP5n4ZZvfAZT
- eR0cXrg9ZqzrUN49JYZWMRlVcdTkEg8vp+JT0ZdKUgDC0vXrAS2FJtAPZHPpGUy5X1d61amJBAu
- pXi8g0B66Dc8jDUmOv+MFZZ+sZF39jPzr2sX5+snRHbzcWrqX6KeBUfhP/8kZXM6r8bkyVfYi6C
- Tay/3VzcttS/VifU94Qcl2ww94vLsnKHjWJiZoMXHj8UdoDv+3DYUFXbus72D8D3WTX+yUk9QPG
- 7VQS2FWtPlmytDmBtmTPm+rwEva+LA4sJpw0ysPqG69ibgruHI11xDUkxhkci9Ou22RFoDxY+o+
- nRHdOq/1Chk5FxK0lGOXH4Iqj+nYxwyXYLnjmskvi+q2j7/m+rrJvu4H4IA8KX9clImI8RPTWuF
- B+HAqVTXDVftZjzuMD6qivSgsHKaX7dBNdQaO9NThzL8lhBZUwNjKCxwX0IduVuj59x30MdOIJU
- 2/wpB34UEJ8AGPQ8wGjNt0jKfcoP96q4ueYNUfCDDqBHwNUORnz7vXYF9EXecYhu3QojOGxYDjE
- Uv7B4
+ bh=Peur/1gJpNKK4TDSIcUpCw9FT7ASBdpKjC1bsZP7jZw=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIrnsVRE6RTZ9E5H7ugOdXok8TgxM1wds+DoBj
+ lcFMa3AydGJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayK57AAKCRAFnS7L/zaE
+ wz33EACso1aNkkUzNhSNmmwn2Y7Z9LXVBy9Bm6hqaCRl3PD9840gi8JMrl38HxCbhXaUBFem6mB
+ yV9fnTi5H6rGAzwKsCZjAIN6ZXxSw2ayRylwYnfHLstXMtEj2fUHmUXLDgKXecp585adh0JRK8P
+ iy1/G7TpRBRK2m9jpXMSCPDUToUkUs4e77BlenDTb5tdIfClysdQ3GZ801X14zBB7IDCxQIZTmK
+ e3robZZnVEe3HsPzNCb01zJbaVvTVZYkpowQ3YzAsp/tq3xbvu4xlSTmBYTtIagr6lfFahRAPuq
+ XMNUBHu2z/8JhuJqLC6S2eAZ7BD7AV1Tfc7yzpnFTgTeSchIG+lHlVt9OkvAia5OexljoAT7PMj
+ s839WagsDkB+s76woAFOQQRvnOjpVKcSEQC8+9w8TlfLae92d0KAJi9seWtOSPA+u0W82/efarj
+ SzYn5DQsTkZMws2sNNaYuSD/1kZkA5xzHbAHQoGpNEmbRByk322etBTmKkDmi7we9tgn7TGmjln
+ iAYcZ8HmOLms126yHqxwvIy/hqx+1UH+a4j3fxHY5Jgcj6CvfjDCIlg+FgDte3XoaXf2E/DDItY
+ pAcP0jdnjrsZEGyW0FfKJS0d2yHM/DleTmNnaYY9eM79sRSYqqebI/aK3sdAGAiWCNyWuQDBzCf
+ +3kscld4Z0q2q9w==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b22b9f1 cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b22b9f3 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=KgPjOkLxddvCJDb3lZwA:9 a=QEXdDO2ut3YA:10 a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-ORIG-GUID: wgaVNsDE6tESraEonqtfx-9LaS89gxjb
-X-Proofpoint-GUID: wgaVNsDE6tESraEonqtfx-9LaS89gxjb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX4vpI/q0hRtoC
- NdQu1zpnK0O04EJeOP0dbNPvIQmIkpNfrpYJ40ixqlo2Gt9obkeyktRQaWwD4AgTx+UVTh+n0Ea
- BjL6/kKffdNdffedNiL7NNNIaVec6sA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX03LPIf48cbce
- CIwvBs5q1eISxaTg/YAZMPBUIkwFNsA3ADHrJSFKyRhSUqeSeynLMa0vLtH2jWp31VrpXEwM/iI
- 0UJknHMazRo4FetGhh5dyC3ODbh+TCOrjjd8CjEpIHAN/PXvJ8dTAgK6ejoLtAPclCHbjapPCmQ
- Zk+Aio8WG2nKuebu+dhTyDfv9B8weUCJ4iA/JYiC5XpzOO4gnjIIwVEAd7miteEoguljvBcJ18k
- 7VUwQntAnVuRLMrPfcPPpsaqv25eSTYRSIgmEqC8/QlNCQWv27vkbVMztHKwceeRW9Xv46Beqmb
- wZTcn9rIv1+tQkdk3vssbdDSKQATL55ng+E0+cUN8u06md5UOW1a3NXQFa4Pdbe1gseSXm6gJ5q
- 4m08G9h+uFmOGbqsgg8XPljKfde04u/CL68pcZu/2qNNGAIF9zeZPG1rUKwGpEN+qe9xIzndlaE
- rX/tkM0vp4MBeOd6u2g==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
+ a=zitRP-D0AAAA:8 a=EUspDBNiAAAA:8 a=F3Vn2yPRvGj57mEZOM4A:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22 a=xwnAI6pc5liRhupp6brZ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfXxW4ADEltn34G
+ iI6OPyAN3yvCmdC2jRtWKNzaEubReDJy9AcInmAq4HiCUMGxXY48yK/rJMkGTb5MDgMptGtRHlc
+ 1ytsD2ve4hUiK3VQQKlSTkmy2p9yTb0=
+X-Proofpoint-ORIG-GUID: sAZSq4tzmLveneKwskBgd8023VZGM8vd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX/yikHrdWi5jy
+ W65DJYPPhO304No+gQNJRpK8BTdP/2F/LQB6rSx9LzAONCYCoKqwK1o+WvmQn7rPJBCwzjMD9kY
+ JVkhW+bW9YmlSe3td9spzs7oNNIAMOP/RFr820Gsp9+uwzIazpBraKzxpor3UJjyodpQNuS0WNc
+ uCXczyiKa0d7E+8yS4BRajNThuvA3dmgF227GJUBX6WimzStCNGHm2jpNaq8zD/Nu0phIgJKztX
+ YISokAjAR05RKFFHJR5UIu3MU+PDngVzq0U1O4CmX8Qp11rf9LwWWvK35wBLKYahQ46W5TFUSRN
+ 5NsdaJXcxB0bRvXczOzUHHfe76YuIELA4slTEdVUcG5tv5Dd40ZayzBxsKKFpogWjlJzNSleWa+
+ Y7RhW8MUBBTJC2+i3f/yFnzUNkT46aQkoJcY1I9XblUgpd/xHgPAQELoXXzu/YaULlzS1FCSwNB
+ kdfKrxz1rkILs+frDQw==
+X-Proofpoint-GUID: sAZSq4tzmLveneKwskBgd8023VZGM8vd
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160064
+ malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160064
 
-devm_krealloc() embeds the devres list node in the same allocation as the
-payload. If krealloc() moves the object, it frees the old one while it's
-still linked into the device's devres list, so devres can't use it and
-open-codes the reallocation instead, getting __GFP_ZERO, KASAN and
-slub_debug handling wrong.
+When the new requested size fits in the existing allocation,
+devm_krealloc() returns the old pointer as is: it doesn't honor
+__GFP_ZERO and doesn't update the KASAN and slub_debug bookkeeping, so
+accesses beyond the new size go undetected. It also uses ksize() which
+unpoisons the whole kmalloc bucket.
 
-Expose __do_krealloc() as __krealloc_node_track_caller() which returns
-the new object without freeing the old one, leaving that to the caller,
-and pass the caller address explicitly so that allocations are attributed
-correctly.
+Reimplement devm_krealloc() on top of __krealloc_node_track_caller(),
+replacing the devres node and freeing the old chunk only if it was moved.
 
+Fixes: f82485722e5d ("devres: provide devm_krealloc()")
+Reported-by: Johan Hovold <johan@kernel.org>
+Closes: https://lore.kernel.org/all/axK3MOd2_xpJeyMt@hovoldconsulting.com/
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- include/linux/slab.h |  8 ++++++++
- mm/slub.c            | 20 +++++++++++++++++---
- 2 files changed, 25 insertions(+), 3 deletions(-)
+ drivers/base/devres.c | 73 +++++++++++++++++++++++----------------------------
+ 1 file changed, 33 insertions(+), 40 deletions(-)
 
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index ad645967a3eea2121ef462a73de16fc45a9de1ca..bf8255ff1991ec33bf9e523ccff62518922da9a5 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -587,6 +587,14 @@ void *krealloc_node_align(const void *p, size_t new_size, unsigned long align, g
- #define krealloc_node_align(p, new_size, align, flags, nid) \
- 	alloc_hooks(krealloc_node_align_noprof(p, PASS_TOKEN_PARAMS(new_size, __kmalloc_token(new_size)), align, flags, nid))
- #define krealloc_node(_o, _s, _f, _n)	krealloc_node_align(_o, _s, 1, _f, _n)
-+
-+void * __must_check __krealloc_node_track_caller_noprof(const void *p,
-+				DECL_TOKEN_PARAMS(new_size, token), gfp_t flags,
-+				int nid, unsigned long caller) __realloc_size(2);
-+#define __krealloc_node_track_caller(_p, _size, _flags, _node)		\
-+	alloc_hooks(__krealloc_node_track_caller_noprof(_p,		\
-+		PASS_TOKEN_PARAMS(_size, __kmalloc_token(_size)),	\
-+		_flags, _node, _RET_IP_))
- #define krealloc(...)			krealloc_node(__VA_ARGS__, NUMA_NO_NODE)
+diff --git a/drivers/base/devres.c b/drivers/base/devres.c
+index 9d9842fc5a19f97a30571d229629129d25b6d0be..7568a8c97fe897d6a929fae8e9cd2b91e930dca2 100644
+--- a/drivers/base/devres.c
++++ b/drivers/base/devres.c
+@@ -7,6 +7,7 @@
+  */
  
- void kfree(const void *objp);
-diff --git a/mm/slub.c b/mm/slub.c
-index b7ed6a8d172fc914ee43841752113959940cd899..3cb720e1b312bcef380ec345929a30a4a97dc78f 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -7064,7 +7064,8 @@ void kfree_nolock(const void *object)
- EXPORT_SYMBOL_GPL(kfree_nolock);
- 
- static __always_inline __realloc_size(2) void *
--__do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags, int nid, kmalloc_token_t token)
-+__do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags,
-+	      int nid, kmalloc_token_t token, unsigned long caller)
+ #include <linux/device.h>
++#include <linux/kasan.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
+ #include <linux/percpu.h>
+@@ -980,8 +981,8 @@ EXPORT_SYMBOL_GPL(devm_kmalloc);
+  */
+ void *devm_krealloc(struct device *dev, void *ptr, size_t new_size, gfp_t gfp)
  {
- 	void *ret;
- 	size_t ks = 0;
-@@ -7136,7 +7137,8 @@ __do_krealloc(const void *p, size_t new_size, unsigned long align, gfp_t flags,
- 	return (void *)p;
+-	size_t total_new_size, total_old_size;
+ 	struct devres *old_dr, *new_dr;
++	size_t total_new_size;
+ 	unsigned long flags;
  
- alloc_new:
--	ret = __kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(new_size, NULL, token), flags, nid, _RET_IP_);
-+	ret = __kmalloc_node_track_caller_noprof(PASS_KMALLOC_PARAMS(new_size, NULL, token),
-+						 flags, nid, caller);
- 	if (ret && p) {
- 		/* Disable KASAN checks as the object's redzone is accessed. */
- 		kasan_disable_current();
-@@ -7157,7 +7159,7 @@ void *krealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(new_size, toke
- 		return ZERO_SIZE_PTR;
- 	}
+ 	if (unlikely(!new_size)) {
+@@ -999,64 +1000,56 @@ void *devm_krealloc(struct device *dev, void *ptr, size_t new_size, gfp_t gfp)
+ 		 */
+ 		return NULL;
  
--	ret = __do_krealloc(p, new_size, align, flags, nid, PASS_TOKEN_PARAM(token));
-+	ret = __do_krealloc(p, new_size, align, flags, nid, PASS_TOKEN_PARAM(token), _RET_IP_);
- 	if (ret && kasan_reset_tag(p) != kasan_reset_tag(ret))
- 		kfree(p);
+-	if (!check_dr_size(new_size, &total_new_size))
+-		return NULL;
+-
+-	total_old_size = ksize(container_of(ptr, struct devres, data));
+-	if (total_old_size == 0) {
+-		WARN(1, "Pointer doesn't point to dynamically allocated memory.");
++	/*
++	 * Don't round up to the kmalloc bucket size, let the slab allocator
++	 * know the exact size so that it can zero the spare memory and set up
++	 * the KASAN and slub_debug correctly.
++	 */
++	if (unlikely(check_add_overflow(sizeof(struct devres), new_size,
++					&total_new_size)))
+ 		return NULL;
+-	}
  
-@@ -7165,6 +7167,18 @@ void *krealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(new_size, toke
- }
- EXPORT_SYMBOL(krealloc_node_align_noprof);
- 
-+void *__krealloc_node_track_caller_noprof(const void *p,
-+					  DECL_TOKEN_PARAMS(new_size, token),
-+					  gfp_t flags, int nid,
-+					  unsigned long caller)
-+{
-+	if (WARN_ON_ONCE(!new_size))
-+		return NULL;
-+
-+	return __do_krealloc(p, new_size, 1, flags, nid,
-+			     PASS_TOKEN_PARAM(token), caller);
-+}
-+
- static gfp_t kmalloc_gfp_adjust(gfp_t flags, size_t size)
- {
  	/*
+-	 * If new size is smaller or equal to the actual number of bytes
+-	 * allocated previously - just return the same pointer.
++	 * Make sure the chunk is ours before letting the slab allocator touch
++	 * it, it may be modified in place.
+ 	 */
+-	if (total_new_size <= total_old_size)
+-		return ptr;
++	spin_lock_irqsave(&dev->devres_lock, flags);
++	old_dr = find_dr(dev, devm_kmalloc_release, devm_kmalloc_match, ptr);
++	spin_unlock_irqrestore(&dev->devres_lock, flags);
++	if (!old_dr) {
++		WARN(1, "Memory chunk not managed or managed by a different device.");
++		return NULL;
++	}
+ 
+ 	/*
+-	 * Otherwise: allocate new, larger chunk. We need to allocate before
+-	 * taking the lock as most probably the caller uses GFP_KERNEL.
+-	 * alloc_dr() will call check_dr_size() to reserve extra memory
+-	 * for struct devres automatically, so size @new_size user request
+-	 * is delivered to it directly as devm_kmalloc() does.
++	 * This never frees the old chunk: if it needs to be moved, it's still
++	 * linked into the devres list and we must replace it first.
+ 	 */
+-	new_dr = alloc_dr(devm_kmalloc_release,
+-			  new_size, gfp, dev_to_node(dev));
++	new_dr = __krealloc_node_track_caller(old_dr, total_new_size, gfp,
++					      dev_to_node(dev));
+ 	if (!new_dr)
+ 		return NULL;
+ 
+ 	devres_set_node_dbginfo(&new_dr->node, "devm_krealloc_release", new_size);
+ 
++	/* Resized in place, the list links are still valid. */
++	if (kasan_reset_tag(new_dr) == kasan_reset_tag(old_dr))
++		return new_dr->data;
++
+ 	/*
+-	 * The spinlock protects the linked list against concurrent
+-	 * modifications but not the resource itself.
++	 * The chunk was moved and its contents copied, including the list
++	 * links, which are stale. Reinitialize them and replace the old node.
+ 	 */
+-	spin_lock_irqsave(&dev->devres_lock, flags);
+-
+-	old_dr = find_dr(dev, devm_kmalloc_release, devm_kmalloc_match, ptr);
+-	if (!old_dr) {
+-		spin_unlock_irqrestore(&dev->devres_lock, flags);
+-		free_dr(new_dr);
+-		WARN(1, "Memory chunk not managed or managed by a different device.");
+-		return NULL;
+-	}
++	INIT_LIST_HEAD(&new_dr->node.entry);
+ 
++	spin_lock_irqsave(&dev->devres_lock, flags);
+ 	replace_dr(dev, &old_dr->node, &new_dr->node);
+-
+ 	spin_unlock_irqrestore(&dev->devres_lock, flags);
+ 
+ 	/*
+-	 * We can copy the memory contents after releasing the lock as we're
+-	 * no longer modifying the list links.
+-	 */
+-	memcpy(new_dr->data, old_dr->data,
+-	       total_old_size - offsetof(struct devres, data));
+-	/*
+-	 * Same for releasing the old devres - it's now been removed from the
+-	 * list. This is also the reason why we must not use devm_kfree() - the
+-	 * links are no longer valid.
++	 * The old devres has now been removed from the list. This is also the
++	 * reason why we must not use devm_kfree() - the links are no longer
++	 * valid.
+ 	 */
+ 	free_dr(old_dr);
+ 
 
 -- 
 2.47.3
