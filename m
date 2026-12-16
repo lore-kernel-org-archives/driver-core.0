@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442854;
-	b=iYPIqmwATmRl0XLnlMZZ7G9AfcwLe3CSxQjbNwKWiapRu96xo5h7+t2nxMg0iAEcW4E8
-	 lpa8BIjmYFN4b+4oRl+WRCqv1ymA0Es5ruE5t7jy/g6pDHhqU1maxExA4h+ZiQJFD8Ozj
-	 vmfsUMO4onLzcF3KOeTWJEM48WMSbG5ReqEXvdhIsY9elZRWT3Yc7Dcv32WJl/uYvYk88
-	 ycmwMf6mxnxHPR99pnjKp1Ail2b5kzm2H36DK+tnA/1Drjpd/ntPEpu8hSVS92QF06R9x
-	 vOg6b4Qs7pZbykq3X5AkCT87XX2JmQpOmXMCzZKmS0UbRX5BRHrfR0jbvlT5iteM27w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442854;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=qIWbYiTd0LtW/H3HlwpcmDlO8wygs+MNtLt3JwtvSsw=;
-	b=S6zPB49XwEJ+PhS64F1AHcj78J/+uFEWjIrQJyPlgEf2A/lDac4Rl3WeagdiKVEN8T71
-	 7ExB2h6UKKCCt7hjjDByl1i6ztyTMkFfw2NabGzkamso4PdyvilkKT6C91YBirhYYyUej
-	 EnqA7wtoao1hPoghAIzqFE0/vaHQNd8EuqCXeXu17Tvh05Gq6Gl63jwc0yvTCD2xNekv0
-	 6UG+oldeAt5z9r6xGae1OsQMifPpIMuqFShzZLkX41vKwOkkb7JtmPzoxs1MhzEDkRsXP
-	 SujJo6fSJLqzQyg8AldSK0hOxHOeK+O18gp2uvW+P1+8XVgJvLGY0XB5/+nPXNc0Www==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jr6DsqSK;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797442857;
+	b=S6NE3LgyooDzTnIOCLPIcFqbW98VXJSJi9AgRNg2MGjrCPfsJyoh8TkV/1/N69FRTAO1
+	 RwDLEoc12TGrjaNrEpJm1xJyoOw4F1XfLniY13mhbwSIu2pXnZcM28Uz1zKjp2KEr6NUB
+	 JJVlmixBRuq8kG0OVFhnmLW4O5dXtnOBzBmVZdgsFh5wRqwoI648dSaRfR0dAbL9kcctw
+	 WjbGktvLEsMwbi0/ERYiaUkmb5ovvtUV9NIvMIOqlpjt7rhiFLfYQ9uslNItoPntkrAE5
+	 LoCjfs4ncnrJang+xG+BUbKx3BkOGlEf3LvGxB9q+hm7QT2G0NClqk4cb7C7aYIRP4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442857;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+zNLUluEYLs69mk4P7MxLGLG/8sag5+QhlQ0kIsISiU=;
+	b=VT9Ts+VI1oKJn1Ex30zihF90dipP/sTrnlgOdUf+D/R1+j4P9HbNtgskRzPmFglFBZE3
+	 ZH28govl8UjYHUEAF58uVZ524UZikTvCa79qpWvjzmOUviOl0XrEs4Utg8Bei4v9trBNe
+	 9ESHClRoAKWaYmab2lQwf9gcmSJGOwcT54aSlK3gsUSwIQadyqDcDrO8O+t8eFEyGn2wX
+	 R/goaEd+8XRgzWangGQklYoJDhagVeu3ThfMqYt3mUb0K55LfgJN/jX2Jol2MMzw9pfhi
+	 O8D8XRGm79a6HqJXmH3eCHNXgoPkS3cxE2jZLPX1imMshQQhL73FZrdShihZZEa8Xzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aGBnph9H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.135
+Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021135.outbound.protection.outlook.com [52.101.95.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12371606A320
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12371606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C2D606A326
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C2D606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jr6DsqSK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442854; x=1828978854;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=qIWbYiTd0LtW/H3HlwpcmDlO8wygs+MNtLt3JwtvSsw=;
-  b=Jr6DsqSKFEF/pJX0CnfUlH5ufXMCWXMqOx0y8oXCFx1jTTrImpOVxS+I
-   LYtt0S6ZYbHRo12L3Q5DHegN5dR/6kc2qT+TsyCxj+sLpDhPSBhdSJi9W
-   D3cBXm4xkS6iENAsx0TQGg5Hyv9lcoL5ggL1p3SKxjt0mDCd0o9am9Pwj
-   SEqlFXENFKbg0t2VdI0Ap/8XbRumF58541oF28n9Bq8tlyJ0sg2udjUG3
-   UHmeK8kvguD8bRVpGAO3LlTs0Jx8fBCMACjeZd+8xlmguokt1hdroS+Yd
-   7uHVdndIN7OcWpYxbklkJF4wTlPPMDN8On6R4BBE/pQBjJzXRQ6Vw46n/
-   A==;
-X-CSE-ConnectionGUID: lqpljg2bTbG+XqRaZLGpCg==
-X-CSE-MsgGUID: JiqV7b75SkOIxJQIf3X53g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551121"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551121"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:53 -0800
-X-CSE-ConnectionGUID: 4/U+DxYOScafU52o5qBJHQ==
-X-CSE-MsgGUID: JDoMu3iZTgGy9XRQn62ybg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517027"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:46 -0800
-From: Adrian Hunter <adrian.hunter@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Julian Vetter <julian.vetter@vates.tech>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: [PATCH V2 05/14] perf/x86/intel/pt: Do not restore tracing after VMXOFF if it was stopped
-Date: Wed, 16 Dec 2026 19:39:49 +0200
-Message-ID: <20261216173958.102826-6-adrian.hunter@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aGBnph9H
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fJhlfgf11aec6XDN7/RMdURFgiB+SxGcVcaAWH7cDIawHFUqBeEg2GdRFexUywmbSWOaRVEgidOn5EmUNy3FxP2lB19WBGvf2U6aOQwV/uSL2k7dMJanUTBVb8pyRoOQ5XKM/g4rUJJBniP6RCKWRwNUFXUt2e87yXZ9MvR2+K9DwyQ9fLv49x18jS39OdrXt3SHeL29LvnJA2VZ2one8iZXXs0cFgm28J3lNHJuLR6VtDfyvVfcP0dajrsP3nOH7MM7ETI3lgXRyhU+dLk1xw8L/hBCgCQLqJQxeWpYgpmGfecEif2SCYJq5bvhxdp+fhGusPAo/XMO/qLo3GycOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+zNLUluEYLs69mk4P7MxLGLG/8sag5+QhlQ0kIsISiU=;
+ b=wPU+ksjmxiPrmER3x964jskt+njyc/xIKrVo9dBTFvJgCn0Xb17OH033hakGbRmSb86lw59frEa8vkbN2oqk54xoN31CqW/Dvqpo8GMzXgEVwmdQLIksgEHeLc34S2vp8tg4i7OmNnylONH/OdMY7qCDi9hPhmOli/nKxMqxUQW3LNMS4S1mqtsYKyIeTt9AO+KQEtpdeCCXuuVoIEQJSngFypHNTHTTlv69OcPaZqqX1ZHOrSA55IGzDCd/VH9kXhOV905Va6IsftTqLjM5jmR7+bWlPld3hBRHAOcThNDFLeWl82jUdu2GhMWui3ST4aKrl3wP59FlGF1OX7kfZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+zNLUluEYLs69mk4P7MxLGLG/8sag5+QhlQ0kIsISiU=;
+ b=aGBnph9HiAt2dSMjRSoqIJbhEfKq8qdqMAa/WcTfZksI9dgG83I58vVNZOxlrpNPLNIcI4PHLOGN+qGYJyrJgid4VfmF9aLMmGGCN9AIhUsSPRDS6oAnwr6r+jktiVtklTVTv2/v4DPFFy2LXsJHqNw1AVaFU9rV4pQrA5Taiuk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOVP265MB8709.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:488::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 17:40:53 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 17:40:53 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 17:40:52 +0000
+Message-Id: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Will Deacon" <will@kernel.org>, "Peter Zijlstra"
+ <peterz@infradead.org>, "Mark Rutland" <mark.rutland@arm.com>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lyude Paul"
+ <lyude@redhat.com>, "Abdiel Janulgue" <abdiel.janulgue@gmail.com>, "Robin
+ Murphy" <robin.murphy@arm.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, <linux-mm@kvack.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <driver-core@lists.linux.dev>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alice Ryhl" <aliceryhl@google.com>, "Andreas Hindborg"
+ <a.hindborg@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
+ <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+ <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+In-Reply-To: <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+X-ClientProxiedBy: LO3P123CA0026.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:388::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -108,87 +112,179 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8709:EE_
+X-MS-Office365-Filtering-Correlation-Id: b865f1a1-9065-4b72-92de-08df5b9bbb3f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|10070799003|366016|23010399003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021133027099003|261021121427099003|261026121527099003|261026130827099003|261022113327099003|261021135927099003|261022105027099003|261022075727099003|6133799003|261026135527099003|261021123027099003|261021130227099003|261022115727099003|261026140227099003|18002099003|22082099003|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	XcgrdMPuOAn332A5P46/P1EunCoR3QePYDOEd6f4SgYc/63c/GfbQR9BXdgBmgE/mo97di/X2CluexuyHFRUIRCevUWo00D+QwSykcai/fx5KL+GXfIqwzmmlhw7gC3AaBspqW1xUMm4nq9d1xeKZI22nWyCOoreD4MPvjpxyEkJak6qr7wSetDQ++P0NRFDltHvJbhzcSUew+MrM05AR0XMkgzFfLujMg4VhglEriyCk4x3Ib67JeyNJ8uu+jrKNx8j07F3YFjjMXYE22nRud2fGZGMcSmuWl1tjXS6g5iF3oE+hTHCCVYfl996cNBeZj9KOQnU5hXUArL006sjoWKO0tq5cS42Sok20p+Pq6AupeRgaQobHPjJrb3yjpfKO514Had9lH4wwt/aGIWF9Dt6l5ZUCUu+mijVRBD3BhJJi6LiisWoYgbPWRVYL/aICeAoA8GPrx1KQPAngKZi66Y0fDSS/G8Whn9AN9T80E6+G9czlBnRRxBYf9bRhWD27RmLk8k39vsJLCRy+DGeETGCdkEW7i1qL5Xx1tGIhnWI5Vjsx3E0gSJ0WBY+nxM5kZaQoQBL3GsWGlWe3PW7Wrsjv/F66LNCwO0zOy2Z/kTDqCwB9UNFCpLFqI1k/mk5
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(10070799003)(366016)(23010399003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021133027099003)(261021121427099003)(261026121527099003)(261026130827099003)(261022113327099003)(261021135927099003)(261022105027099003)(261022075727099003)(6133799003)(261026135527099003)(261021123027099003)(261021130227099003)(261022115727099003)(261026140227099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TUJaSGdzNXRUOElobWFDMEVuTElxZ1l4d2hUZmc1c0pwaFBpeDNpTUhscWdJ?=
+ =?utf-8?B?Wnp4ejljMTV1dkRCaEtxb2U0MUYxV0dFMmorQWJsRjZKdTlha3pVMUdMWVZz?=
+ =?utf-8?B?emlxWFdta3Fwcnlnc2RZUHh6RDZjWk9pVVpyZU55UWdBc1BKUS90RkF1R1VN?=
+ =?utf-8?B?NmJud3Ywa1B1dzJGSSsydnVlZjAxQ3JrVXdsTDQ3ZnR3OHZCdm91T1BXWHNJ?=
+ =?utf-8?B?M2kvSWhXaE1iZ2p5czl4K29lMW1KNVR3S3UxSlMybHN3aEtEMEs2V2d2N214?=
+ =?utf-8?B?NmlIUjZaQXROM0dqdk10cmVXRXozajQ3V2NjYncvNXF0cnJHWmljelZ5eWxu?=
+ =?utf-8?B?LzhjNS85NG8rSTZXQlhxZ0pHYUNWU3ZmTSsrbnRMc1NMbHVKYlZhS3VhQld1?=
+ =?utf-8?B?UVpaYkZFZ05veldZTEVFWWxycUlzbzBBcnlZc09KSzBjeXZlU1FOU0R1M3Zj?=
+ =?utf-8?B?dlhqWEQ2SHFLZmpIY2xQaExxMHNHeGhpbXFpSTcrL2tMNUlPSUhoeWtGZnd6?=
+ =?utf-8?B?SU50THkrVHR3ZDR3QXgvQzU4WnJycmRWajNzNExuRU90dmRZY2MyMGlEaHl2?=
+ =?utf-8?B?WFYySE5GSTRIL0lMQlVkd0V5L0c5bHNUTVp1cTFQemhZdGZmYVJHRTJiT3Fq?=
+ =?utf-8?B?aEt3N0xmZWFzeW8zN2M4eTBmTEN2UlpJT2wyT25xOGZxZjBkZ1RGQWc2SXZW?=
+ =?utf-8?B?SEN5SU4xWENsRG04ZER2bXpvb1R5RVRMYnhTelMvd3hqbXZLUnR1TkwwczJ1?=
+ =?utf-8?B?OGI2V09pMFU1dzZUb3RXcUt3OU9iWUdKK2Y1RkFDZ2djY2xWblNQUFBnbkJZ?=
+ =?utf-8?B?TnpSOVZPMnBPQjBTUnZLZUVVYmRnSFRJbTJoSWlEUjVMK2xtdGZOWEhnRTlS?=
+ =?utf-8?B?WUhVUitla2N5QkZhSnJpVTUxVVlic3pTcVM1ZnRwQmdsQnNRVjMwQy9BU09m?=
+ =?utf-8?B?SE9hYlZmeVU5Zy9MRkdxdndKMmZzQ25vM3ZFUzl5YjZJdEVibzZLaWJSTVVE?=
+ =?utf-8?B?NzhhSEtJS1NxUGw2d09vWmlaZDlOZXhtb0dGbDZZUkNRbCsrSmduckVyUE1t?=
+ =?utf-8?B?U3djUklRL3Z6Uk84OCtMUmdJWEFseHJPWlNYYVErWTRQbjVhWFVqcDRIOHRV?=
+ =?utf-8?B?STU5Q0VKbFVKU2tNMWVQR00zTHp2ekJMQVdpT0NJYVBEUjAvTk5JT3dUeEVQ?=
+ =?utf-8?B?NFkrTVZDblh4d2lhSFRIaHY3UUJrcmVHdUZMRGZkM3JyS0RrTWllT1RvNmJU?=
+ =?utf-8?B?MnZSRk5YR0QyMUozK3lGSGU3b1lCZUNpbjV2akM4R0RKbjBpL3c1TEVaZHlB?=
+ =?utf-8?B?L0JXck9vNzRXQjlzdkszMFp2b3NZRENrbDNRS2VVT3Nuc29ZUWRLRkNCQ1U2?=
+ =?utf-8?B?V3dST2E4RTArQWFrNTdtMG16aEprVnVyaG1sK2hkS1ZXM1VNS0YxdSt1Q3hk?=
+ =?utf-8?B?Z1BseDBBaGRZVGZwOGFvbnYva1dERm8rZmFhcGZXd1NJQWRvbkZpRkJGeXZn?=
+ =?utf-8?B?ZjJTV1BQOCtCN1d0NHFRQ011bkRtM1FvMHpyaWxuOHhYakYrVkJkaFRHbGF3?=
+ =?utf-8?B?UmZRc016YXlrUWtvNjdLek56Vjc3S2ZzWjJ3alM2bHZ1NmtvbVBLR2pjWkVk?=
+ =?utf-8?B?VnZzYkcycWNORkdkVFBZeVFUZ0xFUGZ5VlpDUVEySEpYTTg5NzQ4K1JqbWNZ?=
+ =?utf-8?B?eTBVR2tseWRoY0dEQkFsSTlMcDBaSmlNRnFmMm8vR080c2ZmeCtHUXRsSFpM?=
+ =?utf-8?B?WFBOYUZ0cDlLNmRxdG13VGpwczlDMFFWSUQzRHIvUzZka0NYTmpjcm9GdWd0?=
+ =?utf-8?B?MC91QmFhYVBsTTJydnFnWFBLWHp5dW93UWpjSFdOdTkxK3N1TE1QZDA1aWR6?=
+ =?utf-8?B?Y0c4eUNPNWF5ZEdLa0VmQlBIaDRyS1Q3NjJDNlhPUjUyNG00cGJJQjFLNlp0?=
+ =?utf-8?B?YmdGR0dSQU0zb3pOU0g2VytwQXYwVXIxMGxydzJhemxJekRKSXA3MW16bkhq?=
+ =?utf-8?B?MjNOTS9HQVNuN0g0cDVHNHdyaFpFSnRXRHdMdHFpdkRhaDJkUFBGdGtMMTdm?=
+ =?utf-8?B?cjRhMzUyak1jQW9HQjhYb0YwbkVaeE1qcmdtdHNNTXZoUVJ4VjI4blk5SHFJ?=
+ =?utf-8?B?cTdLWGFhNXF1M3J3OXFrMmdxQzh3cVV4UlAyeFFLMHNqejNLMWdVK1RLOTAw?=
+ =?utf-8?B?SStyd3U2bmg0bHVGTmlyOGNCUUFKZ0NIelcxdStnbHBwMjdSbkpoMi9UeVEz?=
+ =?utf-8?B?alJhMFVSTHRsZ1hRNExtejZUTlFwMVdGK2d0bWUzLzZzZ1dXNmhBUzNsWCtI?=
+ =?utf-8?B?c1lMWTEvZm1EcnhnMkIyeTFhQTVZQ0FwM0Z0QnhjYTQ0WFRHWGpBdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: b865f1a1-9065-4b72-92de-08df5b9bbb3f
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 17:40:53.0615
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: az2fav6jqQZTnft8OZyQ2oqtNtyKnDNfFbfWeczOjO4hTCSvqKA3DItaNzJj6VxJ/Kh+UdgeuMZbprlUR2gyKA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8709
 
-On CPUs that do not support Intel PT in VMX operation, VMXON turns
-tracing off.  After VMXOFF, intel_pt_handle_vmx() turns it back on,
-whenever an AUX transaction is open, by writing the event's control
-value, event->hw.aux_config, to IA32_RTIT_CTL.  But that can turn
-tracing on when it should stay off:
+On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
+> On Fri, Nov 13, 2026 at 2:15=E2=80=AFPM Andreas Hindborg <a.hindborg@kern=
+el.org> wrote:
+>>
+>> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise ato=
+mic
+>> memory operations. This is the concurrent-safe counterpart of
+>> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+>> `memcpy()`). Because of the atomicity at byte level, when the copy races
+>> with another concurrent atomic access (or when a normal read races with =
+an
+>> atomic read), or with an external access (from DMA or userspace), the
+>> behavior of this function is defined: the memory is copied at (at least)
+>> byte granularity.
+>>
+>> The helper is the building block for higher-level copy operations that n=
+eed
+>> to remain defined under racing accesses, such as the `SysMem` I/O backen=
+d,
+>> which copies to and from memory that may be shared with hardware or user
+>> space.
+>>
+>> The implementation forwards to the kernel's `memcpy()`, which is
+>> implemented in a way that byte-wise atomic memory load/store instruction=
+s
+>> are used.
+>>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> ---
+>>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 36 insertions(+)
+>>
+>> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+>> index 6d27898add42..d25627fa6557 100644
+>> --- a/rust/kernel/sync/atomic.rs
+>> +++ b/rust/kernel/sync/atomic.rs
+>> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: orde=
+ring::Ordering>(
+>>      // per LKMM.
+>>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+>>  }
+>> +
+>> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operati=
+ons.
+>> +///
+>> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonover=
+lapping()` (the equivalent
+>> +/// of standard C's `memcpy()`). Because of the atomicity at byte level=
+, when racing with another
+>> +/// concurrent atomic access (or when a normal read races with an atomi=
+c read), or with an external
+>> +/// access (from DMA or userspace), the behavior of this function is de=
+fined: the memory is copied
+>> +/// at (at least) byte granularity.
+>> +///
+>> +/// Implementation note: this is currently implemented by the kernel's =
+`memcpy()`, which is
+>> +/// implemented in a way such that byte-wise atomic memory load/store i=
+nstructions are used.
+>> +///
+>> +/// # Safety
+>> +///
+>> +/// Callers must ensure that:
+>> +///
+>> +/// - `src` is valid for atomic reads for `len` bytes for the duration =
+of the call.
+>> +/// - `dst` is valid for atomic writes for `len` bytes for the duration=
+ of the call.
+>> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do n=
+ot overlap.
+>> +#[inline]
+>> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+>> +    // SAFETY: By the safety requirements of this function, the followi=
+ng operation will not:
+>> +    //  - Trap.
+>> +    //  - Invalidate any reference invariants.
+>> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy`=
+ is a byte-wise atomic
+>> +    //    operation and all operations by the Rust AM to the involved m=
+emory areas use byte-wise
+>> +    //    atomic semantics.
+>> +    //  - Copy between overlapping regions, which `memcpy()` does not s=
+upport.
+>> +    unsafe {
+>> +        bindings::memcpy(
+>> +            dst.cast::<kernel::ffi::c_void>(),
+>> +            src.cast::<kernel::ffi::c_void>(),
+>> +            len,
+>> +        )
+>> +    };
+>
+> It was previously believed that bindings::memcpy is not treated
+> specially by LLVM, but it looks like that isn't the case (or if it
+> used to be, I don't think it is anymore). Should we ask Rust about
+> using the unstable volatile memcpy intrinsic instead?
 
-  - aux_config is not the only thing that decides whether tracing
-    should be on.  Its trace enable bit can still be set while the
-    event is paused, for example because it was opened with
-    aux_start_paused, or stopped, for example by a throttle that raced
-    with tracing being started.
+I used to believe that this doesn't affect Rust, as Clang is involved in
+lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
+`bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
+generate llvm.memcpy).
 
-  - An NMI can stop or pause the event after intel_pt_handle_vmx() has
-    read aux_config but before it has written it.
+However, it turns out that the SimplifyLibCalls pass can also make that
+transformation, so clang is not the only thing making that transformation.
+https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/Si=
+mplifyLibCalls.cpp
 
-So turn tracing back on only if aux_config has it enabled and the event
-is neither stopped nor paused.  After turning it on, check again, and
-turn it off if an NMI has stopped or paused the event in the meantime.
-Tracing can then run only briefly, for a few instructions plus any NMI
-that arrives in between.  As with the similar check in
-pt_config_start(), that brief tracing can leave the cached output
-position out of date, so invalidate it in the same way.
+So if we don't have volatile memcpy intrinsic, the best way is to ensure th=
+at
+all platforms have `_memcpy` and we call that instead.
 
-Also read pt->handle.event with READ_ONCE(), because an NMI can clear
-it.
-
-Fixes: 08c7454ceb94 ("perf/x86/intel/pt: Add support for pause / resume")
-Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org
----
- arch/x86/events/intel/pt.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 51b96af3b52a..a2386f62fabc 100644
---- a/arch/x86/events/intel/pt.c
-+++ b/arch/x86/events/intel/pt.c
-@@ -1590,6 +1590,13 @@ void intel_pt_interrupt(void)
- 	}
- }
- 
-+static bool pt_event_should_trace(struct perf_event *event)
-+{
-+	return (READ_ONCE(event->hw.aux_config) & RTIT_CTL_TRACEEN) &&
-+	       !(READ_ONCE(event->hw.state) & PERF_HES_STOPPED) &&
-+	       !READ_ONCE(event->hw.aux_paused);
-+}
-+
- void intel_pt_handle_vmx(int on)
- {
- 	struct pt *pt = this_cpu_ptr(&pt_ctx);
-@@ -1613,14 +1620,22 @@ void intel_pt_handle_vmx(int on)
- 	 * If an AUX transaction is in progress, it will contain
- 	 * gap(s), so flag it PARTIAL to inform the user.
- 	 */
--	event = pt->handle.event;
-+	event = READ_ONCE(pt->handle.event);
- 	if (event)
- 		perf_aux_output_flag(&pt->handle,
- 		                     PERF_AUX_FLAG_PARTIAL);
- 
- 	/* Turn PTs back on */
--	if (!on && event)
--		wrmsrq(MSR_IA32_RTIT_CTL, event->hw.aux_config);
-+	if (!on && event && pt_event_should_trace(event)) {
-+		u64 ctl = READ_ONCE(event->hw.aux_config);
-+
-+		wrmsrq(MSR_IA32_RTIT_CTL, ctl);
-+		/* An NMI may have stopped or paused tracing before the wrmsr */
-+		if (!pt_event_should_trace(event)) {
-+			wrmsrq(MSR_IA32_RTIT_CTL, ctl & ~RTIT_CTL_TRACEEN);
-+			pt_invalidate_output_msrs(pt);
-+		}
-+	}
- 
- 	local_irq_restore(flags);
- }
--- 
-2.53.0
-
+Best,
+Gary
