@@ -1,87 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440225;
-	b=SKwJrskkRC08EOsNTfRJZZXnQZBVNOi/NluavyOF+jFUYERFv2OtQc+ERrhMyke+vYz0
-	 izY4n+lEu9v3UEZ+nCHg5YM+48U/KogorOPyNIVmoSIeFoSCcsXpjhgiIVSRIilOb1jwc
-	 v3dW9D5qIm8D+KpUaXTMlXQDeldjXYwcB9oAFmFsmZR7dIlEarDGYVD0sZzZ1r4rqnqL6
-	 c3W3bBLEarZRjozQNwCLwvrCmpipco5CUoGSkrtJQhBaul9u6frV2a/yxDOuEIdqOSs4E
-	 kvXmndT7vuDePn4SKdenEan2eAoOcyQDH6XaHIqIohzkLazcFCTsUAGWVb+4UJsgZ0A==
+	t=1797440504;
+	b=vzd1NAYrCD/nwbtIreTCJWSYwWUomHnL3CG6mRBzNIJzEizYMi5keDk0hey7keZrJohs
+	 KaMlRdLAY/BYAroq+vHcquj5V/0KtiMLXFyNaHGQW4aqEBM+vU7kkmUUaegpIVYgP7EWJ
+	 rOBV9g3zvs8N47frYsGtl1eRT/JAiV9kBFNaHYEt1fxILkeR4eWy5Y1JSm+037NNORbLk
+	 gmpU52xfAcyv26kXmF3LzMgRv/hei3yLu460UXlhGhxhKQSGSZt7GTxVdpoPBDrLhOKXN
+	 DW+Nl5h1iC64WxLT7sHZ1rqMPrcQod41RB7ee3b54FBJcqq3LUTOClrnkXPp5pZ1pvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440225;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	b=b9Lhlee0YYi1JaIiwUWg7zy4Ub8coBny5TPRPM7Qs9D4jJUas6+W6gFw63xojkCDXWF/
-	 9ma8xQOQNV8FOq934hU9Xfn4V/ZGUt11E47fqSbFE58brHUovS+DBI3NY5CoxTpEWZsXc
-	 4KkkEoWDGdOOvCz6jaoaWrBFf11qqBXSxBQ14Jc4QNMG4OOFncMBbHGOMtYuW335JIN6M
-	 4qw1Tg5mp+2aXNERihJoRqQyTvOY0V7zhKOa80pNjcIc2m6D2mUVhipLrJDbSmtDHS9fw
-	 FbvqLlwiv2xbsZd67qMXHU3b/fgyN8hMi2ozlvMLPTQAcPqtjew+9jZajpYbQeLHeDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440504;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=G1G2c7USzC08MDuwi4tiCQAnEpvIk+GucYUgPZGGfBM=;
+	b=lwcWi4kQ61p5J4Rlhg+eEo0ebH9I0F6eqrk6LTgrJXsQ2M/i/Mu7Cm8W36jFxJkTuvjq
+	 OprgEtpOwxc1TRmNHs8vigaOofKLiSDshXIS7l8kfJI1mfkL+Py98bVhO5cMYmtPpTHfZ
+	 wC/8EqCUNuiBsbdAFJRIokOl6sbo7MInMg+oMsK3xp9kPhu8nAVubBHx11wX0OXdG3+Tu
+	 EUCOiek+137fWUWF3z6XogpcYqOUosldYLvis7JOwITHKnsXCKTFQnNAnalZ+jpyx1uzy
+	 mIYtzAasLe9Io5ECCkkvjqyQEkwhHZXBoQXmYvBc7w0Oo2uhwCsI8e/Y7PrABE6J2aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJzJNrfI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BDA606A320;
-	Wed, 16 Dec 2026 16:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C1E606A327;
+	Wed, 16 Dec 2026 17:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o26FKcP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41DD21F01562;
-	Wed, 16 Dec 2026 16:57:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJzJNrfI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0622F1F0156B;
+	Wed, 16 Dec 2026 17:01:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440225;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o26FKcP9b+G/q3hMxgzOcIxeNWDu+tPgIYSX7p6ezAxAz9rSMSGSF8AxA55wQS+GQ
-	 6M74v6p8Bh5usc0EWcUbyXxSvMj+Y6gikxY2opPPcOBRQh/zc/Dsh+1na6Go2ZmHmy
-	 w4bVvXzj5lC1DwTqo9g5z3F79ODtHT5107Ts0yLMCt0yFHxKXRC+VifLin5QL6QyW2
-	 uClLStMHqYV06WBHE5uF/TszY1xwe3C7GF+HQWK4BhrUHlwN83WYFiPNnAqe8Sccmv
-	 Uu2CXuhMBYjh46J7N0gN37NKmB/GwcCJGgU1YaVb92GPiGme4nBdky+Yq+5G7KMNnz
-	 7aw/lG9Y4UpYQ==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH v2 19/19] USB: Drain usbfs when a device is unregistered
-Date: Wed, 16 Dec 2026 18:55:39 +0200
-Message-ID: <20261216-usb-fixes-v2-19-a9e33604eecc@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+	s=k20260515; t=1797440503;
+	bh=G1G2c7USzC08MDuwi4tiCQAnEpvIk+GucYUgPZGGfBM=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=SJzJNrfIXYydTP1wT5kaueddriDdYGjNWJvWFWNHumPFlyH2DmGO/5r711uSic/YN
+	 W6oWZsvVKOY8EStFA4V65h9hQ6iRu+1ut0jQ/JV9a6hxsQ+1HyGIYY2hE1O4kuG3sc
+	 HKVg+WIk/oeuBTXBU/u4Tt01/oQVJHpJhv1hCjSFAQwiIT2HfqHQnlX5AYB9jW3qys
+	 dAGsZlNJ3YTYNBNFwPbhY4Ww/Z6hMFeoJ32CDwxtT2XIeMgZfTeDiW0ikPvdL0t/T5
+	 XffTYB/4OxUN1izw3NxXd3njPNySuZ03rMxgXX+8SEIsPg3HOw2EvyBqJWAArGblp8
+	 +5uF3VQHUAuqA==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -90,81 +48,65 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 18:01:39 +0100
+Message-Id: <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Cc: "Tzung-Bi Shih" <tzungbi@kernel.org>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, "Laurent Pinchart"
+ <laurent.pinchart@ideasonboard.com>, "Jason Gunthorpe" <jgg@nvidia.com>
+To: "Johan Hovold" <johan@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com> <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+In-Reply-To: <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
 
-From: Leon Romanovsky <leonro@nvidia.com>
+On Wed Dec 16, 2026 at 5:13 PM CET, Johan Hovold wrote:
+> On Wed, Dec 16, 2026 at 04:41:58PM +0100, Danilo Krummrich wrote:
+>> In fact, after using this, I'd even argue that they are a significant pa=
+rt of
+>> the simplifications the API can provide.
+>
+> Generally speaking, magic macros that change control flow make code
+> harder to reason about even if diff stats may look impressive.
 
-Only the generic USB device driver tells usbfs that a device is gone.
-A device without that driver bound, such as one unbound through sysfs,
-is unplugged without any notification. usbdev_open() does not check for
-a driver, so a process can open such a device and sleep in poll() on its
-idle descriptor. The unplug never wakes it or sends its disconnect
-signal.
+It's not about making a diff stat look impressive, it's about making the co=
+de
+simpler and avoiding potential for mistakes. And after using them I think t=
+he
+helpers achieve that.
 
-Drain usbfs from usb_disconnect() before device_del(). The device is
-already marked as not attached, so no new user can open it. The later
-drain from the generic driver finds nothing left.
+I suggest to have a look at patch 3 and convert it to open code things with=
+out
+the helpers.
 
-Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/usb/core/devio.c | 4 ++--
- drivers/usb/core/hub.c   | 3 +++
- drivers/usb/core/usb.h   | 1 +
- 3 files changed, 6 insertions(+), 2 deletions(-)
+> I spent a lot of time reviewing this leading up to revert last winter.
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 1491ba015bcd..a881f06361bf 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
- 	.release =	  usbdev_release,
- };
- 
--static void usbdev_remove(struct usb_device *udev)
-+void usbfs_notify_remove(struct usb_device *udev)
- {
- 	struct usb_dev_state *ps;
- 
-@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
- 	case USB_DEVICE_ADD:
- 		break;
- 	case USB_DEVICE_REMOVE:
--		usbdev_remove(dev);
-+		usbfs_notify_remove(dev);
- 		break;
- 	}
- 	return NOTIFY_OK;
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a89..372bd6368cc9 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
- 	if (udev->usb4_link)
- 		device_link_del(udev->usb4_link);
- 
-+	/* usbfs is otherwise notified only by a bound generic driver */
-+	usbfs_notify_remove(udev);
-+
- 	/* Unregister the device.  The device driver is responsible
- 	 * for de-configuring the device and invoking the remove-device
- 	 * notifier chain (used by usbfs and possibly others).
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index 1b2de58fd6ce..cbee73183747 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
- 
- extern int usb_devio_init(void);
- extern void usb_devio_cleanup(void);
-+void usbfs_notify_remove(struct usb_device *udev);
- 
- /*
-  * Firmware specific cookie identifying a port's location. '0' == no location
+Back then there were indeed some issues that needed to be resolved first, a=
+nd I
+also pointed out a bunch of them.
 
--- 
-2.56.1
+> And I'd really like to get a chance to review this properly again before
+> it is merged.
 
+This was left for review for over 10 month since it was deferred, which see=
+ms
+fairly generous (also considering the scope of the change).
+
+If we really defer it again, please let's keep it reasonable for pending us=
+ers,
+and make sure we can land it early next cycle.
+
+Thanks,
+Danilo
