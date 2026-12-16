@@ -1,65 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460989;
-	b=ITAKbBLYtTOfhRly6vnhvzzJfcO69jQWCYQvoPutDnt6TYDWOPj4TO68weSPsIkgXfw6
-	 MWq1c7SODxgRjj1CQK9FdbojqJrUd7EWt9XXof7DuPYOOutsBOawZfsQwx+8QC51pQF92
-	 vQiELzb0VnZ/HWw3LcstGV5j/HQEju0QinKXXDoHzOBdTQW44ayjiF8I5XliP1a7ABJsq
-	 2hxg0WFo8WSzQ6MOB5rfwv+U9Zq0zarPYvwt04b3irH20DiUCiUL3SAGQtkaBrrS+LqSl
-	 skR6SQ3zvZ0Ihdw3gt0xY7cgZLNWU0nNdVK7bGF3LZhq61+rwlW18B2xhwCXMp+4jWQ==
+	t=1797463540;
+	b=4SQoGB57tZqoh8aXn5/v0d/J3XxsFSbzmErbadzgqZJxrHpJ+nXquVqpNr7OJbZ9BKTg
+	 LqfKJ+vaDAQthtfo4D4LzD4xKIQBWWf00wdb1K1a6MUikuAB6lvHFm+1Q8c4wzocSZvHH
+	 WCrc121b1ZpXuxog89wn+HL5kcXKkN1xuzKvd70nU2XSqBfPyegP+jASRUUElY4PXSeff
+	 fVJXf8M1B/QlUgkXwwuOmrz/0LahhYc3oIPJUj9wOR8+/RMDKS70QvecvHY9B/BL7ZUdb
+	 pKFJSPtAEX8CoIBUryY8MCFr3en3hg9ZBEKYK+yHX4BTjoBLHZ2b4y+MjGBQmP71kXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460989;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=;
-	b=OFEl2sCGICuPVGIcwot4BW+yrSbTFuTXqZL0tgVsGRk3CxcAcUs7omUQjgCBApszQJSp
-	 qDKHzSfP/mLa3mNlWqLgeXG/xuFlXIrRghe5rRjTMBsPmZEtEcuDI9+t09Sm8C6m1j4zz
-	 1bSIkzpt90RjQddogSGrW3F/JxbXvxx7/us4nQq+xfnkaRoj8DOkrBd02ClE4M0aenZQO
-	 kNw8MTnRVHUP8Oa5CdfFV9jRTRNDAo91QFHSVKrXVCI/VOPcPy744u/bbIJiw7JMWOwXB
-	 pVCUpNt5vjtyxHIzB+CXvIchshQ0TVHhS7mgJuj6jqrWr+1bNHpi/cn+SrIupAw5ppA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463540;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:Subject:From:Cc;
+	bh=Kd8bpGwto7Sj7FhhTDYucrLj1XbIMj2+fABHHtcaH8M=;
+	b=5H46Yb/kt4xusRV+KJMVtugA6qdDUnJAL/Qcx5/m76mrAoUEb33hsWvMxwhbdLP3QSkU
+	 37FMVq6giFMRgjEwXFRA91Z1s9geknC3cFPCV0WNEgSKhMlC/YCwfpGN8lppwt32HvJXL
+	 jg/vW3YoOWoXrjaGZt3AmRbYHdXdAdtp1ryya/zBhzD1ZPsm9OI9v+MGapofwwzy7p0So
+	 4rrbbev3khD3LD6UalLCdzYvMB9R4SWp8pSlQTiEkhSIIfHBJqFLNXo0FGWaX8haUbRz9
+	 jCeaMyKJkaflxNJinH7JHpZOvTQBY3LjBMspzcEoFhijwa6us7QWdKcE6eYgqe1vP+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlRfXXkU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jim/xabB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6A1606A320;
-	Wed, 16 Dec 2026 22:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E14606A31D;
+	Wed, 16 Dec 2026 23:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlRfXXkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B9F1F00936;
-	Wed, 16 Dec 2026 22:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jim/xabB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7A201F00936;
+	Wed, 16 Dec 2026 23:25:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460988;
-	bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KlRfXXkUXhZtMGT94HI6QidhGprpz3yZMU/NdG5ji0akOfJjn0ThpA9C7+WQR0LSR
-	 hAopVRXgqPucr6pB5Q8mGTn61t0EydxNZeMbQco6S/ZeHNSbcKGPBAvvg+o0rgJAxR
-	 au+ZUf1DSk8mQO/z22vo3F2IICqzUsyJpUHyfuP8nEXTENKzVsNdXTEorIwH4yNYCi
-	 uskbRTdmyH5o0XqUBxTORC6gzw/LrPUH4sXeSdaahhl9pCUAWtVOPEKVS7FYvLoRQE
-	 7UZOGH2jWQ85shvkv/tToNXG+EMpm9ydsUJUTIsDuMebIfiz6Zbv8XmOCoMfmAubcx
-	 /oUfMocXpJdMg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	driver-core@lists.linux.dev,
-	Geert Uytterhoeven <geert@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
-Date: Wed, 16 Dec 2026 23:43:03 +0100
-Message-ID: <20261216224303.3775581-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
-References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1797463539;
+	bh=Kd8bpGwto7Sj7FhhTDYucrLj1XbIMj2+fABHHtcaH8M=;
+	h=Date:To:Subject:From:Cc;
+	b=Jim/xabBKZHJ2cZnNpy4p5rIV+xgJIBnsluXEVGaDAxrW2bO1rwzGmSA9eza7x/yb
+	 8ru1TXvGWnEoBs7sxXcViTZsevM4mQUjBxF95RZMlJ7vFLmLE/ovMkDrpRrDvD8ry6
+	 u3Xu5EQggJdzwEbq0cFLwHXBCKFMvKl8RWv5nAk7aHAFJQBvt6N2j78x/yzzac0LHU
+	 ZP37ukDNfXDQHRtzx7oLyv4mp2tKdVW9ZyaFg2lTf5/G1uUJ1olUD71MTytT1S3tmn
+	 PVra1DuMdpiVbDFJQZDwMaSBXPSrFXmgtXvRl1IA32bzlXR4SZYlb+D9goUbX8Bg9h
+	 T+dt8EVu/R9Hg==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -68,25 +47,48 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 00:25:32 +0100
+Message-Id: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
+To: "Kees Cook" <kees@kernel.org>, "Andy Shevchenko" <andy@kernel.org>
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+From: "Danilo Krummrich" <dakr@kernel.org>
+Cc: "Bartosz Golaszewski" <brgl@kernel.org>, "Alejandro Colomar"
+ <alx+linux-hardening@kernel.org>, "Alejandro Colomar" <alx@kernel.org>,
+ "Steven Rostedt" <rostedt@goodmis.org>, <linux-hardening@vger.kernel.org>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>, "Maciej W. Rozycki"
+ <macro@orcam.me.uk>, "Geert Uytterhoeven" <geert@linux-m68k.org>, "Andreas
+ Schwab" <schwab@linux-m68k.org>, "Daniel Scally" <djrscally@gmail.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Hans Verkuil"
+ <hverkuil-cisco@xs4all.nl>, "Heikki Krogerus"
+ <heikki.krogerus@linux.intel.com>, "Joe Perches" <joe@perches.com>, "Johan
+ Hovold" <johan@kernel.org>, "Laurent Pinchart"
+ <laurent.pinchart@ideasonboard.com>, "Len Brown" <lenb@kernel.org>, "Linus
+ Torvalds" <torvalds@linux-foundation.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, "Rob Herring" <robh@kernel.org>, "Sakari
+ Ailus" <sakari.ailus@linux.intel.com>, "Saravana Kannan"
+ <saravanak@kernel.org>, "Tom Zanussi" <zanussi@kernel.org>,
+ <linux-acpi@vger.kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>
 
-On Wed,  9 Dec 2026 14:25:23 +0100, Ulf Hansson wrote:
-> [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+(Intentionally dropping In-Reply-To and References for visibility. I notice=
+d
+that some replies reference both the v1 and v8 cover letters, causing some =
+mail
+clients to thread v8 under v1.)
 
-Applied, thanks!
+On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
+> I think it's not clear from the cover letter what the merging strategy is=
+ for
+> this series. I'd suggest an Ack from Kees and have it go through the driv=
+er
+> core tree but it's not explicitly said anywhere.
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Kees, if this is fine with you I'd queue this up in the driver-core tree.
 
-[2/2] driver core: Fix use-after-free for devs in the deferred_sync list
-      commit: 38069010dab4
-[1/2] driver core: Fix race between sync_list flush and driver cleanup
-      commit: f5cbf7b4fdcb
-
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+Thanks,
+Danilo
