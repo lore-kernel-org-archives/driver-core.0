@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442896;
-	b=r3v5QL9T/sc8ZHeT5yS3E9b38xZH5h+XiyB/K1EqKTw8neXNQOM89Exu3yAHDQmO27V9
-	 t7YMhIKRU8WQukGYiR+OywEWVIe3PapHe/FgR+1Q3Y79dquUmE47hdl8x/1Mn5VIjDl+j
-	 yNrDMJgNYTO3skCB9iNp/6PfJbBc/h43kpLYmL9e41oobpx1/zMxRsE92P2cIp2cK+X5l
-	 jGEbHLX8ozU9m4H8QZJhWbtfiT+FlcwVFW7kil/khZQcHVS9EqYlPxoaOEbmuGPNFI6kA
-	 I/1Y4JS/di6H78JqvWUi4Jx2l9tIt6TWDKnf2VWefV56uX5g+4f8I/3grmBoWvsmGOA==
+	t=1797442904;
+	b=QSgksYzKGUgcjOmglFX6MI1OSeaDt4i0OljU8vIjHMo516F057WxyykL2OAPBMqUQx1K
+	 8AmtydzmtRUXBGquUAMt92V40zWR1oHLOE3mTv6LZluqsgYM4He0EO+zILo/DqMsMlnZc
+	 E5BMESzEWlLn2pBZVJSzZlbxYNoCaTEEatMerXLjZyZwPS0E+Rkw1y6Dan4hVhZ0PtyAC
+	 WoQzOqb7n21CiFaFDd7/4PW2tCOfAIU9KHdTnVYmK67bedk6IMU9VPijnYwb3CjbjYLTj
+	 +puy/Ok8m+W0u9Z+TrLLXafwYb4bskR9GohAWi2ZS1iNl1OOYZ5NLUSsnBETgE+XDPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442904;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=jxzSzq9u6rTXE1wzZUsMvG2SwSFd7Dych068jsE0wUI=;
-	b=M3Ic0Up3FgUohCKqw4ZkmMIpiUMVuPc2ituKCY3JA9QjjVqG/iGvSQo7Je131UZyVn3d
-	 nkNKjwWQC3Scu69/67TjXhy4rG2OBrU/daCKlDcRjrEFVieeqJuEHnB3XyU5b2bhNWYE3
-	 cFQ7luwoCyKtfqAqWQb2rLaSfhvYLd314lYBzk8S1LFC3NiObxB5/6ZuSzsWjUNAWCxBH
-	 edjGNBTJIUbsofVCx4QdEtLYb1/0jAqgx5qmIwCZe2tuELvW19qGkY56RBrSmduXQcJsi
-	 YjRgOwMB/sCQyJH+/ILsaFf2J1iXd/MvLBZQa5PrFNK5jq8sxVqLnfLvbmLSmyROpNg==
+	bh=yT4R4ihQnbD5czuoRqoa9DELnWOiZLTxI590+nnhjrw=;
+	b=j8KcwkSb5oBfE7ksb5qdGl7RWVAtM6BDoUqTyD1woTtscyjd/8bHPmIoWaJsizKIcgaE
+	 /pDGG+i7LRSWs0yrmrXJv507KtMVKd8eXarRJuUR8KAifzMurq3VEXkGqh2B+oPQ1g7uL
+	 uevw9k2lPKVAvF+aKl4dHrN/pN0y1e9OaZkwg+rSiSX1wHXWvmhtQHQHAiVi3G3ZE7041
+	 oNoNKV2T5zmmjPlu5x3j/M3hGHUmdzwG7P6EeE2d8sMLJt89r0Xk19lUdGViGAvp/0rPa
+	 qdz6bxGWCRP7jBwJ2BqrguKd4uT8XKyRina/UCS7yxrA1hGvZKUFX79/Zw2pTsFzUzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Siz6Ewk1;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQjb3aQt;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0D606A33F
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0D606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355EB606A337
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 355EB606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Siz6Ewk1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RQjb3aQt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442896; x=1828978896;
+  t=1797442903; x=1828978903;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=jxzSzq9u6rTXE1wzZUsMvG2SwSFd7Dych068jsE0wUI=;
-  b=Siz6Ewk1SJqyerKHLPNAsnl1TbrcZp/IIvhZnHJF+lGsUHNQYDPI/3JB
-   U5zaHKipvGHmkw+AjAHXpQcSfBaPEwfXhZW3YFKo8He64/Ui593rzRZm+
-   41iZ4LOUDVUo9lwjXOs6Dsb6hSr/m/8VeoSGt1vTv6qdYQdZlvGNRDtfs
-   X4/bBTNt4U9FkjN8/TeftE+qAmaY220gJt70xsmPahgIQwBIWk3qCTINw
-   1UbfC2BAgr0l2IxyetDh67IuRoTyFaSYYAViOgciGk9/UcqurC/SznO0o
-   jmL2PO5wtTLYYYxWoVRwr2Eu0dCm0uQUKtI58c3SmSAFemdDe9EnAXYMz
-   A==;
-X-CSE-ConnectionGUID: apgpM3jpQKSdwij2dDHnxw==
-X-CSE-MsgGUID: +htyB/jVTSG9rTAMC7c74A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551292"
+  bh=yT4R4ihQnbD5czuoRqoa9DELnWOiZLTxI590+nnhjrw=;
+  b=RQjb3aQtrSrVfETzysOOsyh6zFDmHlphr9WT/NCQfB3/f7OKhkx+2iQS
+   HHfI4dc1Gkqn9YcAGAwGE0bqjYvEDkwtkROeqhJnXZ1D/2QRtr/cYqWhq
+   LmkizYAVk7plGoxf3dDSEqdwVNCLvbvMqHHv1WDWAB1hxlZ/4CG07H+4v
+   5I7Qq0EnGyh9RwVahroJ5/42fK6MxwPds3J7B/iVE1em5dsyVobiRTTZF
+   /8CugXDdCyuEVlGH6u1b/h9mXD9NPPOqbKXCtNaLACmg0UvwExb8bPPnA
+   nSrj3U9+ifJSfa3ckQfA4z+rtw5pgW8t36N9GwtH4RHzwmNEnWX2iEA7w
+   Q==;
+X-CSE-ConnectionGUID: zu75UipIQGmW0MKhDj8/Sw==
+X-CSE-MsgGUID: 5b7OkKELQnqw7h8EI1I//g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551307"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551292"
+   d="scan'208";a="6551307"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:35 -0800
-X-CSE-ConnectionGUID: cnPln1QVT4qoTqhSsU0w3A==
-X-CSE-MsgGUID: piR4lQaPRyWA4ParPxRmhQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:42 -0800
+X-CSE-ConnectionGUID: gd/UCkFKQu6rWTQiBd7lLg==
+X-CSE-MsgGUID: E13lKcctRYSMAV7yGdiq7w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517292"
+   d="scan'208";a="17517301"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:29 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:36 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 11/14] perf/x86/intel/pt: Cache address filter MSRs in u64 arrays
-Date: Wed, 16 Dec 2026 19:39:55 +0200
-Message-ID: <20261216173958.102826-12-adrian.hunter@intel.com>
+Subject: [PATCH V2 12/14] perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
+Date: Wed, 16 Dec 2026 19:39:56 +0200
+Message-ID: <20261216173958.102826-13-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,71 +111,167 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-The per-CPU struct pt caches the last values written to
-IA32_RTIT_ADDRn_A/B in a struct pt_filters, of which only the msr_a and
-msr_b members are used.  Those are unsigned long, so on 32-bit systems
-they cannot hold a value that is invalid for the 64-bit MSRs.
+The Intel PT driver caches the last values written to
+IA32_RTIT_OUTPUT_BASE, IA32_RTIT_OUTPUT_MASK_PTRS and
+IA32_RTIT_ADDRn_A/B, and skips a WRMSR when the value has not changed.
+However, the cached values are not invalidated when the MSRs change
+outside the driver's control:
 
-In preparation for invalidating the cached values, replace the cached
-pt_filters structure with dedicated u64 arrays, so that an invalid value
-can also be represented on 32-bit systems.
+ - After S3, hibernation, or similar events, the MSRs
+   may be reset while the cached copies keep their old values.
 
-No functional change.
+ - After warm reboot, kexec or kdump, the MSRs may keep values from a
+   previous kernel while the cached copies start at zero.
 
+In either case, the cached state no longer matches the hardware state,
+and the driver can wrongly skip WRMSRs that must be issued.
+
+In particular, after resume the driver can restart tracing with
+OUTPUT_BASE left at its reset value of 0.  Depending on the output mode,
+this may cause Intel PT to write trace data to unintended physical
+addresses (typically page 0) and corrupt arbitrary physical memory,
+including kernel memory or MMIO.
+
+IA32_RTIT_STATUS can be stale too.  It can keep Error or Stopped bits
+from a previous kernel.  The driver clears STATUS on an event's first
+start, and clears those bits whenever it updates the AUX buffer, but
+neither happens when an event that was first started on another CPU
+starts tracing on this one.  Until the first update on this CPU, stale
+bits can suppress packet generation and stop a paused event from
+resuming, and that update then reports a stale Error bit as a spurious
+"ToPA ERROR".
+
+Add intel_pt_reset_cpu_state() to invalidate all cached PT MSR values
+and clear stale STATUS bits.  Call it from:
+
+ - intel_pmu_cpu_starting(), so that PT state is reinitialized whenever
+   a CPU comes online
+
+ - perf_restore_processor_state(), to handle the boot CPU which, unlike
+   the other CPUs, is not hotplugged across suspend
+
+Mark a cached value invalid with PT_MSR_INVALID, which is BIT_ULL(63),
+because that is not a valid value for any of the affected PT MSRs.
+
+Notes:
+
+ - intel_pmu_cpu_starting() runs provided x86 PMU initialization
+   succeeded, which it does on any CPU with Intel PT unless the PMU is
+   broken or, in a guest, not virtualized.
+
+ - An event that remains active on the boot CPU across S3 or hibernation
+   is not addressed here.
+
+Example showing page 0 corruption with S3:
+
+ After S3, when Intel PT is scheduled back in, the MSRs match the
+ saved values, so are not updated, but IA32_RTIT_OUTPUT_BASE is 0.
+
+ # cat /sys/power/mem_sleep
+ s2idle [deep]
+ # dd if=/dev/mem bs=4096 count=1 | od -t x1 -A x
+ 1+0 records in
+ 1+0 records out
+ 4096 bytes (4.1 kB, 4.0 KiB) copied, 0.000237849 s, 4.1 MB/s
+ 000000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ *
+ 001000
+ # perf record -e intel_pt// -- rtcwake -m mem -s 10
+ rtcwake: wakeup from "mem" using /dev/rtc0 at Mon Oct 26 18:04:26 2026
+ [ perf record: Woken up 1 times to write data ]
+ [ perf record: Captured and wrote 5.343 MB perf.data ]
+ # dd if=/dev/mem bs=4096 count=1 | od -t x1 -A x
+ 1+0 records in
+ 1+0 records out
+ 4096 bytes (4.1 kB, 4.0 KiB) copied, 0.000236374 s, 4.1 MB/s
+ 000000 80 d2 06 59 03 b2 c8 dc be ae ce c0 ec 82 b4 0c
+ 000010 59 04 82 9a c0 e8 84 cc e6 92 b8 fc de 04 59 05
+ 000020 bc 86 b0 8a d4 82 b4 c0 ac d0 8a d4 82 b4 c0 59
+ 000030 06 ac d0 8a d4 82 b4 c0 ac 34 59 07 82 b4 c0 ac
+ ...
+
+Fixes: 295c52ee1485 ("perf/x86/intel/pt: Prevent redundant WRMSRs")
+Fixes: eadf48cab4b6 ("perf/x86/intel/pt: Add support for address range filtering in PT")
+Fixes: 9a6694cfa239 ("perf/x86/intel/pt: Do not force sync packets on every schedule-in")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org
+Cc: stable@vger.kernel.org # rdmsrq() needs adjustments for <= 7.4
 ---
- arch/x86/events/intel/pt.c | 8 ++++----
- arch/x86/events/intel/pt.h | 6 ++++--
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ arch/x86/events/intel/core.c |  3 +++
+ arch/x86/events/intel/pt.c   | 26 ++++++++++++++++++++++++++
+ arch/x86/events/perf_event.h |  2 ++
+ 3 files changed, 31 insertions(+)
 
+diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
+index c7c1bda59146..97759a8b2e8f 100644
+--- a/arch/x86/events/intel/core.c
++++ b/arch/x86/events/intel/core.c
+@@ -6494,6 +6494,8 @@ static void intel_pmu_cpu_starting(int cpu)
+ 	int core_id = topology_core_id(cpu);
+ 	int i;
+ 
++	intel_pt_reset_cpu_state();
++
+ 	if (is_hybrid() && !init_hybrid_pmu(cpu))
+ 		return;
+ 
+@@ -6586,6 +6588,7 @@ static void intel_pmu_cpu_starting(int cpu)
+ void perf_restore_processor_state(void)
+ {
+ 	perf_restore_debug_store();
++	intel_pt_reset_cpu_state();
+ }
+ 
+ static void free_excl_cntrs(struct cpu_hw_events *cpuc)
 diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 6db104fdd888..5a508b34f621 100644
+index 5a508b34f621..41ef215ca4cb 100644
 --- a/arch/x86/events/intel/pt.c
 +++ b/arch/x86/events/intel/pt.c
-@@ -508,14 +508,14 @@ static u64 pt_config_filters(struct perf_event *event)
- 		 */
+@@ -1952,6 +1952,32 @@ void cpu_emergency_stop_pt(void)
+ 		pt_event_stop(pt->handle.event, PERF_EF_UPDATE);
+ }
  
- 		/* avoid redundant msr writes */
--		if (pt->filters.filter[range].msr_a != filter->msr_a) {
-+		if (pt->addr_a[range] != filter->msr_a) {
- 			wrmsrq(pt_address_ranges[range].msr_a, filter->msr_a);
--			pt->filters.filter[range].msr_a = filter->msr_a;
-+			pt->addr_a[range] = filter->msr_a;
- 		}
++/*
++ * Intel PT MSRs may have been reset, or left set by a previous kernel, so
++ * invalidate the cached copies and clear stale STATUS bits.
++ */
++void intel_pt_reset_cpu_state(void)
++{
++	struct pt *pt = this_cpu_ptr(&pt_ctx);
++	int i;
++
++	/* Can run before pt_init(), so check the feature bit */
++	if (!boot_cpu_has(X86_FEATURE_INTEL_PT))
++		return;
++
++	pt->output_base = PT_MSR_INVALID;
++	pt->output_mask = PT_MSR_INVALID;
++	for (i = 0; i < PT_FILTERS_NUM; i++) {
++		pt->addr_a[i] = PT_MSR_INVALID;
++		pt->addr_b[i] = PT_MSR_INVALID;
++	}
++
++	if (rdmsrq(MSR_IA32_RTIT_STATUS) & (RTIT_STATUS_ERROR | RTIT_STATUS_STOPPED)) {
++		/* Fails if a previous kernel left TraceEn set */
++		wrmsrq_safe(MSR_IA32_RTIT_STATUS, 0);
++	}
++}
++
+ int is_intel_pt_event(struct perf_event *event)
+ {
+ 	return event->pmu == &pt_pmu.pmu;
+diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
+index 9d129f97a42c..e7ddb27dccb8 100644
+--- a/arch/x86/events/perf_event.h
++++ b/arch/x86/events/perf_event.h
+@@ -2037,6 +2037,8 @@ int intel_pmu_setup_lbr_filter(struct perf_event *event);
  
--		if (pt->filters.filter[range].msr_b != filter->msr_b) {
-+		if (pt->addr_b[range] != filter->msr_b) {
- 			wrmsrq(pt_address_ranges[range].msr_b, filter->msr_b);
--			pt->filters.filter[range].msr_b = filter->msr_b;
-+			pt->addr_b[range] = filter->msr_b;
- 		}
+ void intel_pt_interrupt(void);
  
- 		rtit_ctl |= (u64)filter->config << pt_address_ranges[range].reg_off;
-diff --git a/arch/x86/events/intel/pt.h b/arch/x86/events/intel/pt.h
-index 0b4a4eb78e4b..7e0ce02641e4 100644
---- a/arch/x86/events/intel/pt.h
-+++ b/arch/x86/events/intel/pt.h
-@@ -111,7 +111,8 @@ struct pt_filters {
- /**
-  * struct pt - per-cpu pt context
-  * @handle:		perf output handle
-- * @filters:		last configured filters
-+ * @addr_a:		cached RTIT_ADDRn_A MSR values
-+ * @addr_b:		cached RTIT_ADDRn_B MSR values
-  * @handle_nmi:		PT PMI or throttle is safe to handle
-  * @vmx_on:		1 if VMX is ON on this cpu
-  * @pause_allowed:	PERF_EF_PAUSE is allowed to stop tracing
-@@ -122,7 +123,8 @@ struct pt_filters {
-  */
- struct pt {
- 	struct perf_output_handle handle;
--	struct pt_filters	filters;
-+	u64			addr_a[PT_FILTERS_NUM];
-+	u64			addr_b[PT_FILTERS_NUM];
- 	int			handle_nmi;
- 	int			vmx_on;
- 	int			pause_allowed;
++void intel_pt_reset_cpu_state(void);
++
+ int intel_bts_interrupt(void);
+ 
+ void intel_bts_enable_local(void);
 -- 
 2.53.0
 
