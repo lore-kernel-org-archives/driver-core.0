@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441635;
-	b=hw7n/K0juZEewmFzOJTuwB8s4ugcCxGm9b/mr+IWcYtDpX7M6EHiwSEkN9+tnimwvn2v
-	 QupgO+AS2pG2TxUwpdH3L7p8aKIsU6O1xq2dHH9ZjDndFwn+YraWAVvHgpruy3sq0RJb2
-	 aikyHgJGhp1jg9cFaS8W3BZ8VyO8gdO982MQlIOXTYdWjx0nAHytXKroIFsGTvyh0lR5Z
-	 UREv3k1RJLKlDDyoLQzmv/J6Qam+v9yZoKb+ddnDOwH9hoiiencLyeG5Wk9vrmrYrH99V
-	 5/ildH/iv2fwW8lT16I5OaQHTfceX0QN2QhAqzfevVs3xRnV9bhn+53cf9CfXvhXaQw==
+	t=1797442818;
+	b=DWZrpW+CSl5F3z8bgb3zjkaqv6WNtWftlewVComhsB4MiUCFWYQp+2xH1AMqulkiALXc
+	 JT4b0kmli1WoVqMTe4N4sD1DiCn4Mm6cQaBWv7OPxlVwy8lG7THS226HmdwwgqXLoouQp
+	 c6DCoM32FKqpSo+6HB/S7emP6eDcmtgHH/Tbi45BLqV7sUxwbgEzzSKVjrk0hAiIC9/s7
+	 ceEHwhMenvCy/2lF/pLngavG1cUvYxVnHlJyL9AR7el7uoo2EnCiEze2bAfNOjIsOzr1q
+	 BxPAzO8d/tkN1K3t+x7Yse2Z19vuw1DtIvanYMrBS7xL+ykKNGpCzphm8XmtKOy8fxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441635;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-	b=aUVDW8MZOm3ow7o3FY5UmGJ/5KpmW425mcmd1Wm2qR+9qskUOQ618KIipUW2SBvogq1E
-	 9sRdLsBjUtnOTD3cNlSpCUYl1GkNpsFa27YR2pTgjPVuR4bbmfFhxQmDVi6R6hsSl81xA
-	 bENZBWwzg0pUNQvidIqzBjx9Bjw3rfCcvUOYmk4cPDA/ryRYVpuDO3CQCAPzNqZ/4TFJp
-	 eZT/9nX2jiWOqmgdNLQ77SXxBdEBfRhvHHdli8Gb90G3dAvj+6Oc8w9KjiQgQ/55DH6Pw
-	 6ARzNo1HWbaz6vYQZcv2xYhAYOguvb28rlu6lyG+3qyIQum8n1eZjt0hz48gNIdabUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442818;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=rN9/yUO/W9JZq2/N4k/dzhOsD0TB+0NfTGQt01KKIlE=;
+	b=yE7ehIXyXqprkccUbJH1Qo7izGB+BkehrZQp9lD08MGxWE1z/67EO+31CLSXkNGp1MWW
+	 kfMuwN3xPNdaP5hMjX/kt8vNtoU/B7OGLSXRKOnT2UnTR5wbpzrob9/Lor+Et1eUF6BSF
+	 FaMlpYUcjC34LEMWERKrYo0OedoO3n4+DvJaPKrxQxQfGNSpbrm/NnJrlB3JEEe0R0201
+	 mv/JIuZhPMkHFIJY+0Cj3fEb6Wi6zyUwVkH7+aNBSG3dwJQ3iV4KE5Djk67gbrM4z35mX
+	 WzrLjCb9QauEoKey4mMvCA6FBI9uB0f0UJ06IWJ6cVJYrMbf/QEI56f2JLGKX/wFJgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QgjagTKl;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ENYlTAcu;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7766606A31D
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7766606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 779A7606A320
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 779A7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QgjagTKl
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso6785e9.1
-        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 09:20:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ENYlTAcu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797441633; x=1798046433; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-        b=QgjagTKlO/hDoOEjf1g+lkxtr3qMi+XywGvurU3EjB7ehtYtF8u8o/GDF5jBNJb241
-         GTA60565X/zRRLI5n7bu8gOygn1pApixcGknD2Wbq1yEbVV8iT4srjt6bLRrzyzsmUN8
-         Wj9X02T0LauwYxEPXR1MkRxDfR482o/9uZnVQnu7x1hJ+i78t4Cuh8lXs1lAUxTRDU2N
-         It9l2aDm8+WHbG4ct45KckJ6mIbNwJFJwd8BNYavQbHH5mIZZV4cA4mcGT/baMLdk2NV
-         YnlHfSszLwpnhNOfmZhOFblWvtalxFCNOKh4iiHqXW0uz34pii5Zjb3cWatB2VN8usxX
-         40fA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441633; x=1798046433;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R2zlvWyiA/cbRVKq35svorVVe6vP3mhNkRR5lmLR6Jc=;
-        b=RM6T98UIHxkB82eXCBAfdhmlROI0xrkQg++f+S3qiNiTKwlNdekHp55xzEvS3tGI+Q
-         YbHsjlWJAGrTLxrhkcmgdXv9Wn2j9MKekknq5aDe89VWabtuweDk4bgeh7wJAKIsAcvX
-         oWdKNjEt2bwhCYyzR7Wz/SfFFVKjoiqzSdCMox2fnmpPS2a9RnFTaDZUEvHGpeJgy/1U
-         /w3wDN5mULIxN2RBSXrxAhcKg9JfUnZ3GLEH6N/dsfYbTCXxfcEhzP0S2GakbsCNLS5a
-         cL3iuBhcFpjH4jeQBj89Yal1aSNuNlUaNUUo1hYbgRTMQAWGT8TbpZeXHEhtpoNh24jR
-         SzvA==
-X-Forwarded-Encrypted: i=1; AL+hErFe43a5g0G0bETycz+M1GtEFRPz0cK91SpQMtx52rsZq/SSPjbqNY5odX29L3bn0BFvYrmEn4co0nDFQA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGaY3DxSrpm24mat2YcMq4Sb4wIx4y48j201dk8lsjRPB8qY4ob
-	1YSTI78j2hw2WFgZu8uzljs8dV8ObnGKJBYLqAAO+DYFSxSqegRgwEoFq+4woKNuIQ==
-X-Gm-Gg: AZFdTZemb/Y8/m3HAkkH56zYA0xRNCEpcLaZxfM94Z9AZ6UsFjO8LuMRFtMOgRmNRBa
-	89woQFD1EIrnSzk3OKCMrOVzMyAfS39rv7j5ojfvGU60fY19DY67rT2K9Ug5z0OxqT96hYiqwkO
-	pX4rIRyy1vu6rn+mPs02tJQHa/8GwO2/wpR+ku/isQgNOXbX6titzcG7zLAv44R/nq5C3KTMjxT
-	8OTPTcRggVc5HLsUBraNQTmcsqNs7kRlfS3yE8522S/8U//kSgQPu8FZrn6BLbJZoNV7Be9V09c
-	m6IYezQ+smr9hbAw/7vyuxdtSx8h/D8bOjfniQ4hses5CFMZvUrMS9vXMN9rXrdAr2Ib3ZwnTKr
-	AvToXXRInz50Pa/54LnGnqiA41icVUc/s41zKZPlFMLj6gSiRZdee1TXhdslk2psM5elcyXiquU
-	F/rG6B8469wfew9eFnyIXuMPR1nKnmoX0Wd7P5dizz47yAbuvpL/USZu7TmRoxyiJXUyXy7hs9O
-	bg8aC4O3CA3r9OnY4Rh3NXyPItc+GyqTU1PZXaQjSmaR0jrClulNqzfW2+NzaxfX4FsWP5UNpfo
-	w8MlAJWWP7aHKT/C7BeUNlYLrZroVE4VYKfvc+sbi2MK0k6EBIwO9Y0Sb2g7+RgxIPn7MYHE2YU
-	GUd97QqnBsfpPY0Pk
-X-Received: by 2002:a05:600c:4e8a:b0:4bd:9327:b06b with SMTP id 5b1f17b1804b1-4bd9327b0f9mr504305e9.31.1797441632367;
-        Wed, 16 Dec 2026 09:20:32 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm6901734f8f.35.2026.12.16.09.20.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:20:31 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:20:27 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayLIW_pfXCMyldTX@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797442817; x=1828978817;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=rN9/yUO/W9JZq2/N4k/dzhOsD0TB+0NfTGQt01KKIlE=;
+  b=ENYlTAcuIMDCIx/wffHKzZAMhj9kSXvyiMb1VJwUUrSqZ+abIgKN7Ia7
+   HXgRqohBMF6BA9lQPE8QrD9/0ACkIZ86PrTjlLKk+3KmKPZdxXsj+2KOD
+   3xg7Z6G02o4lOEz3k7pLV503OzXTOZSD5OKu/mm5O7dgoQqPCJVLHoaHe
+   5uqeKwXVdbK+tUoIFl531E72MlSKHt7c8l8+b4OAD/49Ff2zAhViRVyv4
+   n8uMDXY1/4xsIGz3yDRh6gKZjLdGm/ewibYueE50Ys61BsC0eRIRA4jB/
+   nElIr4oDgF4qs0jJ6qwVOp23tyXgg8NxZNTTgR7fPN47jY5sxNn0lwwxI
+   g==;
+X-CSE-ConnectionGUID: dDo3gNAZREK4wPOjRu1Q+Q==
+X-CSE-MsgGUID: 0xpbT7sIQmGGVb28x7ch0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6550947"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6550947"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:16 -0800
+X-CSE-ConnectionGUID: WNE5s3OnShefco56QAeY4A==
+X-CSE-MsgGUID: SJdx6AccTxu1pv72wj0y1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17516745"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:10 -0800
+From: Adrian Hunter <adrian.hunter@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Julian Vetter <julian.vetter@vates.tech>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev
+Subject: [PATCH V2 00/14] perf/x86/intel/pt: Fix tracing across kexec, kdump and suspend
+Date: Wed, 16 Dec 2026 19:39:44 +0200
+Message-ID: <20261216173958.102826-1-adrian.hunter@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -109,178 +106,270 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
-> In CCA, the ACPI/etc doesn't tell the OS whether the SMMU is a confidential
-> T=1 instance or a normal T=0 one. Instead, it has to be learned by issuing
-> a trusted RSI. Before the kernel can operate the trusted T=1 IOMMU, it also
-> has to validate all the information that it gets from ACPI against the true
-> information that it gets from the RSI call, to ensure the ACPI is correct
-> and prevent substitution attacks.
-> 
-> Use RSI_VSMMU_GET_INFO during probe and require the returned register range
-> to match firmware. Then use RSI_ARCH_DEV_ACTIVATE before mapping registers.
-> 
-> Currently the driver doesn't support a T=0 SMMU inside a realm. For example
-> it doesn't make the page table allocations into shared memory. If we are in
-> a realm reject any SMMU that is not T=1.
-> 
-> Once the SMMU is activated, its DMA will follow the DEV_FLAG_DMA_CC_PRIVATE
-> rules. It must set that flag to ensure its coherent allocations for its own
-> structures are allocated from private memory, not the SWIOTLB shared pool.
-> 
-> Also skip the Tegra241 CMDQV in the realm world. The CMDQV hardware can be
-> used in realms. But neither the RMM spec nor the RMM firmware supports the
-> CMDQV yet. From a guest perspective, there is no way to verify the NVDA200C
-> ACPI device with the RMM yet. Thus, its MMIO space cannot be used for now.
-> 
-> Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
-> ---
->  drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 78 ++++++++++++++++++++-
->  1 file changed, 77 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> index 6d4520c473086..f71982d72cae7 100644
-> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> @@ -11,9 +11,11 @@
->  
->  #include <linux/acpi.h>
->  #include <linux/acpi_iort.h>
-> +#include <linux/arm-rsi-cmds.h>
->  #include <linux/bitops.h>
->  #include <linux/crash_dump.h>
->  #include <linux/delay.h>
-> +#include <linux/dma-mapping.h>
->  #include <linux/err.h>
->  #include <linux/interrupt.h>
->  #include <linux/io-pgtable.h>
-> @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
->  	struct platform_device *pdev;
->  	struct device_node *np;
->  
-> +	/*
-> +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> +	 * standard SMMU for now.
-> +	 */
-> +	if (is_realm_world())
-> +		return;
-> +
+Hi
 
-This seems like the wrong place to have such checks. Shouldn't the RMM
-or the guest bootloader enforce that and not the driver code (i.e
-there is no handle for it and this function will return anyway in the
-next line?)
+I wasn't able to respond to V1 in a timely manner, but here belatedly
+is V2 in case anyone has time to look at it before the next release
+cycle.
 
-For example in pKVM, pvmfw will check the DTB to reject any silly
-configs from the untrusted host.
+Intel PT writes trace data directly to physical memory, so tracing must
+be stopped whenever the trace buffers or the hardware state describing
+them can no longer be relied on.  This series fixes several cases where
+that does not currently happen:
 
-I'd expect that CCA to have something similar or it can attest
-it from RSI?
+ - tracing can survive kexec and kdump.  After kexec, Intel PT
+   continues writing into buffers configured by the old kernel,
+   corrupting memory that the new kernel may have reused
 
-Same for ACPI below.
+ - suspend-related state loss can leave the driver's cached PT MSR
+   state out of sync with hardware, allowing tracing to restart with
+   reset output registers and corrupt memory (typically beginning at
+   page 0)
 
-Thanks,
-Mostafa
+ - races can leave TraceEn set in hardware after perf believes tracing
+   has stopped, preventing tracing from being reliably disabled and
+   potentially causing subsequent PT MSR accesses to #GP
 
->  	np = of_parse_phandle(smmu_node, "nvidia,cmdqv", 0);
->  	if (!np)
->  		return;
-> @@ -5572,8 +5583,19 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
->  static void acpi_smmu_dsdt_probe_tegra241_cmdqv(struct acpi_iort_node *node,
->  						struct arm_smmu_device *smmu)
->  {
-> -	const char *uid = kasprintf(GFP_KERNEL, "%u", node->identifier);
->  	struct acpi_device *adev;
-> +	const char *uid;
-> +
-> +	/*
-> +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> +	 * standard SMMU for now.
-> +	 */
-> +	if (is_realm_world())
-> +		return;
-> +
-> +	uid = kasprintf(GFP_KERNEL, "%u", node->identifier);
->  
->  	/* Look for an NVDA200C node whose _UID matches the SMMU node ID */
->  	adev = acpi_dev_get_first_match_dev("NVDA200C", uid, -1);
-> @@ -5779,6 +5801,56 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
->  	return ERR_PTR(ret);
->  }
->  
-> +static void arm_smmu_clear_realm_private(void *dev)
-> +{
-> +	dma_set_cc_private(dev, false);
-> +}
-> +
-> +static int arm_smmu_probe_realm_vsmmu(struct arm_smmu_device *smmu,
-> +				      const struct resource *res)
-> +{
-> +	struct device *dev = smmu->dev;
-> +	unsigned long rsi_ret;
-> +	phys_addr_t top;
-> +
-> +	if (!is_realm_world())
-> +		return 0;
-> +
-> +	/*
-> +	 * Currently the driver does not support a T=0 SMMU inside a realm. For
-> +	 * instance it does not make the page table allocations into shared
-> +	 * memory. If we are in a realm reject any SMMU that is not T=1.
-> +	 */
-> +	rsi_ret = rsi_vsmmu_get_info(res->start, &top);
-> +	if (rsi_ret != RSI_SUCCESS) {
-> +		dev_err(dev, "RSI_VSMMU_GET_INFO failed for %pr: %lu\n", res,
-> +			rsi_ret);
-> +		return -ENODEV;
-> +	}
-> +
-> +	if (top != res->end + 1) {
-> +		dev_err(dev, "VSMMU range %pr ends at %pa\n", res, &top);
-> +		return -EINVAL;
-> +	}
-> +
-> +	rsi_ret = rsi_arch_dev_activate(res->start, RSI_ARCH_DEV_SMMUV3);
-> +	if (rsi_ret != RSI_SUCCESS) {
-> +		dev_err(dev, "RSI_ARCH_DEV_ACTIVATE failed for %pr: %lu\n", res,
-> +			rsi_ret);
-> +		return -EIO;
-> +	}
-> +
-> +	/*
-> +	 * Once activated, the SMMU DMA follows DEV_FLAG_DMA_CC_PRIVATE so its
-> +	 * queues and tables are allocated from private memory, not the SWIOTLB
-> +	 * shared pool. It only translates for a device we've requested the RMM
-> +	 * to put into T=1.
-> +	 */
-> +	iommu_device_set_cc_private(&smmu->iommu, dev);
-> +
-> +	return devm_add_action_or_reset(dev, arm_smmu_clear_realm_private, dev);
-> +}
-> +
->  static int arm_smmu_device_probe(struct platform_device *pdev)
->  {
->  	int irq, ret;
-> @@ -5814,6 +5886,10 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
->  	}
->  	ioaddr = res->start;
->  
-> +	ret = arm_smmu_probe_realm_vsmmu(smmu, res);
-> +	if (ret)
-> +		return ret;
-> +
->  	/*
->  	 * Don't map the IMPLEMENTATION DEFINED regions, since they may contain
->  	 * the PMCG registers which are reserved by the PMU driver.
-> -- 
-> 2.43.0
-> 
+ - an NMI, for a throttle of the event's group or for an AUX sample,
+   can interrupt the event being started or stopped, which is not
+   NMI-safe
+
+The patches are:
+
+ - Patch 1 is a general irq_work fix, not specific to Intel PT.  It
+   re-raises a lost irq_work self-interrupt after resume, preventing
+   irq_work from remaining permanently pending if the interrupt state
+   is lost across suspend.  Patch 13 depends on it.
+
+ - Patches 2 to 6 fix races between NMIs and starting and stopping
+   tracing, including around VMXON and VMXOFF.
+
+ - Patches 7 to 9 fix AUX samples taken when there is no AUX
+   transaction open, from a full-trace buffer, or while the event is
+   being started or stopped.
+
+ - Patches 10 to 13 deal with suspend.  Patches 10 and 11 are
+   preparation.  Patch 12 invalidates the cached PT MSR state whenever
+   hardware state may have been lost.  Patch 13 stops and restarts
+   active tracing across suspend on the CPU that remains online.
+
+ - Patch 14 is a perf core fix.  It takes task events off the hardware
+   at reboot, as is already done for CPU events, so that they are not
+   still running when kexec starts the new kernel.
+
+All patches are marked for stable.  Patches 2 and 12 need a small
+adjustment for kernels that predate the conversion of rdmsrq() from a
+macro to an inline function.  Patches from 6 onwards depend on commit
+2e17bf3a469a ("perf/x86/intel/pt: Fix stop/start with no update") and
+its two preparatory patches, which are listed as prerequisites in
+patch 6.
+
+Changes in V2:
+
+  irq_work: Re-raise pending irq_work after system resume
+
+    Unchanged, apart from adding Julian's Tested-by.
+
+    Peter was torn, preferring a WARN, with suspend pausing and
+    resuming perf in a more controlled manner.  However, perf is not
+    the only source of irq_work in that window.  Julian reported the
+    same hang after Xen live migration, where the irq_work is queued by
+    printk(), and tested that this patch fixes it:
+
+      https://lore.kernel.org/all/c479d14a-aedf-4815-b191-a5ebf41c1844@outer-limits.org/
+
+    Sebastian suggested flushing irq_work before suspend, but irq_work
+    can still be queued after that, from NMI context or between syscore
+    suspend and resume.  He then suggested a more elegant solution,
+    processing raised_list from the tick as well:
+
+      https://lore.kernel.org/all/20261106153647.F7ld02De@linutronix.de/
+
+    but it would mean the context of irq_work might occasionally change
+    to the tick context.  The current approach seemed slightly safer,
+    and so a better choice for a fix for stable.
+
+  perf/x86/intel/pt: Stop tracing if VMXON has not yet happened
+
+    Open-code the RDMSR instead of adding a helper.
+
+  perf/x86/intel/pt: Stop tracing at syscore shutdown
+
+    Dropped in favour of handling it in perf core.  The new patch is
+    "perf/core: Stop task events at reboot", which extends the existing
+    perf reboot notifier.  Like syscore shutdown, reboot notifiers are
+    not called on the panic path.
+
+  perf/x86/intel/pt: Clear TraceEn in hardware in cpu_emergency_stop_pt()
+
+    Dropped, because other fixes made it unnecessary.  Both scenarios
+    in its commit message are now prevented by "perf/x86/intel/pt:
+    Always clear TraceEn in pt_config_stop()" and "perf/x86/intel/pt:
+    Do not enable tracing for a stopped event".  Those replace the fix
+    that I proposed in reply to V1, of writing aux_config both before
+    and after the WRMSR.
+
+  New patches 3 to 9
+
+    Peter pointed out that pmu::stop() is reachable from NMI context,
+    through things like throttling, so it is a problem in itself that
+    it does not work correctly when it interrupts pmu::start().
+    Patches 3 to 6 fix the cases found for a throttle, a PT PMI and
+    VMXOFF.  Patches 7 to 9 fix the cases found for AUX sampling.
+
+  perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
+
+    Split into 3 patches (10 to 12).
+
+  perf/x86/intel/pt: Stop tracing across system suspend
+
+    Renamed to "perf/x86/intel/pt: Stop and restart the event across
+    syscore suspend", and reworked.  The event is now stopped with
+    PERF_EF_UPDATE, which ends the AUX transaction, so the restart is
+    always a full start that reprograms the MSRs.  The saved output
+    offsets, and the special cases for them in pt_read_offset() and
+    pt_event_start(), are gone.
+
+    Sashiko pointed out that a throttled event was restarted on resume,
+    and then started again when it was unthrottled.  An event that is
+    already stopped at suspend is no longer restarted on resume.  Its
+    restart is left to the unthrottle, which is now a full start.  That
+    replaces the fix that I proposed in reply to V1.
+
+    Peter suggested handling suspend in perf core, for all PMUs, but
+    that did not work out - see the section "Why suspend is handled in
+    the PMU driver and not in perf core" below.
+
+Link to V1:
+
+  https://lore.kernel.org/all/20261102074039.26983-1-adrian.hunter@intel.com/
+
+Why suspend is handled in the PMU driver and not in perf core:
+
+ For S3, hibernation and kexec jump, the CPU that stays online keeps its
+ events active, while its PMU state may be lost. perf core could try to
+ handle that for all PMUs at once, from syscore ops, by scheduling events
+ out before suspend and back in on resume. That has several problems:
+
+ - perf core cannot tell which PMUs it may call. syscore_suspend() runs
+   after dpm_suspend_noirq(), and syscore_resume() before
+   dpm_resume_noirq(), so a device may already be powered down. For
+   example, xe puts the GPU into D3cold from its ->suspend() callback,
+   and its PMU ->add() and ->del() read GPU registers, such as for the
+   GT C6 residency event. Nothing reliably identifies such PMUs.
+   struct pmu has an optional parent device, but arm_pmu, a CPU PMU,
+   sets it, and the Intel uncore, i915 and xe PMUs do not.
+   perf_invalid_context is wrong both ways too: RAPL and cstate use it
+   but only access MSRs, whereas hisi_ptt is a PCI device that uses
+   perf_sw_context. PMUs could instead opt in with a new capability,
+   but most of the problems below would remain.
+
+ - PMUs cannot be skipped cleanly. perf core schedules events one PMU
+   context at a time, and each group as a whole. An event of a software
+   context PMU, such as Intel PT, that is grouped with another PMU's
+   event, is in that PMU's context and is skipped along with it. So
+   even a PMU that is handled is not handled for all of its events.
+
+ - Stopping and starting events one at a time instead is not an option.
+   ->add() and ->del() are documented to reserve all the hardware
+   resources that an event needs, but ->start() and ->stop() only to
+   start and stop a counter that is present on the PMU. So ->start() is
+   not required to program anything else. For example, on x86,
+   hw_breakpoint ->start() and ->stop() only change a software flag,
+   and the debug registers are written from ->add(). Nor can perf core
+   tell which events were running: PERF_HES_STOPPED is maintained by
+   each driver, and some do not use it, for example the cstate and msr
+   PMUs.
+
+ - perf core does not know what was lost. Drivers cache register values
+   to avoid writing them again, for example the Intel PT output and
+   address filter MSRs, and the adaptive PEBS data configuration MSR
+   (MSR_PEBS_DATA_CFG). A register whose cached value still matches is
+   not written when an event is scheduled back in. Drivers also have
+   state that belongs to no event, for example the DS area or the IBS
+   APIC setup. So the driver has to take part anyway.
+
+ - syscore ops do not suit every PMU. As above, they are too late for a
+   device that its driver has already powered down. They are also not
+   called for CPU idle states, which arm_pmu and the RISC-V SBI PMU
+   handle with the same code as system suspend (see below).
+
+ - Software events are affected. A software event that is in a group
+   with hardware events is scheduled out with its group, so it counts
+   and records nothing on that CPU between syscore suspend and resume.
+
+ Leaving it to the PMU driver avoids those problems:
+
+ - The driver knows what state its hardware loses, and which cached
+   values to invalidate.
+
+ - The driver can use the hook that suits its hardware: syscore ops,
+   CPU PM notifiers, or its device's own PM callbacks.
+
+ - The driver knows what its own ->stop() and ->start() do, and what
+   states its events can be in, so it can stop and restart exactly the
+   events that need it, however they are grouped.
+
+ - Only that PMU is affected. Other PMUs, software events and other
+   architectures behave as before.
+
+ - Each driver's fix can carry its own Fixes tag.
+
+ It is also what is done already. arm_pmu, the RISC-V SBI PMU and the
+ StarFive StarLink PMU stop and reload their counters from CPU PM
+ notifiers, and CoreSight saves and restores its state from one. Those
+ notifiers are called for CPU idle states and, via syscore ops, for
+ system suspend. i915 updates its PMU when the GT is parked and
+ unparked. On x86, as Peter noted, IBS redoes its APIC setup from
+ syscore ops, and restore_processor_state() calls into the Intel PMU
+ driver to restore the DS area.
+
+ This series does the same for Intel PT only. Other x86 PMUs, such as
+ PEBS and BTS, are left for later, for two reasons. The series is
+ already quite big and almost entirely Intel PT. And the approach has
+ not been agreed yet, so it seems better to agree it for Intel PT first,
+ and then do the same for the others.
+
+AI disclosure: all issues addressed by this series were identified using
+AI assistance, and AI was also used in development of the patches.  All
+of the issues were reproduced, in some cases with instrumentation to
+artificially widen race windows, and then tested again with the fix.
+
+
+Adrian Hunter (14):
+      irq_work: Re-raise pending irq_work after system resume
+      perf/x86/intel/pt: Stop tracing if VMXON has not yet happened
+      perf/x86/intel/pt: Always clear TraceEn in pt_config_stop()
+      perf/x86/intel/pt: Do not enable tracing for a stopped event
+      perf/x86/intel/pt: Do not restore tracing after VMXOFF if it was stopped
+      perf/x86/intel/pt: Fix throttle NMI racing with event start and stop
+      perf/x86/intel/pt: Zero-fill AUX samples with no AUX transaction open
+      perf/x86/intel/pt: Zero-fill AUX samples from full-trace buffers
+      perf/x86/intel/pt: Fix AUX sample NMI racing with event start and stop
+      perf/x86/intel: Add perf_restore_processor_state()
+      perf/x86/intel/pt: Cache address filter MSRs in u64 arrays
+      perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
+      perf/x86/intel/pt: Stop and restart the event across syscore suspend
+      perf/core: Stop task events at reboot
+
+ arch/x86/events/intel/core.c      |  13 +++
+ arch/x86/events/intel/pt.c        | 237 +++++++++++++++++++++++++++++++++-----
+ arch/x86/events/intel/pt.h        |  10 +-
+ arch/x86/events/perf_event.h      |   4 +
+ arch/x86/include/asm/perf_event.h |   3 +
+ arch/x86/power/cpu.c              |   3 +-
+ drivers/base/syscore.c            |  10 ++
+ include/linux/irq_work.h          |   2 +
+ include/linux/perf_event.h        |   6 -
+ kernel/events/core.c              |  28 +++++
+ kernel/irq_work.c                 |  12 ++
+ 11 files changed, 288 insertions(+), 40 deletions(-)
+
+base-commit: 7e22d14989b09b4db1f8dcc137c3a2c050be9301
+
+
+Regards
+Adrian
