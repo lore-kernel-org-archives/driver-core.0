@@ -1,114 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437943;
-	b=TlxN/+miwXmXaDpy/bb7mI/uWoH3TPVYue9xWNx4OWOReFOZadalK1rMLYmhX22lTB87
-	 oRhUdk1GtA3Koby9GnmxsTB7EgGXTzKpctcxaGTUWbjA/XHaLciknd5lb03twWiKNHkrU
-	 TWrED+S+t5usOgUIl40udIOgzSa0LRKX0bo8zqt+taGoKJPbWgMkaCc00C9jym7GvcRAa
-	 GPLM1czmFuVGPVHkBunt89wvrCP1W78R0/yo/3rB+1KztD+nYN7Tt4kGuzVvr1GFBbX66
-	 5aYoYfi8LPm4d+/V69NEtE9AyIayvYAaEv3ZJ6CzFhq/JrHxEc4iXdS2Bq9ixYxCSwQ==
+	t=1797437946;
+	b=Ej30P7hfYtAaMFcm0o51FtfBAwopaNnjdi6nRxrHZlEDTbCc6K6S6suQXhmmPYi983ns
+	 VvBFMb2Gef1UIOR4cJDQ+l3zXK79+jPcZpTGbwa5pK9MiWYbuqGAblk7CupjlWH8WgjGA
+	 ZEKSR9myUY4MtmEwUCqpmr7Up2n6JfzXPOd+PCqmsRrrmiSB5vXWex05hawow94T7BGev
+	 TkpVr6z9iX1r8iIh2A5r+/aZhebGVcI6pJJAaGQ0NnzjqsxE+HyetMq3qIFXiBsWjWyXx
+	 j/PS1Po/6IiBTAiqGxNSzcLqriQak1QsYtUSZVQ+tCrQFRNYDIfC+G6grbceDxtuaZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437946;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=OiUZuV9BLLrFOhJpPPll5N2wCi74ZhgE+8eLKk+Ahew=;
-	b=U/tep2QP51yyhTevnwlx/hBPxyPix9la9MPPbP6kOeP1D0Yx30QN35veIbHjdc9o55lt
-	 836IKFHlDKdTC6wghYhafzbAC58EqfyT6g3FugXvCX5rIwY96NCzpykSsGyHocFVbXrjN
-	 lAcQEABalmQyVk8oRaZXvhzv+3b+Tz5gF55CyTHIhkGO2aU0MyLrd98QSz48iW5jLgtG4
-	 zzQo2iYIyjks03GZnoAhbAsMbw/e/sCQaI02GolShci5pEpFLAzfX3PiHtqqpkhUoD5CI
-	 JXkJkf8hgl6DI7hEIUXnsJUjt8Rg51/raswz+4CLjYfebA6HA726U5emEcIKQDDfEuQ==
+	bh=HQha7yzCyMiT1wZWAqziVab3i+1TN5/5l5ig94oqazk=;
+	b=ccIY7LgCULt7Sxg7U8oTbUfa/ehpGpzlvTAxIHoKoTZHGq47+1ikL9uhUzhcUzGYaT8h
+	 hJCcmMBPotqmH+9CuU//9UeCwqK1DP+PtvzvU+ii7dL2J2x9fbPHvEBNICrupGB/fsTLy
+	 nKl7quQ7gi8svMkzWXrarrrPjU2fkg6ETBzWojV+myiVWgSBDnpxDPJLoMtSK1rnbtZ8S
+	 TeawwYeElYGLbzJS6Al4AwiXU+wXOlbAVF4hIOVHZgzr1/Wa+03KfpyanHO6AR0SMZhMV
+	 A+L6p1XrsHxreQeNnMker+v4+30/4c3w9QrwHj6UQlFIxaOgTVgY1w48uFA850EC6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qig8XHQx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kUeEZBCa;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pq7f8aqD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gkxcnTQN;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517F4606A33B
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517F4606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4AF606A6B4
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4AF606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qig8XHQx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kUeEZBCa
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpPZE4076788
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:02 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pq7f8aqD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gkxcnTQN
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFp5Tb3946843
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OiUZuV9BLLrFOhJpPPll5N2wCi74ZhgE+8eLKk+Ahew=; b=Qig8XHQx6U9GrGbh
-	50dEwxR1ABxzy3uZOxYCsmIfDQPLLhDndyFsvvE/sVzoMqtJolAXernVOfA1ZBCM
-	BKurXgInYmRuS0L3vwV+ev/3S4AyoL9vN5B09C+WDGZ56cst1LrQZQiXvvIwuSOF
-	Mx5NWMKU+5Mn11jCJ8d9EjhoTfkCo6ltBeiRyeXwoD9/oXeTPNTiKdjWP4IEp8NU
-	vLayKY5gWSqUSIAP90RZ5PhK2ubjC0Vzdjc3qPNonb5sdbOpxD0z44774g9gBECu
-	li6/6beYeHZfo044u7gXf7IFSjE8rPoQ4OAY+CewdkW5f8VKxi+0lHnNUNOE/4x5
-	AoF85w==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7uw90-1
+	HQha7yzCyMiT1wZWAqziVab3i+1TN5/5l5ig94oqazk=; b=pq7f8aqD4B8IeFgQ
+	SBcGcX9LVjpbwN3Vcz+pTkLQFemt28VKb6GBPK+dgSNt9ZQ/Q6JOhY4+CgIyXP4i
+	sms7K2dcpW5tBlB+4ds2Sg0XhuvEpI2kF+tQ8k1ixx2uXnzNWuZoKyld7H01TaBt
+	oWrqczUBanT+vDgVoyFAP0MhadHB4wm0D/CONfbYhJ3HATts44fRFiDB5bsRV4ef
+	ikCj9hYJxRuHCBxTtt79211W306rHjDgouiSDV/15rF1Nk+KvN+NQb7m2PAzmye6
+	IFkFGDf3+VNZmgb+falVNLzBIQp9YvNAksR+U4NUH/f/qTsgecg/FCMmNaxqQfbQ
+	VrNI5A==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9aa0e5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:02 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d57f6ea49bso342695137.2
-        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 08:19:02 -0800 (PST)
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 16:19:04 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc37ee6562so414210137.1
+        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 08:19:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797437941; x=1798042741; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797437944; x=1798042744; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OiUZuV9BLLrFOhJpPPll5N2wCi74ZhgE+8eLKk+Ahew=;
-        b=kUeEZBCalB4gNkys4LRfI1eZrXwjfckuRLmmoFKvp6XKsTbebTDfcaqymyqecMCC8d
-         BcDHEMLctxA7aR+DqG06Kui3UtNR5FXIlSfwXsNSNXCQptMr/r6jstTjJ+ndZvwYH0HP
-         Qwdvwt6ibZ9Xjhup756Di8oem1sTScdawBM0SrqTHkwEZDWVJJ29ZbbpRKa3KtO7lvPf
-         ureMvipq9ThR+Ae45T5kJgibrC+gLu3zZB/OH2+81XOpS6c3PjE4EQ7kx9yqGdVS8J1N
-         daHD7KurTPSPjX3Waa7UeKvYKZ6KN6goJCacLi7HhCzlzxeVeWz+4OYo9x5qCBl/nN8H
-         ro2Q==
+        bh=HQha7yzCyMiT1wZWAqziVab3i+1TN5/5l5ig94oqazk=;
+        b=gkxcnTQN9G8Z528M5Of/p9kRkyRI8r5nPaQ5LsGE4Zy0uPO6l/SDST2ha1zczUqFX7
+         wytErrbdhCRm1DuGcmZQJ6vw3K24U2N8RwjIN3F/UOyJAjidzW981rF1raDwpd/heSGR
+         J6g4rsmQ6fZnVR5cfs8CzACwyOA59BSNlu7yakwWdN9GM0JR7si+V7oZfSIsaunZ3WQV
+         VVhT+sLCeG59QtpjoN+u3Rq0MlHdDoP0IFs9HXu7jkPk5oSzZJ3fKrJ5ZFerBQXlgXjs
+         roSCgMBXMfBeGw/FxqS2NYZ10Fz0Wa2xN2aXzYR0p29TKDKXSFRV7JlwmKebbreV3nmv
+         ELCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437941; x=1798042741;
+        d=1e100.net; s=20260707; t=1797437944; x=1798042744;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OiUZuV9BLLrFOhJpPPll5N2wCi74ZhgE+8eLKk+Ahew=;
-        b=DUXQg1e+T9e5fHt5hqyBLyj3bMsEV2++Uqb4NTmCoh+j0zpDeAE64n6hUfSnOV+c/N
-         cLCHWlaV3UBubuL1vyj4xPRSAPdh7vER82bL0QqFI9L7caswIDih408brgr/UqvdwibC
-         /dabbbIeqMu9v6H8mnR9APvzqa6VtPeAy0fyV6YTUSW3sC6/xK3/PDYPEm1y7fltdcbS
-         G8M3QhIERpnB0gYkQrWuDHs9qrR7/ZVjSrntSJeZ5yfes1op1lIazJeZB8W0Vie9wa6A
-         NM/mMLzo9ej/BoGK7R0v8bcN2HaNLJGgMt0JREC4qezwXulrHGIEkud1dmLnbkhBVnr5
-         3/Hw==
-X-Forwarded-Encrypted: i=1; AL+hErHJae5jS69vh4i71NU5z38PbGnViG8yN72+9tPuT0MWOffjKyfk5nOB/Swlb8v/AZo98xLzKEVyUWEUIg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGFX9JSWjOyhS0opjCjvXcQ6pM+PiCppLRh4K+IC2u7Pb50lSsc
-	2uJLOFCLsm9Ynh1dN5wwC6SLdtQKBnmCnpjLSQxZZzEuk6Z1nFcu6DiEIC8rDhoYbLlpUiVdrJW
-	GPJznWxztlvMurkMikrSoojzMsJb9otTsECdvIzPZEqjwjaz9I9x6uGe9nlbChELxaA==
-X-Gm-Gg: AZFdTZfNrsDQFID3ps9xN69u0nVACy3EPqaZ+sWi9mrkh4+6kcJRCncbWwsaKI8d7/H
-	yz9c9+Iv6DosLnJjM4hy5wf0KcHX/11FAGfZnsH+kl9QKGITkcAJRoqPe6FuLQmPgR2FVwt3m9F
-	W5hrTa1VaOCPRwU6mHOLctwekFu6SbCVlYIPHZ9adkC6RjX1UZfmhl9hTnu95CKwJD9LM2r6B+6
-	gIorZOI2D22DydBrDUvFDUeERnZeD9IX51/eg0XhQe0LPY/EIZa9KkD/INKMTLU7FKi+FocZIAa
-	XJSXy1YF8hGf5Q1Jw7879wIGqPqWXrqJmRExIQVEZKZ4PlbamvH5mbH7PPtX2URPNC9OaF0Q0QE
-	WlKyXx81P5qqJw6DVWkPpgSi7KoS/Jzr3UhYCgw3HxTmGrb7TfC8sfaQCXTrUpDNOUHjP7yTtzh
-	Lx6cEfQl8j8eahHUk9BNfFZZSSuQclSv6K+NrYIrcrYQUnyBEUczgzBfyPtpQxhWP0nNwAxghXn
-	g==
-X-Received: by 2002:a67:e218:0:b0:7db:b8f0:ea80 with SMTP id ada2fe7eead31-7dbd03024f2mr1301212137.25.1797437941447;
-        Wed, 16 Dec 2026 08:19:01 -0800 (PST)
-X-Received: by 2002:a67:e218:0:b0:7db:b8f0:ea80 with SMTP id ada2fe7eead31-7dbd03024f2mr1301205137.25.1797437940973;
-        Wed, 16 Dec 2026 08:19:00 -0800 (PST)
+        bh=HQha7yzCyMiT1wZWAqziVab3i+1TN5/5l5ig94oqazk=;
+        b=j0v+dvz8ZiE+dHp3Ef22sDlbdqlhDnt6T1AFrrlWQCv2AWjmXzssFhJbLf3EwvHRYB
+         /wtK2jbyGKtb1FzA9JrE7mZqkhwt6qkHFPqA1VJM0EZGqGg8Q6ePPkiST/IcCFmt7Hl+
+         Qp3V/WDa8lL1J1f720uLfl6xFuKfRYom0ymzTfPHZvNV9IeDpjHuWDjlmu5F90RWIwSc
+         tLnWxZdhExvTRiZnyI229NtKNC72mXR8s04C2fV1VWM06orJ2tD67z+fPIO8bLp4kQKI
+         brfo2klm+AGW5p9l9NxNu2eOoAhKpnQKZm49KePTfE2jqEYoZRfbUZnfeMcx7rvymuAy
+         J/Ug==
+X-Forwarded-Encrypted: i=1; AL+hErGfSooBXRex1Xa4RgycON95pJqBHnKF4K287nSsCvcDJ7WQUyMykggxqZJFtu3tTxsh4KgE1xqsiuBO1Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGyzpcQ4sijcoonkzKkeZwxODLi1+TkXP8Zauu5+HotH0ogXswD
+	0QeZdOjdYqMXezap/Tg77Ti/zT/l+AxsVDXLJ2mpQ1Hf90ZsH+yBemP3two4savCjPCgV6gc+gJ
+	svztSviTImw1cxejC3TED84AzbpG8efrQUSqGxHv/LSxf98RIBQbzChSPVrXxmV84pA==
+X-Gm-Gg: AZFdTZd7SPGTxft9Q637fDuZvGszavVBmFSwOYLqV9WZndU2h1j/zm6Dni2BpSn1g+V
+	+bpsJLoL/1Xj0XlK+jS4xdoh4OhzvUIdyMTvmbvTQA7A4HMQYha40H5cmi1dQOKpw2R+R78EWWj
+	j+0QHmiWyFgnKODcV1KGa0RxZekLvxIjbgU1prm0LPjMA27CUHcTu4c5Jw1nwYUknuzXlc7S0fg
+	e/NEsDV2Gy0y40czSvZ4+GI67KU2XwHEnUF+CDtUpZ8Q/i9HuNa+JXvlqVXx7RAvHRV7WgwKBRf
+	o8r2JiNPG9ivH8wMIBmX41pXbmM4Q0eSDy4i4cA1mo8mKzrL6XVapGJk+6mYTwKaktNhG8wB05H
+	GlmYafopxM6atf2RtQKM0M9KIZYnXRKHczBSRIAtMFhPthI94LDsTJKt6j4/7AkdNUQFB/YbP0/
+	OJl+p6b8SX65bM0BSGa+tWiLM50MVMiVvXsX7ZF/w4H/qzwa4N31eEYnPi/ngIzsXiwF6SfdBSG
+	w==
+X-Received: by 2002:a05:6102:2d0e:b0:7db:7ff1:e2df with SMTP id ada2fe7eead31-7dbd24969b0mr879893137.8.1797437943706;
+        Wed, 16 Dec 2026 08:19:03 -0800 (PST)
+X-Received: by 2002:a05:6102:2d0e:b0:7db:7ff1:e2df with SMTP id ada2fe7eead31-7dbd24969b0mr879877137.8.1797437943165;
+        Wed, 16 Dec 2026 08:19:03 -0800 (PST)
 Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.18.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.19.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:18:59 -0800 (PST)
+        Wed, 16 Dec 2026 08:19:02 -0800 (PST)
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 17:18:48 +0100
-Subject: [PATCH RFC v2 3/4] mm/slab: add a kunit test for
- __krealloc_node_track_caller()
+Date: Wed, 16 Dec 2026 17:18:49 +0100
+Subject: [PATCH RFC v2 4/4] devres: add kunit tests for devm_krealloc()
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -120,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-devm-krealloc-gfp-zero-v2-3-a0d88554d3ef@oss.qualcomm.com>
+Message-Id: <20261216-devm-krealloc-gfp-zero-v2-4-a0d88554d3ef@oss.qualcomm.com>
 References: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
 In-Reply-To: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -136,177 +135,277 @@ Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
         linux-mm@kvack.org, linux-kernel@vger.kernel.org,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4370;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7164;
  i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=EssKlV7F7Za6/Hm23S/IjAHniN0NAEh+jZXp+s788BA=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIrnshMzGTMg8Nl8uLGNjO2vVS6bT/5/RtSvva
- uGODU/6e0eJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayK57AAKCRAFnS7L/zaE
- w7w6D/9ClQTMkpQM7O54LMMkDlTJya6SOjqSW90GvoPSjEz+IDfrHaxV740zIbx5KIu58KrulFk
- s3WgVUPqCNdVr2G+01vZNIcVvX7vNT+HJJQwdnlSlWAt7Wl3GTMymMS7uXqPuw+be3TTruH1lPI
- 7XxNrwiu3o7Qlr5H6t9XXHKp4HoZQTcpBYkR1z0pe53b/WNmIYGhV9QSsgM9hA0+v8qqfxa4fQO
- BW0JcnrKTPbIUwufnltBrXhTpU8S820FxeGYSp804mjLTf89x/T8fcl4Rjn9NnZo38mRbjHUlG3
- qvXWbejITc6XtlV9Xu/4i+xgob9OHMJ4ACiRyzkp/TL6wLNv1y5QsM0qSldxsNtE/5N2yuo4olh
- m7X+wIPoN22CeuPrzlTBmTs57qU1yA20jShRxeCmsmemgGdMkP/kDfz771dvdtNzREl+ppzf538
- 4BZgUmzf8aBylZ8I/fIw113Y/qqQs1UpC2XKbSva0ZhA1Md8qHHfY8SWBuym8DLHK/ohzgEftmo
- wnPCiJ9wx+2YkOoI8VpURBT2Nwgf8Tr3TJ+RVKxOEyQO0KAVyl9rhUjyWDTxz1dnpYYYrFf86FB
- +aK7U8srBnBnA30dxQdTaugS2g2lLY7+cM5pnmV8YBypYLK9pd8WR5lhzYwvlbuka9EOHacsx7+
- mWxTOulPvRnezFQ==
+ bh=bAVwh0dcqFiNt6ohdw/kqZFfUpKXBKkkY2Fe+Bmp2Tw=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIrns5bgRmS8El/X2TrhgOHMr+P15NKakiIqui
+ rWrjmp+9ZSJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayK57AAKCRAFnS7L/zaE
+ w4iNEAC5Rvvl637UIonQz91adm0x/4J/BQbM6rBtYXCfpu4xn+AmvHCK9ypa0uhMfRZsr0+kNa1
+ d7gZclC30WJ/unHQlarFudyMxx0bBc2NXIJZNCm651IhryLehs8OpVhBlSSCHxYI/L8JmIVIiyp
+ QIF2l+JHt2qQkl6600Rzc2vt72Mx7hfIIFr6osc67HRNrQkyrb6HZA9qvzSX9NMMWjHiFAL0mUY
+ 3LMZBotuvFy36SHu/fZrK/BKslW7uLwtMpY5DpfQRqNlyParV7RtlW9B4x4A7yWhk9MU+HF+AQv
+ AylAYh4I2cFEbocykAZo/bKIid7Ge8Ze9B3bXgM8IrFFrEk9i/sRxer78rZLmi1JP/xW0+lO6XJ
+ X9wP6oRRSlhxLSRXqKvJ0E9yk9c70bOirluwg6RjMz6+BAkvsmeNOui9dLWLi8W+0XIallFSMUz
+ saGKE1KjwTqRuB6LLl64O9y2UYtfkB9Cm7Q2aB84o0HsCvQgTc086AFCsQE8YT8sWkjOu6sbMMH
+ p3uLWauGafoDi9o9bNQ2AbjNPJZkASbxqXQ68pWuEZYtGUSoYHF2WuJH5CvEganhb8YKtifzk0E
+ roytkeUJMcFyCW/mgS8vpl+kIr33n9g02G8auyDGOvFKNpPrDw0vBuMVCsXNk23bGrsGB/Y25GW
+ NHXfVQY8HvOaQqA==
 X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
  fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfXzrKpiKpPqafA
- IYkuH2CHglhU3QDQZ239w81quE1x0VhlXL0EkTe3HoVqJ5RR/SpQFz0dS2BZ5Da3STzFjSgSOn5
- P/v7JXq5vHw1X03CFcfl6/5B9vOi+snrC3aAd/ans1+5y+MbQbUIFjMsWA4POdUnD39H02TBSFm
- d7Gcd33xqH7Q5KMAcCr8bFILKpxovBmJlCu6OiD+4hTnJYKE/oLtXkgV3QwgnpEQIrAZa+o1wQm
- nfOEHP31M+dMnNCn8pC2gm6/UhaOin1ORAJ+un3mqTi/Ef67br7v7NIgZlBLJj5v/eiPmdd69B9
- vTrYQFlR0hJ1fPr2qGXBwLy8+99bbj2NoESdK3zTwWDdDXVYixzTvNhtVPvJZa9Uun8IEewI7Sf
- Vx0cMZQmracXj9thmZOLgqGMtRSz4szL74yfgC3i12y3PbVZ93zNVp0RXD0J5cVeMv6rdcrQ8Yv
- rxy/68mLUdxLKf1Sexg==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b22b9f6 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b22b9f8 cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=LlLb6eOFeSOHNm_2BWUA:9 a=QEXdDO2ut3YA:10 a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX+fIM9LhYzcRY
- qwv0BjLUv9KLqnM+RThUm5Nl6UARFA8YDrRRxcr6kV1r0L/7VEKVS97fnjgWaySgprRfrzSbqQj
- WHR5c7zyj9emlOCz7joh+cun7KgrQSw=
-X-Proofpoint-ORIG-GUID: VG-aFX6L2DAxELK2dXCbsR7Iv0RtK_Id
-X-Proofpoint-GUID: VG-aFX6L2DAxELK2dXCbsR7Iv0RtK_Id
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=oi_sPE5UH4MUlQd7PLkA:9 a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-ORIG-GUID: oFRlWHIix6s3HnnbZYiEeLwVSwZtHBpK
+X-Proofpoint-GUID: oFRlWHIix6s3HnnbZYiEeLwVSwZtHBpK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX+UolrciHWCXF
+ PgrrD1qyBKQUvMwjDAk5EHDLvUtKGz8pkHjSlS8GaC7SJBG9BHJ73drles4xJbBtGCdDIuR8ctP
+ ggcRsW4eh4930aS/tiGfxkVgzIjcQbM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX+WUec3lYpu/u
+ RuzPxrHPouZNYdlLoKnCgWiUk5FQTwUXANjU0Fa3Tpi/Gn5eRQaC3Fqkxjf+5zyyrKaX17Io3Xs
+ SgNuod/kPqHb05HHm7gpJtp/7clteUOJSotHfzj335FNr+fOyVUBotGol7pPb7GruqXM/6RkGYy
+ n58Vbx3uiGa3vuWc/bENKOtaKPfO6aHtK48br+Xqhg36M3gpASbQb9d1IQnajG/XLCIkzUsI1GX
+ LbpcKgnW4Lvrt9e7ckWpbuDy0x4KbFvKDz5v3dnz0/QKpKCbO68fx2tS4IImoNlfEPPj0fiEpjD
+ zWZmViGtCGDwZ3gk6T8aY4G1Y8RTXUWtyNP42jxyPtw9kj2NIuV6L/gs9PUgj9Bnc3MLRFENgV4
+ /7uoDHhMCOnMYnXgxF1TbmQbzCOnJsr8FiRIw9Y2dxw2kEDmiKiI+RDwwRQegWR1ZivJfbjhnYQ
+ OfuwrllV7GNtaWwzeHg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160064
 
-Export __krealloc_node_track_caller() (for kunit only) and test the
-in-place and moving cases, checking that the old object is still
-allocated and intact after the move.
+Add test cases covering in-place shrinking and growing with __GFP_ZERO,
+moving the chunk, NULL and zero-size arguments, and rejecting chunks that
+are unmanaged or managed by a different device.
 
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 ---
- lib/tests/slub_kunit.c | 75 ++++++++++++++++++++++++++++++++++++++++++++++++++
- mm/slub.c              |  2 ++
- 2 files changed, 77 insertions(+)
+ drivers/base/test/Makefile      |   1 +
+ drivers/base/test/devres-test.c | 199 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 200 insertions(+)
 
-diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-index 40427f7edf4cc603854b48f28b885bac25a86b09..c0464fbf33f33e7df4d2b688e368fb784d1de614 100644
---- a/lib/tests/slub_kunit.c
-+++ b/lib/tests/slub_kunit.c
-@@ -324,6 +324,79 @@ static void test_krealloc_redzone_zeroing(struct kunit *test)
- 	kmem_cache_destroy(s);
- }
+diff --git a/drivers/base/test/Makefile b/drivers/base/test/Makefile
+index 9ced7bbd569fc49ba2719aa0cab57c7d8245dde1..95f96e0f6d7a093ab4e3585ae65db5c933c4715e 100644
+--- a/drivers/base/test/Makefile
++++ b/drivers/base/test/Makefile
+@@ -3,6 +3,7 @@ obj-$(CONFIG_TEST_ASYNC_DRIVER_PROBE)	+= test_async_driver_probe.o
  
-+static void test_krealloc_track_caller_no_free(struct kunit *test)
+ obj-$(CONFIG_DM_KUNIT_TEST)	+= root-device-test.o
+ obj-$(CONFIG_DM_KUNIT_TEST)	+= platform-device-test.o
++obj-$(CONFIG_DM_KUNIT_TEST)	+= devres-test.o
+ 
+ obj-$(CONFIG_DRIVER_PE_KUNIT_TEST) += property-entry-test.o
+ CFLAGS_property-entry-test.o += $(DISABLE_STRUCTLEAK_PLUGIN)
+diff --git a/drivers/base/test/devres-test.c b/drivers/base/test/devres-test.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..6a5a4d68ca94c6eb4cf62767c426468d57deedde
+--- /dev/null
++++ b/drivers/base/test/devres-test.c
+@@ -0,0 +1,199 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) Qualcomm Technologies, Inc. and/or its subsidiaries
++ *
++ * KUnit tests for managed memory reallocation.
++ */
++
++#include <kunit/device.h>
++#include <kunit/test.h>
++
++#include <linux/device.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++static struct device *devres_test_device(struct kunit *test, const char *name)
 +{
-+	u8 *p, *q;
-+	int i;
-+	struct kmem_cache *s = test_kmem_cache_create("TestSlub_krealloc_nofree", 64,
-+				SLAB_KMALLOC|SLAB_STORE_USER|SLAB_RED_ZONE|
-+				SLAB_POISON|SLAB_CONSISTENCY_CHECKS);
++	struct device *dev;
 +
-+	p = alloc_hooks(__kmalloc_cache_noprof(s, GFP_KERNEL, 48));
-+	memset(p, 0xff, 48);
++	dev = kunit_device_register(test, name);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
 +
-+	kasan_disable_current();
-+	OPTIMIZER_HIDE_VAR(p);
-+
-+	/* Shrink: must be done in place, same rules as krealloc(). */
-+	q = __krealloc_node_track_caller(p, 40, GFP_KERNEL | __GFP_ZERO,
-+					 NUMA_NO_NODE);
-+	KUNIT_EXPECT_PTR_EQ(test, q, p);
-+	for (i = 0; i < 40; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], 0xff);
-+	for (i = 40; i < 64; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], SLUB_RED_ACTIVE);
-+
-+	/* Grow within the same 64B kmalloc object: also done in place. */
-+	q = __krealloc_node_track_caller(p, 56, GFP_KERNEL | __GFP_ZERO,
-+					 NUMA_NO_NODE);
-+	KUNIT_EXPECT_PTR_EQ(test, q, p);
-+	for (i = 40; i < 56; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], 0);
-+	for (i = 56; i < 64; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], SLUB_RED_ACTIVE);
-+
-+	validate_slab_cache(s);
-+	KUNIT_EXPECT_EQ(test, 0, slab_errors);
-+
-+	memset(p, 0xff, 56);
-+
-+	/* Grow into a bigger 128B object: the object must be moved... */
-+	q = __krealloc_node_track_caller(p, 112, GFP_KERNEL | __GFP_ZERO,
-+					 NUMA_NO_NODE);
-+	KUNIT_ASSERT_NOT_NULL(test, q);
-+	KUNIT_EXPECT_PTR_NE(test, q, p);
-+	for (i = 0; i < 56; i++)
-+		KUNIT_EXPECT_EQ(test, q[i], 0xff);
-+	for (i = 56; i < 112; i++)
-+		KUNIT_EXPECT_EQ(test, q[i], 0);
-+
-+	/*
-+	 * ... but the old one must still be allocated and left untouched (it
-+	 * would have been poisoned if it had been freed).
-+	 */
-+	for (i = 0; i < 56; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], 0xff);
-+	for (i = 56; i < 64; i++)
-+		KUNIT_EXPECT_EQ(test, p[i], SLUB_RED_ACTIVE);
-+
-+	validate_slab_cache(s);
-+	KUNIT_EXPECT_EQ(test, 0, slab_errors);
-+
-+	/*
-+	 * Freeing the old object is the caller's job. If it's already been
-+	 * freed, the consistency checks would report a double free.
-+	 */
-+	kfree(p);
-+	kfree(q);
-+
-+	validate_slab_cache(s);
-+	KUNIT_EXPECT_EQ(test, 0, slab_errors);
-+
-+	kasan_enable_current();
-+	kmem_cache_destroy(s);
++	return dev;
 +}
 +
- #if defined(CONFIG_PERF_EVENTS) || (defined(CONFIG_KPROBES) && defined(CONFIG_SMP))
- #define NR_ITERATIONS 1000
- #define NR_OBJECTS 1000
-@@ -517,6 +590,7 @@ static struct kunit_case test_cases[] = {
- 	KUNIT_CASE(test_kfree_rcu_wq_destroy),
- 	KUNIT_CASE(test_leak_destroy),
- 	KUNIT_CASE(test_krealloc_redzone_zeroing),
-+	KUNIT_CASE(test_krealloc_track_caller_no_free),
- #ifdef CONFIG_PERF_EVENTS
- 	KUNIT_CASE_SLOW(test_kmalloc_nolock_and_friends_perf),
- #endif
-@@ -535,3 +609,4 @@ kunit_test_suite(test_suite);
- 
- MODULE_DESCRIPTION("Kunit tests for slub allocator");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-diff --git a/mm/slub.c b/mm/slub.c
-index 3cb720e1b312bcef380ec345929a30a4a97dc78f..cccb768f986634f36c4be2f5f10bd2628ffa35a0 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -38,6 +38,7 @@
- #include <linux/memory.h>
- #include <linux/math64.h>
- #include <linux/fault-inject.h>
-+#include <kunit/visibility.h>
- #include <linux/kmemleak.h>
- #include <linux/stacktrace.h>
- #include <linux/prefetch.h>
-@@ -7178,6 +7179,7 @@ void *__krealloc_node_track_caller_noprof(const void *p,
- 	return __do_krealloc(p, new_size, 1, flags, nid,
- 			     PASS_TOKEN_PARAM(token), caller);
- }
-+EXPORT_SYMBOL_IF_KUNIT(__krealloc_node_track_caller_noprof);
- 
- static gfp_t kmalloc_gfp_adjust(gfp_t flags, size_t size)
- {
++/*
++ * Shrinking and growing back within the same allocation must zero the memory
++ * that was exposed again if __GFP_ZERO is passed.
++ */
++static void devm_krealloc_shrink_grow_zero_test(struct kunit *test)
++{
++	struct device *dev = devres_test_device(test, "devres-test");
++	u8 *p, *q;
++	int i;
++
++	p = devm_kzalloc(dev, 48, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	memset(p, 0xff, 48);
++
++	q = devm_krealloc(dev, p, 40, GFP_KERNEL | __GFP_ZERO);
++	KUNIT_ASSERT_PTR_EQ(test, q, p);
++	for (i = 0; i < 40; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0xff);
++
++	q = devm_krealloc(dev, p, 48, GFP_KERNEL | __GFP_ZERO);
++	KUNIT_ASSERT_PTR_EQ(test, q, p);
++	for (i = 0; i < 40; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0xff);
++	for (i = 40; i < 48; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0);
++}
++
++/*
++ * Growing beyond the current allocation must move the chunk, preserve its
++ * contents, zero the rest if requested and keep the new chunk managed.
++ */
++static void devm_krealloc_grow_move_test(struct kunit *test)
++{
++	struct device *dev = devres_test_device(test, "devres-test");
++	u8 *p, *q;
++	int i;
++
++	p = devm_kzalloc(dev, 16, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	for (i = 0; i < 16; i++)
++		p[i] = i;
++
++	q = devm_krealloc(dev, p, 2048, GFP_KERNEL | __GFP_ZERO);
++	KUNIT_ASSERT_NOT_NULL(test, q);
++	KUNIT_EXPECT_PTR_NE(test, q, p);
++	for (i = 0; i < 16; i++)
++		KUNIT_EXPECT_EQ(test, q[i], i);
++	for (i = 16; i < 2048; i++)
++		KUNIT_EXPECT_EQ(test, q[i], 0);
++
++	/* The new chunk must have replaced the old one in the devres list. */
++	kunit_warning_suppress(test) {
++		p = devm_krealloc(dev, q, 32, GFP_KERNEL | __GFP_ZERO);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_ASSERT_PTR_EQ(test, p, q);
++	for (i = 0; i < 16; i++)
++		KUNIT_EXPECT_EQ(test, p[i], i);
++
++	devm_kfree(dev, p);
++}
++
++/* NULL pointer: equivalent of devm_kmalloc(), the result must be managed. */
++static void devm_krealloc_null_test(struct kunit *test)
++{
++	struct device *dev = devres_test_device(test, "devres-test");
++	u8 *p, *q;
++	int i;
++
++	p = devm_krealloc(dev, NULL, 32, GFP_KERNEL | __GFP_ZERO);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	for (i = 0; i < 32; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0);
++
++	kunit_warning_suppress(test) {
++		q = devm_krealloc(dev, p, 16, GFP_KERNEL);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_PTR_EQ(test, q, p);
++}
++
++/* Zero size: the chunk is freed and ZERO_SIZE_PTR returned. */
++static void devm_krealloc_zero_size_test(struct kunit *test)
++{
++	struct device *dev = devres_test_device(test, "devres-test");
++	void *p, *q;
++
++	p = devm_kmalloc(dev, 32, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++
++	q = devm_krealloc(dev, p, 0, GFP_KERNEL);
++	KUNIT_EXPECT_PTR_EQ(test, q, ZERO_SIZE_PTR);
++}
++
++/*
++ * A chunk managed by a different device must be rejected and left untouched,
++ * even if it could be resized in place.
++ */
++static void devm_krealloc_wrong_device_test(struct kunit *test)
++{
++	struct device *dev1 = devres_test_device(test, "devres-test-1");
++	struct device *dev2 = devres_test_device(test, "devres-test-2");
++	u8 *p, *q;
++	int i;
++
++	p = devm_kmalloc(dev1, 48, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	memset(p, 0xff, 48);
++
++	kunit_warning_suppress(test) {
++		q = devm_krealloc(dev2, p, 40, GFP_KERNEL | __GFP_ZERO);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_NULL(test, q);
++
++	kunit_warning_suppress(test) {
++		q = devm_krealloc(dev2, p, 2048, GFP_KERNEL | __GFP_ZERO);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_NULL(test, q);
++
++	for (i = 0; i < 48; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0xff);
++
++	/* Still managed by the original device. */
++	kunit_warning_suppress(test) {
++		q = devm_krealloc(dev1, p, 40, GFP_KERNEL);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++	}
++	KUNIT_EXPECT_PTR_EQ(test, q, p);
++}
++
++/* A chunk not managed by devres at all must be rejected and left untouched. */
++static void devm_krealloc_unmanaged_test(struct kunit *test)
++{
++	struct device *dev = devres_test_device(test, "devres-test");
++	u8 *p, *q;
++	int i;
++
++	p = kmalloc(48, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	memset(p, 0xff, 48);
++
++	kunit_warning_suppress(test) {
++		q = devm_krealloc(dev, p, 40, GFP_KERNEL | __GFP_ZERO);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	}
++	KUNIT_EXPECT_NULL(test, q);
++
++	for (i = 0; i < 48; i++)
++		KUNIT_EXPECT_EQ(test, p[i], 0xff);
++
++	kfree(p);
++}
++
++static struct kunit_case devm_krealloc_tests[] = {
++	KUNIT_CASE(devm_krealloc_shrink_grow_zero_test),
++	KUNIT_CASE(devm_krealloc_grow_move_test),
++	KUNIT_CASE(devm_krealloc_null_test),
++	KUNIT_CASE(devm_krealloc_zero_size_test),
++	KUNIT_CASE(devm_krealloc_wrong_device_test),
++	KUNIT_CASE(devm_krealloc_unmanaged_test),
++	{}
++};
++
++static struct kunit_suite devm_krealloc_test_suite = {
++	.name = "devm-krealloc",
++	.test_cases = devm_krealloc_tests,
++};
++
++kunit_test_suite(devm_krealloc_test_suite);
++
++MODULE_DESCRIPTION("Test module for devm_krealloc()");
++MODULE_AUTHOR("Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>");
++MODULE_LICENSE("GPL");
 
 -- 
 2.47.3
