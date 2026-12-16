@@ -1,45 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426939;
-	b=y3d8iGjr68SuEVUn1NweZLNyhSjqHxmEWW1bwFlazSY36xJt3MZX2qr1Xc8a47OiK5A/
-	 qNH2uyAsvK7c4zeAQdERVx4Fw5DD6f6zv+H0B6If3OBWxcYt57yfIvwUi5oEOupjVcjKm
-	 E3pe5NlMbXRHDV0Y56qvWTwDf87X5MKNkLgP+DjLj0PIO0fH6JRNNJcbqhE2+RBjIWK11
-	 RwoahcZa+7ZFL8wUcDxUsu/qKBwVjBUuW5Jkcmvv+dt5TlCH7vsmMMad5XbUUi3bU3cAR
-	 V0ChdWpC4H8g9AQuwDQt+9qjOk4ZMna3E5wlCfcSnw9CaTdAOw7XgU8vFronyNNP+zQ==
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426939;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	b=g63n/kKG53Grv3td4EJDUWFdfSHztRG66icYkDBtRtfpgzohdbx3euigUfrrZvmPGGns
-	 C9vSlh/VU2d7NWIIRZxC4jWCJMXA6SlOjIe7pWehHuCzjxAY4H3tgULAmkZ8C21n5r1ce
-	 xIiY5gqNIdgLTmgDGtw4OU2mNc0cf+qAfoNmbK02fuZTxJMu7hwJXgogUfCEEvwWUdtxz
-	 SHZKVTTRowfTjFLhZyUEXD0Om8hOGRZO/jb/0vbPONaAGute0FjruPpINONSxWDB9ykLB
-	 2rJGFJUfje/2znTC3lqizmGm3QQlT2q94tGb3eRiY2Qvh5M3WBeoaXH6GE8TFhN4QXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFF606A31D;
-	Wed, 16 Dec 2026 13:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 315D41F0156C;
-	Wed, 16 Dec 2026 13:15:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426939;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PGMGh506Fpd2+MU1QyqO0xZ0xVkuTWaSZNTU/YFiXzTog1ScSZEKgRDkFDYkMjrSc
-	 lfddyeIMDM22ijS2OwDYYL1kpHmOUlacmDdHW7P1q4IvZVYs2vXtExLvLZ1pxgvccA
-	 d8kcJuh69qAzx3wZJGPn7c0I8tiICw8FlwAlkIlYFKxEh0K+BuToOZlbBfRNCz/dNk
-	 T7E/Zsp4WYNst68E+vDj3EpTlhyOWYcv3fmSn0WnW4mSQCrEs4hxW82RcHSBTi56pQ
-	 MFw4ZbMuZj+EwXTcO2jxiz1FudJLQItObxKw6DjNkn2ftfv586XndOFE7xXGm46Oqy
-	 gewQ+kOfz7k2A==
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -49,117 +103,82 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
- Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev
-In-Reply-To: <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-References: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
- <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-Date: Wed, 16 Dec 2026 14:12:39 +0100
-Message-Id: <179742675993.1459736.14654694143874705708.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3310; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=tgshEindcpxPgVElPWQ8edvHioZ+ONxEU71qGHsc6ls=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrIo59q9vc7H7c1rLKHyucETuPitdKFyLp3pNtn
- S6MSgMFGfaJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayKOfQAKCRD6UCkIqsW9
- 0EQuD/0atJslPnKYie+xTT/Q3QPiZlbUENZPSmgYv4MYdEBsYZjqErDgdF3nt3QmzzOJRD5Yc2u
- xiktcQa/EjWOzos4X2G3m4eWrxcI1oBRNGj3EFfS3bs+LBBJ5qwrNPyM66GUzWK1icduW6l/PlE
- 7lNrQhZwG/cTTAhKY48zsyhzq+g7qFbsuryHz7cmXMzb+GFW1ffd4z2jC7Y/BLRTSpLXPctZHeG
- 6fDpiE//n+fM0psku3fbk6n7EINR9eYfxaaR/XVVlTGCJE7g9kubNYc9ViEKdKXuqT45yE871PM
- bnGB0qmEv2aPfIxaoy47nrrp0HIWWWPXl6ya1YIsagTFlTaFtKC1L9A4pW7dv6SZpzYE1WMytwL
- 63qM75kk9CMTOtmFbYKDkvRK4Z1nxG4U/lxiiSMm5mjzzdCYGgJ46RqpMF3uVX4mogfhqJqj//9
- 5T/nLcVZYEeaLmOgyuWWg9dc9Syayml8vidi9j6PwhKJa7/E5XT8ItovdcdBbQp8Oj1wkCj0GuH
- KisvG8rwMxH02TukSd32ogsQQEdRJMBAPIJnC0ttgf60ZaN1IA9HBsjcpk7ZdCQAeR9kW/37PVw
- WqgYFEOkmjJhTGefyJ70zufWWEcGYutT/q/HlcjT6Yu5BFWsnQjIjBbokUMq/9Fpxpl/j+Oav5G
- YSG4ejweGMedneQ==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-> Add ScopedWork<T>, a work item wrapper whose destructor calls
-> cancel_work_sync(), allowing T to carry non-'static lifetimes. Ownership
-> of the data is not transferred to the workqueue; instead, the
-> synchronous cancellation on drop guarantees the work function is not
-> running when the data is freed.
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
 > 
-> The ScopedWork<T> abstraction must ensure that the non-reentrance
-> conditions documented in Documentation/core-api/workqueue.rst are
-> upheld, so that it can rely on cancel_work_sync() waiting for the work
-> to finish. This is done by tying each ScopedWork to a single workqueue.
-> There are a few ways to achieve that:
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
+
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
+
 > 
-> 1. Refcount OwnedQueue and don't run its destructor until all
->    ScopedWork<T> instances are gone. Not used because we require
->    elsewhere that destroy_workqueue() waits for all work items.
-> 2. Store a &Queue inside the ScopedWork<T>, and use it in enqueue(). Not
->    used because it adds a lifetime parameter to Scopedwork<T>.
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
+> 
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
 
-Type Scopedwork -> ScopedWork.
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
 
-> 3. Refcount OwnedQueue and wait for refcount to hit zero in
->    destroy_workqueue(). Inferior to approach 2 because most
->    ScopedWork<T> use-cases will store both in the same struct, so if
->    this approach works (i.e. doesn't deadlock), then approach 2 also
->    works without C-side changes.
-> 4. Store a *const Queue inside the ScopedWork<T>, and check it on
->    enqueue(). Has the disadvantage that you can pass the wrong &Queue to
->    enqueue(), but used in this patch to avoid the lifetime parameter
->    from appraoch 2.
+In addition, I used local version of sashiko with two models: sol and opus-1m.
 
-Typo appraoch -> approach.
+> 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
+> 
+> Please keep owner and mod_name together here.
 
-Could you elaborate why a closure based approach like used in HrTimer
-`start_scoped` does not work here?
+No problem.
 
-> [ ... 257 lines skipped ... ]
-> +impl<T: ScopedWorkItem> ScopedWork<T> {
-> +    /// Creates a pin-initializer for a new scoped work item bound to `queue`.
-> +    ///
-> +    /// Use [`new_scoped_work!`] to automatically provide the lock class key.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller must ensure that the destructor of the initialized `ScopedWork<T>` runs
+Thanks
 
-The first half of this requirement ("before the memory it lives in is reused")
-is already guaranteed by the pinning drop guarantee: ScopedWork is !Unpin and
-can only be created through a PinInit, so its memory cannot be reused without
-the destructor running. The only thing the caller has to promise is that the
-value is not leaked while T borrows something.
-
-So for `T: 'static` the constructor has no safety requirement at all, which the
-SAFETY comment in the new_scoped_work!() example already hints at ("`MyWork` is
-`'static`"). Can we offer a safe constructor for that case, for example `fn
-new_static(...) where T: static`. Or a separate macro arm, so that drivers that
-embed a `ScopedWork` with owned data next to their OwnedQueue do not need an
-unsafe block. Then we can narrow this safety section to the leak requirement.
-
-> [ ... 121 lines skipped ... ]
-> +#[pinned_drop]
-> +impl<T: ScopedWorkItem> PinnedDrop for ScopedWork<T> {
-
-cancel_work_sync() may sleep, so a ScopedWork must not be dropped in
-atomic context, including when it is embedded in a structure that is
-dropped under a spinlock.
-
-Best regards,
-Andreas
-
--- 
-Andreas Hindborg <a.hindborg@kernel.org>
-
+> 
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
