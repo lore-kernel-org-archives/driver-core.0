@@ -1,104 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442917;
-	b=n1yx/8Un/JjkNYfUNO17UQqhH4l/UZptfdwjYpvF1So6GSzp+9N9ZjygwEAHuXhCEMo4
-	 wyZtURv//PxJIFq5o8u2ixD5DAjE/qHONmUc39FfUtrBehoxqd8SS5ECiLpBLPgZocVxH
-	 NjskL54u34FsQCpODU77GY8RD2A/GWgmDIp/LYs3wlbfrwkJ4QI8Myr4oWKTYuXszfeij
-	 zZweKwiv7I0n52ZCO+r6R8S4zucnvW4N+xIxKRPBDAB79oVm7L69c8EsRIWeB8Lt/BUnS
-	 qExXywm/JY1YfmHPs15lJVFNjLWx0b/WEEG+I06WfmI7j+BGsBoZ/MpAc3ZC5ja7Z0w==
+	t=1797443589;
+	b=Lp90UktRmFDaFshMCMOHulGU45r7JwVu41lU2Pm0UOD3HD+1Or3YKZPO+uAl0RJSPHkY
+	 ANVaC2So3M6lRi5wu42PHqAaVAnl1vAJy2xMQzaJRYrqwE8tuugN+0TE3O8nNPgdAOkRC
+	 O9c+BxyHvmBugWxxcP0Os4yON8sTKsnxk00rxLJZG7Cb6OZAOH8wtu9lAlBUmyhBSDOnE
+	 SuoLrJ819qa+aThf3uJuazxJSA92CLppg3mODGUD9SovtdmtG/8SwLOq3w65Bzky2bYix
+	 4TBna3DTlRP8dRFvXWGPFNnfroPA0eyyILMKLsD3fzCzExf+q+EuWjI40rYaJ8pjHOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442917;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-	b=XBoh2slNBCLDpVZyrsqfYVY0Pluiw56a4MwSDNBARPI80UabhyM4EHQv82TMykTKWYTL
-	 +6v3Bwz1E79nsu3/7yEJ7gR3E9H3aR/KpbWKYSfeVYcq2S+JA1MrLphV8JxZ8p5vhBrr5
-	 VpAsXBXTb5M7wwYx0Ei277lCU6F4z8ev7A6jidNaEygDNdn0UokCLix2NcGzeXEkvo8LQ
-	 EXZDYh1zn7iJHbAJOSRhaZaFPv8tHYAY7tfiRV5PqG//cC2SUP0JJuaiMRcSB+LIsLU3i
-	 tjH3REAdln9EKsSTNr9b9iWsJ8o6Xtk3wiQjULVstauXhy4NqRKOwcbiIVQSnpjiH4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443589;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	b=wo24+i9rd7UGyNd2MM8lGzRz9NZ8LDJhD9a9fs+4XQ3ogYY+4wEICeON/5ggOEeO4UYr
+	 iFtO1h07izV+ot5Bu8zWywG0g7h9x94s8BtH3GdYksXwh4g6sA4nCKRB4fhBVD8KebgwO
+	 vsGkItH6qgjQ0JJbstrhaS/ltTSlkVhkXb+YS8DccfvcL0/+NotjJxhHaxXCF9LzyF0dE
+	 kjKS1ZEAT4Eq5FpbLdutshm3e2FVhA4hNv9Mz586j9m5gt4rVHqVnQgGWYdMRdCTy0wYR
+	 rgRkh4FIz4lwsi0egAS7GQQsxfWoJkQSKfv6mfHsTMJYq69V1uuJyAe4p1G2XVRSLLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCF2606A329
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCF2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A67B606A32E
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442917; x=1828978917;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-  b=DqF+0Wp9YiiVyGhgM0ueCECi/9NHT/en5f+6lXGTnNtyBeidJ1UhVNyl
-   L3m4KAHXk1bmrOtTFndkyK3DuS8HiWc9WJTJCrFCYIuzGHYgzKa0nkbwX
-   bwRtccQXiJyVsWU4P8h8+UBivu2bj9C7290sIXcQcOBoEGYW/6W/O9L0E
-   98/Ehn5QsJ6VgzPfBXil5FcvB2dssVVKFNwTEJ/qz1tdQUlLDksZDkS/K
-   1G08MLJ7cMHZNRoIwPu66A0XYEoTTguiHwmSMf9pjZ+UoHmJz8ItSMRJx
-   bvXdtiTgTl6iNvKZ1CV5mwjJwfgT1jljA0l0nud2dQXDkXag4kXIFZX69
-   w==;
-X-CSE-ConnectionGUID: IB9Jv9g2SXe3C6LgvrpgJQ==
-X-CSE-MsgGUID: +w6hIP1URkqZvzEZhqhvPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551374"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551374"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:57 -0800
-X-CSE-ConnectionGUID: Y31VhBwfSPyNWrXlHa7Oqg==
-X-CSE-MsgGUID: FqGimSiQRXeWGSqmZlWQ/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517362"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:50 -0800
-From: Adrian Hunter <adrian.hunter@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CDD1F01565;
+	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797443588;
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yyvs346W8PgY1+E1BWNBEG/EfmCpspQLWankzUH6aD0gMfSIa/y6hRL6gwsLMPXQm
+	 7AnSumH/vn1lxa3EP4Is70RDMYDCY5sXIqJR3EoV/7zvA0Tg2MPQo41LXuA+otF7Vb
+	 RP9JvoDh4iCElYbBLHzDbc+manxI5dAgQwPtQ8fhkPY5gHSCdmTxfe6Zovja+4379e
+	 VegGQI6cFm91YBqFMaGmhpU6Y5l4J5NGhSfuY7xTr39v4pa7bnrXs+8MIdugWGPaxn
+	 Vgpg1dnPpPQXv7mppbxeAjN5tCl22FHjB0y+ogG82EwqQaUaTM6yX0/a5MtT05haF6
+	 jnMVStErghQKQ==
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 236A6F40068;
+	Wed, 16 Dec 2026 12:53:07 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 12:53:07 -0500
+X-ME-Sender: <xms:A9Aia6i1QMUp7FLHUCddLi_j4izBPWx5IeAUS3tOAOKJmOF0R3-MZA>
+    <xme:A9AiawJfRtBFVNx7Ko6OOQ95LFztPY0kEgvWHG1KoAlNgvCbfxep11oc5Kdjw_wI6
+    Up4qP6eM6JdUF-_4v6HbnDVpw6qBYVwLI5jbWDGlT7cmXQ9vP4wcUY>
+X-ME-Received: <xmr:A9Aia5VJ24j44cuuLR1gGEt_c3rgBs5b8cQUhXRZK1Zd93ODCNnN46t6aCC5RoPImy7fN8Y4saskpiFpq4hWFFm_LRJK-X5H>
+X-ME-Proxy-Cause: dmFkZTGtqT01fjrTfkqc1s82wM26hp8Tw2olYvw8zh2nwKActq4HTynlxR4Ei6mvRB6iNv
+    /BTyXfceZ4TPuXD+xVwN3R2ybSrb7UY4iuRSiF8TNZRxA98jXOmqqK1JB3+J4B68VMeTso
+    QvWmWn0MmrZMmFbwB+TCDwB5vYG68RZQuLV1ORgYlzkrZsxInQbRSOMFS15EPy41lcetWl
+    MscekU4o+Pkd5I+p7G4PGbQuTos0n0gVQocZQA5+GVe/s8ZOYRYKtEziGnxaPpWlhK8xnL
+    1L4HqfK3cc15hMycIgli6x1JYrFdYqb6tctZ3rkmvLVuUgOW3M5XDmaqAfo3Ua0ks0OWg3
+    DPO43idi7tADbarkkoPXH1prKxcOjqCO5BhPKilfwBCkwWZpgs6ykrxMCY+PakFGkbXY7f
+    ZYRinDIHGXwx4uQUz5SBnDsC7f2gHB5XnhjJJp/52ufqEXKSVQAxA2i7WNgcPigycJ1Ffc
+    hylja+7peBlBQ3jSvaQBd0LCUhFr+g+JkswL2kgv2nixQZhxR9IMOkjLC0YZAxWRYzMIJh
+    HNWZybTtYMBq7aVbGEwzTS0RzVEs2cPl1pOlbxaBo7eU/2jNepyM+RbKC25X27egdSrCMh
+    Km9N11mt6mx4GpAgNosTnIV4qNanjIB6Ptk/Ypp20zqvAagGo95v8xVKfobw
+X-ME-Proxy: <xmx:A9Aia60ThFIpv-ORA8_WVPo3BYk59iBr8ZcbSfZkQiV0bE2eqgUAMw>
+    <xmx:A9Aia-QhiTIEqs8zGwFmwHP2iDeUtxngmAyC1vmrEMZwWwgr89xUlQ>
+    <xmx:A9AiazUwwZOwp2z2eLWzjPX923fmA-H87h-URGAboEKXRxG8HY8xCQ>
+    <xmx:A9Aia1OouF1yqWEwd4ui-Nf8Qqb4Ko6vqV7KAdOfYTZQE-KfXBkssg>
+    <xmx:A9Aiay2lwyFjWvowAIhBGrxjsU189rr_p3oTRckALTdFh6mpI6wMr7EL>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 12:53:06 -0500 (EST)
+Date: Wed, 16 Dec 2026 09:53:05 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+Cc: Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Julian Vetter <julian.vetter@vates.tech>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: [PATCH V2 14/14] perf/core: Stop task events at reboot
-Date: Wed, 16 Dec 2026 19:39:58 +0200
-Message-ID: <20261216173958.102826-15-adrian.hunter@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+Message-ID: <ayLQAamnlw863AIj@tardis.local>
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
+ <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+ <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+ <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -108,150 +107,106 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
 
-The perf reboot notifier was added so that kexec does not start the new
-kernel with counters still running.  It removes the events of each CPU's
-CPU context, but leaves task events alone.  Tasks keep running until the
-CPUs are stopped, so their events stay active, and can still be
-scheduled in, enabled, inherited or opened, through device_shutdown(),
-syscore_shutdown() and, for kexec, up to machine_kexec().
+On Wed, Dec 16, 2026 at 05:40:52PM +0000, Gary Guo wrote:
+> On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
+> > On Fri, Nov 13, 2026 at 2:15 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
+> >>
+> >> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atomic
+> >> memory operations. This is the concurrent-safe counterpart of
+> >> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+> >> `memcpy()`). Because of the atomicity at byte level, when the copy races
+> >> with another concurrent atomic access (or when a normal read races with an
+> >> atomic read), or with an external access (from DMA or userspace), the
+> >> behavior of this function is defined: the memory is copied at (at least)
+> >> byte granularity.
+> >>
+> >> The helper is the building block for higher-level copy operations that need
+> >> to remain defined under racing accesses, such as the `SysMem` I/O backend,
+> >> which copies to and from memory that may be shared with hardware or user
+> >> space.
+> >>
+> >> The implementation forwards to the kernel's `memcpy()`, which is
+> >> implemented in a way that byte-wise atomic memory load/store instructions
+> >> are used.
+> >>
+> >> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> >> ---
+> >>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+> >>  1 file changed, 36 insertions(+)
+> >>
+> >> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+> >> index 6d27898add42..d25627fa6557 100644
+> >> --- a/rust/kernel/sync/atomic.rs
+> >> +++ b/rust/kernel/sync/atomic.rs
+> >> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: ordering::Ordering>(
+> >>      // per LKMM.
+> >>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+> >>  }
+> >> +
+> >> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operations.
+> >> +///
+> >> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverlapping()` (the equivalent
+> >> +/// of standard C's `memcpy()`). Because of the atomicity at byte level, when racing with another
+> >> +/// concurrent atomic access (or when a normal read races with an atomic read), or with an external
+> >> +/// access (from DMA or userspace), the behavior of this function is defined: the memory is copied
+> >> +/// at (at least) byte granularity.
+> >> +///
+> >> +/// Implementation note: this is currently implemented by the kernel's `memcpy()`, which is
+> >> +/// implemented in a way such that byte-wise atomic memory load/store instructions are used.
+> >> +///
+> >> +/// # Safety
+> >> +///
+> >> +/// Callers must ensure that:
+> >> +///
+> >> +/// - `src` is valid for atomic reads for `len` bytes for the duration of the call.
+> >> +/// - `dst` is valid for atomic writes for `len` bytes for the duration of the call.
+> >> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do not overlap.
+> >> +#[inline]
+> >> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+> >> +    // SAFETY: By the safety requirements of this function, the following operation will not:
+> >> +    //  - Trap.
+> >> +    //  - Invalidate any reference invariants.
+> >> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` is a byte-wise atomic
+> >> +    //    operation and all operations by the Rust AM to the involved memory areas use byte-wise
+> >> +    //    atomic semantics.
+> >> +    //  - Copy between overlapping regions, which `memcpy()` does not support.
+> >> +    unsafe {
+> >> +        bindings::memcpy(
+> >> +            dst.cast::<kernel::ffi::c_void>(),
+> >> +            src.cast::<kernel::ffi::c_void>(),
+> >> +            len,
+> >> +        )
+> >> +    };
+> >
+> > It was previously believed that bindings::memcpy is not treated
+> > specially by LLVM, but it looks like that isn't the case (or if it
+> > used to be, I don't think it is anymore). Should we ask Rust about
+> > using the unstable volatile memcpy intrinsic instead?
+> 
+> I used to believe that this doesn't affect Rust, as Clang is involved in
+> lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
+> `bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
+> generate llvm.memcpy).
+> 
+> However, it turns out that the SimplifyLibCalls pass can also make that
+> transformation, so clang is not the only thing making that transformation.
+> https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/SimplifyLibCalls.cpp
+> 
+> So if we don't have volatile memcpy intrinsic, the best way is to ensure that
+> all platforms have `_memcpy` and we call that instead.
+> 
 
-PMU state can survive kexec.  For example, an Intel PT event of the task
-calling kexec is still tracing when machine_kexec() jumps to purgatory
-and the new kernel, and can keep writing into its old output buffers
-after the new kernel has taken that memory over.  The other CPUs are
-halted by machine_shutdown() without touching their PMUs, so the events of
-whatever task each was running are likewise left programmed.
+Do you have an example that shows `bindings::memcpy()` would be compiled
+to an intrinsic instead of a call to the our C function? Or there may be
+some discussion about it?
 
-The system is going away, so task events do not need to be removed.  It
-is enough that nothing is left on the hardware and nothing can get back
-on.  So make perf_reboot() do the following:
+Regards,
+Boqun
 
- 1. Set a flag that makes ctx_sched_in() return before it schedules in
-    any groups, so that no more events go on the hardware.
-
- 2. Send an IPI to each online CPU to reschedule its CPU context and
-    current task context with ctx_resched().  With the flag set, that
-    takes all their events off the hardware.
-
- 3. Remove CPU events, as before.
-
-Task events, including software and tracepoint events, now stop counting
-and sampling at the notifier, as CPU events already do.  This applies to
-restart, halt and power-off as well as kexec.
-
-The rest of this message covers design choices and side effects.
-
-Why task events are not removed:
-Walking every task to remove its events would be expensive, and would
-race with fork and with new events being opened.
-
-Why the flag is checked in ctx_sched_in():
-The check comes after the context state has been updated but before any
-groups are scheduled in.  Contexts then stay consistent, they just have
-nothing on the hardware.  All sched-in paths end in ctx_sched_in():
-context switch, ctx_resched() (enable, install, enable-on-exec,
-perf_pmu_resched()), cgroup switch and putting the guest context.  The
-exception is perf_rotate_context(), but that only acts when
-rotate_necessary is set, which scheduling out clears and only
-ctx_sched_in() or the rotation itself sets again.
-
-Why step 2 reschedules, and does not only schedule out:
-The contexts are still scheduled back in, so their state is as after any
-other sched-in.  Only scheduling them out would leave states that
-nothing else creates while CPUs are running:
-
- - a current task whose context is inactive, for which event_function()
-   warns and runs without ctx->lock
-
- - a CPU context with events but no EVENT_TIME, for which ctx_sched_in()
-   warns when putting the guest context
-
-A sched-in already in progress:
-Sched-in runs with interrupts disabled, so one already in progress on a
-CPU completes before the IPI there, and any later one sees the flag.
-
-PMUs with a pmu->scope:
-perf_event_clear_cpumask() migrates their events to another CPU during
-the notifier, possibly one that has already been handled.  The flag stops
-those events from being scheduled in again.
-
-What still works for task events:
-Unlike CPU events, task events are not removed, only left inactive, so
-what does not need them scheduled in carries on.  Side-band records, such
-as mmap, comm, fork, exit and context switch records, are still written
-to their buffers.  And task tracepoint events opened on a specific CPU
-still count tracepoints that name their task with __perf_task(), such as
-sched_waking and sched_stat_sleep, when other tasks hit them on that
-CPU.  Neither involves the hardware.
-
-Fixes: c277443cfc29 ("perf: Stop all counters on reboot")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org
----
- kernel/events/core.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3f66e3184d80..7af1f8ef92d0 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -4268,6 +4268,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
- 		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
- }
- 
-+/* Set by perf_reboot() to keep all events off the hardware */
-+static bool perf_shutting_down __read_mostly;
-+
- static void
- ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type)
- {
-@@ -4320,6 +4323,10 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 		is_active ^= ctx->is_active; /* changed bits */
- 	}
- 
-+	/* No events go on the hardware once perf_reboot() has run */
-+	if (unlikely(READ_ONCE(perf_shutting_down)))
-+		return;
-+
- 	/*
- 	 * First go through the list and put on any pinned groups
- 	 * in order to give them the best chance of going on.
-@@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
- 	return 0;
- }
- 
-+/*
-+ * Reschedule this CPU's CPU context and current task context, for all PMUs.
-+ * With perf_shutting_down set, this takes all their events off the hardware,
-+ * but still leaves the contexts scheduled in, so their state stays as usual:
-+ * the contexts are active and the task context is cpuctx->task_ctx.
-+ */
-+static void __perf_reboot_resched(void *info)
-+{
-+	perf_pmu_resched(NULL);
-+}
-+
- static int
- perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
- {
- 	int cpu;
- 
-+	/*
-+	 * Tasks keep running until the end, so removing CPU events is not
-+	 * enough. Stop all events from being scheduled in, then reschedule
-+	 * every CPU, which takes whatever is active off the hardware, including
-+	 * task events. A sched-in already in progress on a CPU completes before
-+	 * the IPI there, and any later one sees the flag.
-+	 */
-+	WRITE_ONCE(perf_shutting_down, true);
-+	on_each_cpu(__perf_reboot_resched, NULL, 1);
-+
- 	for_each_online_cpu(cpu)
- 		perf_event_exit_cpu(cpu);
- 
--- 
-2.53.0
-
+> Best,
+> Gary
