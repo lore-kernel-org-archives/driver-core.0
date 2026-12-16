@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437183;
-	b=XIvGUInsGbGyGMxqArBNlk5JdlrLybGvKPbVXAHYii3FjrdBCTOdpm8Qncg6A9+EJxDo
-	 7iWvqWfFcmMy+dklKjd0CMSHtKlzWp4zktgH4hTTuLVBCNkhRO/TeeqvE1x0iJbL6WCLl
-	 wQoVYXSq5TFIU3WFACwL4VWM6hUiKjVN0W1/Ee47bWDOOnnoNhw014mHmUQQLPLCR5Ssr
-	 nLm1KgMSvY++JjzJZCMhalGE49wocBJiexuMHKfrYV+BMF+ycue8tO5pb/MGIEaqk5ko4
-	 BPKjxEPYXa8RFWADNphaDcvnjGnKaPu8ATl51uO0ObzZ5R/Eonrm8AUQOB/ZR8iCNjw==
+	t=1797437595;
+	b=HeRv2UK5WFvIkEP5FPyXj4QjwXS8EvFWl2FhbT/vAj0RZUgDf8FHushsOMhZta16tMe4
+	 OrFCWi1jzOSjFzQFJ6so5Uhs2otpQWu7e7Y0jrBT6QHnOPAjw16M9a8FJ8Oyab6XotaWc
+	 rJGlVoaTdGbcS2KR7KswwgyaVwEpDAE/t6I1KUVL1P8I4MCalVRcjYTTb6IX0ch7uosWE
+	 f35QmmDRtMHE4ydFGCjfjWgZS8STDAC0hwZ1zOZW2eCNEyUvrlFvmreo/mcfJWJAkLYdt
+	 HpmtCcR8q6/qC2KHvlaHRQV3FAqV+bZI9fIiAW/vrZMpdXW/pwQn3nTFCUxy8sxMD/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437183;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U/JZLtrKjXK3VF4UQMl41xj50L2i88BIfD5iMk/nVB8=;
-	b=ILID7Hw5Y1J+PDrfHep78Ntg4XfnpGd1Mf3Blx6nGlpQiZbxYGf7PGYWKCJpmwBe3RTp
-	 ckZLBPc3RLmrhGhAB83I7Iwp/U9Kv1kn5IEdIx2Q21vH/DjNrdPcwq61hiEODed1Icm+L
-	 2l0IlN5/J+UGo1a+2DZ6bf1L9071B5PN8uMGlukSuJHUqIfoTmO1YpTZEVEONhptJ/JnI
-	 6z0nr0FIh5FZ+EbyWoGXJMxQhD1f39iLsCGjbjRmcT4YERjsncs1pWhlbKVS6C65sR+R/
-	 KECHru5Zv2lQfi6Ujjw6UwXc05/gXaiaHlXD1jzpnB25N36LRskqtVMH6PHQM4ps4dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437595;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A+rY9me+p1Ww/EasTI4iUnjA3NwN0e0F10GTwqfOyhE=;
+	b=WezBXcDYzB//89QzLO24oHL3OJFzj/HdMcoyZz/aFHbUSmWlVONzFiO+b2cJadj2H4+b
+	 BSlJlN4jG2PXebZR7ZMgzGzI4OUlAGVdaEPpXiRdQapsSgPzxtLR61vynoRz9LMzMIgvo
+	 ErnEnAgrRFvlTV2j0VzIll5l/YeVLo+1GTVmJOhaBgMAWhAwIhucvjlspn/IHMGyMcc+E
+	 9jAkSUG5fL76Tq8NQnaXlZ8a9gImCUHlvZ1o9i1okRV72CSK9ZwIBbkjJBqaZ7y4DIiRQ
+	 O1XYpEo5yzlvDThleCTzmF2ooaXcHW94TjzB8z+xkooKzNdTYK5uRpX6ZxjYK6bBdOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36252606A32D;
-	Wed, 16 Dec 2026 16:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36252606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otF7sTdD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58150606A31D;
+	Wed, 16 Dec 2026 16:13:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjlc95fU
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7295D143D;
-	Wed, 16 Dec 2026 08:06:18 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9693A3F628;
-	Wed, 16 Dec 2026 08:06:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437181; bh=eJtW1hE8oTgr5KY2fBOqnjnLCFWLjlkVAxCodQUD3oM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rjlc95fUl6g+mt7UJvzS9qtNYyiL4p4xwjS2GFzJM7hCjHk1OMXo7W6Z066YH+Huh
-	 eFizP9+eNzHE3unTZTFn0NqwOOLxku1TFmlzbwGKyli3HA/XT35SMNmURa7LW0ZcJB
-	 cMwJYdRtqN3vB06qIwYaak8F+BnROb4ZVNLZu+OY=
-Message-ID: <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
-Date: Wed, 16 Dec 2026 16:06:12 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otF7sTdD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2101F01567;
+	Wed, 16 Dec 2026 16:13:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437595;
+	bh=A+rY9me+p1Ww/EasTI4iUnjA3NwN0e0F10GTwqfOyhE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=otF7sTdDXALVdQ+3pkG5iDINHw555YDBn+UTr7CydP5dqMLeUhtAEondv/vJjqlEb
+	 5om2+2Znmr5ZW+XVUA2bWyWUHEtQeHLJ6frkaIWy9fRj0lHzkqkDgZJL8o6ogBfIEX
+	 5RreA3rPuRHvKU2GuPbnsYxOJIQXaGp7XS+3DFqEjHkADXTD5zveXQfWh9u5AzrNkD
+	 PqmUOKD3GeVbbb0i+GaNwdsSSJUBA0ZJ4LxYAXB6EvRUhHQ42+BqGleLoh2zqwwPOp
+	 zBknMfvSHTbemLEmfgO4XKUbbEYK8IEBe2+k9h2IzC/HtA4TKzUde716Pjo9/LpBZt
+	 slP7ZM//SAxLQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xdrcu-0000000CiJ9-0w40;
+	Wed, 16 Dec 2026 17:13:12 +0100
+Date: Wed, 16 Dec 2026 17:13:12 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -53,120 +74,43 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
- confidential vIOMMU
-To: Nicolin Chen <nicolinc@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: joro@8bytes.org, Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>, aneesh.kumar@kernel.org,
- Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava <praan@google.com>,
- Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, driver-core@lists.linux.dev,
- Sonang Patel <sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
- shameerali.kolothum.thodi@huawei.com
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
- <179675319894.947151.6138163221081549696.b4-review@b4>
- <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
- <20261211203448.GA3108195@nvidia.com> <axx1rksrpuHf7Yg8@nvidia.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <axx1rksrpuHf7Yg8@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
 
-On 11/12/2026 10:14 pm, Nicolin Chen wrote:
-> On Fri, Dec 11, 2026 at 04:34:48PM -0400, Jason Gunthorpe wrote:
->> On Fri, Dec 11, 2026 at 08:00:16PM +0000, Robin Murphy wrote:
->>> On 08/12/2026 6:06 pm, Jason Gunthorpe wrote:
->>>>> [ ... 14 lines skipped ... ]
->>>>> Linux's model requires a device to either use T=0 or T=1. Aside from MSI,
->>>>> it cannot use T=0 for normal DMA once moved into T=1 mode, since the device
->>>>> will have IOVA's that are not valid in T=0.
->>>>>
->>>>> A strict IOMMU_RESV_DIRECT region sets require_direct for the device. One
->>>>> such region is the MSI doorbell RMR that the VMM creates for an accelerated
->>>>> vSMMU. The core then refuses the blocking domain for that device, and the
->>>>> IOMMU fails to register. At release, the core also moves such a device to
->>>>> an identity domain. Skip both for a device behind a bypassed vIOMMU. This
->>>>> vIOMMU is not in the DMA path of the device, so it needs no 1:1 mappings.
->>>>> Keep require_direct as reported by firmware, for a future paging domain.
->>>>
->>>> This argument gets a bit lost.
->>>>
->>>> We need to decide what RMR even means for a CC device. IMHO RMR is
->>>> supposed to mean a translation that is continuously in effect from
->>>> boot and into the OS. The only translations that could possibly meet
->>>> that have to be T=0, so implicitly a RMR must be describing a T=0 DMA
->>>> as well.
->>>>
->>>> It has to be this way because the T=1 translation MUST be blocked
->>>> during the period of LOCKED -> RUN, so it is nonsense to ask for a RMR
->>>> on the T=1 space.
->>>>
->>>> Thus if RMR only applies to T=0 traffic, by our definition, then we
->>>> should ignore it in the vIOMMU driver that handles only T=1 traffic.
->>>
->>> At least in Arm CCA terms, I would go as far as loudly rejecting any RMRs
->>> associated with a Realm SMMU at all as a firmware bug.
+On Wed, Dec 16, 2026 at 04:41:58PM +0100, Danilo Krummrich wrote:
+> On Wed Dec 16, 2026 at 4:13 PM CET, Tzung-Bi Shih wrote:
+> > Regarding the macros, they are optional convenience wrappers on top of
+> > revocable_try_access_with{,_scoped}() and make call sites shorter.
+> >
+> > If those macros are a blocker, I'm happy to drop them and keep only
+> > revocable_try_access_with{,_scoped}().
 > 
-> In that case, maybe arm_smmu_rmr_install_bypass_ste() should error
-> out for T=1 vSMMU, instead of silently skipping?
-
-Yes, that is where I believe we should start from, at least. If we're 
-booting up our confidential environment and find we're being told "oh 
-hey here's this unidentified device you didn't necessarily ask for and 
-by the way you must give it uninterrupted access to all your private 
-memory at all times", does it really seem like a good idea to blindly 
-accept that?
-
->> I would love that, unfortunately we still rely on RMR to setup the MSI
->> mappings for the guest due to the unresolved issues over there..
->>
->> Ah, but maybe we just shouldn't do that anymore?? If there is no T=0
->> vIOMMU then we don't need the RMR!
-
-Right. the VMM still needs to do all the host-side S2 IOMMUFD stuff to 
-marshal T=0 traffic same as any regular Non-Secure assignment, 
-accordingly with however it's doing any kind of interception and 
-rewriting of MSI address/payload data, but all of that is invisible to 
-the Realm itself, since the Non-Secure (T=0) address space is entirely 
-separate from even the Realm (T=1) view of shared pages from NS PAS.
-
-Also remember that IORT RMRs can't specifically express "MSI" regions 
-anyway, so it would take some pretty grotty hacks in the IORT code to 
-attempt to guess what might mean what beyond the existing hard-coded 
-HiSilicon quirk.
-
->> Nicolin what do you think about that from a qemu side?
+> Personally, I don't mind those macros, as longs as the their names make the
+> control flow obvious, which I think is the case.
 > 
-> I gave it a try. QEMU uses a separate model/driver for a T=1 vSMMU.
-> It can just skip the RMR in IORT, while a regular T=0 vSMMU should
-> still expose one.
+> In fact, after using this, I'd even argue that they are a significant part of
+> the simplifications the API can provide.
+
+Generally speaking, magic macros that change control flow make code
+harder to reason about even if diff stats may look impressive.
+
+> > Also, Sashiko flagged some issues on v17 that I plan to fix.  Given we
+> > are approaching the merge window, would you prefer to pick v17's core
+> > patches as-is (and I'll send the planned changes as follow-ups), or
+> > should I address these along with any API feedback in v18 for the next
+> > cycle?
 > 
->> Though I heard rumors we might see T=1 MSI down the road, so we'd have
->> to really fix the MSI troubles before we get there.
-
-As I've said before, T=1 should actually be much less of a concern, 
-because the fact that the MSI-X capability is locked means that 
-VFIO-style interception is then impossible from the host side anyway. 
-The VMM just has to make sure that whatever the Realm might program into 
-the endpoint will work, which means the only real option is presenting a 
-vITS topology which can just be statically mapped to the underlying 
-Realm ITS(es) at S2 (and the main issue is getting the Realm ITS driver 
-to agree with the RMM/host about EventIDs).
-
-Thanks,
-Robin.
-
-> We have some shared interest with riscv, as you might remember:
-> https://lore.kernel.org/linux-iommu/atoeGhJkcgy2G1tO@orel/
+> Yes, I did have a look at this before, and I think it should only be a trivial
+> change for a separate lock class key.
 > 
-> It'd be nice that we should push it forward eventually.
-> 
-> Thanks
-> Nicolin
+> To me that seems simple enough to land it now and avoid having to share a branch
+> next cycle (or delay other work).
 
+I spent a lot of time reviewing this leading up to revert last winter.
+And I'd really like to get a chance to review this properly again before
+it is merged.
+
+Given the time line so far, there should be no rush here.
+
+Johan
