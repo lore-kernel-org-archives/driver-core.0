@@ -1,130 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797393893;
-	b=ph+BV3B+A7NrbmwFld70cnDmUCeviVg4QwWrtpKciRBJgylBMW3me6C4REJ4xioKZmR+
-	 XjGXhYYZ9TqROKdBjRlIUWPPyL2IkpfPFqSafXY+JuPfN18rKQqg+2mkGrkePh3g13Rid
-	 mi3q7tfZl732y0nz6hvMa8AqPbsMPVM1vxmH3rltfCSunJjljRhFRE6tEpVy9MmsTLvCz
-	 nJAaB+QATJtdzdbDNwM6Xo8L9EBMO9hKaV6BHckbdlV4BgdrD0aR0cEDwdX6je9mbliw7
-	 0MXE31OZXaNKXkGOv5pMt+Zy9hgDkoDy7O3psgbKxO31gzSVrVW9k5KE+1DnHw2hcbQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393893;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EVSkrkxwkaajQkGkWuHpI/5GczzyONP1p4QackHBiFo=;
-	b=mrHPsUh+DJcQ4B2V2BmL3PEhUKD9ABSc8cy2lj1gKslaHXfcDNj2QUSRhDdUJOzaHVnL
-	 IzaL/2jmM2deGB3ZSMGFKkeI76wFqw1YMYj/acssdZlciv9NVjkVkzfJg0Xyb323ZBWAZ
-	 8nY0WJGFWfS1Kp+WcBJdio195/J7rx2iQCovrPJ9Y3RTtw7z74OWjSrgLiXUgMJXy3V8d
-	 zbzq2/9xwA4sYtGM+H19RaoY1NSw5888QWnVI8pGnm2Blt6dyVmUIblVY/bnZYxVC5GW8
-	 tqg/jXNToZh/jBw/UeISEdP1fdarFNWoDqpUf4R2JA3MbPt9tv7BKixCI7mWD36s/ZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=imI4zNZ+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.32
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011032.outbound.protection.outlook.com [52.101.52.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797405094;
+	b=2RRE2S2VOcguf2StZTzHL2HaXfQ9YcZJpXh+9C3d+V1tPOLIPVZrTZueloAQYUob5L5O
+	 TGFpmptNfTcpfX2pUhubnxhDb2CpNUEGxQuBgxW2HSAv8UHi4hB2EMLhLajqB/mePzKZL
+	 ir2TOCMEwWVmIFwNAq8H5Ni3aVCKqZ8ND6p702OsF3GzrBEBIegmzIAkecH8J3LeIXGtN
+	 M8igbtN7uiXgedR6gSIYU+9TMbNaKVBeWpVi3Y3SVZIeP1c+ExeRbBX7EoRjATKGXJU4E
+	 7YIP1UjCsTITah4RWCUqr/YTj2rFvkNnAs4EgZAXsHdcbIGL/SBPZ8UI83D4CgJml8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405094;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HMrcSrMbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=;
+	b=ZK3E0cY573dkOCEc5BmgamG7D5uUTSAG35/2k+uD+D4JN9mP8qZalaFSJB0iTk1zW5nY
+	 KfSMx3CEKQUqBLZLTQnKvYnsYf4zJ4hvjBiSZNQ/prAH9KmwDCHq9XODr+4kTZjoJ4DTE
+	 VaiovWBtTTvn203OBx3OpkMSERb8xl+ifsOnPLC3hcpQP6P3vovVjxahP8J7cGQtzjlEn
+	 6qwpDUaQRd+1Qiig+qv0y7Z185NGAxqdtzxgHqkQI4Iz04Hj0wrjAGIrOXZPkkFEnI8dl
+	 5iftOcufshdWGMc32sViOT2jZp4NIil6r3tCVkdyiTB4YtU3N4awJtTH4SeHTNWutOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEFD606A696
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 04:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEEFD606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48106606A31D
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 07:11:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48106606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=imI4zNZ+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WiH6fowNf7YCOWgJZB7au/7vLHN/qQEmP2EcqNn5nCfmrf/Uy/AmOh4RMLiQWwn3WINpElYrApd6xvPUCk47xZ4t9ZnzzITDMFETG/9hS0pEzXS21FYJu45BP6FTobLAnYEFfQ2E8WxkmgwhtB1dteSrK1iJ5+ihklmXMD+Wce7afrMKpToR6Tj6ejci8fX0fxOj+lQ70Xy0uAH5RBYtGLG2k/HEYLdZx/3cbsaP8QDGTW91eivOhF8YrA7kl6E/KYmGsUDoOgmIzomw3mzXe1V9eZDKv8BdGBrNVb+Qezp/DzysX4tzNt60qZIUAXi7YDL6HH0Vv8WoSBSfA9a19A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EVSkrkxwkaajQkGkWuHpI/5GczzyONP1p4QackHBiFo=;
- b=B5XP5F3dwxgJF9dKxqJzCGlZJmjJxPf78bBTFMnRBC6ZMZMpK9nbrOhEh+IU7xyqntfG6cyn3sPTfVHA8PqD00Cw8wR42m4fkkerYzd5UA4M/Br0yZY1GO16E0+1HIGmYH4BxWudJcQDhyH5Qv+ir8NBI+pEI5UbWyf7ZKck41AMPuwW6uvJJONqvZ8HRelgpXQ5n/AZIHRBu5I2bYF19g2uWsZN27ciLdWDP+KyfcPCgQEYrnoZXro2uqwWw9kmxRRd26L/MbmvPtgmNtcfLR7JcQbCoyJTR53NUl1RjT5CpSolQSY+iW6/GmFlX7Zb6DvDZqmV4+d6WhiHfxrBmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EVSkrkxwkaajQkGkWuHpI/5GczzyONP1p4QackHBiFo=;
- b=imI4zNZ+d7VkVRUhnn4XZ/tgNybMwS0HAmZMC2UFt2wUah3eE4BzcmlQLKXeNRYyUtBIUITbDwwt+X8cVIR3HbBKQtOmqkw7p1t/vcB7+Z9eJEZXE98Nh5f6MvzLzfZGLhe+jL/k5JOS/pk31h2cUacD2PEUPrNhw1KswNvSPFqV5vVkURrMIIIrKsphDaEyYzDAf3SgRUPtiBVbbbIVu8uJOPlY515m8tYPVmB0+8ykb0BnGi90bHN9aCbqP4LlOYptCBam5ZawPig4qkBeFz/STs1R6ZhC28ut36VP7gYCBb6v38w6ET2QC6QZ7XxgLTRCYpv5LUUBtkWhS36GvA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by DS0PR12MB7583.namprd12.prod.outlook.com (2603:10b6:8:13f::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Wed, 16 Dec
- 2026 04:04:43 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%5]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 04:04:43 +0000
-From: Yury Norov <ynorov@nvidia.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Wei Wang <wvw@google.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <ynorov@nvidia.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ben Segall <bsegall@google.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Fushuai Wang <fushuai.wang@linux.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v2 5/5] docs: sched: describe thermal control with preferred CPUs
-Date: Tue, 15 Dec 2026 23:04:27 -0500
-Message-ID: <20261216040428.1945148-6-ynorov@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216040428.1945148-1-ynorov@nvidia.com>
-References: <20261216040428.1945148-1-ynorov@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: LV3P221CA0013.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:408:2c6::8) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETvguR8f
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20PXs2335628;
+	Wed, 16 Dec 2026 07:11:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HMrcSr
+	MbM5ebgpJKC5IFUKqieFa/qIa9pbAsjeMjM78=; b=ETvguR8fBIrEzUNaF4MOt1
+	+qssAzB5Qp19dwAiq9DdxRPnqu5d6gYDX4i/NMkLWpRr1pDsIxr5coKtc7yzV1wF
+	AYH/RZck7rWThckmo9rWFO5Ssz6SHufZ1buuE8l+DvPGa9o0cpInytxppdGPbwAQ
+	yDswMaOpEJS/4f1TbuWx9HgNm67yApRT9E2pSeYB1jhek/yQJrm48TED7gURaWWT
+	vxNMjYMDI0P37IamnSf839Zb/a7jqqPJsUK5EQvWoK+oiz2GzdPc+nyMz2m5hjW0
+	Q0XbG1buP93lbBPejw34vlodgq8egz8kAEh9qKJQYBVvQB0OhHrSdO1WkUNARmyw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbkxeh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG70FeC2985633;
+	Wed, 16 Dec 2026 07:11:12 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf81fh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 07:11:12 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7B7BK44892520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 07:11:08 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C88252004B;
+	Wed, 16 Dec 2026 07:11:07 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1862720043;
+	Wed, 16 Dec 2026 07:10:51 +0000 (GMT)
+Received: from [9.39.28.209] (unknown [9.39.28.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 07:10:50 +0000 (GMT)
+Message-ID: <be130014-3796-4274-aff9-6ee9799d686c@linux.ibm.com>
+Date: Wed, 16 Dec 2026 12:40:50 +0530
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -134,206 +86,159 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|DS0PR12MB7583:EE_
-X-MS-Office365-Filtering-Correlation-Id: f1c0f673-c512-46e3-27e8-08df5b29b61d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|10070799003|366016|22082099003|18002099003|261021123027099003|10067099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261009223027099003|6133799003|5023799004|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	vfvVyyP2vbA7IibxMkBsYU5kk3lchyLki1cVLFG3BIxbTrii+SDYZeVp+fzkP2IjWshk7+90VMwmulRLjtOr8vCTXtnNAcnlBPbrHLsca/zrImij6Rt9xoUjkdd2xFraacJXIqUz7zsyyIMRZwxH8Qeu9M+8zZQ63x4PP701FP09w2kQ7c2C/kq8t/CS/o8BSk3thplUpv7LkI5riizsvUM2P5PwwTYFuQhVlxPNh9U9CvwxyMVJnWnTj+hAMwC54D8Og8cVkYXrgsQsSDQ4W9G1VNBCGil8VwQXdCydYFwCRbRkwLQ5DmuvD4EB07onVndcG0XogmjSFXmsLrdDowarL5fmXAQbJYg46jqFt1BYPtVsg6HZVPzISqQyERIQB0yV0LVtw0pDN70jDsvn+BEsDOXAZM9PmsLedsTHRyw8bvkRtIolptZCXEy+RfBVEhTj2RfPlSGdDgR9hj95+X8zyyKrip3t+tTp5oVin4PEVjT03SDppIBRw5gZH+pIQ1VQps6E9+bMnc7ydK+ffuOx1SAzWVpzPUzBf18xVFOPH/E+S1kmxwN2k0PKgfZAjly/4ErErVjdDtvph+1qv6eOEjlX9z74Ig8Xy44cpPirXRUZPUjdEc2nxjLZBWmyasyPkz9/o7mLLH3/zSTfa+vH7f3yybyYtCuA7GVeaP8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(10070799003)(366016)(22082099003)(18002099003)(261021123027099003)(10067099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?T9n/v65BpEUAHVtaV1cVuvtyZpDOlxFBeja8PDowbrVlBIj8vlrAlr8iEsq2?=
- =?us-ascii?Q?jgUeQmfByJkKVHazj5kX4Mu/M0NeQG9wQXrwgpV3Kxmue1pZZ4E7mCOlsOxQ?=
- =?us-ascii?Q?hIU1AvzZElOjgi1dbGNJ3pLWUOAp6MWmiBnK9NWxJb81oenaWTqpRBGR7Kv7?=
- =?us-ascii?Q?ZARzg9KPuWgiNnFiDwyP4PllXi6H9LDR20hkKQBj0/Q9AztwZgINfjabO++S?=
- =?us-ascii?Q?rTWcxt3K7D/zNLXTjLAoLLEipzUzA5r41vPTixnEgiwpBHBCe8Ru5HQqfp7Y?=
- =?us-ascii?Q?7o06PWLjLhazy3fPXsHnY1DtUZuGesYCUlw62Qyu1B7hBGrMQO+0rgF4vN4M?=
- =?us-ascii?Q?ivAhlm9Gm99qw0mUu4guPjOQ5Z4r7LcB0OfSWC9zAh8asqN58OCWt1Vt8IYI?=
- =?us-ascii?Q?MZ3KUNfKXsV7uRkB2prtx5ST6Z215wOWkhVKpMGKoNu03bgXX7nZrjIUiOZ+?=
- =?us-ascii?Q?SciFnmkCtkT6B+kJ6DXOX6O/OmpNTk8sp3sZlNIQuby7t4ARCLEL6CgLmMxR?=
- =?us-ascii?Q?yoPCzzCWqFwbkxIVrCB1MZG5Hk94LKQViE6uDvR5opupskLonE/73/VYs2MJ?=
- =?us-ascii?Q?SDH0gLpu+UNA0TO7u89KpRl88O8iVIep2yYXTPmaW1DmN3Jqv+HCaTy3g2GQ?=
- =?us-ascii?Q?90GvbNPnWleMTdwbCObp9yX4Kg5/oNNbkvU47RrmsNF9x9esjIeYpLmd6kzz?=
- =?us-ascii?Q?I0bTTNAc7eNO6imZjdZt4jOxzfQZ50G9d/r6XYhpgKiUVYJlZA+aFyuF0Yj9?=
- =?us-ascii?Q?toFMgUSkcUG9A0oc9C1ozzne1yjiXdq9A7VxL43pJ3RFAsiyGT/wEImY/mhB?=
- =?us-ascii?Q?gwCRAHeyf1+xtdZ+oL4zphS2iXfXs4bB8nNNmfXtjyhVCvdV/3zee/1GfmgY?=
- =?us-ascii?Q?F/zw+avumSnNomH052gXb3W3be01sH+oPIs+GXcyAkkfYenMckXLK/yp1BNB?=
- =?us-ascii?Q?UmMb7oO5FzdIzWNqhLcbqqdXzPStLw3wIjyJYjiTioA0SGALKQMui2qTrJzt?=
- =?us-ascii?Q?qw1PY+hURYTQTKCYdOM4sSpVsX12d91DWndDtt6j4E+3v408Yq/FSmNT1F3u?=
- =?us-ascii?Q?PLbBD9k3uyGaXrzrrGfJPg1hPDb/V1zpPC9RWwRcgIPN/11TX1WxEXN+YqRd?=
- =?us-ascii?Q?h0+ff419+UsTZaqCZcfG42E3o00p+uxE1LFCvzcDvArvgYKyML55ZBGVvtEQ?=
- =?us-ascii?Q?9BDcFAGYIf+JlxtVlib2LOAJY6s67dBUfm6UOJLrMOBr4PyQZ2eR/aEcpr+j?=
- =?us-ascii?Q?XqWZZ599MPlJi6s8mFcxikOkuMU3j6I+BKvEcYLzFrc+05XSek7oeZnYYqQl?=
- =?us-ascii?Q?PpPRsA+xg/yT5shuWEr6bXbaoVVMqm1LVGg9Cy6LH2nVRDI4bkXsLzVFzu2B?=
- =?us-ascii?Q?JXnMQqd+tlLc2akzapAq+dmw2AfHbSWXLE+4eQwnudS/klGdNveFw2DVxrFH?=
- =?us-ascii?Q?KXM+A52ntH5aSnkzhMeHsGMk3uLaiHAB+tdNgOKlb4UyKTtZM3U2CMxUp0Bp?=
- =?us-ascii?Q?7ZOwCJiVy4XIlsYi1Vk/mRV6KltmPvrb5uuUtpnBL0igCKRYvliyyfIe5V69?=
- =?us-ascii?Q?MDm445kKEWMgp2CIRkRG12OAitPCdUBZl0FwyRKkmNi/1Y3neifNpspACROi?=
- =?us-ascii?Q?7fjVsWjMW2yzoXzn/nAwYkYwlNLPa/xQdLwk6HKE0V8ZFo7exll9FsaUPfF0?=
- =?us-ascii?Q?ihIrGcmCvcB88U81+LK+F50on2kHe24aYdJH07NARn8Kw1Caw/J5+vCEazc3?=
- =?us-ascii?Q?7CdenTsq46iVqZf/wyp65lBt0uMdWurR0MqBTVkYd/6JsC+tNQss?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f1c0f673-c512-46e3-27e8-08df5b29b61d
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 04:04:42.9621
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AO/WdjQ4r4O8+RMmObqgwwV16zIItccv12ZGWBDpPkdJyhptQgD4X1nVBZHR0AHEiSutfYnVSqvr7NYQOhJpMg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7583
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: Z01Zk5EaBqxtK95FdiYbFzaYZfhqOhoI
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b223991 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=mEYHcMWIA2-6HVJa0OsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfX7UwOOt8Gyv1/
+ eVMM0ZX0msV5lJnVpxmvTfm0IeSu3Ytt1vGy2+MkMJbQi6piN0puXOs58FcbRfp3wMe2GCRbPGD
+ DEfSyQxiQeb7ZV4eQK4lBkNMPwzMKEfhi3y9GWSXaVz/a7S/fMtfIEKYUxuRkspcVhRSuRO4jkJ
+ +PD87vh8a1Gp1RA6C3qH/RPgkFI2PsTk+7WXUWyeJ+l6Ri9RhYbt/U2hpVOF5zVsPGrC90q9uv3
+ sUlH7uOmRh4MN/41MIX4EKXM1rY2NSwlaKbFq6Clu+bkf7IVD6D1T39tWSEn6bAjyks7NjDTyo3
+ Zk3cV3pFshQo094CzosQmZML2J293EyEaiswTlHmZ8EecJ1zxjLu6do07duodJc1rDTM1XJIBiI
+ KLUehAVt1GmiVk3u9VVz2q2mtqieI5ePMrfXySuQAWRrUNjhTzXD08M6HBOz1GIilTR30spRtTK
+ TBqROv4F0VvX1le+CxA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNyBTYWx0ZWRfXy6MG/Ki8WhWP
+ PhEZY/oloGKClAIJDrzM3ETIQFg4FPG7DLRTj4qW/lWajbCtouhMx48Na5x8wOjs/aFVXpHngLS
+ qRWnrCHRMeUh8d4enFAqDRaBA5j80fI=
+X-Proofpoint-GUID: 1GEhZzlpzntt3n3CFg9-cXsqyAE--Gfv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160027
 
-Document a thermald policy that keeps CPU0 preferred, marks CPU1
-non-preferred at 80 C, and restores its preferred status below 75 C.
 
-Some Qualcomm-based Android devices, including the Nexus 6P, have used
-temperature-driven CPU offlining. Preferred CPU selection offers a weaker
-alternative that preserves task affinities and avoids CPU hotplug
-transitions. If pinned tasks or tasks outside the fair scheduling class
-prevent a CPU from becoming idle, a userspace thermal policy can use
-stronger controls, such as CPU offlining.
 
-Tested with thermald 2.5.11 in an eight-vCPU virtme/KVM guest on an
-Intel Core Ultra 7 268V. Each vCPU is pinned to a separate host CPU.
-Thermald uses the relayed host package temperature to control preferred
-CPUs, with staggered trips at 46-58 C and 2 C hysteresis. CPU0 remains
-preferred throughout.
+On 12/15/26 7:54 AM, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
 
-No host thermal throttling occurred during the test. Guest events, with
-sampled package temperatures and preferred CPU masks are logged as
-follows.
+I guess it is better to use set_cpu_preferred over the mask to avoid any
+data race or torn reads as we had earlier.
 
-Workload   Time    Temp    Preferred CPUs
-      ON      0      42    0-7
-      ON      1      57    0,7
-      ON      2      52    0,6-7
-      ON     13      56    0,7
-      ON     30      58    0
-     OFF     90      49    0,4-7
-     OFF     93      47    0,3-7
-     OFF    102      45    0,2-7
-     OFF    106      50    0,4-7
-     OFF    107      45    0,2-7
+(IIRC sashiko had warned of such cases when i had it as cpumask_copy
+and I see it has warned of similar one now)
 
-Signed-off-by: Yury Norov <ynorov@nvidia.com>
----
- Documentation/scheduler/index.rst             |  1 +
- .../scheduler/preferred-cpu-thermal.rst       | 88 +++++++++++++++++++
- 2 files changed, 89 insertions(+)
- create mode 100644 Documentation/scheduler/preferred-cpu-thermal.rst
-
-diff --git a/Documentation/scheduler/index.rst b/Documentation/scheduler/index.rst
-index 791178ac8bec..25d1590d8217 100644
---- a/Documentation/scheduler/index.rst
-+++ b/Documentation/scheduler/index.rst
-@@ -24,6 +24,7 @@ Scheduler
-     sched-ext
-     sched-debug
-     sched-paravirt
-+    preferred-cpu-thermal
-     sched-preemption
- 
-     text_files
-diff --git a/Documentation/scheduler/preferred-cpu-thermal.rst b/Documentation/scheduler/preferred-cpu-thermal.rst
-new file mode 100644
-index 000000000000..1473a8447e50
---- /dev/null
-+++ b/Documentation/scheduler/preferred-cpu-thermal.rst
-@@ -0,0 +1,88 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Thermal control with preferred CPUs
-+===================================
-+
-+The following thermald configuration illustrates a cooling technique by
-+concentrating fair tasks on preferred CPUs. On a system with two online
-+CPUs, CPU0 stays preferred. When the package temperature reaches 80 C,
-+CPU1 becomes non-preferred. Once the temperature falls below 75 C, CPU1
-+becomes preferred again::
-+
-+    <?xml version="1.0"?>
-+    <ThermalConfiguration>
-+      <Platform>
-+        <Name>Preferred CPU thermal policy</Name>
-+        <ProductName>*</ProductName>
-+        <Preference>QUIET</Preference>
-+        <ThermalSensors>
-+          <ThermalSensor>
-+            <Type>package-temperature</Type>
-+            <Path>/sys/class/thermal/thermal_zone0/temp</Path>
-+            <AsyncCapable>0</AsyncCapable>
-+          </ThermalSensor>
-+        </ThermalSensors>
-+        <ThermalZones>
-+          <ThermalZone>
-+            <Type>preferred-cpu-zone</Type>
-+            <TripPoints>
-+              <TripPoint>
-+                <SensorType>package-temperature</SensorType>
-+                <Temperature>80000</Temperature>
-+                <Hyst>5000</Hyst>
-+                <type>passive</type>
-+                <ControlType>PARALLEL</ControlType>
-+                <CoolingDevice>
-+                  <type>preferred-cpu1</type>
-+                  <TargetState>0</TargetState>
-+                </CoolingDevice>
-+              </TripPoint>
-+            </TripPoints>
-+          </ThermalZone>
-+        </ThermalZones>
-+        <CoolingDevices>
-+          <CoolingDevice>
-+            <Type>preferred-cpu0</Type>
-+            <Path>/sys/devices/system/cpu/cpu0/preferred</Path>
-+            <MinState>1</MinState>
-+            <MaxState>1</MaxState>
-+            <ReadBack>1</ReadBack>
-+          </CoolingDevice>
-+          <CoolingDevice>
-+            <Type>preferred-cpu1</Type>
-+            <Path>/sys/devices/system/cpu/cpu1/preferred</Path>
-+            <MinState>1</MinState>
-+            <MaxState>0</MaxState>
-+            <ReadBack>1</ReadBack>
-+          </CoolingDevice>
-+        </CoolingDevices>
-+      </Platform>
-+    </ThermalConfiguration>
-+
-+CPU0 is declared with both states set to 1 and has no associated trip.
-+CPU1's cooling states are deliberately reversed: ``MinState=1`` is the
-+normal preferred state, and ``MaxState=0`` is the cooling state.
-+``TargetState=0`` explicitly clears CPU1's preferred status when the trip
-+is active. When the trip clears, thermald restores ``MinState=1``.
-+
-+Usage.
-+
-+Save the configuration as ``/etc/thermald/thermal-conf-preferred.xml``.
-+Replace the sensor path with the package temperature sensor on the target
-+system: the example assumes ``thermal_zone0/type`` is ``x86_pkg_temp``.
-+Temperature and hysteresis values are in millidegrees Celsius.
-+
-+Make sure preferred cpumask is not claimed by a kernel user.
-+Start with both CPUs preferred.
-+Stop any existing thermald service, then run this example as root::
-+
-+    thermald --no-daemon --ignore-default-control --poll-interval=1 \
-+        --config-file=/etc/thermald/thermal-conf-preferred.xml
-+
-+On SMT systems, control all siblings of a core together when the goal is to
-+idle a whole core. CPU hotplug can change the preferred mask independently
-+of thermald.
-+
-+See :ref:`sched-paravirt` for scheduling behavior and
-+``Documentation/ABI/testing/sysfs-devices-system-cpu`` for the
-+sysfs interface and hotplug rules.
--- 
-2.53.0
+>   void set_cpu_online(unsigned int cpu, bool online);
+>   void set_cpu_possible(unsigned int cpu, bool possible);
+>   
 
