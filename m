@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407870;
-	b=5kdxNYGiJcHOfLIMPcEfVC6NqiE2/K/VEcchZfozX9uJYlRA4om4YiSx2j1UgMzKaNag
-	 NQOsK8TkluOx+crXlwvdatXkzbFTgk7g1pNMrQIEjKDn4kWDj16mAOe7DDnLKMxJCMt+U
-	 C33Ubaz9au9NH5CMa0Ys/fjfjVXK2BJxKNsVZJglULXRCM1blrpy5Z7Ab6EEZG+7HQ7YN
-	 POx+CqhHGax2KUuFHA0DvHWaJ8veA86gxhdH0av+VI7z0zlrd1n1QCNsaUihu+V2ua5n6
-	 lqKFht+cHlytP1DFk0oEr1aD+bBrHD47VvS2auQBisrf83jssvhaoXYogYnAYQOHg4w==
+	t=1797409492;
+	b=ZqU3Iu5lKyO0pvuMT1qp8zXd9eAOOEOOQ/hPtStqMv9cdaxXslMIKYvsLqYznwk1SOsv
+	 HZ7Pf3xsNdRlXayQGDCxYxgIamSCH0+XH+BHHdZroZIiV45WpYBJ4qBbSlTm7y5YMUd2K
+	 6yEOSscwR8Qw+dK375llcng1zYrQhPflrbCxf0NN5dFr+qg6sL61PE98mn9o7pxp/S664
+	 c4Um6dZ/oEyiM1df+JocVHJ4MpXbKUrxedJLywv7xjT7sQLCYy76B/f8h/ai20nN22hO9
+	 Fe3NaHu0P1L2JjAuyksQZW4k6Pgl9kvrtLXeQU4q2Edv0m6J5N4X/RaCdD51avDJcqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407870;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lEP796vbmLY//ak9Za3JT/kHF9jPcIgvbtQ5E0I/sj4=;
-	b=fClvo2qE2R4iWwMuAc40m9Fg0smXxl0yr9wLpluX76qI7enz/+G5ZhA4V2h5OZjTi/ag
-	 EAg3le2Qo8Kyt2rKqdR9+83x/qHT03MN9fua6V4DIinc1lEuECvcmdjM8ZQL1mCsWCcpK
-	 +28V2omAm9CBQLWxUnz2h3kK+auj0BiNDD2EofM+RAmbG+n+xkkHCYAWC4W2CioEqzVc4
-	 F/K+Q8dgGjE6iHk3+x6IDUZ6V3WEMSv8FJFzvBw+JZbqWD7YrR1bDeLmg8PeSn/+K0Rhb
-	 sClpANZbpel2r3FOnwDAnH2aftK4g01xTPBH7x4iG6PcfkmHLQQ8e2qMBpxX4z8qLGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409492;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zdLD+g3eTwBN/MRAslDdYpLcFnkcCYbeztUr5h5AiNw=;
+	b=0j2ShDKRAdKVftKcSofO7Qh9zV9NJ8EHnHVBTc+SU0MCGPDwoF1Ya8ymtGOJR1dfvZSe
+	 UR/THXpTRJksUZ35e1YSpaUphYmVeOrfXKeel3ew1nE8r5SwVGyWzuIwv2BJCqGX/jZRL
+	 ZYT4gkMSegVS/VwMP/g5nqxHBZb/sozMrj+/2cmUlYsxnRqaGp+40U56NLYi/8zUh2A4z
+	 b/5+MMZ0vDe5QAwGuX5AhufNr/S6FH9mlddGa742nsC707UgrPwC31OpetcNBttcVj1b7
+	 HAvD9ErD1Mc7w2rVPY8VeSnSkby34P9p0L7Q21MKUYSCQN3bBNWY0CWqkWOKadZQYCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GXP5zhxq;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVkuastM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9FF606A31D;
-	Wed, 16 Dec 2026 07:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 213D8606A31F
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 08:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=GXP5zhxq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=lEP796vbmLY//ak9Za3JT/kHF9jPcIgvbtQ5E0I/sj4=; b=GXP5zhxqSUKfcVYex+DWlUfexj
-	o1quAsPnqTkJ5mmdrPAiqlItyuGeI6id7AF4Wu2ZF0XxUweUL10UcrgD9D+OVEMHP2xw0aQaR+RNf
-	E6BORoAUU2A9uipcESUMMCeQcTBIpL9UDVJG6yBP+454igbrXYn2M31dI8dvXxr3rTfe54lecmCN6
-	fZSydJAPOu5pzoQgd2X9CYWLzCF5Kbn9A6sQliDxfcH0HqavYPxInP9dqtoyoqWd4CXhvVhOkARVu
-	0PcfZrP51WOaCJBLOK1OKKzUIH/Jvg4rstWFfrOnSFcTjHs9BI27DyhbB/vxCUC4Z9VHDs6orKDUJ
-	QiKIy1tA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdjtJ-00000006qNh-0ooH;
-	Wed, 16 Dec 2026 07:57:37 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 1AB31300462; Wed, 16 Dec 2026 08:57:36 +0100 (CET)
-Date: Wed, 16 Dec 2026 08:57:36 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Wei Wang <wvw@google.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ben Segall <bsegall@google.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Fushuai Wang <fushuai.wang@linux.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] Expose writable interface for preferred CPUs
-Message-ID: <20261216075736.GF2160990@noisy.programming.kicks-ass.net>
-References: <20261216040428.1945148-1-ynorov@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVkuastM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B711A1F00936;
+	Wed, 16 Dec 2026 08:24:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409491;
+	bh=zdLD+g3eTwBN/MRAslDdYpLcFnkcCYbeztUr5h5AiNw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GVkuastMVElfy9z7kLXMJTSllercSpTttygvcSVYWmxxv7Q8FeREpu+r9GLk2qDk4
+	 +Z9p7Rbq9lmGOoKkjzSp0zAtDwDymZ6FdPPvdomtY46u7a3nfMPe8OzENqBz1ycvoI
+	 khYG5XWLal2SPShzPYNf20AA1ZAam5iD5sGuZnhpn/+CCxZG573GLQWKO9kTKKuafR
+	 lotun16Dpr9P3zoXQKHORPzRhdpVoYJvGwcsWnrlUfklBNlaGyBp6AWgXx3IOcVWKK
+	 REH6mh2iip8V04uUakBCluPPotwzsuiy8qikWU3mgYtNKIcIquckhqhatE38oAKIEW
+	 FrScCaIYRzLNg==
+Date: Wed, 16 Dec 2026 09:24:47 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev
+Subject: Re: [PATCH] devres: honor __GFP_ZERO in devm_krealloc()
+Message-ID: <fbxqgoit45voteawc57ls5ct3dfdntk5dj32nb6dxlnqei2zsw@nzq7m24dzopd>
+References: <20261209-devm-krealloc-gfp-zero-v1-1-f5cf568ac93d@oss.qualcomm.com>
+ <DNGN8E08CQGE.1CA6MRPRCFDCI@kernel.org>
+ <axqrzU2Tx673dN1Q@ashevche-desk.local>
+ <DNH4OG3IJSCS.3A2ER55A8ROGG@kernel.org>
+ <ayHsHKWuMF9Uq136@ashevche-desk.local>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -99,15 +63,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216040428.1945148-1-ynorov@nvidia.com>
+In-Reply-To: <ayHsHKWuMF9Uq136@ashevche-desk.local>
 
-On Tue, Dec 15, 2026 at 11:04:22PM -0500, Yury Norov wrote:
-> On top of tip sched/core + [1] and the follow-up patch
-> "sched/core: Ignore CPU preferences before relaxing task affinity".
+On Wed, Dec 16, 2026 at 03:40:44AM +0200, Andy Shevchenko wrote:
+> On Thu, Dec 10, 2026 at 03:38:33PM +0100, Danilo Krummrich wrote:
+> > On Thu Dec 10, 2026 at 2:40 PM CET, Andy Shevchenko wrote:
+> > > On Thu, Dec 10, 2026 at 01:58:16AM +0100, Danilo Krummrich wrote:
+> > >> On Wed Dec 9, 2026 at 4:51 PM CET, Bartosz Golaszewski wrote:
 > 
-> The preferred CPU mask allows the scheduler to respond to external
-> pressure by concentrating fair tasks on fewer CPUs. The steal
-> governor uses this mechanism to reduce vCPU demand when guests
-> contend for physical CPUs.
+> ...
+> 
+> > >> There have been quite some follow-up fixes since then messing with kasan tags,
+> > >> etc. (see __do_krealloc()), none of that is really straightforward.
+> > >> 
+> > >> It's quite unfortunate that implementing devm_krealloc() on top of krealloc()
+> > >> isn't straightforward either, due to the node update that is required.
+> > >> 
+> > >> There are a few options to make this work that came to my mind, but they all
+> > >> seem rather undesirable:
+> > >> 
+> > >>   1. Bring back __krealloc(), which was removed in commit 1c948715a159 ("mm:
+> > >>      remove __krealloc"), which leaves freeing the old allocation (if any) to
+> > >>      the user.
+> > >> 
+> > >>      It was removed because the last user went away, but I personally find it
+> > >>      rather abusable.
+> > >
+> > > But __do_krealloc() doesn't free memory. The user(s) of it does.
+> > 
+> > Yes, this is exactly what we want: devm_krealloc() would use __krealloc(), and,
+> > if necessary, replace the node and then free the old allocation.
+> > 
+> > >>   3. Always reallocate, even when shrinking, with the obvious downside.
+> > >
+> > > This makes sense only if we pass the page size boundary (or rather switching
+> > > slabs) either direction. Otherwise there is nothing to do except optional zeroing.
+> > 
+> > There is also the KASAN bookkeeping. Even when the allocation stays in the same
+> > bucket, accessing memory beyond the new requested size is an out-of-bounds bug.
+> > 
+> > krealloc() updates the KASAN bounds in that case, whereas devm_krealloc() does
+> > not.
+> 
+> True.
+> 
+> > Being able to use krealloc() (or __krealloc()) to implement devm_krealloc() is
+> > therefore desirable.
+> 
+> So, the bottom line is the best fix for this and other potential issues is just
+> to move devm_krealloc() to use one of the existing *krealloc() implementations.
+>
 
-I'm going to keep NAK-ing this.
+I have a thing in progress, I should get to sending it by the EOD.
+
+Bart
