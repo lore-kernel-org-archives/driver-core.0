@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442861;
-	b=KbZewrQVH7EJCTh2pKwXCH7m0gVGBaMAJisu9PD8c0JpmP04Xjt7S99OSmfZK/e6y/2r
-	 oy/T7gALfAxBhJCdiaZVE1xxbtFs15515tWO96FAtoTWVVgDKYofSV8Uyr6SBg7Qofao8
-	 RiKmlcz62PLvPSn/yrZ6UiYps9qBZWGK1/GVGURnJAWfLuGvcLfckHqwM9KI0lgESCcfT
-	 eZKYD0+a5ZR0w0/0lH70wD/JVo6jPtYz5HEQta7JLxxRMjv0g6bJNi8CHvi4WmXII2yNI
-	 HTMqRMIEbsrux5hvrSXzFE9s2nWBEvbjlq2am17zcuNz/Wa4MDExVi8YcBZM6idF1aA==
+	t=1797442868;
+	b=j7/wJwZUDGXI4ztLCgsjtgaK3wXEZr0zh6+fZdKRiKjhI00XWxr/5hOxkW7/kWBvjYRw
+	 22nphYUx40Nuh4lXJdokMwUp0+YvhIiteiy0e8PX6DyE08GfrN4RSzBLVaoLmodLlGUQm
+	 2b8JfwHFN5H0maa8m+aOesZdfh/A9JRTYDg8pK1tPS4wMnzSaRafT3v7E41fDZuaJnIpC
+	 zUxiSbtO7RYzAR1xwrEsOobsfUMwzSQ8sZ1azQSepLe+DysovjEl++finUnAWP0oIww1k
+	 KdhChk2qfIDbNCGMNAOomyIPk6nn4ZaTHaTVEFuFUmcBhIhm6eYlVMS9vPdjslKow9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442868;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=bdq3RiqEhFNfYMZF9rhI6uxeND8cneaW4g/TxdSUBbQ=;
-	b=nfHYQeULJCw8qo2dx0PlPodu17kFVEOAyZvM6dJlrD8pooPAQrPSeONylvycq6yW7ysA
-	 WUyaZq/HKCMcdbASfNNgYfhRMfI48jJyk+s5Bg+yoqgTn360x7CWpZi0fs6ihM7B12Q/b
-	 8Tcb9EcBe5nHwVEQrpYHQJ4YHldfbprDyjvMJxyrwfkw4DnIz4zjaw0PYqwKK6aJBeqlI
-	 svfF951AfbNB8Jnh62s5zQoqsSGgUHyiRpwzfR4h+ftxr7nMrT6J0UeMdOtcUXBfNHwKL
-	 5SFKKl+S9nxSveMcrc/zopQgeba3HDp8TdBWmHfjsAk2lOH9MJUTMVUpasU74mEm5Ng==
+	bh=c+pH8EYy9vIv+vAAGIz/Q2BMv0yn8633OPbItj2Sghs=;
+	b=T/SjU8wA5gfZKY8TmeXj7lGqzWZDYrRSg/RwUJgt+D1sIerCgIChGSOz8iueX0Qmv7Dg
+	 rdEE5FjlET3Qz/fs9c1d/6Qs7VOxi+4XUPKsarpfo8C4IOq3UikcdVIz94Ew2luANer7n
+	 ZGF4DoWO3x7c0huhhn9Q9SvO3IRY6yJDvh6ead35RFN6xD0JcOd09Cq/qWkyyhzK/n+jE
+	 6akrU/WhetHaieAeqY9JJk7IX2QmpBeimWqSxAAhe3gjXgvqSozX1K1mzLmQPirRvI4Ze
+	 q6KyG1lEilr3sGnhzyB1SAQ/fkAON/7UVQwLl+D4Re1lByehx9Fkrur4/fvI8BuBHjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTcG6CVo;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BVApLTs0;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCF8606A320
-	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCF8606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC02606A324
+	for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 17:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC02606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dTcG6CVo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BVApLTs0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442861; x=1828978861;
+  t=1797442868; x=1828978868;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=bdq3RiqEhFNfYMZF9rhI6uxeND8cneaW4g/TxdSUBbQ=;
-  b=dTcG6CVo1GviQfsYYYtV8hrFcAF5Y52/TYvDFOeM2szN8ckT0eNSERDA
-   y8A2kPf/UaP2O4kVC0J5DPv2dIG/UIn7j30EX2VmPbqwFKMKmx0VEbmuI
-   ZLvXIExB8zY4/6yyp/AxFw4Cs3q71Gjl10XldM6H9mxPRylINDS9QT4io
-   DnKvWy3vyXXRoeWli7SBcnSIs6ZAEQr8oOq1e32tskRKx20oEMJmeLVlg
-   neLdpsY3Nerg6+wF/Y4e5im8cZUfxlTRdGz4NtJhcdeP6Kzvh/suskCTX
-   AkvPF9iBBqv3sXeH242B+ZHcvlBXt5lP6On0h+ZGJ01Kb73q/+AkjsdPf
+  bh=c+pH8EYy9vIv+vAAGIz/Q2BMv0yn8633OPbItj2Sghs=;
+  b=BVApLTs0eE+wJBV6LprdADenmm/jlVKS4NGSMn+WupsLmpNdngSkheIp
+   CW13Dv/O70JY4JTaB2RfOKXOyzB4eKx3WFj45r2k4nvLp5xmCv/ow354A
+   sjXvKWv47AH6Wywxt7JGgtA4f6Nm/KthljwdQ0faWGkfC2F1KjG3NJDjI
+   XEnZFJ7MXFM1Ayuh7IxR0JZzqjAqX9K4IoIsI98U1UgS9rt1it9nnWBgY
+   mT74iQ35mvMRFLw2g6EnBe+zqNBrvk4mRsbF/QwTr1r1StQWNgLcKjoTH
+   DEqfdsHwlh9qldJwt40TR9ahDHHnf8oopckqEvAuomkCsO823j0vJmucF
    g==;
-X-CSE-ConnectionGUID: tZ23Z1BjSl2i2qX47r9csA==
-X-CSE-MsgGUID: +dzUAlxwS7OrwT3qwlBB4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551146"
+X-CSE-ConnectionGUID: lIzynvcYTKKug4ObUh0N9w==
+X-CSE-MsgGUID: 6zg8giF+R5eubBHYzzU4Vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551173"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551146"
+   d="scan'208";a="6551173"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:00 -0800
-X-CSE-ConnectionGUID: rbuokNfxQierBlrGkyQxLQ==
-X-CSE-MsgGUID: podhuQAHQea0Mxea3TfRVQ==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:08 -0800
+X-CSE-ConnectionGUID: 0QAfEQPyQCeemEVQ6Tuv9w==
+X-CSE-MsgGUID: 8FaPhE2ySmSwxIRR0vau+Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517085"
+   d="scan'208";a="17517183"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:53 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:00 -0800
 From: Adrian Hunter <adrian.hunter@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>,
@@ -93,9 +93,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	driver-core@lists.linux.dev
-Subject: [PATCH V2 06/14] perf/x86/intel/pt: Fix throttle NMI racing with event start and stop
-Date: Wed, 16 Dec 2026 19:39:50 +0200
-Message-ID: <20261216173958.102826-7-adrian.hunter@intel.com>
+Subject: [PATCH V2 07/14] perf/x86/intel/pt: Zero-fill AUX samples with no AUX transaction open
+Date: Wed, 16 Dec 2026 19:39:51 +0200
+Message-ID: <20261216173958.102826-8-adrian.hunter@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
 References: <20261216173958.102826-1-adrian.hunter@intel.com>
@@ -111,106 +111,90 @@ MIME-Version: 1.0
 Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
 Content-Transfer-Encoding: 8bit
 
-Since commit 9734e25fbf5a ("perf: Fix the throttle logic for a group"),
-throttling a group stops all of its events, so an Intel PT event in the
-group is stopped by calling pt_event_stop() without PERF_EF_UPDATE.  If
-the throttle is caused by a hardware event, it happens in an NMI, which
-can interrupt pt_event_start() or pt_event_stop() for the same event.
-Neither of them is NMI-safe.
+An AUX sample is a copy of the most recent Intel PT trace data, up to
+aux_sample_size bytes, added to a sample of another event in the group.
+pt_event_snapshot_aux() must only copy it while an AUX transaction is
+open, because otherwise no reference to the AUX buffer is held.
 
-For example, in full-trace mode, if perf_event_stop() is stopping the
-event to change its address filters:
+With no transaction open, pt_event_snapshot_aux() hits
+WARN_ON_ONCE(!buf) and returns 0.  perf core has already reserved
+data->aux_size bytes for the sample, so perf_aux_sample_output() also
+warns that the pad is too big, writes 8 zero bytes, and leaves the rest
+of the AUX payload with stale ring buffer contents.
 
-  pt_event_stop(event, PERF_EF_UPDATE)
-    pt_read_offset(buf)
-      NMI: a hardware event overflows and the group is throttled
-        pt_event_stop(event, 0)
-          perf_aux_output_end()            the AUX transaction ends
-    pt_update_head(pt)
-      buf = perf_get_aux(&pt->handle)      returns NULL
-      buf->wrapped                         NULL pointer dereference
+That can happen because a PT event can be active with no transaction
+open:
 
-Depending on where the NMI lands, the result can instead be a WARN, or
-a second perf_aux_output_end(), which drops the buffer references twice.
+ - between the stop and the start, when perf_event_stop() restarts the
+   event (address filter update) or PERF_EVENT_IOC_PERIOD is used on it
 
-The PT PMI handler avoids the same problem by doing nothing if
-handle_nmi is clear: pt_event_stop() clears handle_nmi first, and only
-pt_event_start() sets it again, when it has finished.  Make a throttle
-also do nothing if handle_nmi is clear.  An ignored throttle may leave
-tracing on, but that is harmless.
+ - after perf_event_stop() stops the event without restarting it (AUX
+   munmap, set-output)
 
-However, pt_event_start() is not always called after pt_event_stop(),
-for example if the event is already running when it is unthrottled, in
-which case handle_nmi is still set.  So also clear handle_nmi at the
-beginning of pt_event_start().
+ - after a throttle in full-trace mode.  A full-trace AUX buffer is not
+   meant to be AUX sampled, but pt_buffer_setup_aux() does not prevent
+   it.
 
-Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+A hardware sampling event's overflow is an NMI, so it can land in any of
+those places.
+
+Fill the reserved space with zeroes instead of warning.  Zeroes decode as
+PAD packets, so the sample is well formed and contains no trace.
+
+A throttle in snapshot mode is not affected: pt_event_stop() without
+PERF_EF_UPDATE leaves the transaction open, so that the overflow that
+caused the throttle still gets its AUX sample.
+
+Fixes: 25e8920b301c ("perf/x86/intel/pt: Add sampling support")
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org # c6df51779618: perf/x86/intel/pt: Factor out pt_config_enable()
-Cc: stable@vger.kernel.org # 265bb4ef75fa: perf/x86/intel/pt: Use bitwise access for PERF_HES_STOPPED
-Cc: stable@vger.kernel.org # 2e17bf3a469a: perf/x86/intel/pt: Fix stop/start with no update
 Cc: stable@vger.kernel.org
 ---
- arch/x86/events/intel/pt.c | 22 ++++++++++++++++++++--
- arch/x86/events/intel/pt.h |  2 +-
- 2 files changed, 21 insertions(+), 3 deletions(-)
+ arch/x86/events/intel/pt.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
 diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index a2386f62fabc..9ec21b4cf2c3 100644
+index 9ec21b4cf2c3..4a3069826dc0 100644
 --- a/arch/x86/events/intel/pt.c
 +++ b/arch/x86/events/intel/pt.c
-@@ -1670,11 +1670,21 @@ static void pt_event_start(struct perf_event *event, int mode)
- 		return;
+@@ -1788,6 +1788,22 @@ static void pt_event_stop(struct perf_event *event, int mode)
  	}
+ }
  
-+	/*
-+	 * Starting the event is not NMI-safe, so clear handle_nmi to make a
-+	 * PMI or a throttle do nothing until pt_config_enable(). handle_nmi
-+	 * is not always clear at this point, for example if the event is
-+	 * already running.
-+	 */
-+	WRITE_ONCE(pt->handle_nmi, 0);
-+	barrier();
++/* Write @size zero bytes, which decode as PAD packets */
++static long pt_output_zeroes(struct perf_output_handle *handle, unsigned long size)
++{
++	const void *zero = page_address(ZERO_PAGE(0));
++	unsigned long len;
++	long ret = size;
 +
- 	/*
- 	 * Re-start subsequent to a call to pt_event_stop() without the
- 	 * PERF_EF_UPDATE flag. Absence of PERF_HES_UPTODATE indicates that
--	 * perf_aux_output_begin() has already been called. This path can
--	 * come about only in snapshot/overwrite mode - see pt_event_stop().
-+	 * perf_aux_output_begin() has already been called. This path comes
-+	 * about in snapshot/overwrite mode - see pt_event_stop() - or if the
-+	 * event is running when it is unthrottled.
- 	 */
- 	if (!(hwc->state & PERF_HES_UPTODATE)) {
- 		hwc->state &= ~PERF_HES_STOPPED;
-@@ -1716,6 +1726,14 @@ static void pt_event_stop(struct perf_event *event, int mode)
- 		return;
- 	}
++	for (; size; size -= len) {
++		len = min(size, PAGE_SIZE);
++		if (perf_output_copy(handle, zero, len))
++			return -EFAULT;
++	}
++
++	return ret;
++}
++
+ static long pt_event_snapshot_aux(struct perf_event *event,
+ 				  struct perf_output_handle *handle,
+ 				  unsigned long size)
+@@ -1797,8 +1813,13 @@ static long pt_event_snapshot_aux(struct perf_event *event,
+ 	unsigned long from = 0, to;
+ 	long ret;
  
+-	if (WARN_ON_ONCE(!buf))
+-		return 0;
 +	/*
-+	 * Do nothing if throttling (no PERF_EF_UPDATE) and handle_nmi is clear,
-+	 * because then either the event is already stopped, or this is an NMI
-+	 * that has interrupted starting or stopping the event.
++	 * With no AUX transaction open, the AUX buffer must not be read. perf
++	 * core has already reserved space for the sample, so fill it with
++	 * zeroes.
 +	 */
-+	if (!(mode & PERF_EF_UPDATE) && !READ_ONCE(pt->handle_nmi))
-+		return;
-+
++	if (!buf)
++		return pt_output_zeroes(handle, size);
+ 
  	/*
- 	 * Protect against the PMI racing with disabling wrmsr,
- 	 * see comment in intel_pt_interrupt().
-diff --git a/arch/x86/events/intel/pt.h b/arch/x86/events/intel/pt.h
-index 700e1a915d25..135a03a21206 100644
---- a/arch/x86/events/intel/pt.h
-+++ b/arch/x86/events/intel/pt.h
-@@ -112,7 +112,7 @@ struct pt_filters {
-  * struct pt - per-cpu pt context
-  * @handle:		perf output handle
-  * @filters:		last configured filters
-- * @handle_nmi:		do handle PT PMI on this cpu, there's an active event
-+ * @handle_nmi:		PT PMI or throttle is safe to handle
-  * @vmx_on:		1 if VMX is ON on this cpu
-  * @pause_allowed:	PERF_EF_PAUSE is allowed to stop tracing
-  * @resume_allowed:	PERF_EF_RESUME is allowed to start tracing
+ 	 * Sampling is only allowed on snapshot events;
 -- 
 2.53.0
 
