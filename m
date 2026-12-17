@@ -1,77 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487930;
-	b=3CQlcuR1kImHQIK/BUtbyLIDfi3sc4xWsPLum5qJtVu3N3bwDkIP/5zSR9/yst8cDQVZ
-	 i2SUKeETcfdd6nAodMIHxUUbxF8Xqq8sAXGDCncetvu7AjLBdmvssjPlNiNGXLIotR2HJ
-	 yPqemN7Rg+7IG0Zu4Bgx4EQkvhgQw0MhCIdgU9WcyxCzGuWcn2rFiREeSyJWr/8PbMiXB
-	 2Pxmv4Eud2YxDB8lKNHbtcAYsHvNLseHIqzwE8PivjMFY8nSJBjEog3fGqafpRDL9utpf
-	 pUKErYL/YAEm5FzU6BAheT9HFiyEqb6Yo0FGoKCDf0NaOZiSAMcD37soEJwhyrP3Uwg==
+	t=1797489390;
+	b=zW/ISi0C94MZYbze19tPItLaZohQkHOXDl65O/e9gDwaHUE4+X4mldFyxTcw/cXe7E5m
+	 xxCUD43bg+Jh3p2IGCESFbk8y/E73DoEZzome9ujNdGTWZf8iyOQOTvxPxQd/YZ6ZNoXr
+	 6i5p62td3JR+ZAY1dqEEQR5sKoK/QrriLl39T6/ZU3r3b/7ntwmSEmOWbIlI7svaRRtP8
+	 GJW+9+3F2c2uIi/qpL9Tp0jYrTkFJar+ZXlxu1NWrRF3l9fKV6VhBgMrgrrlqbgthleg3
+	 L8wXgpGB1UZw03dtpHu0ZdL42kI/PQ9wZNaBrNt8kwjhVN0R4W7swbPIU4jpQZXR34w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487930;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
-	b=s4uqvdbsW/8gVYL4I3Zlpn2uy1ria5nWBdEH4WX1uOHZ8viKsLI/G9hfNl8T1TK9OirJ
-	 KNytflaUb+oe8sXSFsB0dtmSoupIpWEGvoU5aVCBNvJI7x9o6szwumlfp9n1kXAeFJyYu
-	 iW4zKM4jTfKSSkSf/tPt/lTzFIV2mZBh3McRNVIPduBuXB0Hi5L69+YCSzNPNXXwXOb2b
-	 KMwwbE51d50k9k74VkWeSJ+gsYhN2Bh9zbUC5Kys10P2utcA7QbVd2DYUkrjFdCQrdstj
-	 z8QQfRL1Xq+Frnygdt8WjQKw1FoXV9d+eiC0AtpDAmaKVQcZ1NRk5QdemNp8AISjn+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dqFaZ5ueql5AsSE/8EWhQLp25K7Sslnvwcq5pC+hXLA=;
+	b=VTjovnTDhfmQ/E+qv4kv9EzweKrkXIiZYBhf8NjBDeIG6XJgm76LbtJ1l+3ydg/8RW9q
+	 6Nlc37PiXPI/YQGtQIFHavlgROh8RzRsnVViLx5TLM946+58+BQU3/xiQcVEsfbffZ9nx
+	 iTArj5m+Brg1weqvbag2bKmnajk6ryssP99hJOE60Icb3vNzk7WL2XxKOq4kwAPGZ7BXs
+	 f6YrQjXWH9HG1f0Fp05hlnd14IrHwjjXHqIhxRDswkCMTj6s/cM4H9nVOTPP5BlImA72N
+	 9FAH6owYkcq72S64xomgbENwDELC8eheHW9hQRn8A+gqQd31cMuQ5FY5tBjyU8WYDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TMXFjDxU;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602B2606A31D;
-	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECCB606A320
+	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 06:36:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECCB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14E21F00936;
-	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797487929;
-	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NkDZs4dk/HKSRMzWIuIcZRVuzYy+O+6gUclRBWFpajyNNGBdWnar14Somei5Kagxj
-	 QLBdC4XiQJ4Oyb3Rks2i//3wteq1ofk11CBpC/MtQ0XuRMPdTn1TwX92kJ9nmMYn5j
-	 LXV5xWgn85xEcum9ZFe0QA6v0mmgATmVYxe7L2ov6wo1VwLSFOrdumefZhl7C6wGHq
-	 pvztPKuF722+s7/ESOyKDGZBXz5JVGUb4TgFunQj05QYvxNGSX3PNU2bzEKTQEV6Kd
-	 UcE9vMrKsDJ+ENoQebamQsod7fU4en7pT+VPCF6/4PfXHnLbbCvX67KKvykI0zRV9Z
-	 7n6edlrA7DbYg==
-Date: Wed, 16 Dec 2026 22:12:09 -0800
-From: Kees Cook <kees@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Alejandro Colomar <alx+linux-hardening@kernel.org>,
-	Alejandro Colomar <alx@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-hardening@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	Daniel Scally <djrscally@gmail.com>,
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TMXFjDxU
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so193495a91.1
+        for <driver-core@lists.linux.dev>; Wed, 16 Dec 2026 22:36:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797489389; x=1798094189; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dqFaZ5ueql5AsSE/8EWhQLp25K7Sslnvwcq5pC+hXLA=;
+        b=TMXFjDxUm7cmG81xL0sBoGwOoVefs5hetqQt/moID3OL6mmjfYUR5XunJhf5Kp4ZRU
+         0xnhWswuYFVg6maR61PCL7NxfCJvQcOSKSaYYO+crgfhURSuOLcmfaJe6fbuk0F2TSoI
+         wr1nF0wvlXCCpvfiS1urBEFobDrt+5bHWIaY4/S/J4CQtw6IJ7H1GXMm8AFBffOd6IDb
+         dvQ5iIq33Vy2SwDlP6i3XeWOXugAnSbmm81wqOkNbmeK6q4pfNYZWr0rkZDaNaDzPTAe
+         kJqbH4tAZG6LDzfQUUnQRvmSvAhRwvOHsBwLpcLyfboJVoERFqhheqRF/rRNOjA9uV9W
+         67kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797489389; x=1798094189;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dqFaZ5ueql5AsSE/8EWhQLp25K7Sslnvwcq5pC+hXLA=;
+        b=EKYaFDttOiUM6W4qMup3W1QPtYR7aghKzwZORb/W9rpIIvedp0Ppo20jxM8rxUbCsb
+         7PNcKHG0Vtc6Z9SKjEqaF1nGkq76DSh0h6pm3y0YZZN6rayCl1kktPsOWVCbxRFvA1Kh
+         sXr5G26NIkA1tarBt9HbJzecTNeD1wvX5Z+fF0N5OGZdAEwqyLzvrZEbAuoDZ+EkLOOK
+         Nb2eqe7gZHPKHp2oylU/zeTZghW5e1imoqNpT2F/tWf9J1jNL86gwRWYFoEuvs7At/7y
+         cYf3eyIF8s5E1PQbhbJ+W0wJfdKkwQ5s84oeTTTXdYuuaSXV33uySV9P4rKbbE0/9cvR
+         kGPA==
+X-Forwarded-Encrypted: i=1; AL+hErHurz/jvFMCF/jBUOHRHdGHAeWaLfp8UbAaQ6r+YGap9vFP8GHkajUPWZ9PFgtFIoYY5KcocvubaGKMUA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGFaGknYM/UgqS2Ahx8W+oL1rIalsY4gxa6UFWWUIg9UY/IzswF
+	Vzicj6ZCB90ezZW8RlBSzMkoU2kwG7bsII/zbeYLncuCTnlZ8ElD3VRhwfmVQozelZY=
+X-Gm-Gg: AZFdTZdmRnh37XeDu1K1/165KNMde3ODZI1VtlcPzU4Rj5vYT+hh4tY7JHA3gb1gyx6
+	JoOORVk3kVS4TOMPK8X4uKTdHgLw1TcDvctZWf39+V3RmtED4Awomydjs7eAxEa0wxYSHv3cphW
+	FtAHU3oJikWaDVRlw3c7QUs9H9eTPgNfijnORfuX340WvyEFiqJ3lLepRK23uIlEpSu1epuwRMj
+	VyeILgXP/vL9uOpFjB+7Cj4CuTFOTv5HGAFyBdQfV3N+i2PCac01XghJhIizcT6kDYSGQdwXwT6
+	F2LBByq4vC+OAJx4Dx6PUKSjJRgkguyx0EWaPUIXdJ5BOCVIPAQSMwEyV5owojRRRAur8OWrUAm
+	rS1qGNJmacLBOtVDtRWdrCeNg4R+UiSf3m/qBXblq8UmUVKw+p2AUDUcjIoOLmTp8uH/bJyWSup
+	l88uuMlT4+9kcJuqSsflu67PVtCEbat0zNRI2OLM361iV9kmdVFZ88LAWVfIPXqA/efh6dwNzUt
+	9QyVpjM+3sCMMF+ow3yES8P5ZeGRP9vTAZFlQIV0becdisVNfGvKyYB9VoVYZp3TzcycR6QD5BU
+	BjySVl3ZKkhwR3qDDPzqwdGL5CAoBi+SxfbEY4mVqw/FEMHTboI=
+X-Received: by 2002:a17:90a:e7cb:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b97001eb94mr588424a91.59.1797489388510;
+        Wed, 16 Dec 2026 22:36:28 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2b51sm7325270b3a.28.2026.12.16.22.36.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:36:27 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:06:25 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	Jie Zhan <zhanjie9@hisilicon.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Len Brown <lenb@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <202612162211.49F25A7F0@keescook>
-References: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+	Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Subject: Re: [PATCH v4 1/3] cpufreq: fix policy max not returning to
+ non-boost freq on boost disable
+Message-ID: <ayOC6RNMwOiQAXEE@vireshk-B250M-D3H>
+References: <20261215-schedutil-boost-frequency-handling-v4-0-815d46bee40f@oss.qualcomm.com>
+ <20261215-schedutil-boost-frequency-handling-v4-1-815d46bee40f@oss.qualcomm.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,23 +110,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
+In-Reply-To: <20261215-schedutil-boost-frequency-handling-v4-1-815d46bee40f@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 12:25:32AM +0100, Danilo Krummrich wrote:
-> (Intentionally dropping In-Reply-To and References for visibility. I noticed
-> that some replies reference both the v1 and v8 cover letters, causing some mail
-> clients to thread v8 under v1.)
-> 
-> On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
-> > I think it's not clear from the cover letter what the merging strategy is for
-> > this series. I'd suggest an Ack from Kees and have it go through the driver
-> > core tree but it's not explicitly said anywhere.
-> 
-> Kees, if this is fine with you I'd queue this up in the driver-core tree.
+Hi Ananthu,
 
-Yes, sorry for the delay! Go ahead. :)
+On 15-12-26, 14:11, Ananthu C V wrote:
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 48b2ccaa8c0b..80c3f6b8c3c9 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
+>  
+>  static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+>  {
+> +	unsigned int max_freq;
+>  	int ret;
+>  
+>  	lockdep_assert_held_write(&policy->rwsem);
+> @@ -596,7 +597,16 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+>  		return ret;
+>  	}
+>  
+> -	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
+> +	max_freq = policy->cpuinfo.max_freq;
+> +
+> +	if (policy->cpuinfo.max_boost_freq) {
+> +		max_freq = max(policy->cpuinfo.max_base_freq,
+> +			       policy->cpuinfo.max_boost_freq);
+> +		if (!enable && policy->cpuinfo.max_base_freq)
+> +			max_freq = policy->cpuinfo.max_base_freq;
+> +	}
+> +
+> +	ret = freq_qos_update_request(&policy->boost_freq_req, max_freq);
 
-Reviewed-by: Kees Cook <kees@kernel.org>
+I think I get the problem now. I think the problem is only related to
+software boost, where cpufreq_boost_set_sw() is called.
+
+What about this ?
+
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 4332cb114070..40f0456d025b 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
+        if (!policy->freq_table)
+                return -ENXIO;
+
+-       ret = cpufreq_frequency_table_cpuinfo(policy);
++       ret = cpufreq_frequency_table_cpuinfo(policy, true);
+        if (ret)
+                pr_err("%s: Policy frequency update failed\n", __func__);
+
+diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
+index ea994647abc8..1ee30d3d7ddd 100644
+--- a/drivers/cpufreq/freq_table.c
++++ b/drivers/cpufreq/freq_table.c
+@@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
+        return false;
+ }
+
+-int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
++int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
+ {
+        struct cpufreq_frequency_table *pos, *table = policy->freq_table;
+        unsigned int min_freq = ~0;
+@@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+         * If the driver has set its own cpuinfo.max_freq above max_freq, leave
+         * it as is.
+         */
+-       if (policy->cpuinfo.max_freq < max_freq)
++       if (!forced && policy->cpuinfo.max_freq < max_freq)
+                policy->cpuinfo.max_freq = max_freq;
+
+        if (min_freq == ~0)
+@@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+                return 0;
+        }
+
+-       ret = cpufreq_frequency_table_cpuinfo(policy);
++       ret = cpufreq_frequency_table_cpuinfo(policy, false);
+        if (ret)
+                return ret;
+
+diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+index be1eaa43aeb0..17beab6eac69 100644
+--- a/include/linux/cpufreq.h
++++ b/include/linux/cpufreq.h
+@@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
+                else
+
+
+-int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
++int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
+
+ int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
 
 -- 
-Kees Cook
+viresh
