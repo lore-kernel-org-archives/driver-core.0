@@ -1,123 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797505450;
-	b=AJN0SBx5g6W7efCOza+85Jy0R6z17KH1xFu+Jauw4f8vDv784M+oGOeFa3NnD6yqnT41
-	 HVkhJYLoVp6ffbM4lPkbh2GPLcK3h+3+tWo0Del9m0AH2Gcxt7EY6ckM/a7MLS386tuKE
-	 WCgP8CgFNYGfNuj3S+U/1LbEe9HvFSrd8HZZSS3g8s//Z/CWPJ439MRbI8VBjkTfE5Eyk
-	 1R0/xbIA6R7wQ4xSZyt8zt4cBunitoch7QD8gpXsHWqykjmU7WTLwM1+4N0GpRqGWM6FU
-	 sJ5Jt7T7LGEUwA4dqZeLZ0xxKfzSooUlV71FjHYRyZ9AiPbdyCQU70jscWcDQwOdLsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505450;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
-	b=tuTnDVVwiU/sZzx7ptbV0o7HQAg+tXoaB89sgNq7nQHmVXP1Q/HWxBNWoJgbtOvbd9bX
-	 E8GFegYcyV7yKQ3KDRPLJu6XqI/ysylOPB4tfW4cGoXUPWts48EAyOgd31Hnvul4iWRSs
-	 8gGAzhaqtdZ+4LYADULaKrbM++rf6q8Al4sVebJ9uR5yhGWz8JkacONLPSQbGfmLizhJu
-	 +TvkpxzBuVbvfpOf+XKchmdJIuZ6KyxRPV2cM57eF4+1DwkQuTGb0mp82hyqaB4R4XsmK
-	 pq2ZLoxzJl2TNHEk11oxEtkgTw0SBR8C5wy5gYOGRBKkSJPNtnQc8XEMlUeem5PuhSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aFTAaygD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Asv4amgH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797506902;
+	b=JcN9joRMd1U85IR8qQEx5ZJfkuPTeLeU9ZULb/C6yc1jDq7TJMkQrNW/WLGgyeBuRoVr
+	 6xBHv3vLIkOCyDv60xHbs8VFZhS3v4f+4kjDSVpa0+8z6duHyK4P69TDFF0OjeRGWBDgq
+	 TrMBIdT3IQNvmyWPjsRz9wTQHuFVBbf6wcHqpim1hoOQ+9tOkVp80SU2rVJZgBoWPrG14
+	 cU4kt5UPJy/WFB4BKUrDiQWfuPK4qESIFlWn0FGLeikrpmWepS9KKEe8ZMtYIti4Zo4nI
+	 dCdwk12w1MZLXopOgnmtZhWU+0AzdsNuP92HlRu+iRhq+bmbKQzG0lJtjcFnRFsORQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506902;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=F81RV3VFZPH3U/GRl2197O+OMkx9qDruCViPetCapn0=;
+	b=NYFGWHIwalrIpnUEVm+9k6ZaU0vYIEUT/609HWR9uUz8VLGFJZkj7cXnpHKqQpO7+Rwl
+	 QWSM+54DZGzz0RDC8js90RnARoeYrTffmDkp6QlVAHlKLtQn7faMJ9Q3MQd205kXbWNqm
+	 gneyOoWxE7BM1q2ASy6ZFjn7GdSM20g7EC3vH6kmM2BwxRq0kgXlOYKHYbF5GQV35gsrj
+	 oYQi4ZxU+bBxy0bECuVt/LuefR9LIhe+3pDbIgO0fgUnGaik0CBSaFL6sr1NV8t83TOma
+	 tVpelZ+QCPhyoPGCCz2C/nro+9gDrsLsg8lL0t9jmTusKyHkw1vnSvW2KjdEYYYAxnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTFwp5VS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A32606A33C
-	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 11:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A32606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0E8606A339
+	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 11:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aFTAaygD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Asv4amgH
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHAoM0c310532
-	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 11:04:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=; b=aFTAaygD+wk/uJF/
-	Y9WC+51lLysLEUGXHGNZyANqTf04lkmkoDucNmp1jrHZFylSo4Q+2Geb1GT4PsCy
-	TA6msA210zhkCCpCymAZOdDqANzYDesUU9LYSDsyfjusCRiwzfmrLv/2KyPXrYWO
-	yUPdJRLHe1SibfSGxD68SNYwL4sKitrTYw+Kv9JtlUr6iG43AqNCnyGO9dWZrGvK
-	mg6zM69ySTrrq5Eoh+ppIzCOgmkE2dX/tQSo28/cda1m4XfX6todWS9oaDP3xff1
-	Utl/sF4+8743ywojp+03hmz0hpD5r9VXAw/3gSpqhzl+gTW6FEDIqVG7XQB7HRUv
-	Skdc3Q==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdunr518-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 11:04:09 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so491872a12.1
-        for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 03:04:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797505449; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CaeiIBsmfbjf929BFj4m7ItSXweWRm8Rk4Og9LFzPqphxu5fFBo8a99N/EhqoixgrF
-         Kk00ENkBSAwC8vOiDKJ3m63MG/vBDxrFGjeUX3/H82BJthzRLPKJXT9y5Qo/P6Ui5QOu
-         bmeoJlg/3wWLxyzUGmG8T5FZyPd8u+iWevPmzRHwcqITz4WdlgeZ60vDNpB4g481hj2/
-         Ta213HyWZ7svpjgvoig2dCRarx+ZgtpGPWSCOCikYRU3GvkJ/xc7925RWbyBcppRqYpR
-         pfKq7g9/jVIdiH+SZ4liVHvcGIwEO51KquS3nJCDrLYVUudigJz1wjbjiWksO/FzyrLy
-         lFLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
-        fh=O6qm+A/hNtdwGH47gwSnCvT9nnc6LrxPHlx+8PtzqLQ=;
-        b=BzTj4eJTTECtL70Vm3D77nX6xoFmg5CbH308yYd70sxOX+ZgsX1wg+NRz/LJvFPKVc
-         tp5HlELeeD6HnKx836ZclZA+8jRhU891qi9YIpEeZQuN+uk/6LbcpkEMw7hKb5CnnMm+
-         MN8oMnHgXltwVzSJsZKx/oYatBXuh/VX6wHsPfR+dFunfIloTo6HKX4wJD+/3iK1KNnk
-         Ko89QYLCV7svR7ZrtMy/Juc6O5waWySCqr4oUr6ek2ghg72UoRU0MPrc2I1Sts9hwkUb
-         dZ3TRMzxToLstPnS6WqODW45bbGkVvGIOYsxVMYHmjR4sr537qzhvXx99CpYin8vRzb5
-         JM9A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797505449; x=1798110249; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
-        b=Asv4amgHoGK/KYPi2F9Qf9BQeg/GMDSvIrY+4k1vxsgqiX06yhnQwhJrpqVO5Jg7Bo
-         4sT28S4fNdr7IIR1xWNdGo9wFJ6Az6VI3LqUr2xTH0O7RKM45UylrqVveXSTSJG/bqW4
-         MpUFz6d6KyjgippqPo3AhkaPt/9QYrcleHvSg1ENWTch3N60P0DVaT7Hc6oYUPexpehg
-         Qft7t3ghCt/T+mUGktKzezY43ezZEqOJU6p4csE17qKbrgQDkG0wYMm8IeB1df286Yfw
-         eN+bTb+G5iu0/ppYsOzpARfYKsJ+fxZbGFkb8j1Cb8QlN+7+8VzI+cJWbp4ijun+nEjr
-         0DrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797505449; x=1798110249;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
-        b=iGseodRQX0+yJQAWSdvQWW2A7TzSxQs8vovQucwfd+ZBGrEWA4H41PaYYa2zxabdkv
-         umvS8UBuJQ9tgBvjshPR1Oz+3YjVufsgVxOX4KNCxiJbpmD6hL2IzfjpKUTPlaBEp+vq
-         MWWx2oAgT08lwcQWsRt9Rk6BIUh60gLtWTcdyQAlJ9XiIcnvgZZ7oDCRBnxFQtiU/aNF
-         5MR99u880TakXhWXTSHxUbbDd8nlXC4BvMFIRkE/nsDPL+ISMD6jSOFsnTJuNTtQ60cl
-         7lF4hc3WYko5dPzJ5wJXmvfoM+1izPHexrjjfJkoUgil4+F7IWjv+kSwuHhmDhIUCoVV
-         H9MQ==
-X-Forwarded-Encrypted: i=1; AL+hErHK27pQ+nx4zUq/8NrSttM/oKA9K7ZJNdpgbht3RGK1dntLOOoLZLMLJFr1TctleRiqWhF8TdYl/yrVig==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFVq8woEnhz9S68xU40Mk0IBmPfypQf1tFLTY2ATuoSqyzcy0dV
-	h04Dp7XkNLkJzwJh6p+Y1CVQ+1+5U+EqdJWHNOmC7n6CLY/3Aw0fDDEl9CJuFfUeSsy+YuJPCye
-	FjDsxkNmshC2XTxXvCFyUQzrIxA1TwaiB6+sjQMmapY9OePBfJzljqLS1TNxfpfPyGqcxHszYG6
-	JVNu3SbQhMuU7oEPNWclYLL+O9EWgG1+VVnHGrixHY
-X-Gm-Gg: AZFdTZcKO0PKZf8IRih7/ocIg1oNSf9JkM9lMK/HmTYdUJHPfl++bEVxDEeBu3wC0zo
-	GdVv+4WR66r9IM5/trBYb8JH2nts70p6qTLnxnPOdMP2rAM2zAafAQzLJAPCAEAKoS9lVyEMkix
-	Pr4JnbgPHwrM1v/07x5KvXwb1/0bm/ViezRDJiBi4GD2lxcGmpro1LI6+h07NCRsJ1LQiH
-X-Received: by 2002:a05:6a21:8a93:b0:428:72fd:63e6 with SMTP id adf61e73a8af0-429e58fd8fbmr1718774637.4.1797505448887;
-        Thu, 17 Dec 2026 03:04:08 -0800 (PST)
-X-Received: by 2002:a05:6a21:8a93:b0:428:72fd:63e6 with SMTP id
- adf61e73a8af0-429e58fd8fbmr1718754637.4.1797505448415; Thu, 17 Dec 2026
- 03:04:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTFwp5VS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98551F01567
+	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 11:28:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797506902;
+	bh=F81RV3VFZPH3U/GRl2197O+OMkx9qDruCViPetCapn0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WTFwp5VSKMwS63i1aukh7nVvAH819uttNhTShjgl1js1ph+DPkwcVJMiED9U+B13M
+	 CqTE1rzbFeypgV1uO10GJsjmfN3nN39HshozoYLbxCdwYX2jR9qwQVwiMGVM59dRt7
+	 hsckMj997wc3pVdgiXo0yXsimRv7Krr8RT5mOietnLe/73YNBrCNBEqwhK1t8Xoe5T
+	 eyIRePqDsjXFC8okax+cXJg77bPM7EzBeR3q/iVSV+VIpa4inTl7DfC+frjJFL1Uj2
+	 wkWSZwXRD3IB+vBQmFXZCqCLcZt8/HDyPCO6lg/aoHBs58BRJzxLJeBq1lE/uwuhCr
+	 PwxkS8yprOuzg==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c51a145899so531117e87.1
+        for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 03:28:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErELZTapiezVnw4d/5CToo1Lt17eZ5WyS02Wmo1p2zl2NM+MDbAq3148wmWd2TesS0kDoxg0Q2wKAlREfA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGj3iJHfpvO+W9tbZONyX+0URGNNr2zbt7yf/MfSu6rDf6nTZG7
+	QmEgDsNtlX2uTjcyTj/5Wdjl434UW7tg2YCBPLJXLH2gbUO3h/Dq3T15r+ISNjkXwy5ODaZ9Z71
+	YpnyVbdEBigF+67tm8dL/sUabgm4KIIk=
+X-Received: by 2002:a05:6512:3a93:b0:5c4:fd2c:2388 with SMTP id
+ 2adb3069b0e04-5c55558ff7dmr715625e87.27.1797506899613; Thu, 17 Dec 2026
+ 03:28:19 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -127,82 +59,1795 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
- <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com> <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
-In-Reply-To: <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:03:56 +0100
-X-Gm-Features: Aa3M54onpF-dFiyDy-AIWORoT_Ti4qQg5Ne7pXWyie1oi3OlACyfcwXZoXgaKxA
-Message-ID: <CAPx+jO80mWVdA_i65sb15DhrLh=2TLq7KcNEqsbbeOc2=euaKA@mail.gmail.com>
-Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev, Geert Uytterhoeven <geert@kernel.org>,
-        Brian Masney <bmasney@redhat.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261217105624.3301134-1-beata.michalska@arm.com> <20261217105624.3301134-2-beata.michalska@arm.com>
+In-Reply-To: <20261217105624.3301134-2-beata.michalska@arm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 17 Dec 2026 12:28:06 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0i8LH+J1EU0YDUguzrdVT-5gQNDG+QKjzdTkdvSjX91Fw@mail.gmail.com>
+X-Gm-Features: Aa3M54rBnsniAReEQ-8iOqRkk2xlIQeDTyvZeFPJ1KzUDyR7kbWC0AkI4_YldUc
+Message-ID: <CAJZ5v0i8LH+J1EU0YDUguzrdVT-5gQNDG+QKjzdTkdvSjX91Fw@mail.gmail.com>
+Subject: Re: [PATCH v7 1/3] rust: add runtime PM support
+To: Beata Michalska <beata.michalska@arm.com>
+Cc: ojeda@kernel.org, dakr@kernel.org, gregkh@linuxfoundation.org, 
+	rafael@kernel.org, aliceryhl@google.com, boqun@kernel.org, gary@garyguo.net, 
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+	tmgross@umich.edu, daniel.almeida@collabora.com, 
+	boris.brezillon@collabora.com, work@onurozkan.dev, samitolvanen@google.com, 
+	acourbot@nvidia.com, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfXx8rSfTRnLSok
- GY096l2AYKeqLneEeWy9LmUFVR+gp+3iRuFm05g5SnCsnKtft9/l4reWc36ENWajGeQmTgojdXO
- 5s2gyQagy4Y0/c5yFB5ADMPx5dsBVnY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX00cwi2NthgwE
- E5vUpIBNZBwbGCuT7y8gU9expWQAQWDQFFrwoofGxlsdMvDzcf7jiBbooU2BJC4opy5RiZVi1h4
- /FowcEBCX2RnWepgwWi64F9KsCHpd69MOdl2gQXkIENhZY5Go8qvSzVWSse1BUOaNzFShW460Pq
- OyPfYDRVZfqedQRseFkirCTBLhvWAF4QD/Uwfji0qZFgusnKkweWnQKpoTZEBIJxoutuonYb4Ah
- E7yFIvDGYYtBIWst1MGQc7NpwonrsRidp++mtj6npDptScQLqoAe3wNfrEjlxgrzaJtiTuHQbJw
- E26bj/K/3EpC0Dqu28LA/mvInoFkGY6zL9Jr7TpLptoiESRF894G2AeK2YyWLHBJiDuJ4G3aK32
- TXOKZOxiB69EgRDkqLLo1k8bT21Njvn/l8ENuopp5Y5iwWSCAkg3cKN11ve0h36x8eqhSujlKY0
- HYeSJjVEInXwE9M8mKg==
-X-Proofpoint-GUID: CWbrG-px_Llxl4LRAdMB6l3yhV7X8_op
-X-Proofpoint-ORIG-GUID: CWbrG-px_Llxl4LRAdMB6l3yhV7X8_op
-X-Authority-Analysis: v=2.4 cv=Aq97T+9P c=1 sm=1 tr=0 ts=6b23c1a9 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=MBQc39Y7Z1S76KaSq8cA:9 a=QEXdDO2ut3YA:10 a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 spamscore=0 suspectscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 impostorscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170042
 
-On Wed, Dec 16, 2026 at 11:42=E2=80=AFPM Danilo Krummrich <dakr@kernel.org>=
- wrote:
+On Thu, Dec 17, 2026 at 11:57=E2=80=AFAM Beata Michalska
+<beata.michalska@arm.com> wrote:
 >
-> On Wed Dec 16, 2026 at 4:31 PM CET, Ulf Hansson wrote:
-> > On Wed, Dec 9, 2026 at 2:25=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qua=
-lcomm.com> wrote:
-> >> Ulf Hansson (2):
-> >>   driver core: Fix race between sync_list flush and driver cleanup
+> Add a Rust abstraction for Linux runtime power management, allowing
+> Rust drivers to implement runtime PM callbacks (resume & suspend for
+> the time being) and issue runtime PM requests through scope guards.
 >
-> I think this patch intermediately introduces a potential UAF in
-> device_links_driver_cleanup() because it introduces a path that can reach=
+> Runtime PM is managed through a pinned `Registration` tied to the
+> device's bound lifetime. The registration stores driver-provided data
+> and a payload representing the current runtime PM state of the device.
+> Activating the registration configures runtime PM, establishes the
+> initial power state and enables runtime PM. Dropping the registration
+> disables runtime PM and drains pending callbacks before releasing
+> the associated data.
+>
+> Registration::new is limited to platform devices for now. A PCI driver
+> enabling runtime PM must drop the PCI core's probe-time usage reference
+> during probe and reacquire it during remove. That pairing needs work in
+> the unbind path; the registration's drop-time teardown alone is too
+> late. PMOps remains bus-agnostic because it describes typed callbacks,
+> while registration construction enforces the lifecycle currently
+> supported by this series.
+>
+> Drivers implement their callbacks through the PMOps trait with
+> separate payload types for the active and suspended states.
+> Typed `dev_pm_ops` references associate the callbacks with the
+> corresponding bus adapter and device type.
+> Each transition takes ownership of the current payload and returns
+> either the payload for the new state or, on failure, the original
+> state payload along with an error. This allows drivers to carry
+> resources across power transitions without having to manage their
+> ownership separately.
+>
+> An active registration provides a borrowed PMContext through which
+> drivers can issue scoped runtime PM requests:
+>  - `ActiveScope` resumes the device and holds a usage reference.
+>  - `RequestedScope` requests an asynchronous resume and holds
+>    a usage reference without waiting for the device to become
+>    active.
+>  - `ReferencedScope` holds a usage reference without requesting
+>    resume,
+>  - `ActiveReferencedScope` holds a usage reference only if
+>    a device is already active
+>  - `DisabledScope` temporarily disables runtime PM.
+>
+> For scopes that request resume, the corresponding release operation
+> is selected independently of the acquisition, i.e.:
+>
+>          pm.get::<Autosuspend<mode::Async>>()?
+>
+> resumes the device synchronously and requests autosuspend when the
+> guard is dropped.
+>
+> The guards balance runtime PM requests on drop, with explicit release
+> available where the result of the release operation matters. Closure
+> helpers are also provided for operations confined to a single call.
+>
+> The abstraction retains the request semantics of the C runtime PM
+> core.
+>
+> Signed-off-by: Beata Michalska <beata.michalska@arm.com>
+
+So I did not respond to your last reply, but this was not because I
+didn't want to.  I just didn't have enough time to get to it over the
+last several days.
+
+So please bear with me and I'll do my best to get back to this, but
+that will not be today or tomorrow, sorry about that.
+
+> ---
+>  drivers/base/base.h             |    7 +
+>  rust/bindings/bindings_helper.h |    1 +
+>  rust/helpers/helpers.c          |    1 +
+>  rust/helpers/pm_runtime.c       |  105 +++
+>  rust/kernel/device.rs           |    1 +
+>  rust/kernel/device/pm.rs        | 1355 +++++++++++++++++++++++++++++++
+>  6 files changed, 1470 insertions(+)
+>  create mode 100644 rust/helpers/pm_runtime.c
+>  create mode 100644 rust/kernel/device/pm.rs
+>
+> diff --git a/drivers/base/base.h b/drivers/base/base.h
+> index 866b2beb6baa..90fe22cb176b 100644
+> --- a/drivers/base/base.h
+> +++ b/drivers/base/base.h
+> @@ -105,6 +105,8 @@ struct driver_private {
+>   *                        dev_err_probe() for later retrieval via debugf=
+s
+>   * @device: pointer back to the struct device that this structure is
+>   *         associated with.
+> + * @rust: private data used exclusively by the Rust driver core
+> + * @rust.pm_registration_data: runtime PM registration data for Rust dri=
+vers.
+>   * @dead: This device is currently either in the process of or has been
+>   *       removed from the system. Any asynchronous events scheduled for =
+this
+>   *       device should exit without taking any action.
+> @@ -121,6 +123,11 @@ struct device_private {
+>         const struct device_driver *async_driver;
+>         char *deferred_probe_reason;
+>         struct device *device;
+> +#ifdef CONFIG_RUST
+> +       struct {
+> +               void *pm_registration_data;
+> +       } rust;
+> +#endif
+>         u8 dead:1;
+>  };
+>  #define to_device_private_parent(obj)  \
+> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
+per.h
+> index 3791af0aadc7..a630213039d9 100644
+> --- a/rust/bindings/bindings_helper.h
+> +++ b/rust/bindings/bindings_helper.h
+> @@ -79,6 +79,7 @@
+>  #include <linux/pid_namespace.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_opp.h>
+> +#include <linux/pm_runtime.h>
+>  #include <linux/poll.h>
+>  #include <linux/property.h>
+>  #include <linux/pwm.h>
+> diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
+> index d62c7be1ca7b..2cfd0ee83ac1 100644
+> --- a/rust/helpers/helpers.c
+> +++ b/rust/helpers/helpers.c
+> @@ -83,6 +83,7 @@
+>  #include "pci.c"
+>  #include "pid_namespace.c"
+>  #include "platform.c"
+> +#include "pm_runtime.c"
+>  #include "poll.c"
+>  #include "processor.c"
+>  #include "property.c"
+> diff --git a/rust/helpers/pm_runtime.c b/rust/helpers/pm_runtime.c
+> new file mode 100644
+> index 000000000000..4f0cb0715f1f
+> --- /dev/null
+> +++ b/rust/helpers/pm_runtime.c
+> @@ -0,0 +1,105 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +#include <linux/pm_runtime.h>
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_get_noresume(struct device *dev)
+> +{
+> +       pm_runtime_get_noresume(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_put_noidle(struct device *dev)
+> +{
+> +       pm_runtime_put_noidle(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_mark_last_busy(struct device *dev)
+> +{
+> +       pm_runtime_mark_last_busy(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_suspend_ignore_children(struct device *dev, bool ena=
+ble)
+> +{
+> +       pm_suspend_ignore_children(dev, enable);
+> +}
+> +
+> +__rust_helper
+> +int rust_helper_pm_runtime_set_active(struct device *dev)
+> +{
+> +       return pm_runtime_set_active(dev);
+> +}
+> +
+> +__rust_helper
+> +int rust_helper_pm_runtime_set_suspended(struct device *dev)
+> +{
+> +       return pm_runtime_set_suspended(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_irq_safe(struct device *dev)
+> +{
+> +       pm_runtime_irq_safe(dev);
+> +}
+> +
+> +__rust_helper
+> +bool rust_helper_pm_runtime_is_irq_safe(struct device *dev)
+> +{
+> +       return pm_runtime_is_irq_safe(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_enable(struct device *dev)
+> +{
+> +       pm_runtime_enable(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_disable(struct device *dev)
+> +{
+> +       pm_runtime_disable(dev);
+> +
+> +}
+> +
+> +#ifndef CONFIG_PM
+> +__rust_helper
+> +int rust_helper___pm_runtime_resume(struct device *dev, int rpmflags)
+> +{
+> +       return __pm_runtime_resume(dev, rpmflags);
+> +}
+> +
+> +__rust_helper
+> +int rust_helper___pm_runtime_idle(struct device *dev, int rpmflags)
+> +{
+> +       return __pm_runtime_idle(dev, rpmflags);
+> +}
+> +
+> +__rust_helper
+> +int rust_helper___pm_runtime_suspend(struct device *dev, int rpmflags)
+> +{
+> +       return __pm_runtime_suspend(dev, rpmflags);
+> +}
+> +
+> +__rust_helper
+> +int rust_helper_pm_runtime_get_if_active(struct device *dev)
+> +{
+> +       return pm_runtime_get_if_active(dev);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper___pm_runtime_use_autosuspend(struct device *dev, bool u=
+se)
+> +{
+> +       __pm_runtime_use_autosuspend(dev, use);
+> +}
+> +
+> +__rust_helper
+> +void rust_helper_pm_runtime_set_autosuspend_delay(struct device *dev, in=
+t delay)
+> +{
+> +       pm_runtime_set_autosuspend_delay(dev, delay);
+> +}
+> +
+> +__rust_helper void rust_helper_pm_runtime_barrier(struct device *dev) {}
+> +__rust_helper void rust_helper_pm_runtime_no_callbacks(struct device *de=
+v) {}
+> +#endif /* CONFIG_PM */
+> diff --git a/rust/kernel/device.rs b/rust/kernel/device.rs
+> index 2291d85b6849..7edcc6941deb 100644
+> --- a/rust/kernel/device.rs
+> +++ b/rust/kernel/device.rs
+> @@ -19,6 +19,7 @@
+>      ptr, //
+>  };
+>
+> +pub mod pm;
+>  pub mod property;
+>
+>  /// The core representation of a device in the kernel's driver model.
+> diff --git a/rust/kernel/device/pm.rs b/rust/kernel/device/pm.rs
+> new file mode 100644
+> index 000000000000..10edbfa5c09b
+> --- /dev/null
+> +++ b/rust/kernel/device/pm.rs
+> @@ -0,0 +1,1355 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +
+> +//! Rust Runtime Power Management abstraction.
+> +//!
+> +//! C header: [`include/linux/pm_runtime.h`](srctree/include/linux/pm_ru=
+ntime.h)
+> +
+> +use crate::{
+> +    bindings,
+> +    device::{
+> +        AsBusDevice, //
+> +        Bound,
+> +        Core,
+> +        Device,
+> +    },
+> +    driver,
+> +    error::{
+> +        to_result,
+> +        VTABLE_DEFAULT_ERROR, //
+> +    },
+> +    prelude::*,
+> +    sync::atomic::{
+> +        ordering,
+> +        Atomic,
+> +        AtomicFlag,
+> +        AtomicType, //
+> +    },
+> +};
+> +
+> +use core::{
+> +    cell::UnsafeCell,
+> +    marker::{
+> +        PhantomData,
+> +        PhantomPinned, //
+> +    },
+> +    mem::ManuallyDrop,
+> +    ptr::NonNull, //
+> +};
+> +
+> +use mode_flags::{Mode, ModeFlag};
+> +// Runtime PM operation modes used purely internally.
+> +mod mode_flags {
+> +    // The macro forces pub on implemented methods
+> +    #![allow(unreachable_pub, dead_code)]
+> +
+> +    use crate::prelude::*;
+> +
+> +    kernel::impl_flags! {
+> +        /// Runtime Power Management modes that determine how a particul=
+ar PM
+> +        /// transition is to be carried out.
+> +        /// Corresponds to C Runtime PM flag argument bits:
+> +        /// - `RPM_ASYNC`
+> +        /// - `RPM_GET_PUT`
+> +        /// - `RPM_AUTO`
+> +        /// Synchronous mode is represented as `Mode::empty()`,
+> +        /// which is the default mode.
+> +        #[derive(Clone, Copy)]
+> +        pub(super) struct Mode(u32);
+> +
+> +        /// Single RPM mode
+> +        #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+> +        pub(super) enum ModeFlag {
+> +            /// Allow asynchronous PM operations.
+> +            Async =3D bindings::RPM_ASYNC,
+> +            /// Acquire a runtime-PM usage reference.
+> +            Acquire =3D bindings::RPM_GET_PUT,
+> +            /// Use autosuspend.
+> +            Auto =3D bindings::RPM_AUTO,
+> +        }
+> +    }
+> +
+> +    impl From<Mode> for c_int {
+> +        #[inline]
+> +        fn from(mode: Mode) -> c_int {
+> +            mode.0 as c_int
+> +        }
+> +    }
+> +}
+> +
+> +/// Scope guard for a runtime PM operation.
+> +///
+> +/// `Tag` identifies the runtime PM operation performed upon acquisition
+> +/// of the guard, while `R` determines its counterpart, performed upon
+> +/// explicit release or implicit drop.
+> +///
+> +/// Explicit release allows the result of the counterpart operation to
+> +/// be propagated, whereas dropping the guard discards it.
+> +struct Scope<'a, Tag, R: ReleaseOp> {
+> +    dev: &'a Device<Bound>,
+> +    _marker: PhantomData<(Tag, R)>,
+> +}
+> +
+> +impl<'a, Tag, R: ReleaseOp> Scope<'a, Tag, R> {
+> +    fn release(&self) -> Result {
+> +        R::release(self.dev, private::Token)
+> +    }
+> +}
+> +
+> +impl<'a, Tag, R: ReleaseOp> Drop for Scope<'a, Tag, R> {
+> +    fn drop(&mut self) {
+> +        let _ =3D self.release();
+> +    }
+> +}
+> +
+> +/// Device resumed with an increment of the runtime PM usage count.
+> +struct Active;
+> +/// Resume requested with an increment of the device's PM usage count.
+> +/// No guarantee the device is active.
+> +struct Requested;
+> +/// Usage count increment without a resume request.
+> +struct Referenced;
+> +/// Usage count increment without a resume request for an active device
+> +struct ReferencedActive;
+> +/// Runtime PM temporarily disabled
+> +struct Disabled;
+> +
+> +/// Acquires a runtime-PM usage reference and keeps the device powered.
+> +///
+> +/// Drop behaviour driven by the [`ReleaseOp`] type parameter.
+> +///
+> +/// The guard must be dropped from a context matching the requested tran=
+sition
+> +/// mode: sync vs async.
+> +#[must_use =3D "dropping this guard releases its runtime PM hold"]
+> +pub struct ActiveScope<'a, R: ReleaseOp>(Scope<'a, Active, R>);
+> +
+> +impl<'a, R: ReleaseOp> ActiveScope<'a, R> {
+> +    #[inline]
+> +    fn new(dev: &'a Device<Bound>) -> Result<Self> {
+> +        Request::resume(dev, ModeFlag::Acquire.into()).inspect_err(|_| {
+> +            Request::put_noidle(dev);
+> +        })?;
+> +
+> +        Ok(Self(Scope::<Active, R> {
+> +            dev,
+> +            _marker: PhantomData,
+> +        }))
+> +    }
+> +
+> +    #[inline]
+> +    fn release_inner(&self) -> Result {
+> +        self.0.release()
+> +    }
+> +
+> +    /// Explicitly release the scope
+> +    ///
+> +    /// This should be used in favor of regular drop, when error handlin=
+g
+> +    /// is required.
+> +    #[inline]
+> +    pub fn release(self) -> Result {
+> +        ManuallyDrop::new(self).release_inner()
+> +    }
+> +}
+> +
+> +/// Acquires a runtime-PM usage reference and requests asynchronous resu=
+me
+> +/// of the device.
+> +///
+> +/// Successfully obtaining the scope guard does not guarantee the device
+> +/// has been resumed.
+> +///
+> +/// Drop behaviour driven by the [`ReleaseOp`] type parameter.
+> +///
+> +/// The guard must be dropped from a context matching the requested tran=
+sition
+> +/// mode: sync vs async.
+> +#[must_use =3D "dropping this guard releases its runtime PM hold"]
+> +pub struct RequestedScope<'a, R: ReleaseOp>(Scope<'a, Requested, R>);
+> +
+> +impl<'a, R: ReleaseOp> RequestedScope<'a, R> {
+> +    fn new(dev: &'a Device<Bound>) -> Result<Self> {
+> +        Request::resume(dev, ModeFlag::Acquire | ModeFlag::Async)
+> +        .or_else(|err|
+> +            // A resume is already running and this is an async request
+> +            // or .... suspend is running and resume has been queued
+> +            if err =3D=3D EINPROGRESS {
+> +                Ok(())
+> +            } else {
+> +                Err(err)
+> +            }
+> +        )
+> +        .inspect_err(|_| {
+> +            Request::put_noidle(dev);
+> +        })?;
+> +
+> +        Ok(Self(Scope::<Requested, R> {
+> +            dev,
+> +            _marker: PhantomData,
+> +        }))
+> +    }
+> +
+> +    #[inline]
+> +    fn release_inner(&self) -> Result {
+> +        self.0.release()
+> +    }
+> +
+> +    /// Explicitly release the scope
+> +    ///
+> +    /// This should be used in favor of regular drop when error handling=
+ is
+> +    /// required.
+> +    #[inline]
+> +    pub fn release(self) -> Result {
+> +        ManuallyDrop::new(self).release_inner()
+> +    }
+> +}
+> +
+> +/// Increases the PM usage reference count regardless of the current run=
+time
+> +/// state.
+> +///
+> +/// On drop, the usage reference count is being balanced.
+> +#[must_use =3D "dropping this guard releases its runtime PM hold"]
+> +pub struct ReferencedScope<'a>(Scope<'a, Referenced, PutNoIdle>);
+> +
+> +impl<'a> ReferencedScope<'a> {
+> +    #[inline]
+> +    fn new(dev: &'a Device<Bound>) -> Self {
+> +        Request::get_noresume(dev);
+> +        Self(Scope::<Referenced, PutNoIdle> {
+> +            dev,
+> +            _marker: PhantomData,
+> +        })
+> +    }
+> +
+> +    #[inline]
+> +    fn release_inner(&self) -> Result {
+> +        self.0.release()
+> +    }
+> +
+> +    /// Explicitly release the scope
+> +    ///
+> +    /// This should be used in favor of regular drop when error handling=
+ is
+> +    /// required.
+> +    #[inline]
+> +    pub fn release(self) -> Result {
+> +        ManuallyDrop::new(self).release_inner()
+> +    }
+> +}
+> +
+> +/// Prevents the device from getting suspended if already active
+> +/// by holding the usage reference count.
+> +///
+> +/// On drop, the usage reference count is being balanced.
+> +#[must_use =3D "dropping this guard releases its runtime PM hold"]
+> +pub struct ActiveReferencedScope<'a>(Scope<'a, ReferencedActive, PutNoId=
+le>);
+> +impl<'a> ActiveReferencedScope<'a> {
+> +    #[inline]
+> +    fn new(dev: &'a Device<Bound>) -> Result<Self> {
+> +        Request::get_if_active(dev)?;
+> +        Ok(Self(Scope::<ReferencedActive, PutNoIdle> {
+> +            dev,
+> +            _marker: PhantomData,
+> +        }))
+> +    }
+> +
+> +    #[inline]
+> +    fn release_inner(&self) -> Result {
+> +        self.0.release()
+> +    }
+> +
+> +    /// Explicitly release the scope
+> +    ///
+> +    /// This should be used in favor of regular drop when error handling=
+ is
+> +    /// required.
+> +    #[inline]
+> +    pub fn release(self) -> Result {
+> +        ManuallyDrop::new(self).release_inner()
+> +    }
+> +}
+> +
+> +/// Temporarily disables the runtime PM.
+> +///
+> +/// This might be useful for devices that need to opt out for runtime PM
+> +/// callbacks during system suspend/resume.
+> +///
+> +/// On drop, the runtime PM gets re-enabled.
+> +#[must_use =3D "dropping this guard re-enables runtime PM for the device=
+"]
+> +pub struct DisabledScope<'a>(
+> +    // Never read directly; its destructor re-enables runtime PM.
+> +    #[allow(dead_code)] Scope<'a, Disabled, Reenable>,
+> +);
+> +
+> +impl<'a> DisabledScope<'a> {
+> +    #[inline]
+> +    fn new(dev: &'a Device<Bound>) -> Self {
+> +        Request::runtime_disable(dev);
+> +        Self(Scope::<Disabled, Reenable> {
+> +            dev,
+> +            _marker: PhantomData,
+> +        })
+> +    }
+> +}
+> +
+> +mod private {
+> +    // Restrict trait implementations and invocations of
+> +    // `ReleaseOp::release()`
+> +    pub struct Token;
+> +}
+> +
+> +/// Defines the runtime PM action taken when a scope ends,
+> +/// and one that complements the operation performed upon guard acquisit=
+ion.
+> +///
+> +/// For scopes that hold a usage reference, the mode determines how the =
+counter
+> +/// operation is being handled: by checking whether the device is idle,
+> +/// requesting suspend or autosuspend, or simply decrementing the usage =
+count.
+> +/// `Sync` and `Async` select how the PM request is made; neither implie=
+s
+> +/// that the device will be suspended when the scope ends.
+> +///
+> +/// The action runs when the guard is dropped or explicitly released, wh=
+ere
+> +/// supported. Drop discards any error from the action.
+> +///
+> +pub trait ReleaseOp {
+> +    #[doc(hidden)]
+> +    fn release(dev: &Device<Bound>, token: private::Token) -> Result;
+> +}
+> +
+> +/// Execution modes for runtime PM operations.
+> +pub mod mode {
+> +    /// Synchronous request.
+> +    ///
+> +    /// The requested operation is handled synchronously before control
+> +    /// returns to the caller.
+> +    pub struct Sync;
+> +
+> +    /// Asynchronous request.
+> +    ///
+> +    /// The requested operation may be deferred, with control returning
+> +    /// to the caller without waiting for its completion.
+> +    pub struct Async;
+> +}
+> +
+> +/// Request idle check upon releasing the guard.
+> +///
+> +/// The type parameter specifies whether the request should be undertake=
+n
+> +/// synchronously or asynchronously.
+> +pub struct Idle<M>(PhantomData<M>);
+> +/// Request suspend of the device.
+> +///
+> +/// The type parameter specifies whether the request should be undertake=
+n
+> +/// synchronously or asynchronously.
+> +pub struct Suspend<M>(PhantomData<M>);
+> +/// Request autosuspend (implies marking last busy time for the device).
+> +///
+> +/// The type parameter specifies whether the request should be undertake=
+n
+> +/// synchronously or asynchronously.
+> +pub struct Autosuspend<M>(PhantomData<M>);
+> +/// Decrement the pm usage reference count
+> +/// (Intentionally private)
+> +struct PutNoIdle;
+> +/// Re-enable the temporarily disabled runtime PM
+> +/// (Intentionally private)
+> +struct Reenable;
+> +
+> +impl ReleaseOp for Idle<mode::Sync> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::idle(dev, ModeFlag::Acquire.into())
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Idle<mode::Async> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::idle(dev, ModeFlag::Acquire | ModeFlag::Async)
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Autosuspend<mode::Sync> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::mark_last_busy(dev);
+> +        Request::suspend(dev, ModeFlag::Acquire | ModeFlag::Auto)
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Autosuspend<mode::Async> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::mark_last_busy(dev);
+> +        Request::suspend(dev, ModeFlag::Acquire | ModeFlag::Auto | ModeF=
+lag::Async)
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Suspend<mode::Sync> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::suspend(dev, ModeFlag::Acquire.into())
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Suspend<mode::Async> {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::suspend(dev, ModeFlag::Acquire | ModeFlag::Async)
+> +    }
+> +}
+> +
+> +impl ReleaseOp for PutNoIdle {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::put_noidle(dev);
+> +        Ok(())
+> +    }
+> +}
+> +
+> +impl ReleaseOp for Reenable {
+> +    #[inline]
+> +    fn release(dev: &Device<Bound>, _: private::Token) -> Result {
+> +        Request::runtime_enable(dev);
+> +        Ok(())
+> +    }
+> +}
+> +
+> +/// Private entry points to the C runtime PM API.
+> +///
+> +/// Provides a centralized location for both, the C calls themselves,
+> +/// as well as for their safety requirements.
+> +/// Normalizes request semantics when `CONFIG_PM` is disabled,
+> +/// allowing scope acquisition and release to succeed without
+> +/// performing runtime PM operations.
+> +///
+> +/// # Safety
+> +///
+> +/// Each method takes `&Device<Bound>`. `Device` guarantees that `as_raw=
+()`
+> +/// points to a valid `struct device` during the call. `Bound` guarantee=
+s that
+> +/// the driver remains attached while the PM core may invoke callbacks u=
+sing
+> +/// driver-owned data. For requests completed later, [`Registration`] ke=
+eps
+> +/// callback data alive and drains pending callbacks before dropping it.
+> +struct Request;
+> +
+> +impl Request {
+> +    #[inline]
+> +    fn resume(dev: &Device<Bound>, mode: Mode) -> Result {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        to_result(unsafe { bindings::__pm_runtime_resume(dev.as_raw(), m=
+ode.into()) })
+> +    }
+> +
+> +    #[inline]
+> +    fn suspend(dev: &Device<Bound>, mode: Mode) -> Result {
+> +        if !cfg!(CONFIG_PM) {
+> +            return Ok(());
+> +        }
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        to_result(unsafe { bindings::__pm_runtime_suspend(dev.as_raw(), =
+mode.into()) })
+> +    }
+> +
+> +    #[inline]
+> +    fn get_noresume(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe { bindings::pm_runtime_get_noresume(dev.as_raw()) };
+> +    }
+> +
+> +    #[inline]
+> +    fn get_if_active(dev: &Device<Bound>) -> Result {
+> +        if !cfg!(CONFIG_PM) {
+> +            return Ok(());
+> +        }
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        match unsafe { bindings::pm_runtime_get_if_active(dev.as_raw()) =
+} {
+> +            ret if ret < 0 =3D> Err(Error::from_errno(ret)),
+> +            0 =3D> Err(EAGAIN),
+> +            _ =3D> Ok(()),
+> +        }
+> +    }
+> +
+> +    #[inline]
+> +    fn idle(dev: &Device<Bound>, mode: Mode) -> Result {
+> +        if !cfg!(CONFIG_PM) {
+> +            return Ok(());
+> +        }
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        to_result(unsafe { bindings::__pm_runtime_idle(dev.as_raw(), mod=
+e.into()) })
+> +    }
+> +
+> +    #[inline]
+> +    fn put_noidle(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe { bindings::pm_runtime_put_noidle(dev.as_raw()) };
+> +    }
+> +
+> +    #[inline]
+> +    fn mark_active(dev: &Device<Bound>) -> Result {
+> +        to_result(
+> +            // SAFETY: `dev` satisfies safety requirements documented on=
+ `Request`.
+> +            unsafe { bindings::pm_runtime_set_active(dev.as_raw()) },
+> +        )
+> +    }
+> +
+> +    #[inline]
+> +    fn mark_suspended(dev: &Device<Bound>) -> Result {
+> +        to_result(
+> +            // SAFETY: `dev` satisfies safety requirements documented on=
+ `Request`.
+> +            unsafe { bindings::pm_runtime_set_suspended(dev.as_raw()) },
+> +        )
+> +    }
+> +
+> +    #[inline]
+> +    fn mark_last_busy(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe {
+> +            bindings::pm_runtime_mark_last_busy(dev.as_raw());
+> +        }
+> +    }
+> +
+> +    #[inline]
+> +    fn runtime_enable(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe { bindings::pm_runtime_enable(dev.as_raw()) }
+> +    }
+> +
+> +    #[inline]
+> +    fn runtime_disable(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe { bindings::pm_runtime_disable(dev.as_raw()) };
+> +    }
+> +
+> +    #[inline]
+> +    fn barrier(dev: &Device<Bound>) {
+> +        // SAFETY: `dev` satisfies safety requirements documented on `Re=
+quest`.
+> +        unsafe {
+> +            bindings::pm_runtime_barrier(dev.as_raw());
+> +        }
+> +    }
+> +}
+> +
+> +/// Common runtime PM callback entry point.
+> +///
+> +/// Invokes a runtime PM callback with its registration data and current=
+ payload.
+> +///
+> +/// # Safety
+> +///
+> +/// The generated extern "C" callbacks call into this helper with the ra=
+w
+> +/// `struct device *` provided by the PM core. As such, it is guaranteed=
+ that
+> +/// the `struct device` remains valid throughout the calls
+> +#[cfg(CONFIG_PM)]
+> +unsafe fn with_registration_data<'a, T, F>(dev: *mut bindings::device, c=
+b: F) -> Result
+> +where
+> +    T: PMOps + 'a,
+> +    F: for<'cb> FnOnce(
+> +        &'cb <T as PMOps>::DeviceType,
+> +        &'cb <T as PMOps>::RegistrationData<'a>,
+> +        RuntimeStatePayload<T::ActivePayload<'a>, T::SuspendedPayload<'a=
+>>,
+> +    ) -> PMCallbackResult<
+> +        RuntimeStatePayload<T::ActivePayload<'a>, T::SuspendedPayload<'a=
+>>,
+> +        RuntimeStatePayload<T::ActivePayload<'a>, T::SuspendedPayload<'a=
+>>,
+> +    >,
+> +{
+> +    // SAFETY: `dev` is provided by the PM core and remains valid
+> +    // for the duration of the callback.
+> +    let dev: &Device =3D unsafe { Device::from_raw(dev) };
+> +    // SAFETY: The runtime PM callback can only be triggered for a bound=
+ device.
+> +    let dev: &Device<Bound> =3D unsafe { dev.as_bound() };
+> +    let pm_dev: &T::DeviceType =3D
+> +        // SAFETY: The generated `dev_pm_ops` for `T` is installed on de=
+vices whose
+> +        // bus-specific type is `T::DeviceType`. Therefore the base `Dev=
+ice<Bound>`
+> +        // passed by the PM core is embedded in a valid `T::DeviceType`;=
  the
-> dangling entry fixed by the subsequent patch below, which seems a bit
-> unfortunate.
+> +        // `AsBusDevice` implementation supplies the correct offset for =
+this cast.
+> +        unsafe { T::DeviceType::from_device(dev) };
+> +    // SAFETY:  The `RegistrationData` must have been successfully insta=
+lled
+> +    // for a device and it is guaranteed that it remains valid at least =
+until
+> +    // the last PM callback finishes.
+> +    // This assumes runtime PM is not being controlled outside of the dr=
+iver's
+> +    // remit.
+> +    let ptr =3D unsafe { (*(*dev.as_raw()).p).rust.pm_registration_data =
+};
+> +    // SAFETY: `Registration::new` stores a pointer to its initialized, =
+pinned
+> +    // `RegistrationData<T>` before enabling runtime PM. These callbacks
+> +    // belong to the same `T`. Registration teardown disables runtime PM=
+ and
+> +    // drains callbacks before clearing the pointer and dropping the dat=
+a, so
+> +    // it remains valid for this callback
+> +    let reg_data: &RegistrationData<'a, T> =3D unsafe { &*ptr.cast::<Reg=
+istrationData<'_, T>>() };
+> +
+> +    let _guard =3D reg_data.payload.acquire()?;
+> +    // SAFETY: This callback alone acquired `in_flight`; it has exclusiv=
+e
+> +    // access to the payload slot until `_guard` is dropped.
+> +    let slot =3D unsafe { &mut *reg_data.payload.inner.get() };
+> +    // SAFETY: `_guard` gives this callback exclusive access to `slot`, =
+which
+> +    // contains an initialized payload. Both callback outcomes provide a=
+ payload
+> +    // that is written back into `slot` before `_guard` is released.
+> +    let payload =3D unsafe { ManuallyDrop::take(slot) };
+> +
+> +    let (next, result) =3D match cb(pm_dev, &reg_data.data, payload) {
+> +        Ok(next) =3D> (next, Ok(())),
+> +        Err((current, err)) =3D> (current, Err(err)),
+> +    };
+> +
+> +    *slot =3D ManuallyDrop::new(next);
+> +    result
+> +}
+> +
+> +/// Runtime resume PM callback.
+> +///
+> +/// # Safety
+> +///
+> +/// `dev` is a valid `struct device *` supplied by the PM core for a dev=
+ice
+> +/// whose runtime PM callbacks and PM registration data were both create=
+d
+> +/// for `T`.
+> +#[cfg(CONFIG_PM)]
+> +unsafe extern "C" fn runtime_resume_callback<T>(dev: *mut bindings::devi=
+ce) -> c_int
+> +where
+> +    T: PMOps,
+> +{
+> +    // SAFETY: The callback's safety contract guarantees that `dev` rema=
+ins
+> +    // valid for this call and has PM registration data created for `T`.
+> +    // These are the preconditions of `with_registration_data`.
+> +    unsafe {
+> +        with_registration_data::<T, _>(dev, |pm_dev, data, payload| matc=
+h payload {
+> +            RuntimeStatePayload::Suspended(payload_data) =3D> {
+> +                T::runtime_resume(pm_dev, data, payload_data)
+> +                    .map(RuntimeStatePayload::Active)
+> +                    .map_err(|(prev, err)| (RuntimeStatePayload::Suspend=
+ed(prev), err))
+> +            }
+> +            other =3D> Err((other, EINVAL)),
+> +        })
+> +        .map(|()| 0)
+> +        .unwrap_or_else(|e| e.to_errno())
+> +    }
+> +}
+> +/// Runtime suspend PM callback.
+> +///
+> +/// # Safety
+> +///
+> +/// `dev` is a valid `struct device *` supplied by the PM core for a dev=
+ice
+> +/// whose runtime PM callbacks and PM registration data were both create=
+d
+> +/// for `T`.
+> +#[cfg(CONFIG_PM)]
+> +unsafe extern "C" fn runtime_suspend_callback<T>(dev: *mut bindings::dev=
+ice) -> c_int
+> +where
+> +    T: PMOps,
+> +{
+> +    // SAFETY: The callback's safety contract guarantees that `dev` rema=
+ins
+> +    // valid for this call and has PM registration data created for `T`.
+> +    // These are the preconditions of `with_registration_data`.
+> +    unsafe {
+> +        with_registration_data::<T, _>(dev, |pm_dev, data, payload| matc=
+h payload {
+> +            RuntimeStatePayload::Active(payload_data) =3D> {
+> +                T::runtime_suspend(pm_dev, data, payload_data)
+> +                    .map(RuntimeStatePayload::Suspended)
+> +                    .map_err(|(prev, err)| (RuntimeStatePayload::Active(=
+prev), err))
+> +            }
+> +            other =3D> Err((other, EINVAL)),
+> +        })
+> +        .map(|()| 0)
+> +        .unwrap_or_else(|e| e.to_errno())
+> +    }
+> +}
+> +
+> +/// Default empty Runtime PM ops
+> +pub const PMOPS_NONE: bindings::dev_pm_ops =3D
+> +    // SAFETY:
+> +    // bindings::dev_pm_ops is #[repr(C)], implements Default
+> +    // and the struct itself is all nullable function pointers.
+> +    // All zero bit-pattern is valid.
+> +    //
+> +    unsafe { core::mem::MaybeUninit::<bindings::dev_pm_ops>::zeroed().as=
+sume_init() };
+> +
+> +/// Typed reference to a driver's runtime PM ops.
+> +///
+> +/// Instances of this type are generated from static [`Ops`]
+> +/// and are used by bus registration code to install the matching
+> +/// C `dev_pm_ops` pointer into the driver object.
+> +/// The `A` parameter identifies the bus adapter that is allowed
+> +/// to install the table.
+> +pub struct AdapterOpsRef<'a, A> {
+> +    ops: &'a bindings::dev_pm_ops,
+> +    _p: PhantomData<fn() -> *const A>,
+> +}
+> +
+> +/// Convenience type alias
+> +pub type OpsRef<T> =3D AdapterOpsRef<'static, <T as PMOps>::Adapter>;
+> +
+> +// SAFETY: `AdapterOpsRef` only contains a shared reference to an immuta=
+ble
+> +// `dev_pm_ops` table and a type marker. Sharing it between threads cann=
+ot
+> +// introduce mutation or aliasing of Rust-owned state.
+> +unsafe impl<A> Sync for AdapterOpsRef<'_, A> {}
+> +
+> +impl<A> AdapterOpsRef<'_, A> {
+> +    #[inline]
+> +    pub(crate) const fn as_raw(&self) -> *const bindings::dev_pm_ops {
+> +        self.ops
+> +    }
+> +}
+> +
+> +/// Runtime PM ops for a driver.
+> +///
+> +/// Intended to be constructed by bus-specific helpers, allowing
+> +/// the bus to ensure that the callback device type matches the device
+> +/// supplied by the C driver core.
+> +pub struct Ops<T: PMOps> {
+> +    raw: bindings::dev_pm_ops,
+> +    _p: PhantomData<fn() -> T>,
+> +}
+> +
+> +impl<T: PMOps> Ops<T> {
+> +    /// Creates a typed runtime PM ops.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// The caller must guarantee that `T::Adapter` is the bus adapter t=
+hat
+> +    /// will install this ops into the C driver object for `T`, and
+> +    /// that `T::DeviceType` is the bus device type corresponding to
+> +    /// that adapter. Safe bus-specific constructors should wrap this
+> +    /// function with those bounds.
+> +    #[inline]
+> +    pub(crate) const unsafe fn new_unchecked(raw: bindings::dev_pm_ops) =
+-> Self {
+> +        const_assert!(
+> +            T::HAS_RUNTIME_RESUME =3D=3D T::HAS_RUNTIME_SUSPEND,
+> +            "both runtime suspend and resume callbacks should be impleme=
+nted"
+> +        );
+> +        Self {
+> +            raw,
+> +            _p: PhantomData,
+> +        }
+> +    }
+> +
+> +    /// Provides a typed reference to this runtime PM ops
+> +    ///
+> +    /// Bus registration code uses the returned value to install
+> +    /// the ops into the corresponding C driver object.
+> +    /// The returned reference is tied to `T::Adapter`.
+> +    #[inline]
+> +    pub const fn pm_ops(&'static self) -> OpsRef<T> {
+> +        AdapterOpsRef {
+> +            ops: &self.raw,
+> +            _p: PhantomData,
+> +        }
+> +    }
+> +
+> +    /// Returns the raw C runtime PM operations table.
+> +    #[inline]
+> +    pub const fn as_raw(&'static self) -> *const bindings::dev_pm_ops {
+> +        &self.raw
+> +    }
+> +}
+> +
+> +/// Result type returned by runtime PM callbacks.
+> +pub type PMCallbackResult<New, Current> =3D Result<New, (Current, Error)=
+>;
+> +
+> +/// Runtime PM callbacks implemented by a driver.
+> +///
+> +/// Defines the [`PMOps`] trait and its corresponding [`bindings::dev_pm=
+_ops`].
+> +///
+> +/// The Adapter associated type identifies the bus adapter that installs
+> +/// the generated PM ops.
+> +/// Implementations should normally be enabled through a
+> +/// bus-specific constructor for [`Ops`], which constrains
+> +/// [`Self::DeviceType`] to the correct bound device type for that bus.
+> +#[vtable]
+> +pub trait PMOps: Sized {
+> +    /// The bus adapter that installs the generated PM ops.
+> +    type Adapter: driver::DriverLayout + 'static;
+> +
+> +    /// Type of the bound bus device passed to runtime PM callbacks.
+> +    type DeviceType: AsBusDevice<Bound>;
+> +
+> +    /// Data associated with the `Registration`, tied to its lifetime.
+> +    type RegistrationData<'a>: Send + Sync + 'a;
+> +
+> +    /// Driver-specific data associated with runtime-suspended state
+> +    type SuspendedPayload<'a>: Send + 'a;
+> +    /// Driver-specific data associated with runtime-active state
+> +    type ActivePayload<'a>: Send + 'a;
+> +
+> +    /// Runtime resume callback.
+> +    fn runtime_resume<'a, 'cb>(
+> +        _dev: &'cb Self::DeviceType,
+> +        _reg_data: &'cb Self::RegistrationData<'a>,
+> +        _payload: Self::SuspendedPayload<'a>,
+> +    ) -> PMCallbackResult<Self::ActivePayload<'a>, Self::SuspendedPayloa=
+d<'a>>
+> +    where
+> +        'a: 'cb,
+> +    {
+> +        build_error!(VTABLE_DEFAULT_ERROR)
+> +    }
+> +
+> +    /// Runtime suspend callback.
+> +    fn runtime_suspend<'a, 'cb>(
+> +        _dev: &'cb Self::DeviceType,
+> +        _reg_data: &'cb Self::RegistrationData<'a>,
+> +        _payload: Self::ActivePayload<'a>,
+> +    ) -> PMCallbackResult<Self::SuspendedPayload<'a>, Self::ActivePayloa=
+d<'a>>
+> +    where
+> +        'a: 'cb,
+> +    {
+> +        build_error!(VTABLE_DEFAULT_ERROR)
+> +    }
+> +}
+> +
+> +/// Runtime PM operations that can be executed in atomic context.
+> +///
+> +/// # Safety
+> +///
+> +/// The implementation must ensure that the runtime PM callbacks,
+> +/// including any operations performed on the associated payloads,
+> +/// can execute with local interrupts disabled.
+> +///
+> +/// In particular, the callbacks must not sleep or invoke operations
+> +/// that require a sleepable context.
+> +pub unsafe trait IrqSafePMOps: PMOps {}
+> +
+> +/// RAII guard for ongoing runtime PM payload transition.
+> +///
+> +/// For most of the callbacks this guard is not necessarily needed as
+> +/// the callbacks themselves are being serialized by the runtime PM C co=
+de.
+> +/// Still, some like `runtime_idle` are exempt from that.
+> +#[cfg_attr(not(CONFIG_PM), allow(unused))]
+> +struct PayloadGuard<'a> {
+> +    busy: &'a AtomicFlag,
+> +}
+> +
+> +impl Drop for PayloadGuard<'_> {
+> +    fn drop(&mut self) {
+> +        self.busy.store(false, ordering::Release);
+> +    }
+> +}
+> +
+> +/// Payload associated with the given runtime power state of a device.
+> +#[cfg_attr(not(CONFIG_PM), allow(unused))]
+> +pub enum RuntimeStatePayload<Active, Suspended> {
+> +    /// Payload associated with the runtime active PM state of a device
+> +    Active(Active),
+> +    /// Payload associated with the runtime suspended PM state of a devi=
+ce
+> +    Suspended(Suspended),
+> +}
+> +
+> +#[cfg_attr(not(CONFIG_PM), allow(unused))]
+> +struct Payload<'a, T: PMOps> {
+> +    in_flight: AtomicFlag,
+> +    inner: UnsafeCell<
+> +        ManuallyDrop<RuntimeStatePayload<T::ActivePayload<'a>, T::Suspen=
+dedPayload<'a>>>,
+> +    >,
+> +}
+> +
+> +#[cfg_attr(not(CONFIG_PM), allow(unused))]
+> +impl<'a, T: PMOps> Payload<'a, T> {
+> +    /// Attempts to acquire exclusive access to the runtime PM payload.
+> +    ///
+> +    /// Returns `EBUSY` if another runtime PM callback is already transi=
+tioning the
+> +    /// payload.
+> +    fn acquire(&self) -> Result<PayloadGuard<'_>> {
+> +        self.in_flight
+> +            .cmpxchg(false, true, ordering::Acquire)
+> +            .map_err(|_| EBUSY)?;
+> +        Ok(PayloadGuard {
+> +            busy: &self.in_flight,
+> +        })
+> +    }
+> +}
+> +
+> +impl<T: PMOps> Drop for Payload<'_, T> {
+> +    fn drop(&mut self) {
+> +        // SAFETY: teardown drained PM callbacks and the slot holds a `P=
+`
+> +        unsafe {
+> +            ManuallyDrop::drop(self.inner.get_mut());
+> +        }
+> +    }
+> +}
+> +
+> +// SAFETY: Although Payload's `inner` is an `UnsafeCell`, it is only acc=
+essed
+> +// after `in_flight` has been acquired. The atomic flag serializes all m=
+utable
+> +// access to the payload, and `PayloadGuard` clears the flag when the ac=
+cess ends.
+> +unsafe impl<T: PMOps> Sync for Payload<'_, T> {}
+> +
+> +#[derive(Clone, Copy, PartialEq, Eq)]
+> +#[repr(i32)]
+> +enum PMContextState {
+> +    Inactive =3D 0,
+> +    Activating =3D 1,
+> +    Active =3D 2,
+> +}
+> +
+> +// SAFETY: `PMContextState` has the same size and alignment as `i32`, an=
+d all
+> +// values written through `Atomic<PMContextState>` are valid `PMContextS=
+tate`
+> +// discriminants.
+> +unsafe impl AtomicType for PMContextState {
+> +    type Repr =3D i32;
+> +}
+> +
+> +struct PMContextInner<'a, T: PMOps> {
+> +    dev: &'a Device<Bound>,
+> +    /// State owned by the runtime PM registration
+> +    state: Atomic<PMContextState>,
+> +    /// Set of PM config options applied for associated device.
+> +    configs: KVec<PMConfig<T>>,
+> +    _marker: PhantomData<fn() -> T>,
+> +}
+> +
+> +/// Runtime PM context tied to a device.
+> +pub struct PMContext<'r, 'a, T: PMOps> {
+> +    inner: &'r PMContextInner<'a, T>,
+> +}
+> +
+> +impl<'r, 'a, T: PMOps> PMContext<'r, 'a, T> {
+> +    /// C runtime PM callback table generated for `T`.
+> +    ///
+> +    /// Each callback receives the device, its registration data
+> +    /// and the current payload.
+> +    /// On success, it returns the payload to keep for the next
+> +    /// transition. On failure, it returns the payload together
+> +    /// with the error so the previous, or otherwise sane state
+> +    /// can be preserved.
+> +    #[cfg(CONFIG_PM)]
+> +    pub(crate) const PM_OPS: bindings::dev_pm_ops =3D bindings::dev_pm_o=
+ps {
+> +        runtime_resume: if T::HAS_RUNTIME_RESUME {
+> +            Some(runtime_resume_callback::<T>)
+> +        } else {
+> +            None
+> +        },
+> +        runtime_suspend: if T::HAS_RUNTIME_SUSPEND {
+> +            Some(runtime_suspend_callback::<T>)
+> +        } else {
+> +            None
+> +        },
+> +        ..PMOPS_NONE
+> +    };
+> +
+> +    #[cfg(not(CONFIG_PM))]
+> +    pub(crate) const PM_OPS: bindings::dev_pm_ops =3D PMOPS_NONE;
+> +
+> +    /// Creates an `ActiveScope`.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// let _scope =3D pm.get::<Autosuspend<mode::Async>>()?;
+> +    ///
+> +    /// // Access the device while holding a runtime PM usage reference.
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// let scope =3D pm.get::<Suspend<mode::Sync>>()?;
+> +    ///
+> +    /// // Access the device.
+> +    ///
+> +    /// // Release the usage reference and propagate any error
+> +    /// // returned by the synchronous suspend request.
+> +    /// scope.release()?;
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn get<Op: ReleaseOp>(&self) -> Result<ActiveScope<'r, Op>> {
+> +        ActiveScope::<Op>::new(self.inner.dev)
+> +    }
+> +
+> +    /// Request the device to be resumed asynchronously
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// let _scope =3D pm.get_async::<Idle<mode::Async>>()?;
+> +    ///
+> +    /// // A resume has been requested, but the device may not yet
+> +    /// // be operational.
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn get_async<Op: ReleaseOp>(&self) -> Result<RequestedScope<'r, =
+Op>> {
+> +        RequestedScope::<Op>::new(self.inner.dev)
+> +    }
+> +
+> +    /// Creates a `ReferencedScope` for this device.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// let _scope =3D pm.hold();
+> +    ///
+> +    /// // Hold a usage reference without requesting a resume.
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn hold(&self) -> ReferencedScope<'r> {
+> +        ReferencedScope::new(self.inner.dev)
+> +    }
+> +
+> +    /// Creates a `ActiveReferencedScope` for the device.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// if let Ok(_scope) =3D pm.try_hold_active() {
+> +    ///     // Access the device without having to resume it.
+> +    /// }
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn try_hold_active(&self) -> Result<ActiveReferencedScope<'r>> {
+> +        ActiveReferencedScope::new(self.inner.dev)
+> +    }
+> +
+> +    /// Runs a closure while holding an `ActiveScope`.
+> +    pub fn with_get<Op: ReleaseOp, R>(&self, f: impl FnOnce() -> Result<=
+R>) -> Result<R> {
+> +        let _scope =3D self.get::<Op>()?;
+> +        f()
+> +    }
+> +
+> +    /// Runs a closure while holding a `ReferencedScope`.
+> +    pub fn with_hold_active<R>(&self, f: impl FnOnce() -> Result<R>) -> =
+Result<R> {
+> +        let _scope =3D self.try_hold_active()?;
+> +        f()
+> +    }
+> +
+> +    /// Temporarily disable runtime PM for a given device
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```
+> +    /// # use kernel::prelude::*;
+> +    /// # use kernel::device::pm::*;
+> +    /// # fn example<T: PMOps>(pm: &PMContext<'_, '_, T>) -> Result {
+> +    /// {
+> +    ///     let _scope =3D pm.disable();
+> +    ///
+> +    ///     // Perform operations with runtime PM disabled.
+> +    /// }
+> +    ///
+> +    /// // Runtime PM has been re-enabled, subject to disable nesting.
+> +    /// # Ok(())
+> +    /// # }
+> +    /// ```
+> +    #[inline]
+> +    pub fn disable(&self) -> DisabledScope<'r> {
+> +        DisabledScope::new(self.inner.dev)
+> +    }
+> +
+> +    /// Runs a closure while holding a `DisabledScope`.
+> +    pub fn with_disabled<R>(&self, f: impl FnOnce() -> Result<R>) -> Res=
+ult<R> {
+> +        let _scope =3D self.disable();
+> +        f()
+> +    }
+> +
+> +    /// Applies runtime PM configuration options.
+> +    ///
+> +    /// Options are applied in the order provided. The currently support=
+ed
+> +    /// options do not report per-option failures.
+> +    fn apply_config(dev: &Device<Bound>, opts: &[PMConfig<T>]) {
+> +        for opt in opts {
+> +            match opt {
+> +                // SAFETY: The `Device<Bound>` reference guarantees that=
+ `dev.as_raw()`
+> +                // yields a valid pointer to `struct device` for the dur=
+ation of this call.
+> +                PMConfig::IgnoreChildren(v) =3D> unsafe {
+> +                    bindings::pm_suspend_ignore_children(dev.as_raw(), *=
+v)
+> +                },
+> +                // SAFETY: The `Device<Bound>` reference guarantees that=
+ `dev.as_raw()`
+> +                // yields a valid pointer to `struct device` for the dur=
+ation of this call.
+> +                PMConfig::NoCallbacks =3D> unsafe { bindings::pm_runtime=
+_no_callbacks(dev.as_raw()) },
+> +                // SAFETY: The `Device<Bound>` reference guarantees that=
+ `dev.as_raw()`
+> +                // yields a valid pointer to `struct device` for the dur=
+ation of this call.
+> +                // The IrqSafe configuration can only be constructed for
+> +                // PM operations implementing `IrqSafePMOps`, whose safe=
+ty
+> +                // requirements permit callback execution in atomic cont=
+ext.
+> +                PMConfig::IrqSafe(_) =3D> unsafe {
+> +                    // Do not attempt to call that more than once
+> +                    if !bindings::pm_runtime_is_irq_safe(dev.as_raw()) {
+> +                        bindings::pm_runtime_irq_safe(dev.as_raw());
+> +                    }
+> +                },
+> +                // SAFETY: The `Device<Bound>` reference guarantees that=
+ `dev.as_raw()`
+> +                // yields a valid pointer to `struct device` for the dur=
+ation of this call.
+> +                PMConfig::AutoSuspend(v) =3D> unsafe {
+> +                    bindings::__pm_runtime_use_autosuspend(dev.as_raw(),=
+ *v);
+> +                },
+> +                // SAFETY: The `Device<Bound>` reference guarantees that=
+ `dev.as_raw()`
+> +                // yields a valid pointer to `struct device` for the dur=
+ation of this call.
+> +                PMConfig::AutoSuspendDelay(v) =3D> unsafe {
+> +                    bindings::pm_runtime_set_autosuspend_delay(dev.as_ra=
+w(), *v);
+> +                    bindings::__pm_runtime_use_autosuspend(dev.as_raw(),=
+ true);
+> +                },
+> +            }
+> +        }
+> +    }
+> +
+> +    fn reset_config(dev: &Device<Bound>, opts: &[PMConfig<T>]) {
+> +        // Setting PMConfig::NoCallbacks is a one-way street.
+> +        // The reference on the parent device taken by PMConfig::IrqSafe
+> +        // is dropped on unbind via `pm_runtime_reinit`
+> +        // Otherwise ...
+> +        if opts.iter().any(|opt| {
+> +            matches!(
+> +                opt,
+> +                PMConfig::AutoSuspend(_) | PMConfig::AutoSuspendDelay(_)
+> +            )
+> +        }) {
+> +            // SAFETY: `dev` remains bound and valid for this call
+> +            unsafe { bindings::__pm_runtime_use_autosuspend(dev.as_raw()=
+, false) };
+> +        }
+> +
+> +        if opts
+> +            .iter()
+> +            .any(|opt| matches!(opt, PMConfig::IgnoreChildren(_)))
+> +        {
+> +            // SAFETY: `dev` remains bound and valid for this call
+> +            unsafe { bindings::pm_suspend_ignore_children(dev.as_raw(), =
+false) };
+> +        }
+> +    }
+> +
+> +    /// Get a borrowed reference to PM configs associated with the PM co=
+ntext
+> +    #[inline]
+> +    pub fn configs(&self) -> &[PMConfig<T>] {
+> +        &self.inner.configs
+> +    }
+> +}
+> +
+> +/// Configuration knobs for runtime PM.
+> +pub enum PMConfig<T: PMOps> {
+> +    /// Ignore child devices when suspending.
+> +    IgnoreChildren(bool),
+> +    /// Disable runtime PM callbacks.
+> +    NoCallbacks,
+> +    /// Mark device as IRQ-safe for runtime PM.
+> +    /// Runtime PM callbacks run with local interrupts
+> +    /// disabled and must not sleep
+> +    IrqSafe(IrqSafe<T>),
+> +    /// Enable or disable autosuspend.
+> +    AutoSuspend(bool),
+> +    /// Set autosuspend delay (milliseconds).
+> +    AutoSuspendDelay(i32),
+> +}
+> +
+> +/// Indicates that the runtime PM callbacks implemented by `T`
+> +/// support execution with interrupts disabled.
+> +pub struct IrqSafe<T: PMOps> {
+> +    _marker: PhantomData<fn() -> T>,
+> +}
+> +
+> +impl<T: IrqSafePMOps> PMConfig<T> {
+> +    /// Allows IRQ-safe runtime PM to be enabled for devices using `T`.
+> +    pub fn irq_safe() -> Self {
+> +        Self::IrqSafe(IrqSafe {
+> +            _marker: PhantomData,
+> +        })
+> +    }
+> +}
+> +
+> +/// Runtime PM data stored within the `struct device_private` during
+> +/// runtime PM registration.
+> +///
+> +#[repr(C)]
+> +#[pin_data]
+> +struct RegistrationData<'a, T: PMOps> {
+> +    payload: Payload<'a, T>,
+> +    #[cfg_attr(not(CONFIG_PM), allow(dead_code))]
+> +    #[pin]
+> +    data: T::RegistrationData<'a>,
+> +}
+> +
+> +/// Runtime PM registration for a device.
+> +///
+> +/// A `Registration` installs the `RegistrationData` along with the runt=
+ime
+> +/// payload, used by the generated [`PMOps`] callbacks and owns
+> +/// the corresponding teardown.
+> +///
+> +/// Dropping the registration disables runtime PM, waits for in-flight r=
+untime PM
+> +/// callbacks to complete, and then removes the stored registration data=
+.
+> +///
+> +/// Safety:
+> +///
+> +/// The underlying runtime PM infrastructure provides no means
+> +/// of establishing exclusive ownership of the device's runtime PM
+> +/// lifecycle. The abstraction therefore relies on runtime PM remaining
+> +/// disabled until activation and on external users preserving the
+> +/// enable/disable balance maintained by the registration.
+> +///
+> +/// Callback invocations bypassing the runtime PM core are expected to
+> +/// respect the lifetime of the registration data.
+> +#[pin_data(PinnedDrop)]
+> +pub struct Registration<'a, T>
+> +where
+> +    T: PMOps,
+> +{
+> +    #[pin]
+> +    inner: PMContextInner<'a, T>,
+> +    #[pin]
+> +    data: RegistrationData<'a, T>,
+> +    #[pin]
+> +    _pin: PhantomPinned,
+> +}
+> +
+> +impl<'a, T: PMOps> Registration<'a, T> {
+> +    /// Creates a runtime PM registration for `dev`.
+> +    ///
+> +    /// The provided configuration is stored in the associated
+> +    /// [`PMContext`]. The `initial_payload` is expected to reflect curr=
+ent
+> +    /// power state of the device.
+> +    ///
+> +    /// The device must use the callback represented by `ops`, generated
+> +    /// for the same bus adapter and driver pair `(D, T)`.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// The caller must ensure that the returned registration
+> +    /// is dropped before the end of `'a` and before the device
+> +    /// is unbound from its driver.
+> +    /// The returned [`Registration`] object cannot be mem::forgotten,
+> +    /// or it's [`Drop`] implementation cannot be skipped in any way.
+> +    pub unsafe fn new<E>(
+> +        dev: &'a crate::platform::Device<Core<'_>>,
+> +        ops: &'static Ops<T>,
+> +        configs: Option<KVec<PMConfig<T>>>,
+> +        data: impl PinInit<<T as PMOps>::RegistrationData<'a>, E> + 'a,
+> +        initial_payload: RuntimeStatePayload<T::ActivePayload<'a>, T::Su=
+spendedPayload<'a>>,
+> +    ) -> impl PinInit<Self, Error> + 'a
+> +    where
+> +        T: PMOps<DeviceType =3D crate::platform::Device<Bound>>,
+> +        Error: From<E>,
+> +    {
+> +        let dev: &'a Device<Bound> =3D dev.as_ref();
+> +
+> +        try_pin_init!(Self {
+> +            _: {
+> +                // SAFETY: For the duration of this call, `dev` is a val=
+id `Device<Core>`,
+> +                // and so is its raw `struct device` pointer.
+> +                let pm =3D  unsafe { (*(*dev.as_raw()).driver).pm };
+> +                if  pm !=3D ops.as_raw() && (cfg!(CONFIG_PM) || !pm.is_n=
+ull()) {
+> +                    return Err(EINVAL);
+> +                }
+> +                // SAFETY: Construction has exclusive access to this slo=
+t.
+> +                if !unsafe {
+> +                     (*(*dev.as_raw()).p).rust.pm_registration_data
+> +                }.is_null() {
+> +                    return Err(EBUSY);
+> +                }
+> +                if !cfg!(CONFIG_PM)
+> +                    && matches!(&initial_payload, RuntimeStatePayload::S=
+uspended(_))
+> +                {
+> +                    return Err(EINVAL);
+> +                }
+> +            },
+> +            inner: {
+> +                PMContextInner {
+> +                    dev,
+> +                    state: Atomic::new(PMContextState::Inactive),
+> +                    configs: configs.unwrap_or_default(),
+> +                    _marker: PhantomData,
+> +                }
+> +             },
+> +            data <- try_pin_init!(RegistrationData {
+> +                 data <- data,
+> +                 payload: Payload {
+> +                     in_flight: AtomicFlag::new(false),
+> +                     inner: UnsafeCell::new(ManuallyDrop::new(initial_pa=
+yload))
+> +                 },
+> +             }? E),
+> +             _: {
+> +                 let ptr: NonNull<RegistrationData<'a, T>> =3D
+> +                     NonNull::from(data.as_ref().get_ref());
+> +                 // SAFETY:
+> +                 // The `Registration` is not done yet, and neither is
+> +                 // the runtime pm being enabled - as such, there is no
+> +                 // concurrency here
+> +                 unsafe {
+> +                     (*(*dev.as_raw()).p).rust.pm_registration_data =3D
+> +                         ptr.cast::<core::ffi::c_void>().as_ptr();
+> +                 };
+> +
+> +             },
+> +             _pin: PhantomPinned,
+> +
+> +        })
+> +    }
+> +    /// Returns the active runtime PM context associated with this regis=
+tration.
+> +    #[inline]
+> +    pub fn get_ctx(&self) -> Result<PMContext<'_, 'a, T>> {
+> +        if self.inner.state.load(ordering::Acquire) !=3D PMContextState:=
+:Active {
+> +            return Err(EAGAIN);
+> +        }
+> +        Ok(PMContext { inner: &self.inner })
+> +    }
+> +
+> +    /// Activates runtime PM for the registered device.
+> +    ///
+> +    /// Ensures that the runtime PM enable operation is performed at mos=
+t
+> +    /// once over the lifetime of the registration, including concurrent
+> +    /// invocations of this method.
+> +    pub fn activate(&self) -> Result {
+> +        self.inner
+> +            .state
+> +            .cmpxchg(
+> +                PMContextState::Inactive,
+> +                PMContextState::Activating,
+> +                ordering::Full,
+> +            )
+> +            .map(|_| ())
+> +            .map_err(|_| EINVAL)?;
+> +
+> +        let guard =3D self.data.payload.acquire().inspect_err(|_| {
+> +            self.inner
+> +                .state
+> +                .store(PMContextState::Inactive, ordering::Release);
+> +        })?;
+> +
+> +        PMContext::<T>::apply_config(self.inner.dev, &self.inner.configs=
+);
+> +
+> +        // SAFETY: The payload was initialized by Registration::new. The=
+ successful
+> +        // Inactive -> Activating transition excludes another activate()=
+ call, and runtime
+> +        // PM remains disabled until runtime_enable() below so no callba=
+ck can
+> +        // move the payload while it is borrowed here.
+> +        // This also assumes that the runtime PM is not controlled outsi=
+de of
+> +        // the Registration.
+> +        match unsafe { &**self.data.payload.inner.get() } {
+> +            RuntimeStatePayload::Active(_) =3D> Request::mark_active(sel=
+f.inner.dev),
+> +            RuntimeStatePayload::Suspended(_) =3D> Request::mark_suspend=
+ed(self.inner.dev),
+> +        }
+> +        .inspect_err(|_| {
+> +            PMContext::<T>::reset_config(self.inner.dev, &self.inner.con=
+figs);
+> +            self.inner
+> +                .state
+> +                .store(PMContextState::Inactive, ordering::Release);
+> +        })?;
+> +        drop(guard);
+> +
+> +        Request::runtime_enable(self.inner.dev);
+> +        self.inner
+> +            .state
+> +            .store(PMContextState::Active, ordering::Release);
+> +        Ok(())
+> +    }
+> +}
+> +
+> +#[pinned_drop]
+> +impl<'a, T: PMOps> PinnedDrop for Registration<'a, T> {
+> +    fn drop(self: Pin<&mut Self>) {
+> +        // `self.inner.dev` is the device this registration was
+> +        // created for. Runtime PM is disabled first, and `pm_runtime_ba=
+rrier`
+> +        // waits for pending runtime PM work/callbacks before the callba=
+ck data
+> +        // is removed below.
+> +        if self.inner.state.load(ordering::Relaxed) =3D=3D PMContextStat=
+e::Active {
+> +            Request::runtime_disable(self.inner.dev);
+> +            PMContext::<T>::reset_config(self.inner.dev, &self.inner.con=
+figs);
+> +        }
+> +
+> +        Request::barrier(self.inner.dev);
+> +
+> +        // SAFETY: The pointer  was stored by `Registration::new`.
+> +        // Runtime PM has been disabled and drained above, so generated
+> +        // callbacks can no longer borrow this data.
+> +        unsafe {
+> +            (*(*self.inner.dev.as_raw()).p).rust.pm_registration_data =
+=3D core::ptr::null_mut();
+> +        }
+> +    }
+> +}
+> --
+> 2.43.0
 >
-> >>   driver core: Fix use-after-free for devs in the deferred_sync list
->
-> That said, it appears to me that simply flipping the order of the two pat=
-ches
-> does the trick.
->
-> In fact, this seems even cleaner since we now introduce the helper straig=
-ht away
-> and simply reuse it in the subsequent patch.
->
-> > Danilo, would it be possible to pick this for v7.5? There is no need
-> > to queue this for fixes for v7.4 in my opinion.
->
-> I applied it with the order flipped, please let me know if there are any
-> concerns with this.
-
-Makes sense to me, thanks for helping out!
-
-Kind regards
-Uffe
