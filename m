@@ -1,76 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504278;
-	b=oypJyGEyrYpJLko6DgU1cP2SnJUvo84TlQpnRMuN0aCrWl9Jw86I8vTtBEgeTr4secGV
-	 jN25efzk6YpjyctNNnix0I+Ba2N3pndDZNS3SXS/2BRSWL5lw9y22UekVF+E61C3GRNiJ
-	 ZPyKxVl8khlWTTWci7grSUJr7WIm06l+Ud8l5e3PFi33RAatg3d1L/10GYuHOF9kSQ6ZB
-	 8qBm0cpWh2hfenZG8Im1xKecumUwKanBECQY3Ua+8hvj6ubQZoA7w6GS3GaB5x12sQT7b
-	 7DOVzT/1R8HpuFEEKqkpOEnMWLDWZjw4CRvQ44naVDm5nmMFzLP8etqVZ7rdMBowLwQ==
+	t=1797505013;
+	b=qUlRApjui+OLXw8QmsikVPRLkoPXDiYQqvEmDl7p9tBhfxan1P7du9kj2P0djWZTO+CS
+	 C1ptMKObQdSpCFU453gjLXrG78r2Zx9bi8eUhtijSLdzIFrdIkIBJGPBssVgWtRnwXBvg
+	 5nsKov4nUwCqmbAqlA+nfCwphZDcL5WFBF3dbHA0cqK/CeX0wrYSPA/wVlpjhxNqzaoP+
+	 fSsnVSBeFdFrXou6841tDF/8lJFwJJFGe3qTuAiissT2brlesjhGzX8M5Q8BLzwL5jHT1
+	 P7Fgd2h6RcGr1CqrQbyFPk6ZeYc3i/3DrLmHerjgEFw5389j6DH9WdD7yxAQoAY/obA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	b=ToD3sXzHMpUZ3baOBL4b54FojSZFtYDXqxJ8COyE29y4JCvh67Ml1xj8ApshAfQVrE9l
-	 t5ToscgfQYOUXO3ru7FTJeT34ETftrjwTcA4LhqL0dIMRvUo7TEcnCAancFIeGHfJgp0L
-	 ryQvJ9QGJoKIrhzJRdkhA/ts4VzW86UdxoQQzrbXy3wtkVlCS3HO+rUFa2Amgz2/VnY9T
-	 bW4iesAdR8u2nyXIKujIkv591notTL20YbCUxRSi41byk59VT2rP4dpCE7wUj/LEJmKBd
-	 F6ENANYjtOLCBaXeizjllKtivyztts9HO0Ra1K8qagVRWtPzfe0y11WXCfMpN/ogSMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505013;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Xn9dnY3Ty391Nxlq0qMIlaOPi4+JWTBsbpr3AcOEd5k=;
+	b=JR7DNyR7bTJEMWe4nNsS5KOrFWGmqW3Uh1xsHOJ51MBl2DWJEq308qgRxEiU2a3QMppN
+	 HgqGIYawN5+6Jj8TXEBXmoj/+IkiG5qdW7UbcGkTV/9ZY6S2qx85plyqnRQZhKJ3nyAUc
+	 uRGSy21Alyg0hq/QmkTW8JJn3GfTc64LLTbHStgv/P6InzCRS8xF1ovwkeSVn+S1CGtjA
+	 5Ukdp48PHF0petoS8Wv3LGsMcCbST0WdCcvdgu40+OuF9MY9T2Jqh5H7YNyuONC1UmqLM
+	 S4GH2pi2kmDM/WIqnmBXHrn0wxiSmLuBGjDYWeoitiTmVF0nZKdd48PsUPwNz8jvvHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wSgw5k/Y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE60A2626;
-	Thu, 17 Dec 2026 10:44:38 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A572606A31D
+	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 10:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A572606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSgw5k/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7797B1F01570;
-	Thu, 17 Dec 2026 10:44:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504278;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wSgw5k/Y2Pp+EUMejXal0S3812U+XfYca46ABIF2P957NaOKJluqYTRL32eSeez/R
-	 6gtZEvFQf1BZsBo9w0HO3OLEeXSBoSuzItamkgSBF6rPscdBpQAYQJr8yzfsgA7PsL
-	 tTa+udPOGLA5wLRPQFvytPDeiNZtTF4fujQcELNQ=
-Date: Thu, 17 Dec 2026 11:44:17 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
-Message-ID: <2026121701-random-unwrapped-2f0a@gregkh>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <2026121743-estimator-selected-a209@gregkh>
- <20261217093727.GO32164@unreal>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d1P+wq7F
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 96AFB1476;
+	Thu, 17 Dec 2026 02:56:49 -0800 (PST)
+Received: from e143943.arm.com (unknown [10.57.22.59])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A43663F871;
+	Thu, 17 Dec 2026 02:56:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797505012; bh=FgpqEs6bO0pjV0Ytr7f+4sH5vr5FENPntCzia95exU8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=d1P+wq7Fu9uz+CM13D0m1hyGpp4QvePyHBLrRyf4YAEoUc0EsdnGUVfLu7N862rWp
+	 nTq4MuNYg4NBw3cSiY7YJqwKx4csPYrpssH0Ut+B5kzdi4+5DNrM9DIwa5dO1b2KNM
+	 VtgUblq5q+oeRTlPwKwOWdeincn/04UFc2GVtEmo=
+From: Beata Michalska <beata.michalska@arm.com>
+To: ojeda@kernel.org,
+	dakr@kernel.org,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	aliceryhl@google.com
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	boris.brezillon@collabora.com,
+	work@onurozkan.dev,
+	samitolvanen@google.com,
+	acourbot@nvidia.com,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v7 0/3] Rust: add runtime PM support
+Date: Thu, 17 Dec 2026 11:55:42 +0100
+Message-ID: <20261217105624.3301134-1-beata.michalska@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -80,50 +75,152 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217093727.GO32164@unreal>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:37:27AM +0200, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
-> > On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
-> > > This is subset of the fixes collected and two changes
-> > > during development of driver trust functionality in
-> > > driver core [1].
-> > 
-> > Ok, I took 13 of these patches:
-> > 
-> > f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
-> > 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
-> > ddd257237420 USB: Add helpers to release unpublished interface claims
-> > 63d12322789a USB: Pin modules for unregistered interface claims
-> > caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
-> > 7f4755776330 USB: Reject claims after interface registration failure
-> > b7dcea1144fc USB: Release interface claims according to binding state
-> > 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
-> > aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
-> > b88bb9ec35ce USB: serial: Register USB drivers with their owning module
-> > 7dc5d8849a38 USB: Lock interfaces during manual driver binding
-> > f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
-> > fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
-> > 
-> > into my usb-testing branch for now.  Given the lateness of the
-> > development cycle, odds are a tagged branch isn't needed, let's just get
-> > these into 7.5-rc1 and then you can build the rest of the work on top of
-> > that (and take the remaining patches through the driver core tree then.)
-> 
-> Thanks, Greg.
-> 
-> Could you please consider taking these two patches as well?
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
-> 
-> It will allow me to send phy (for netdev CI) and input patches separately
-> in next cycle.
+Hi All,
 
-I've responded to the second patch above for why I don't think that's a
-good idea.
+This series adds initial Rust support for Linux runtime PM.
 
-thanks,
+The concept for Rust abstraction gets introduced in the first patch.
+It provides callback registration, PM callback dispatch through PMOps trait,
+scoped request helpers for common runtime PM operations and configuration
+helpers.
 
-greg k-h
+The registration constructor currently supports platform devices;
+PCI support needs additional probe and unbind PM accounting.
+
+The abstraction intends to keep the request semantics aligned with
+the C runtime PM core.
+
+Second patch integrates dev_pm_ops into the Rust platform driver abstraction,
+enabling drivers to register PM callbacks with the core.
+
+The last in the series is provided for demonstrative purposes
+(not intended to be an actual merge material).
+
+
+---
+v7:
+- Reworked the PM request API to separate acquisition and release
+  semantics, replacing PM profiles with typed release operations.
+- Replaced ResumeScope, AwakeScope and RetainScope with ActiveScope,
+  RequestedScope and ReferencedScope/ActiveReferencedScope,
+  distinguishing synchronous resume from asynchronous resume requests.
+- Added DisabledScope for temporarily disabling runtime PM.
+- Made runtime PM activation a registration operation, with PMContext
+  available only after successful activation.
+- Simplified registration lifetime management by removing independently
+  managed enable/disable transitions and the associated SRCU
+  synchronization.
+- Derived the initial runtime PM state from the initial payload,
+  removing the need to specify the two independently.
+- Kept the C runtime PM flags internal to the abstraction.
+- Updated documentation and examples to reflect the revised API.
+
+v6:
+- Moved the runtime PM API from rust/kernel/pm.rs to rust/kernel/device/pm.rs
+- Reworked `Registration::new()` to initialize pinned registration data and
+  return a `PinInit`; replaced the cloned, Arc-backed `PMContext` with one
+  borrowed from the registration.
+- Replaced the single `'static` runtime payload type with separate active
+  and suspended payload types, plus registration data passed to callbacks
+- Tied PM request scopes to the registration lifetime instead of device's one
+- Added SRCU synchronization and intermediate enable/disable states so
+  registration teardown waits for those operations to finish.
+- Fixed `ResumeScope` and `AwakeScope` handling of `EINPROGRESS` for ASYNC
+  and NOWAIT requests; rejected NOWAIT in the synchronous closure helpers.
+- Changed enable ordering to apply PM configuration before marking the
+  initial device state. Reset autosuspend and ignore-children settings on
+  failure, disable and teardown.
+- Updated naming, comments and documentation for the revised API and according
+  to review suggestions.
+- Removed the zero-valued `Sync` mode in favor of `Mode::empty()`, renamed
+  `RuntimePMState::Resumed` to `Active`, and updated the PM ops type names.
+- Reworked the Tyr example to use pinned hardware, PM and DRM registration
+  data with explicit lifetime and drop ordering.
+
+v5:
+- Added doc comment for `rust_private`
+- Dropped the `RuntimePMState::Unknown` as that was no longer needed
+- Dropped masking the RPM mode in `ResumeScope::release_inner` as that is not
+  necessary and brings in only confusion
+- Fixed the behaviour of `AwakeScope::new` when the `Request::resume` returns
+  `EINPROGRESS`.
+- Note on `RetainScope`: the pairing of:
+  `Request::get_noresume` ->`Request::put_noidle`
+  is intentional to avoid mixing the expected behaviour of `Scope`s
+- Cleaned up all the CONFIG_PM guards
+- Switched the `PMPayload` to use `ManuallyDrop<>` instead of `Option<>`
+- Apply the `PMConfig` only after successfully marking the devices devices PM
+  state
+- Dropped `#[pin_data]` for `RegistrationData`
+- `Registration::new()` is now usafe to with the safety requirement that the
+  `Registration` cannot be mem::forgotten
+- Overall cleanup for attributes and formatting
+- The `platform::Driver` trait is now sized to enable making the DevPMOps an
+  associated constant.
+
+v4:
+- Simplified the PMOps/DevPMOps type model by making the bus adapter an
+  associated type of PMOps, so DevPMOps is now parameterized only by the
+  driver PM implementation type.
+- Added DevPMOpsRef to pass typed, adapter-scoped dev_pm_ops references through
+  bus registration code.
+- Made DevPMOps own the generated dev_pm_ops table and require a static
+  DevPMOps instance for Registration::new().
+- Made the runtime PM payload mandatory.
+- Replaced the PMContext enabled flag with an explicit Disabled/Enabled/Dead
+  state machine to prevent re-enabling through stale PMContext clones during
+  teardown.
+- Updated with_get() to reject NOWAIT profiles in addition to ASYNC profiles.
+- Changed AutoSuspendDelay to i32 to match the C runtime PM API.
+- Renamed RuntimePMState variants to Rust-style names.
+- Dropped the local EINPROGRESS error addition: already available
+- Updated the platform PM wiring and Tyr example to the new DevPMOpsRef/static
+  DevPMOps model.
+- Cleaned up comments, docs, and minor typos.
+
+v3:
+- Dropped macros in favour of plain encoding of the PM callbacks
+- Moved Mode to use kernel::impl_flags
+- Generated PM callbacks, the stored payload, and the device cast
+  are all monomorphized for the same (Adapter<T>, T) pair,
+  with the registration sealing the contract by validating installed dev_pm_ops
+- Platform PM wiring should be type-safe now
+- Tracking runtime enable/disable state
+- Few fixes for issues pointed out by Sami Tolvanen (samitolvanen@google.com),
+  like making the registration teardown respecting the CONFIG_PM settings or
+  fixing AwakeScope for async/no wait calls; Sami is also the person behind
+  adding get_if_active variant (much appreciated)
+- Changed base branch
+v2:
+- Moving away from the old PMContext<T, Dormant/Active> type-state design
+- Introducing an explicit Registration<'a, T> object.
+- PMContext now carries a lifetime and is derived from the registration
+- Callback data is no longer recovered through driver data
+- Simplified PMOps
+- Runtime payload handling change
+- Request helpers slightly extended
+
+
+Beata Michalska (3):
+  rust: add runtime PM support
+  rust: platform: wire runtime PM callbacks
+  drm/tyr: enable runtime PM
+
+ drivers/base/base.h             |    7 +
+ drivers/gpu/drm/tyr/driver.rs   |  214 +++--
+ drivers/gpu/drm/tyr/file.rs     |    4 +-
+ rust/bindings/bindings_helper.h |    1 +
+ rust/helpers/helpers.c          |    1 +
+ rust/helpers/pm_runtime.c       |  105 +++
+ rust/kernel/device.rs           |    1 +
+ rust/kernel/device/pm.rs        | 1355 +++++++++++++++++++++++++++++++
+ rust/kernel/platform.rs         |   31 +-
+ 9 files changed, 1665 insertions(+), 54 deletions(-)
+ create mode 100644 rust/helpers/pm_runtime.c
+ create mode 100644 rust/kernel/device/pm.rs
+
+-- 
+2.43.0
+
