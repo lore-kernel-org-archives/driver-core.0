@@ -1,123 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497077;
-	b=s1sqbtcQy2ZResDPCanyhpegDgn+A8j3lUxK3suCaPdT9dDeauFIJUjmU806P3YOnjSm
-	 UPFhJUijzE1Gj4ZoJis19PxZDK3pCiqoJ0mn6yLmZjfJqK660Udab6UCv8osYBnbX70mp
-	 EYcjY2hfGYShseYNUaAjlvUWdTYrGRsdzBmhrv/6wdEE0uaEyxgH2xoBBo/50S1uzC6y5
-	 fLoCCDPd7xsH6/MuGgn4LayNgDu9/JlhrikAzI79PdMRvQ8p1R9FigXOzzKAnhxNwcryI
-	 SQArPa/N4E/5tVvMKy24IFdVG28D7h3JTbuG/8Xg2ofpWDFiz4a8ImdfDD0HAGAR2WQ==
+	t=1797499676;
+	b=1+qOqpRli2sw7QHidLzNJII5iQnuHY1f35aQ1JofVMZC+4FDFzqhsC16QuY8M0r3nCyk
+	 wbUPpKVgU00C/gmmfyVqd2WS5NmzE8zLHA9yDpLTYd6OCilrpPaXssSa/wPU84PkHOKPN
+	 k232BQTSkqi5ysCB4qjThE6iDyGLEZGJCPyD6S6h4kzD5iGGmUEovBDEimjqvNbcQGtNV
+	 JWrJtlY0/BcbVGNPlMisACT32P3tS52SaUSTqT79+FxsCwZwvAJMfLRNoHNkbn0tJL2ju
+	 KAC4HYXEa7K5FcDf3hCjptq69y7r4vbNaKe8NNI2SPUoYJzgKOW359pTDFiuaQunbnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497077;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	b=YtQd/7IfeKJcPG7SsiDYs7NIWRWP+ACVZnieO7fQduP5lxxgakW2XCXNusuhQ4asSRC0
-	 oPwbjlcV/6QICC6+eVAqAtpkEH1uMd6tN5Xlbqva6efEi1EP1SImL86TSM8EoW2MFZYG7
-	 iCTnjUGYd+bawY2hFpr6KM5YwxXfKSuxNbvlsp1o7CR/KuWEQSD3hFzaYaoXW+P4G3sih
-	 K98idK9s+InMB+w7g+qTPNrqK6iDweTGf7zhabf/0Hmp93oFDF/7QvoG4TRvLT3YsyDac
-	 lFQkuW1NfVptckW6Xwngwdyl6QhY5jyDtafPbVGAxRtI+YjHdP+ED0mClHOdlItRr7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499676;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
+	b=NpWRVYnhjnbM1LJG9fXXHeHnfZoCTA4FEDtrLHh+hv5P0iwqlIxFjaTCIT1t9kEaSB1R
+	 kid/AmO+ngtVCy9UKKDYKCRUJi+Tce8YG0E6tU+0/WmkItBZ3Ue73p1TDTMROerGHOnzk
+	 vggTwPeVNKQJBDBNXkBIY8pewy6QlJiavwL/4nITgLmvmruHZ66iW+BADEmaIqmKFN1W9
+	 8h2uNbgt0GzrEMmQSGGeHyu1MNClnrpR9PLHhYgb0ben8zUVw9fe8txM6VIFSsD6a/lXG
+	 QnhbM/MCwjlwuKg4WFlJRmG4YXhLNa8vPcpYXrdqx76x9UzBO5+3YwEUSl85y9rAfHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=jbikugJc;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D069606A696
-	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 08:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D069606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF04606A329;
+	Thu, 17 Dec 2026 09:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=jbikugJc
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id BF8A4240103
-	for <driver-core@lists.linux.dev>; Thu, 17 Dec 2026 09:44:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797497073;
-	bh=mmZwX+bSPx2yMzfwUrZ6cRkVfYpf/c0OsmwlbeeSE78=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=jbikugJccb8W5V9WEw5S8ycgXQJaTTLq8NCE5SyuIkz4HBvd5PyZw3T/7X/TrByiu
-	 FMLrR98oso8D/amekExiNMDiChIhLHrWHZ3tNz7bxidkZrP33QVEbnVMiNL4ADRRyN
-	 sV3fBwwsnlgOt0jl4OB829dqOka13I8H9LIIuEb9eakO5qoiN/4xfk8gMuG8Os72RU
-	 4ozuNVxoxhmMkpphQ36N/nb57hZwdb9bFBI0+u46YBtVtLah/ihj1G6bPlAVYPFtZo
-	 d5nrDld9cmBzrgI5U02boFwnU12jjxePAKJ/3hFQBgCGVXwOrcOKJej9+/gDwj38/6
-	 11KPl6C2hpasQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqkqK4pfsz9rxL;
-	Thu, 17 Dec 2026 09:44:29 +0100 (CET)
-Message-ID: <30618f5ecb404a25c7aacd7843561d653667145a.camel@posteo.de>
-Subject: Re: [PATCH] rust: doc: fix incorrect rustdoc indentation
-From: Markus Probst <markus.probst@posteo.de>
-To: Gary Guo <gary@garyguo.net>, Igor Korotin <igor.korotin@linux.dev>, 
- Danilo Krummrich	 <dakr@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, Miguel Ojeda	 <ojeda@kernel.org>, Boqun
- Feng <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross	 <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot	 <acourbot@nvidia.com>, Onur =?ISO-8859-1?Q?=D6zkan?=
- <work@onurozkan.dev>,  Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Johan Hovold	 <johan@kernel.org>, Michal Wilczynski
- <m.wilczynski@samsung.com>
-Cc: rust-for-linux@vger.kernel.org, linux-pci@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-pwm@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:44:32 +0000
-In-Reply-To: <20261216200806.1110049-1-gary@garyguo.net>
-References: <20261216200806.1110049-1-gary@garyguo.net>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-L+ldKwRuvSakw/FtCXAZ"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E8C1F00936;
+	Thu, 17 Dec 2026 09:27:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797499676;
+	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cIfDCLkOPgu3bWEuxeNlsJW1ZvVNqrDPnrJlnN0/h9qIIsCBDRf935yeo2BIFLd6j
+	 J9b02CMHzwnBD8cYl4O7NaZgdluzSF9QZYSjVJmdLwjubulbJ6VKGq/zJYJ0OGouMK
+	 gyT6FqYlOotWEm3ymmXaMyjP3d3slyxycelUq2wo=
+Date: Thu, 17 Dec 2026 10:27:10 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
+Message-ID: <2026121743-estimator-selected-a209@gregkh>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -127,66 +78,36 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 
+On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> This is subset of the fixes collected and two changes
+> during development of driver trust functionality in
+> driver core [1].
 
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Ok, I took 13 of these patches:
 
-On Wed, 2026-12-16 at 20:08 +0000, Gary Guo wrote:
-> Rustdoc strips shared common indentation from code blocks. These code
-> blocks have a "///```" instead of "/// ```", causing the common indentati=
-on
-> to be zero and thus the leading space of code block is not stripped. As a
-> result, the rendered docs have a spurious leading space. Fix it by adding
-> the missing space.
->=20
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-> ---
-> I leave this as a single commit as they look like copy-pasted from a
-> single place, and trivial enough to be taken via rust tree or
-> driver-core tree. I can split this up if people prefer.
-> ---
->  rust/kernel/i2c.rs      | 4 ++--
->  rust/kernel/pci.rs      | 8 ++++----
->  rust/kernel/platform.rs | 4 ++--
->  rust/kernel/pwm.rs      | 4 ++--
->  rust/kernel/serdev.rs   | 4 ++--
->  rust/kernel/usb.rs      | 4 ++--
->  6 files changed, 14 insertions(+), 14 deletions(-)
+f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+ddd257237420 USB: Add helpers to release unpublished interface claims
+63d12322789a USB: Pin modules for unregistered interface claims
+caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+7f4755776330 USB: Reject claims after interface registration failure
+b7dcea1144fc USB: Release interface claims according to binding state
+9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+7dc5d8849a38 USB: Lock interfaces during manual driver binding
+f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
 
-Reviewed-by: Markus Probst <markus.probst@posteo.de>
+into my usb-testing branch for now.  Given the lateness of the
+development cycle, odds are a tagged branch isn't needed, let's just get
+these into 7.5-rc1 and then you can build the rest of the work on top of
+that (and take the remaining patches through the driver core tree then.)
 
-Also, thanks to this patch I discovered the incorrect use of "# use" on
-the `serdev::Driver` example [1]. I will later send a patch to address
-that.
+thanks,
 
-Thanks
-- Markus Probst
-
-[1] https://rust.docs.kernel.org/kernel/serdev/trait.Driver.html
-
---=-L+ldKwRuvSakw/FtCXAZ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsjoOYbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS9MsP/0SpqaUrKT0LtHfLMto0
-YMKASSnrov2v5fvFFZNIQTA+oWpE8gjxXjWMxXIk45Dv6KJwSN3gwKIycXgw3a73
-FdQqA6EKMbfDgzZhKEJ9I8UGWI3ZmIGmBM+JWStiUn4GnZqADTcMnG3j9nAcAFML
-JvkyTZndJW9WZB3/OG/ypYbL0puwcwBjeInpPPd9ISyUYS1s/GXh+jaO5cYELiz+
-V28d54RUiGMndKRudWmTK7n3bTgoX4yOkpvp8rnAH8cte6dv3pRVvkPUHXvq1E6G
-wQUrsjaOsiWnOVoFIerGR/1baVBbdCjc9EQAXI5pC4C/7zxazwpfUgzKYd+ezdns
-JrDQ2KKRcHdauIxDiqsvI1nmG0M2Qnl3/iUH41S0B24dc9HFP/0u1sj8NiW87KfR
-iYRuWh+xmawZ5gUoMaxf8HcbhyhqRs0DsMLleeUG8B3+tvZRODqMIBMCvol8WizK
-OzpK4a9T+lieKX/kXAKdHF0hRGO3DKkWi3jdUrAaV+MvafKVVdnTGZ2GSPRm/Wj6
-El9T9TkKPxsGqj8l/lHa95f11oiLfNo5fdkm7c3JtKTI5e2X1itoyly6LtCEfUKT
-+3XBIikHsR4kizeXzSGK9k14IPTKa1IM2KKpRFPxpDnaLnU+Yjor9aANmBDyNLRV
-qUl8HwLrGE9u6YOiVxliFv5x
-=1Ep1
------END PGP SIGNATURE-----
-
---=-L+ldKwRuvSakw/FtCXAZ--
+greg k-h
