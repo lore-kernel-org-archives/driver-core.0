@@ -1,59 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521765;
-	b=wLFvvpEdq0WiUaJ+sjOjDb6qVfroUfjhL+BmWNhImNYhDZ5qAwpyuHYGDCxDgVWpa82Z
-	 gHw1Lb2bUOK2pwnrOefR7cosfUmrIrcAPtz05HCUd8UWk7oRkILfKy92h0bw5rG67ytoI
-	 y6SdwQ0dJXHgZD69Mw3m+M7NZEm7wr1b1mC0bRO0GPFnWhrspDI9x50X9Q0b0AOna/9Mp
-	 hz8DoxExjXiV6u7xzWXtHz4/K14NQzgIG/JCNVf5p/DkdVnyWvCIlYW28bvJxXtYFts0R
-	 qWZxSt9bmQCM6EbOMa4TexgcGS1KotXtc4Qv1ttdAWoopfqNOHGg2tGgaU5HQRbTG8Q==
+	t=1797522003;
+	b=OGGMtPkf1QE95qRrBSEkGmrYABFdFVMomykWXBrUJMemIinD4+Jv9oocnrdYpT6/6hYg
+	 xhTKjBck2b5oFRK8FLZlNd+rKu2vDeXZNPNPX0YhrI94vffLKwi+Br3BNyyfBoS2w21hy
+	 Q9T1qPMchMW13+PZTv8uwQ9wAShO57gQlYEiHLKwj3cfSKgy9SA/e0sw1zu+5Lj84x04U
+	 IeYtbkjitcg7qJMNJPlIESnhRWaNH5RIuR4k7Bc3Ed3FZbCk/TfmtoQb0TGSuJm9YN7Mz
+	 IiueoBuArbxUWxsKi2gphaCmn3m/57A9w4Xbvj+PfI/a9FcKf7GwMVNAlSsH6k1L6Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521765;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=Upa4BGGnZsJemok6yB6egX6vM2tfXlR4IgWqH7qlTU4=;
-	b=uckqVGKu20oKDyOADQvdHjumNfXl5lSPt5cS4QWEVqUrVm7CpYmd0wDXYjaGvJrFkJOa
-	 2Z8zUgknBoLUuMaV10t/18beglD5agyvZ6/+pW5nJvlQYsIIrHpue1A3WSPx6Ov29A5TP
-	 S4NkeutAUNiZKr00/CQlsnXToRH2LfmkBdJm+QCZIu20xSB+iBtm6XLYkHgzPhCwtG6Wt
-	 DjPGx0le8qfmBZ3bqDbNTmpuPiFKvyN7BZ7Uj1Hs/hojkzP0O8jpdJasUjMJkwEDgJ0ge
-	 OJEOMap612fslXhpyNK7EzVBRWCbN8WnVB/dM9w3hHUzIYiaJr4ZOsU5w3gE5Af4y8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522003;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r7Mp6DgObMa/Cqds0LVoQ6aZLsW3ZhjKKXaO9yLXvA0=;
+	b=PE0VcSjeReMro+Oh8AEAm6YLSxhI6NDvR/VTpQ+tdNyaw/troqpA3toh+HGjKrBYdmBe
+	 Dcno/0zbzX/Y2tCaehh4Ig4J2UZUZ0JI1vN1+08+GCKFP6OoYqwaujbRM37dwrXsxvJ01
+	 NDw03bWATLf3ZLVzjlcOWKCk1gUwJSCZylFcBI/oM6/lVf72nhKrZJsNZJ+dndJvQgxeF
+	 3MuBlS6iv0RfFHmMEN7O3JDHSQ5fsyHUdfgMzhaQzpAY3K4cigt7xLj746ahLpTYGb2cw
+	 dtR7wwCl1DCDc+OwfaJny48xCV/q9RXOkevRCdtQqlAzhVXovUtpba7eWgU4V2PoBTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAo87zw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5pa3Aj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549B1606A31D;
-	Thu, 17 Dec 2026 15:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCBF606A31D;
+	Thu, 17 Dec 2026 15:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtAo87zw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2151F000DB;
-	Thu, 17 Dec 2026 15:36:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw5pa3Aj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B711F000D9;
+	Thu, 17 Dec 2026 15:40:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521765;
-	bh=Upa4BGGnZsJemok6yB6egX6vM2tfXlR4IgWqH7qlTU4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gtAo87zwmYg4UQrtrgyQiM5vDlX+1JwC23EQzUfwVcii3jHsdFCTGVcaJLv3JHQKV
-	 r8kvydl0wBsIn4xOLK89ZF+5UKRmj9JoDPYaZ9HqkcDP12PQxB1HhQ3XPtmMhSEBmV
-	 K/64pS5w+DcvBMJzDJFoM6Pno4qpZIBnaZGvaKepZQNYrd4fD2fFg7NopuPJIlcv7l
-	 Z9hsf2PxQpwrl/juZMOd1EvixHyl1JlC36CsZ76xGRM0RO96Vl6h6ymUTb6UYVUJio
-	 Z6Zg32P0tunEMJLKxgNexAI9o8VUXLkW+TEG/TRP3jT0hJeRm43NH82b7vjd7JxWHm
-	 Y7iVRLcF6kNag==
+	s=k20260515; t=1797522002;
+	bh=r7Mp6DgObMa/Cqds0LVoQ6aZLsW3ZhjKKXaO9yLXvA0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jw5pa3AjPEvB1wzpKVuyau64WvEWMSmah9uOAVZti2kUjwQEUG2YBuiR67/RQ93aJ
+	 bAaujskdhrP3bgknpUyinkZf5xJf34r6PF6C2xX9ekkLwGeZA9uikHENAJzfZGSVax
+	 JD9o9lX1rXi8sF9OLF45ei8IvkMUsDugx/t1mxLyDDMBcyaMaxecKbYZEpI7f76Tyd
+	 r4WJUDZIxT3pGG/7Ln3zlZPIYQFziPrMvIkPGZj7DYZ+CGud+U5RxXFPBS57hY0bMw
+	 2KzEK+YdF2Det6hvZ64xeLRowfE92CRklnnP3/VPo3Y/bxa6BDB8H8/2b0Eula/6P0
+	 1ccGnUQtm151g==
+Date: Thu, 17 Dec 2026 17:39:58 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
 	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@suse.de>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] driver core: Report deferred probes through sysfs drivers_probe
-Date: Thu, 17 Dec 2026 17:35:49 +0200
-Message-ID: <20261217-driver-attach-legacy-v1-1-64c90fd93600@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261217153958.GC32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
+ <20261217114236.GR32164@unreal>
+ <2026121707-cotton-shopping-d28e@gregkh>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -63,91 +85,71 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
 
-From: Leon Romanovsky <leonro@nvidia.com>
+On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
+> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > > 
+> > > > Manual attachment can race normal probing and removal, releasing another
+> > > > probe's resources. Callers cannot always acquire the device mutex under
+> > > > subsystem locks.
+> > > > 
+> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > > > attachment, removal and deletion. Trylock it to reject competing
+> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > > > private-state access after registration failure.
+> > > > 
+> > > > This compatibility API must not be used in any new code: it prevents use
+> > > > of the device trust authorization infrastructure. New code must use
+> > > > device_driver_attach().
+> > > 
+> > > I'm loath to add a compat function that will end up being used in
+> > > places, as we will get new users and we should not have multiple ways of
+> > > doing the same thing.  Why not just move all existing users of this to
+> > > device_driver_attach() instead, preventing the need for this at all?
+> > 
+> > I tried that approach, moving to a generic, common interface, in v1, but
+> > the maintainers responsible for the code objected.
+> > 
+> > My proposal to change the input:serio code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+> > 
+> > My proposal to change the PHY code:
+> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+> > And the response:
+> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+> > 
+> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
+> > If you ask me to use a single interface, device_driver_attach(), and
+> > convert them, I will do so. However, I need to know that someone will merge
+> > the changes.
+> 
+> Ok, the maintainers are right there, those are "tricky" things.
+> 
+> So, for your "compat" api, mark it as such, only export it under a
+> namespace that is horrid (i.e.
+> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
+> or something like that, and then I'll be glad to consider it :)
 
-commit b8c5cec23d5c ("Driver core: udev triggered device-<>driver
-binding") introduced the concept of "Systems who want to control the
-driver binding with udev" can use the drivers_probe sysfs to trigger a
-driver bind based on the kernel's match list.
+Done. I added
++EXPORT_SYMBOL_FOR_MODULES(device_driver_attach_unrestricted,
++                         "gameport,serio,libphy,device-trust-test");
+to allow existing users in the trust_level series. The
+-DALLOW_DEVICE_DRIVER_ATTACH_UNRESTRICTED CFLAGS flag catches built-in
+users.
 
-If attaching the driver is deferred before its probe callback runs,
-userspace sees EINVAL and cannot tell it should try again, maybe after
-loading other drivers.
+Thanks
 
-Map that deferral to EAGAIN and add missed documentation for the
-drivers_probe sysfs. A deferral requested by the probe callback itself
-is still not reported.
+https://lore.kernel.org/all/20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com/
 
-Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- Documentation/ABI/testing/sysfs-bus-drivers-probe | 14 ++++++++++++++
- MAINTAINERS                                       |  1 +
- drivers/base/bus.c                                |  9 +++++++--
- 3 files changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-bus-drivers-probe b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-new file mode 100644
-index 000000000000..ed8828e55d6b
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-@@ -0,0 +1,14 @@
-+What:		/sys/bus/.../drivers_probe
-+Date:		February 2007
-+Contact:	driver-core@lists.linux.dev
-+Description:
-+		(WO) Writing a device name requests driver attachment on this
-+		bus, even when drivers_autoprobe is disabled. A successful
-+		write does not guarantee that a driver bound. The driver link
-+		can appear before probe completes; a bind uevent signals
-+		successful binding.
-+
-+		EAGAIN means attachment was deferred before the driver's probe
-+		callback, for example while a supplier or the device itself
-+		is not ready. ENODEV means the device was not found. Other
-+		attachment errors return EINVAL.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3839407e89f7..0bfbdb6a5f99 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8150,6 +8150,7 @@ M:	Johan Hovold <johan@kernel.org>
- L:	driver-core@lists.linux.dev
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
-+F:	Documentation/ABI/testing/sysfs-bus-drivers-probe
- F:	Documentation/core-api/kobject.rst
- F:	Documentation/driver-api/driver-model/
- F:	drivers/base/
-diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index 396097fdb316..ecff32c3704b 100644
---- a/drivers/base/bus.c
-+++ b/drivers/base/bus.c
-@@ -310,13 +310,18 @@ static ssize_t drivers_probe_store(const struct bus_type *bus,
- 				   const char *buf, size_t count)
- {
- 	struct device *dev;
--	int err = -EINVAL;
-+	int err;
- 
- 	dev = bus_find_device_by_name(bus, NULL, buf);
- 	if (!dev)
- 		return -ENODEV;
--	if (bus_rescan_devices_helper(dev, NULL) == 0)
-+	err = bus_rescan_devices_helper(dev, NULL);
-+	if (!err)
- 		err = count;
-+	else if (err == -EPROBE_DEFER)
-+		err = -EAGAIN;
-+	else
-+		err = -EINVAL;
- 	put_device(dev);
- 	return err;
- }
-
--- 
-2.56.1
-
+> 
+> thanks,
+> 
+> greg k-h
