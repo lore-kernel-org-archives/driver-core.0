@@ -1,113 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588327;
-	b=fSU5I9ht3up2GU2fRTH6lL1KAoDsjnfbSCXMsU1eglXaZWhiY3/+bg8M/qwq54DxDKFY
-	 vkUlYQO2jLWTd6gbbDYP7IHOR5YxAoNTbiWc0CZhngJ/EfO+5Hp5ZO1fok6E26GbD+ISQ
-	 Fxzn9aZmX3cGA8jG5B+Jp/wKCF3SwnNV2PgtbbxMT+6JUkZ3aB/zMg9IZDLiG+x0CIR5T
-	 9V6jAZfhsJ3C6SVVRAt54ev9sDhdCAWcG20UNIgIUypMA44y8bXBaxtzm0GAjVirPZRFh
-	 jyEpccEOlVAI2dS+lsn/71kQUYy8G2egbG9qhA/VLGztho8v7p5l1GpcUV/QBgLpFKg==
+	t=1797591648;
+	b=4nAcBuBR8ANzjCBagiuP8c3YJ0Ue21TqIaF+y62hUpZ0dvq3alveooduuJgMsiQlVnon
+	 /CtdZbuHeN0+8/PrzZdkl5cXsNrkvjQVSjTGHEQZYpmK4btdAfyOVk8BKHDQOpKc0aNGk
+	 x/0OYqltKyc+MXfX1Po2zfcpT6f4EmtE/RT6n38vnd2u5Viu2BbpxOx3fnODbXoJwZPla
+	 UFPOaMjt7e+M6w2HiXELjMD5BoGh8vfCdYSavmnh3xxE2YeCm69a2Weyb2H4btaj/yXns
+	 Y7tF+0TBLG4nV6b8s9hqjdf9VGHeoz8O4/KJ1EN+LYjiyXCoObU4Yw9BhrxCm9GnwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
-	b=QYpauhpkYV4TM2gUOmyOzOrDzaO5rmShlKhE3Pe8qod3TAjxB/j3WuCd82jeo4GEaIGf
-	 IagYRyTi0CVmIJfWD9nz9oROh7jq78xz6Ec0CsEYsoZvC/KWGkid3gnOCymAPYn5XZC6z
-	 zjpAKDiHuzKnGLqZIfA3qaDGt3viWkU6MBBJFOGxfmDo3a+o8vnrNCf7nZ3RqxEl4YmZ5
-	 5HT0Td6i17fjDHJMAcHsVqztkW4PUPAdNfXh8yxmJhEWIKz2VCs/N9upXQyRbDG741BSL
-	 AK9tJfNX0+Lv61ZdM6jh7TgvTin67iTkOXQyR3+JJEIphusVhUE7swCJR2YJGj7zrxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591648;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wXelK+GIlL+hlPvAMban78trDD/6lK8AmzHBZFB/wqc=;
+	b=eE/x0ihvqjzx9qvuZ2P+fK6hZWpIczPuZs08JmfyqLaMbFJOQkNPiEuCgX8/367JMvg0
+	 A7Pa4IIDzY5TuwwReY9s/ysKm7HxFHog567EsDU+kVd0cp4/YMJ6nw49okLZaGjhmnVJz
+	 YlKgOZA8h2Zrvnu84W5f5zsH/5R+tS3MDn5MedPRHC4Kp1fEqvbif1VMr9Ux4hEW1sJrl
+	 BPqzr3Nxet8xYT8VMpnI6e/74oMyH5zC734ThayrFTdVURCe1PvFW5WquUSL6aCjmCpRZ
+	 uWMvRx5FzMk+nF6iC2y7TgQEAcB50ZXFXo6iRl5wD7S0gM1cXQvkLKrVZF1zWu4kmGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U47Z7PIg;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.147
+Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEE0606A32F
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 10:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEE0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U47Z7PIg
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso39145e9.1
-        for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 02:05:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797588325; x=1798193125; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
-        b=U47Z7PIgUymPfk76cFeumPi07CgYrbSfw74AUsCPjdvR2J9uXYjyX9PdCOldPEuiuS
-         GWWuycp3XJtlogekNBg1I5pTmLIqfE3Mz+vQmUjZlEl4Q3puInhT2jkaD5jj5okVAiGV
-         jhJvrFkNA3GBv1zZpMbEGplWXhishOoN3Bx/QLpYy802z2bZKay6m4HQGQbvlqLeuD9b
-         VbDg3tOQmf7mQ5ZUCSFVqSVwJqyMioO5Rfu+vMhMXtQsST6e8oVlBA+25SFbjlgWFFDw
-         OhoarhRwpVhFF9mRpuaaxkWJBwQYFkVZVEzD+fhKZ2pMkiIQ8dPmmz9iMAen3nufI1Gd
-         Y5VQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588325; x=1798193125;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r6qL8zlBpuN4QnRWK99oRNmBMbxlMTUVBF3CeF73qjg=;
-        b=rgiNlCw931MWwhbqCOLtozvL9k0CcE9/eAKXojuVHr/JSRK8UHwAD6YF6siArFPHpI
-         jChnGNSGMhL1MH06MUHTEvQCpjlr3WRaHAXO+NlRZzy62Nsj3hfmNVNRbIC9pqzseC/A
-         CSMZRcSe/0MXdMqz2IH7a0LM4kSc2KQXvmz54SVRYsauf1Dlg3MY/IhqCpKW9RxnCp2g
-         hJhpprYrOwxMrDIcqdOsvn0TGS0Xs7aa+GXV0I12kmHpZ+enKnuhHorTu+tQam+so2GU
-         0FNaD/W+ZMOoeYgB1c8YTf01eF8wLwFtlgWTgkEOkdMIAKRpk++4ohVliqUcsvr4M5hd
-         NsoA==
-X-Forwarded-Encrypted: i=1; AL+hErEnpyLwWtH9ZfhXr+nTYilnjFHTuHotiqfUaHZo10QVpUCJkRRmdtT//O1LOGVLmWmFPtP2yynxUgYGXQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGMHUZ9+DlRgvzNcmWzANHN+FQNmTo8KoN9zWw/A8TQL3VdQEIM
-	mx80dV+pl5yB7u24Eg/8ZEwz8rBks2NVAr6YGAVNmDjwHLByv98SdP8zPxl/i2Uqcg==
-X-Gm-Gg: AZFdTZcc+/NjDcvlUsgmtv7nCfjK4mVsEns1od+OtKvvYHshRkujystP6ckYr3eL+US
-	CTdWBukonLjQDFY1nWfAL6TD6PKLgRUxaNOnxaCC+e9Rs9J6D753OuxK/1RDQuzqfzoKE49kUKE
-	2MrB/6NqYMGDLh0kks5bstMI4P6Xr204qNmjXSYn4a+lszI6cZ0iSmsVWsgEsJR60XqdKntpSMo
-	Cb+nakRqJmz+GBuLzSSC+bMX1wLtSMUNSofMrYUeXP6nfeLgghizKdwN05zJDODOAGTd+KhjSzB
-	yiElDbLc5+Vf6/H2GyN12A5XCJvVEbwP2+7L5f5lScvbdFXel7OHUFBZcfvbIsZkRY4IhaD0aqZ
-	OvN5dYvR932XKzKhhjYt0SnOTkXnPQIsGplbLtl8fSjuWHkLTFyBbN8sjXryHpGaDOekowflrGh
-	vZldbkZqWiy7Xcg8qRZDTmuPWOf3s32zT3bYwV3ePZNg3FGXrY61NSN4ZvftacfOr/dAqvIWnRd
-	jhy8OIyU1pQYtCxFLqMz0+mafP0Rti3+OP5JO/qHJoTtwzWE/DTp1YCDieCsf7K+jCirF6JMeqm
-	HEN5AoItjtbu+GyBz8hLNitCDZYrsShz5RMIHXgOVE3uMn7hqDAEBeyVTy+APauOZ8Xi5wGqOgC
-	2pks9sCYDFiSlYoms
-X-Received: by 2002:a7b:c3d1:0:b0:4bd:9314:c9ce with SMTP id 5b1f17b1804b1-4bda4736efcmr207625e9.21.1797588324266;
-        Fri, 18 Dec 2026 02:05:24 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm277918495e9.11.2026.12.18.02.05.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:05:23 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:05:19 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayUFX1F4groYVl2k@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <ayLb0nMus7Nw6dHx@nvidia.com>
- <ayLpwmTtdOXym2V_@google.com>
- <ayMLTHgvf+ujUe3h@nvidia.com>
- <ayPIwqfWpLVZYClX@google.com>
- <ayQbBpmBdgxUoymV@nvidia.com>
- <ayQyZGV5zezIJVAy@google.com>
- <ayRACzgxSzcBSYUi@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6594F606A33C;
+	Fri, 18 Dec 2026 11:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6594F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0212642-0.00754688-0.971189;FP=18102197811556392154|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=25;RT=25;SR=0;TI=SMTPD_---.kQwkZBo_1797591634;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQwkZBo_1797591634 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 19:00:35 +0800
+Message-ID: <58d4b633-19ff-417b-947f-59044d6ce142@open-hieco.net>
+Date: Fri, 18 Dec 2026 19:00:39 +0800
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -117,98 +45,222 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayRACzgxSzcBSYUi@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v3 05/13] MIPS: Initialize sbm topology on multi-node
+ systems
+To: K Prateek Nayak <kprateek.nayak@amd.com>,
+ Peter Zijlstra <peterz@infradead.org>, Chen Yu <yu.c.chen@intel.com>,
+ Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>,
+ linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-mips@vger.kernel.org, loongarch@lists.linux.dev,
+ driver-core@lists.linux.dev, Thomas Bogendoerfer
+ <tsbogend@alpha.franken.de>, Huacai Chen <chenhuacai@kernel.org>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>
+References: <20261001192849.74788-1-kprateek.nayak@amd.com>
+ <20261001192849.74788-6-kprateek.nayak@amd.com>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <20261001192849.74788-6-kprateek.nayak@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 12:03:23PM -0800, Nicolin Chen wrote:
-> On Thu, Dec 17, 2026 at 07:05:08PM +0000, Mostafa Saleh wrote:
-> > On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
-> > > But one can argue that FW (e.g. DTB) is supposed to describe the
-> > > HW accurately, as it's not a "config" to turn on and off certain
-> > > features. And the realm SMMU on NVIDIA chip does support CMDQV.
-> > > So, such a FW describing CMDQV is accurate.
-> > 
-> > No, this is not about config vs HW, this is virtualization. The
-> > hypervisor provides a virtual platform (with device passthrough in
-> > some cases) and the HW description presented must match it, that
-> > includes IPA, virtual SID, GSIs and interrupt controller, supported
-> > features, CPU topology, etc... and many of those have nothing to do
-> > with the real HW.
-> 
-> Again. The "HW description" is written by VMM. Neither kernel nor
-> RMM could control. Letting it probe in the guest kernel does not
-> sound safe per CC standard. So, kernel must do something about it.
+Hi Prateek,
 
-We both agree that the VMM is not trusted, my argument is that this is
-not the kernel's problem and the CoCo environment should ensure the
-guest gets a correct view of the virtual topology, for example in pKVM
-the guest bootloader (pvmfw) does that, it santizes the device tree
-before booting the guest, and any kind of attestation is also done
-there and not in Linux drivers.
+On 10/2/2026 3:28 AM, K Prateek Nayak wrote:
+> For MIPS systems that support NUMA, configure the sparsebitmap (sbm)
+> topology.
+> 
+> The two systems that toggle NUMA - loongson64 and sgi-ip27, find the
+> number of nodes and the maximum threads present in an instance. The
+> data structures used to parse the topology are marked __initdata to
+> allow reclaim post init.
+> 
+> In both cases - loongson64 and sgi-ip27, loongson3_smp_setup() and
+> node_scan_cpus() sets node IDs for all possible CPUs ensuring
+> configure_sbm_topology() captures the full possible system.
+> 
+> arch_sbm_cpu_instance_id() returns the cpu_to_node() mapping to derive
+> the instance ID and group the CPUs sharing the node on the same sbm
+> instance (leaf).
+> 
+> Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+> ---
+> Tested on QEMU with loongson3_defconfig from
+> https://gitlab.postmarketos.org/royka1/linux/-/blob/apollo-7.1.0-r3/arch/mips/configs/loongson3_defconfig?ref_type=tags
+> 
+> QEMU cmdline:
+> 
+>   qemu-system-mips64el \
+>   -M loongson3-virt,accel=tcg \
+>   -smp sockets=2,cores=4 \
+>   -cpu Loongson-3A1000 \
+>   -kernel vmlinux \
+>   -append "console=ttyS0 root=/dev/ram" \
+>   -nographic
+> ---
+>  arch/mips/include/asm/topology.h |  6 +++++
+>  arch/mips/kernel/topology.c      | 43 ++++++++++++++++++++++++++++++++
+>  arch/mips/loongson64/smp.c       |  3 +++
+>  arch/mips/sgi-ip27/ip27-smp.c    |  3 +++
+>  4 files changed, 55 insertions(+)
+> 
+> diff --git a/arch/mips/include/asm/topology.h b/arch/mips/include/asm/topology.h
+> index 5158c802eb65..7a57cbd59819 100644
+> --- a/arch/mips/include/asm/topology.h
+> +++ b/arch/mips/include/asm/topology.h
+> @@ -21,4 +21,10 @@ extern struct cpumask __cpu_primary_thread_mask;
+>  #define cpu_primary_thread_mask ((const struct cpumask *)&__cpu_primary_thread_mask)
+>  #endif
+>  
+> +#ifdef CONFIG_NUMA
+> +extern void configure_sbm_topology(void);
+> +#else /* !CONFIG_NUMA */
+> +static void __maybe_unused configure_sbm_topology(void) { }
+> +#endif /* CONFIG_NUMA */
+> +
+>  #endif /* __ASM_TOPOLOGY_H */
+> diff --git a/arch/mips/kernel/topology.c b/arch/mips/kernel/topology.c
+> index 9429d85a4703..729a811e8b99 100644
+> --- a/arch/mips/kernel/topology.c
+> +++ b/arch/mips/kernel/topology.c
+> @@ -5,9 +5,52 @@
+>  #include <linux/node.h>
+>  #include <linux/nodemask.h>
+>  #include <linux/percpu.h>
+> +#include <linux/sbm.h>
+>  
+>  static DEFINE_PER_CPU(struct cpu, cpu_devices);
+>  
+> +#ifdef CONFIG_NUMA
+> +/* sbm setup data - only needed during init */
+> +static struct cpumask cpu_sbm_setup_map __initdata;
+> +static int __node_thread_count[NR_CPUS] __initdata;
+> +
+> +int arch_sbm_cpu_instance_id(int cpu)
+> +{
+> +	return cpu_to_node(cpu);
+> +}
+> +
+> +void __init configure_sbm_topology(void)
+> +{
+> +	int num_sbm_instances, max_threads_per_instance = 1;
+> +	int i;
+> +
+> +	for_each_possible_cpu(i) {
+> +		bool found = false;
+> +		int j;
+> +
+> +		for_each_cpu(j, &cpu_sbm_setup_map) {
+> +			if (cpu_to_node(i) == cpu_to_node(j)) {
+> +				found = true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (!found) {
+> +			cpumask_set_cpu(i, &cpu_sbm_setup_map);
+> +			__node_thread_count[i] = 1;
+> +			continue;
+> +		}
+> +
+> +		__node_thread_count[j] += 1;
+> +		max_threads_per_instance = max(max_threads_per_instance,
+> +					       __node_thread_count[j]);
+> +	}
+> +
+> +	num_sbm_instances = cpumask_weight(&cpu_sbm_setup_map);
+> +	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+> +}
 
-Linux is not written in a way (and it can't be) to defend against a
-malicious device tree/ACPI table, who knows what kind of bizarre
-configuration the VMM can create or lead to probing of other features
-or devices opening up a massive attack surface in the guest.
+I checked the subsequent patches in this series and noticed that
+cpu_sbm_setup_map is not used. Do you think changing configure_sbm_topology() to
+the form below changes the original logic?
 
-Also the /chosen node is in the device tree, which controls a lot of
-the kernel policy.
+void __init configure_sbm_topology(void)
+{
+	int num_sbm_instances = 0;
+	int max_threads_per_instance = 1;
+	int nid;
 
-> 
-> > For example, KVM hides many CPU features from the VM, or vfio-pci
-> > will trap and emulate the config space (vfio_pci_config.c) for the
-> > guest and it hides many capabilities (/* not yet */) as PASID, instead
-> > of the guest figuring out it is being virtualized and ignoring it
-> > from the PCI driver code.
-> 
-> Both of the examples hide a feature in the device's own registers,
-> not in a firmware table. On the other hand, CMDQV isn't detectable
-> via any VSMMU register.
-> 
+	for_each_node(nid) {
+		int count = cpumask_weight_and(cpumask_of_node(nid),
+					  cpu_possible_mask);
+		if (!count)
+			continue;
 
-This is not about the mechanism, there are not many upstream examples
-for the device tree due to the weak support for VFIO-platform. But the
-same argument holds: The guest sees the virtual topology and not the
-physical one.
+		num_sbm_instances++;
+		max_threads_per_instance =
+			max(max_threads_per_instance, count);
+	}
 
-Checks as is_realm_world() and arm_smccc_hypervisor_has_uuid() shouldn't
-be abused by the guest drivers but this up to Will and Robin decide.
+	sbm_set_topology(num_sbm_instances, max_threads_per_instance);
+}
 
-Thanks,
-Mostafa
+For this series of patches, I came up with an idea. For example, we could define
+struct cpumask nohz_llc[llc_size] and associate each entry with the
+corresponding LLC scheduling domain. When a global NOHZ mask is needed, we can
+merge the per-LLC masks into a complete NOHZ mask (for example, by tracking a
+NOHZ_LLC state; if nothing has changed in NOHZ_LLC, we can keep using the
+previous NOHZ mask). Would this simplify the topology handling and improve most
+scenarios? What do you think of this idea?
 
-> > > "arm,instdata-override" would end up in the STE in the IPA space
-> > > where RMM has the full access so RMM can validate it.
-> > 
-> > But how would the RMM deal with that, would it ignore the guest or
-> > throw an error?
-> 
-> RMM can and should abort the STE in such case.
-> 
-> > Anyway, this was just an example, there is still
-> > dma-coherent or in the future other bindings can be added that alter
-> > driver HW config, and in that case the RMM might not be aware of it.
-> 
-> And we should be careful with those. Otherwise, how can we ensure
-> the CC VM is safe?
-> 
-> > > CMDQV's MMIO range would not be attested by the RMM since we are
-> > > missing the corresponding RSI. And it would be wrong that kernel
-> > > carries on with it staying in the shared space. And RMM wouldn't
-> > > validate either after that.
-> > > 
-> > > > We have to assume the firmware description is trusted, otherwise,
-> > > 
-> > > Robin's remarks on rejecting RMR in realm suggests differently.
-> > > 
-> > 
-> > Robin says that the RMR is a firmware bug and should be rejected
-> > loudly which is different from assuming what features the RMM have
-> > based on is_realm_world().
-> 
-> It's not an assumption. But I think you made a good point: maybe
-> we should put a rejection instead of a silent skip.
-> 
-> Thanks
-> Nicolin
+> +#endif /* CONFIG_NUMA */
+> +
+>  static int __init topology_init(void)
+>  {
+>  	int i, ret;
+> diff --git a/arch/mips/loongson64/smp.c b/arch/mips/loongson64/smp.c
+> index e584299d0fde..22174ae2b574 100644
+> --- a/arch/mips/loongson64/smp.c
+> +++ b/arch/mips/loongson64/smp.c
+> @@ -17,6 +17,7 @@
+>  #include <asm/smp.h>
+>  #include <asm/time.h>
+>  #include <asm/tlbflush.h>
+> +#include <asm/topology.h>
+>  #include <asm/cacheflush.h>
+>  #include <loongson.h>
+>  #include <loongson_regs.h>
+> @@ -493,6 +494,8 @@ static void __init loongson3_smp_setup(void)
+>  	if (smp_group[0])
+>  		ipi_write_enable(0);
+>  
+> +	configure_sbm_topology();
+> +
+>  	cpu_set_core(&cpu_data[0],
+>  		     cpu_logical_map(0) % loongson_sysconf.cores_per_package);
+>  	cpu_data[0].package = cpu_logical_map(0) / loongson_sysconf.cores_per_package;
+> diff --git a/arch/mips/sgi-ip27/ip27-smp.c b/arch/mips/sgi-ip27/ip27-smp.c
+> index 62733e049570..244f8d987f13 100644
+> --- a/arch/mips/sgi-ip27/ip27-smp.c
+> +++ b/arch/mips/sgi-ip27/ip27-smp.c
+> @@ -15,6 +15,7 @@
+>  #include <asm/page.h>
+>  #include <asm/processor.h>
+>  #include <asm/ptrace.h>
+> +#include <asm/topology.h>
+>  #include <asm/sn/agent.h>
+>  #include <asm/sn/arch.h>
+>  #include <asm/sn/gda.h>
+> @@ -80,6 +81,8 @@ void cpu_node_probe(void)
+>  		highest = node_scan_cpus(nasid, highest);
+>  	}
+>  
+> +	configure_sbm_topology();
+> +
+>  	printk("Discovered %d cpus on %d nodes\n", highest + 1, num_online_nodes());
+>  }
+>  
+
+-- 
+thanks,
+kunyu
+
