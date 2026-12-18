@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603319;
-	b=rmvUnjDJ+H4gfh4NS1gFkkezWm0W12ZYEGSXhXSrPqqyoC5nHLFTN5WEA5qRBoOBgpDu
-	 1RfyeBjSUdV/5hkpYhmLt5bcfJVOpD3phbbfptWqJItnREA34Y7e9L1nsY2SviWABET8M
-	 ET0GNrhUmyqT85g5ilN7BrGu4eB0wWzDqIl5nRALvnaieA7ks2q2RvjlMWK1ZJQLQs3mF
-	 tgFk4q+ruI8mI1POnFQBwLmM+N+ReE9dJipSznkpgYP7lyGr43C9pjA8JQK9pPmNQVL0m
-	 QEQm1NzOUNC6UIyZbpjxMx7MdjVUFlVuQQLOR7fUEvGYzZgIzyssJikg8gmX+ZUksog==
+	t=1797603780;
+	b=ak/7OVbJr16ind8qlIFKQBMw34Qf3/N34TzA2Js9DTZGVhODiNwotFPik4e0H8OPcl+D
+	 PTQmm0Pt2UuuZO2Jr2NksbfSeIW15KokoTDfYZRUGXaNesr0fuAK4Ua8B4Phz3jAstesE
+	 0wha+RGkOomH+0KJ3eimOu0r3GpOx4dQt0lFvdd1Hu1jHmEXkXLDZi3KHoa371Jy5+u9n
+	 T3nXTCy5WA2+Wm0T01p6w5t4cnWAu9ODNpiekiRneYRCWFvxWoujH6VuQ7s5pmGhiAMvv
+	 fbJRqVGONrVGhR3fqTbdiNcT6It1rjM+ycgUeF6ytp7o8XNr+zbSRzovf1l2d1DeNkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603319;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3C01UjuCeG3+EZLxcgQ9RqtnBFMG6m+1VbAliEP7d8Q=;
-	b=eYN/CGobitfAu82MdHLAAJ8gliBGWir6vmg2eeggwbtDTLrdgyb9jNUxCR++jAdTv34e
-	 2pQMbddnp1sBgd3e6qgPK5jW7jbTnF2GnZC3udBBuPsnP8U30NRwH2xaA9Sg6Ra1Smsv2
-	 uhu32v9VzsOzWWtQp6LcYEPmP3cNJa5kG9PmU8PfQxJujiUzdo+1cNnc6j5qL3wT7xnGZ
-	 Yk7s5FKtnOKSuJy7p82+8G+5KUjorMWRa2DVesy2FHEq+1osOogtjeNs1YXLPdmY0mPpP
-	 bfFbLzkmwICIehG5z9JOJruvXGfe2iRT1T0jWIGJp1vkzbxhGb7+QXF5sWIsHQWWHEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603780;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=syrAHbKN3Bq3if4ocl9pHEd4H4Nn9gjGFxM9Y0ozGpI=;
+	b=tJxKWRkjU6QC3V7QcusK3mrwCwPjVcQAFRoflHJtGcH3fInDQGmPI5r7/LKQHvgEM6kb
+	 uEhdl+L0dTtcO/rwFOyUGJgqfrs0u6xYGHrmiWsi7xpBaMIPaURyxm5kUjy4stXs8DyUW
+	 I6NkHRHf0sMqtk+UjTntOE3qsgI1G6cf0c0NPPR73rbyavTA0cT70XMFGdY59UOxn94S8
+	 yAIdAj+v6sT/ohMV2ihIcGhnvKKZP2slnmuaIcpgFpTmQ/j/tD9dPS90K2wGqsk9TRi5C
+	 gdo74XBMT2IyrW4YVUA3PJiHP1hQ9ZWxbc5UqzoNs6pQy5C5YFLjzG1jMIlOi52FwIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5HwgB6Vi;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUAwok65;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216F2606A331;
-	Fri, 18 Dec 2026 14:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216F2606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092D6606A32D;
+	Fri, 18 Dec 2026 14:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5HwgB6Vi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=3C01UjuCeG3+EZLxcgQ9RqtnBFMG6m+1VbAliEP7d8Q=; b=5HwgB6VitFCgXxuOZKfqERhL+J
-	IsNRpNG6gq5/ILS/EgbwbObx1vub1NLsxSu2my0c+BL+fv6I/Qt47AWrqOj63If4QY8mEdcmQJDRl
-	1NHKJ/C1Qu8eRYGBSPxGm3stlCccirM7TtIgqPeKIhdU6B8YonKaBP/88P+lCnef8ypg=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeYjq-005uLE-3s; Fri, 18 Dec 2026 15:15:14 +0100
-Date: Fri, 18 Dec 2026 15:15:14 +0100
-From: Andrew Lunn <andrew@lunn.ch>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUAwok65
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835D1F000DB;
+	Fri, 18 Dec 2026 14:22:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797603779;
+	bh=syrAHbKN3Bq3if4ocl9pHEd4H4Nn9gjGFxM9Y0ozGpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RUAwok65IcCuCB0ZPpAxlfI5+XfR2tYJvCtKmwgac3w2AXaPMDwurvFtkBPNouI/t
+	 hQ2OKQU/Z82htoYH6HaG8j+da6v8kHFdXG/R+Ah98n7Iasx6Y7j6jAONPknO9oBh8v
+	 JBsJzDh/x+c0dmc8rCQKOh/lgHwTHCxIAlppmj76OB+JxKffGi/7MRlHFgdDXz0oi5
+	 n1n2ZYQxOCa/IPSx7LcbaqtgR0ASrKx8UiiJIXwc8kUW909CO3wefTItj+ONgG4tYR
+	 Od3Tp5+gOBMuig114vwPu2YbEtXXNMlQc3jnGnRu7EY/QIGsNfZdOuX1jrzDS7OG42
+	 HWzMdtIQCFQvg==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xeYrI-0000000D2M6-39zd;
+	Fri, 18 Dec 2026 15:22:56 +0100
+Date: Fri, 18 Dec 2026 15:22:56 +0100
+From: Johan Hovold <johan@kernel.org>
 To: Danilo Krummrich <dakr@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Greg Kroah-Hartman <gregkh@suse.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, dmitry.torokhov@gmail.com
-Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
- <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
- <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
- <20261217185243.GD32164@unreal>
- <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org>
- <20261218072916.GH32164@unreal>
- <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ayVBwFveJMcD--Ws@hovoldconsulting.com>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+ <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -74,47 +80,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+In-Reply-To: <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
 
-> Sure, but AFAICT this only tells us that no driver is bound at the point where
-> we check !d->driver in phy_attach_direct().
+On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
+> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
+> > And it's not just about the implementation, it's also the implications
+> > for the driver model where random resources can now go away from
+> > underneath a driver that is still in use
 > 
-> Andrew mentions that the respective driver might be missing from the initramfs.
-> He also describes a use case where the driver becomes available and is loaded
-> later.
+> There are no (new) implications for the driver model. The driver model's
+> lifetime contract is that device resources must not outlive driver unbind.
+> 
+> Class device implementations have to synchronize unregister() with the file
+> operations of the underlying cdev, such that drivers calling unregister() from
+> remove() (or via devres) can safely release their device resources once
+> unregister() returns.
+> 
+> IOW, we have to revoke the association of the underlying cdev and any open files
+> with the driver and drain in-flight callbacks to complete before releasing the
+> device resources.
+> 
+> Subsystems use different approaches for this. The most common ones are srcu or
+> rwsem and some flag; the revocable implementation makes this more convinient as
+> patch 3 demonstrates.
 
-I'm not sure how devices actually do that. I _guess_ for some, it is
-as simple as down/up on the interface, so the PHY is disconnected and
-then reconnected. On reconnect, it maybe will connect to the newly
-loaded driver?
+No one is arguing about any of that.
 
-But what i'm more worried about is cases where:
+> In general the goal is to synchronize an asynchronous scope with driver unbind,
+> and not to revoke individual resources.
+> 
+> (However, there may also be a few cases where this can make sense on a subsystem
+> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
+> there are (legitimate) cases where a gpio consumer has no lifetime relationship
+> with the gpio producer through the driver model.)
 
-1) genphy should be used, because there is no specific driver
+That's the concern, that this particular abstraction promotes the kind
+of thinking that this is about individual resources that should be
+allowed to go away at any point in time and leaving a crippled device
+behind.
 
-2) genphy should not be used, because there is a specific driver which
-   is loaded.
+GPIO and reset providers generally don't just go away unless root is
+unbinding the driver.
 
-This second is maybe racy, and the too hasty conversion of PCI busses
-to async load could well cause regressions. But that is a separate
-problem.
+We can deal with that by telling people to go away when they complain
+that hitting themselves in the head hurt. And we can enforce that
+message by tainting the kernel when they do so anyway.
 
-So what i was hoping is that the core parts could be merge, and then
-the networking change submitted using the normal networking
-process. That will get the netdev LLM review bot involved, which is
-better than the generic bot, and it will trigger all our CI stuff,
-getting the patches run on a number of systems. We can then see if
-there are any regressions. That is a good start. I can also try to
-find systems where we have had issues in the past, and see if i can
-get some additional testing done.
+We could even consider suppressing unbind attributes.
 
-We also might want to think ahead for when there are regressions
-reported. What choices do we have?
+And if we really want to spend time on this (when we at the moment are
+drowning in real issues that need fixing), then we should look into
+unbinding consumers when their resource providers go away.
 
-> That said, I'm perfectly fine to add this temporarily if people agree that we
-> look into cleaning this up subsequently.
+> > (just because someone is hell-bent on causing mayhem by unbinding random
+> > drivers through sysfs).
+> 
+> I'm not sure why you are framing this as if we only need this to protect sysfs
+> unbind; class device implementations don't know about the underlying bus of
+> their associated parent device. So, they have to be capable to deal with device
+> unbind e.g. caused by hot-unplug.
 
-What does cleaning this up actually mean?
+Because this is largely driven by that. Module references used to be
+enough to prevent root from unbinding something that's in use. The sysfs
+unbind attribute added a backdoor without any safe net, and 15-20 years
+later this becomes something that's suddenly a big issue for a couple of
+developers.
 
-     Andrew
+Fixing this at the chardev level for the valid hotplug case may
+therefore be desirable rather than forcing every driver to handle any
+resource going away at any time by promoting an abstraction like
+revocable.
 
+Johan
