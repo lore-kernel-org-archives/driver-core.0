@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608466;
-	b=nPcbPEnLhuflzB6lwcHJ4ygB1C1UICDPNrVBtPtnxHKkT/AjneolmuO0dlrivHXc90Wu
-	 lXovppgFKsFqhlW34mOdyzH5Spm0MNgMu5NOh0z4Fyj9+QjCo4ERQBc9rxK1gzHrLcKHQ
-	 UY13eKf3tf358ta3188diwi1yNiqJJPPUIHXQucYkhKIpT4AVvn6Bz3shCIvJKNilVVpP
-	 AnlVT5VxdzswL4/PFMvVjdvWRCNlJ71z7f8oIG19UQI1+HtOcWZpvH3j/T7EgoLceCDu6
-	 2uS6dTvcn21qWV5P9yArdv4PYVVmUJcoPFai4eYX4dQIAHbB8zXJtQ2uH1dohjmE8lQ==
+	t=1797609389;
+	b=HoissqmRvlOIvZFPugrYRfLjCuQxRD6ObxZcr0gV72tMjKdVNhrz9thRFFAnMlaTNcwY
+	 uld1VFxmDJTYjNFHXwJbNVCLTyRwi/iu/ONmuROZ8/uhDuKWIm1nswc13v0pO0+FMebWr
+	 1YGXgu7rnEs6iHBGTynL11T/KZV1QtAJaLotgSRof7XEd9W2z1T0aGbCN3SnAhU5eARiU
+	 1p2PLjIrCpiG4CwNXWa5NQ40NOUvzD69jIqG3tMjp1V13df0iatXB4Pc3X+xdVs95vabU
+	 QD7Um8v4lATN6SZ+gO29zc8lRXS+vUdLQRT1DknXUz1uEcbc9sk+ZMFzQXmEOqA0ogg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608466;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3QmTv2dqxfYAMar4p2fErfhCODkWJVb56N+uJ49id6o=;
-	b=oIhujuIv9agGv+F/EhRczVYYLEmzbrS3dKUWXLOca0xuMQ74vv8rQ95i6wUz3QmKST43
-	 mcZJ60cSZIQtXXRdwjZKkOwDKFVR2QeiRjMecqc3q1g+Hs/G5URu9TQFjnmjO0n6seTzu
-	 3E//BOfbdHiGPrbNX/VrAFv+4gKruwghkj5s2gEvNGyY6b814dafdIqBM+hHkDDleWyYw
-	 6ltSHy/vuEbJg2p8cD/oT9c5e0NcsutDmazUpsBtDNn0vOP4nxJ41U+78MUwCJx+vHkB+
-	 zNFVtJZSKzsiw2iN5s3MzHsS7ltiFvGGJzP0I+ehoD1eTOhjQJpgvLM7trHChQfePKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609389;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
+	b=dMXnluI9uFRgxm7Q1LHCRVUk/wPcs95dkEyLHGyZ3BZM3DOvYHPcxWVxt271myfO/sOL
+	 m7o8YGKpkSEKM8pjClMmt76hAzatyYRrHVelAq7Qf9N4nXVx+QpIpjmTUj7scBIGfvAY1
+	 t7vkm+VE2ZvWeMFq2BPjrCsLnL0JL8WY0NkV0XFXp9o67MhSKb4AfX1JyeVnVrJbkC0O4
+	 a1JKC9PZJZPrvj6rq6F4OB9i7MgHZey92R48GY0AcGrzMvKlUq1r4wPqahJStw8EiVbSi
+	 pLXHczyUtlg9P08UsUk+pIZr7bOZPqTHLUgQED62O2RILK6nvkuCeVhH7CF+TeDgjwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA717606A681
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 15:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA717606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeYMo-000000003bc-09fC;
-	Fri, 18 Dec 2026 15:41:04 +0000
-Date: Fri, 18 Dec 2026 15:41:01 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F78606A32D;
+	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7A1F000DB;
+	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609389;
+	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EcbgQ7maCMUytyjOk2R1GeOvq+lAcQ0A1Q1cawesUHQPCdY/QMGhTVuQz3OLmb4aJ
+	 pZbRKggTJdqq6vGeA3qhNdhZnYsEAYtfZQWsWrL0AflKbzzPaL9LijAiOg086yP5zE
+	 BiIOnbvm+Z2QMD4po7whtaY9Q+QYPL68BKzKKWd3XJz+j7FO7d9XCgPCCN7Y1yjs2S
+	 VQJRjG/74a8aMtGSjxni9XgQrK10OA9BQjT622795nMvOyrHb12VQ8Lf3QDmV58UZv
+	 tPuyk5OddgnOwp0GhHasyXGFn20afH0D68yKkLyvEYJjCfg6d6gczIVLHeNR7FXiJL
+	 7trhdGqR0VEpg==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xeaJm-0000000D3XR-38wA;
+	Fri, 18 Dec 2026 16:56:26 +0100
+Date: Fri, 18 Dec 2026 16:56:26 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Hans de Goede <hansg@kernel.org>, driver-core@lists.linux.dev,
-	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
-Cc: Nikolay Bryskin <nbryskin@gmail.com>
-Subject: [PATCH v6 3/3] Bluetooth: hci_h5: use device_schedule_reprobe()
-Message-ID: <9ad542be36de66805f1a9331afdf1e67a8ee7182.1797606332.git.daniel@makrotopia.org>
-References: <cover.1797606332.git.daniel@makrotopia.org>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
+References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+ <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
+ <ayVBwFveJMcD--Ws@hovoldconsulting.com>
+ <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -61,100 +81,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1797606332.git.daniel@makrotopia.org>
+In-Reply-To: <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
 
-h5_btrtl_resume() runs device_reprobe() from a work item in module text
-that ends with module_put(THIS_MODULE), so a concurrent rmmod can free
-the module while the work still runs, and a stale re-probe can undo an
-unbind. Use device_schedule_reprobe(), which may be called from the
-resume callback with the device lock held.
+On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
+> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
+> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
+> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
+> >> > And it's not just about the implementation, it's also the implications
+> >> > for the driver model where random resources can now go away from
+> >> > underneath a driver that is still in use
+> >> 
+> >> There are no (new) implications for the driver model. The driver model's
+> >> lifetime contract is that device resources must not outlive driver unbind.
+> >> 
+> >> Class device implementations have to synchronize unregister() with the file
+> >> operations of the underlying cdev, such that drivers calling unregister() from
+> >> remove() (or via devres) can safely release their device resources once
+> >> unregister() returns.
+> >> 
+> >> IOW, we have to revoke the association of the underlying cdev and any open files
+> >> with the driver and drain in-flight callbacks to complete before releasing the
+> >> device resources.
+> >> 
+> >> Subsystems use different approaches for this. The most common ones are srcu or
+> >> rwsem and some flag; the revocable implementation makes this more convinient as
+> >> patch 3 demonstrates.
+> >
+> > No one is arguing about any of that.
+> 
+> Great! But then I don't see a reason we can't go ahead with this.
 
-The re-probe now runs once tasks are thawed, after the resume has
-unblocked probing.
-
-Fixes: 8589086f4efd ("Bluetooth: hci_h5: Turn off RTL8723BS on suspend, reprobe on resume")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
-Tested-by: Hans de Goede <johannes.goede@oss.qualcomm.com> # v3
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
----
-v6: no code change; a resume callback run again while the re-probe is
-    pending joins it through the helper and returns 0 (Sashiko AI
-    review); the Tested-by names v3, the version it was given on
-v5: rebased onto linux-next; no changes
-v4: commit message updated for the reworked helper; add Fixes:; code
-    unchanged, so Hans de Goede's tags, given with the v3 helper, stay
-v3: picked up Hans de Goede's Tested-by/Reviewed-by
-v2: also correct the stale device_reprobe() reference in the
-    h5_btrtl_open() comment
-v1: initial RFC
-
- drivers/bluetooth/hci_h5.c | 43 ++++++--------------------------------
- 1 file changed, 6 insertions(+), 37 deletions(-)
-
-diff --git a/drivers/bluetooth/hci_h5.c b/drivers/bluetooth/hci_h5.c
-index 8ef4dc13a0717..f06d46e5986fb 100644
---- a/drivers/bluetooth/hci_h5.c
-+++ b/drivers/bluetooth/hci_h5.c
-@@ -989,7 +989,7 @@ static int h5_btrtl_setup(struct h5 *h5)
- static void h5_btrtl_open(struct h5 *h5)
- {
- 	/*
--	 * Since h5_btrtl_resume() does a device_reprobe() the suspend handling
-+	 * Since h5_btrtl_resume() schedules a device re-probe the suspend handling
- 	 * done by the hci_suspend_notifier is not necessary; it actually causes
- 	 * delays and a bunch of errors to get logged, so disable it.
- 	 */
-@@ -1048,46 +1048,15 @@ static int h5_btrtl_suspend(struct h5 *h5)
- 	return 0;
- }
+Because it may not be the right tool for the job.
  
--struct h5_btrtl_reprobe {
--	struct device *dev;
--	struct work_struct work;
--};
--
--static void h5_btrtl_reprobe_worker(struct work_struct *work)
--{
--	struct h5_btrtl_reprobe *reprobe =
--		container_of(work, struct h5_btrtl_reprobe, work);
--	int ret;
--
--	ret = device_reprobe(reprobe->dev);
--	if (ret && ret != -EPROBE_DEFER)
--		dev_err(reprobe->dev, "Reprobe error %d\n", ret);
--
--	put_device(reprobe->dev);
--	kfree(reprobe);
--	module_put(THIS_MODULE);
--}
--
- static int h5_btrtl_resume(struct h5 *h5)
- {
--	if (test_bit(H5_WAKEUP_DISABLE, &h5->flags)) {
--		struct h5_btrtl_reprobe *reprobe;
--
--		reprobe = kzalloc_obj(*reprobe);
--		if (!reprobe)
--			return -ENOMEM;
--
--		__module_get(THIS_MODULE);
-+	if (test_bit(H5_WAKEUP_DISABLE, &h5->flags))
-+		return device_schedule_reprobe(&h5->hu->serdev->dev, 0);
+> >> In general the goal is to synchronize an asynchronous scope with driver unbind,
+> >> and not to revoke individual resources.
+> >> 
+> >> (However, there may also be a few cases where this can make sense on a subsystem
+> >> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
+> >> there are (legitimate) cases where a gpio consumer has no lifetime relationship
+> >> with the gpio producer through the driver model.)
+> >
+> > That's the concern, that this particular abstraction promotes the kind
+> > of thinking that this is about individual resources that should be
+> > allowed to go away at any point in time and leaving a crippled device
+> > behind.
+> 
+> I don't see a reason why anyone would need to do this if the subsystems already
+> provide the corresponding synchronization as discussed above.
+> 
+> If this would be a huge intrinsic motivation for drivers to do this kind of
+> stuff, then it would be an indicator that the synchronization of the
+> corresponding subsystem is insufficient.
+> 
+> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU+flag.
+
+Perhaps they should not be doing that.
  
--		INIT_WORK(&reprobe->work, h5_btrtl_reprobe_worker);
--		reprobe->dev = get_device(&h5->hu->serdev->dev);
--		queue_work(system_long_wq, &reprobe->work);
--	} else {
--		gpiod_set_value_cansleep(h5->device_wake_gpio, 1);
-+	gpiod_set_value_cansleep(h5->device_wake_gpio, 1);
- 
--		if (test_bit(H5_HW_FLOW_CONTROL, &h5->flags))
--			serdev_device_set_flow_control(h5->hu->serdev, true);
--	}
-+	if (test_bit(H5_HW_FLOW_CONTROL, &h5->flags))
-+		serdev_device_set_flow_control(h5->hu->serdev, true);
- 
- 	return 0;
- }
--- 
-2.56.1
+> Maybe picking a different name narrows the scope enough to make it clear that it
+> is a helper for class device implementations?
+
+Yeah, that may be a way forward.
+
+> > GPIO and reset providers generally don't just go away unless root is
+> > unbinding the driver.
+> 
+> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are dynamic
+> GPIO aggregators, etc.
+> 
+> So, a GPIO provider can go away without root having to do anything.
+> 
+> Now, I don't know if it is possible or whether it makes sense to always enforce
+> that GPIO consumers are unbound before the corresponding producer completes
+> unbinding. If so, that'd of course be the better solution.
+
+We have device links that can be used to unbind consumers when their
+providers go away, regardless of how they are unbound.
+
+And that already happens for most cases on OF platforms today with
+fw_devlink.
+
+> > We can deal with that by telling people to go away when they complain
+> > that hitting themselves in the head hurt. And we can enforce that
+> > message by tainting the kernel when they do so anyway.
+> >
+> > We could even consider suppressing unbind attributes.
+> >
+> > And if we really want to spend time on this (when we at the moment are
+> > drowning in real issues that need fixing), then we should look into
+> > unbinding consumers when their resource providers go away.
+> >
+> >> > (just because someone is hell-bent on causing mayhem by unbinding random
+> >> > drivers through sysfs).
+> >> 
+> >> I'm not sure why you are framing this as if we only need this to protect sysfs
+> >> unbind; class device implementations don't know about the underlying bus of
+> >> their associated parent device. So, they have to be capable to deal with device
+> >> unbind e.g. caused by hot-unplug.
+> >
+> > Because this is largely driven by that. Module references used to be
+> > enough to prevent root from unbinding something that's in use. The sysfs
+> > unbind attribute added a backdoor without any safe net, and 15-20 years
+> > later this becomes something that's suddenly a big issue for a couple of
+> > developers.
+> 
+> It is not driven by this at all; remove sysfs unbind entirely and class device
+> implementations still need the exact same synchronization because the underlying
+> bus device might be hot-pluggable.
+
+It sure seems to have been driven by that (gpio, reset) even if
+revocable started out as a way to solve the chardev issue (for misc
+devices because of an implementation detail with those).
+
+We generally don't have any consumers except chardev that stick around
+after hotpluggable resource providers go away. But any such consumer
+would be better to have unbound so that user space is notified, rather
+than keeping it around indefinitely in a broken state.
+
+> > Fixing this at the chardev level for the valid hotplug case may
+> > therefore be desirable
+> 
+> Did you see my reply in [1]?
+
+I only skimmed it. Will take a look again after the break.
+
+Johan
