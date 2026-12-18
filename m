@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573872;
-	b=H8qjh09Lsb3XOd4EG5YODoIW2qaa5pCagIYFItN2PChiPLlFO7LwSKISGeycH4n9cs/5
-	 Ox4LF9F0GmgxTop6f8i7ljR7qSHTnqFusQb4Eq5+pnG4wiSCqf/zfBTvbIDM++imaCCq4
-	 EPD+1QQeqlUr005OQyn9wMCcnlr0xdypzFfmC3Lw+XYmVPWQkLcNIG2d52iV8dF28+u0e
-	 YHyXknYwyu9Zle/sf2eai9o9hW1B8kxHmDiEntqkgkL9sjfn7Gx1YYt9EOzPOgPnyX7ni
-	 NkgfjLwXFECIQMXMon8NTf0UwzgyqzwI38CilHBl06r6Obc2vMmTdCzBiq9xfX1Urqw==
+	t=1797578960;
+	b=r4pqysy16Hjiff1ljUMYCO5GMhTH3keQOym9dm2n2Ofs6hxqJ8l9ENlW2Vph2ZME2TEG
+	 RDf632+sNK45h9XcTsxxhzs20vRzyfhshze4pxpZ9pbmq4GNOuhH10BKhE7d9DhRAg99J
+	 ZkCTAZXoddRzI2tR90hMPpaNv4Ry88BOVqPvShopjfbHzEv3nkt9z3QnLSoj2Nz3TkrzK
+	 YQoLcGYd/QH8HypfmsMJD70xVb/tTD1Daak6gtRHk33khyGItyc/sT+Iy9kpFQZBws/sR
+	 r/d5PSFk8fmXDIhHW4oGPyqzLcfyIaJmU6G7EGZI0pECg5vSbTa+ev3xjF2SW+gG0ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573872;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0P9WTGPCrM9DR/vjfKGy7DE/UJu3PxN9WASRVmHLwMg=;
-	b=5ZRwyHFZqCnRttGL3y+Uh69D11ER7KuD8i90Zc13uC5gAIFEJm9aIUWxnwqd+5MVl5Vy
-	 r9lSYCKA01fz7p0OdFX2LhoiwVDkqxoTTt7d4LxAZ/ptgGisUMMSsFUuMtLXuYefAzdy5
-	 DcBwnPrZI/qHCMhD/4hHgixUbtwx8a8T67QLQkUgKk9JSNGIGHloJ1+e+cd8GvTR+PJuD
-	 AMzls0XpbGhTSL3SEn3Kn4rM6E0BKZ5qfiGNJ6EARj59ID6MY5I/dNwUnRyUg7ZF3w0XK
-	 RzBvzKPbUQ5fd7uLslUJ4cTLjfi6BkPvnOBeF0xm+3WTbkuy8rd3u9L9MmzYxCZbhyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=JD6aVFryo1V81qv8rTQr/DkeqeLpBlhglhOiZUiX/DQ=;
+	b=zbiECiyhsnGAWBplmoOz5elqq6IOqplvMiCjMgnyq5m9etCy5NRDczWjpzXPvinUlAZ/
+	 7IYFNkKlVjDDeIxmAz+KSXX56PTrOWnabOaym4BkgrLobVTL471LbCCJ+uEaEnKPkBrtb
+	 nYRFtALeM+d8/FCQN13HRaUUBwmzkIQhzGXEUex0ZMgZ/YslLCFcXItwU7jUVoxt7IbsH
+	 z//JsEkuHc8Amp948KRhHyhlJWKXdaUFiB+PD4RekeWbG6wXDIue+RwRJHaT3NXmk+/lh
+	 k9Su//bfUGtUTx21BuD2l+eemNtH9uvEWacfQjLCXYzM9qwdP974t2+g55SslLzlgsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=E1hONDAm;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bizTVe5X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2F6606A31D
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 06:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D2F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26FE606A68A;
+	Fri, 18 Dec 2026 07:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=E1hONDAm
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40Afe246445;
-	Fri, 18 Dec 2026 06:04:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=0P9WTG
-	PCrM9DR/vjfKGy7DE/UJu3PxN9WASRVmHLwMg=; b=E1hONDAmSvGZbAK7en1yWQ
-	wdnHu3ac6MyFykTIo33A3I3Q2SJ7/tl2DRcd9MGLCoS1SS4x4vFh5moKrVJBZaTY
-	n3V2ihNct9Uo2IFsEprnWsYA8enVZ0oyaaFeOL+xBihLu/StLQHkE4Sz57FSEbrY
-	3UhsaLpmNFIoSATlfvGPIZGSCMTvyUZ19cXTBSbfO5ikGQ8FmNF1wNFJ2A2SfVCi
-	GdmOSsfo6/I1qGYz2VqhSAx2cuTghu0B/HBf5Vg3aIfRKZOvOutag/YpMv0Km2as
-	O5qNpZp8dURZ3n9JTsQxDu6n+Tx7ZiTBo+HCrh1VURxFJDi0zcYS9yEtZwiAf88w
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwqbv4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:04:17 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nWOg3601555;
-	Fri, 18 Dec 2026 06:04:16 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh0499x-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:04:16 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI64BOX12910956
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 06:04:12 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D898720040;
-	Fri, 18 Dec 2026 06:04:11 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 245B52004B;
-	Fri, 18 Dec 2026 06:04:06 +0000 (GMT)
-Received: from [9.124.209.187] (unknown [9.124.209.187])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 06:04:05 +0000 (GMT)
-Message-ID: <8726d7b7-242d-429a-a700-44a72cde7c01@linux.ibm.com>
-Date: Fri, 18 Dec 2026 11:33:55 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bizTVe5X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B171F000D9;
+	Fri, 18 Dec 2026 07:29:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797578960;
+	bh=JD6aVFryo1V81qv8rTQr/DkeqeLpBlhglhOiZUiX/DQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bizTVe5XxVCsm7Z2CU3oJp7smm1WvlHUotDwCdfFkRlaTT1SMSNhG+QDTy7e0gnB8
+	 n35D5oYHRI5+1ZVcrTQtuCc/wYrfshatTV1RRG73nj89bt4CQ6tKvuLYPKo6ocnZ5P
+	 RI8C1FExlhoAU9PtEKW6FYOJ9tkdqMNzM8stPRFqI1/uCrkKvYEfFr/4jeIZiF2KEl
+	 Tw50AseNr3vRKTMqxv1633f5iicBA5VSBA7/pOh/+cmZE3CSx1CvkoRvIl3KN7G+k6
+	 SZLeQSLMRkI8cGxI5jGKTNSOkSLsQBxhuYV9tPhv6H7nwDAF1oF+MKVhwkMXpd14ZA
+	 h4aGGdc8xe0yQ==
+Date: Fri, 18 Dec 2026 09:29:16 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@suse.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261218072916.GH32164@unreal>
+References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+ <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
+ <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
+ <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,90 +65,151 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 8/9] powerpc/cacheinfo: Move to generic cacheinfo
-To: Matt Turner <mattst88@gmail.com>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <20261214104354.200832-9-sshegde@linux.ibm.com>
- <CAEdQ38E0=UcSrYWYeAOGqNZzFnMmNCp85zvc3sowpeBxZVs1_g@mail.gmail.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <CAEdQ38E0=UcSrYWYeAOGqNZzFnMmNCp85zvc3sowpeBxZVs1_g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b24cce1 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=4pu18O9m7VFAyukSF58A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: Cdc30aDNMGt2GxhPGnSP4b8_4wYKEdXt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfXzPjZeOFeBTTm
- b12nvyqppxC26+4VOLWPpcx1qZwoo+qtqx9BcWuFZ2ew5uA1XXnDsaKR9BFEXfR2oVgOh2wos6Q
- P17rhmy8br9+5DBhxwaSOfAYBS03aqA=
-X-Proofpoint-GUID: ebcBpofQWSrk3s52hWy2L0LWc5JfVPGd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfXwFZzLYuQ6jBb
- f2S3GtCdJmUABVx3iP+cIb4vLdMLET8qpO5ofmQiaxcsVcPxO2WuuwbDjgTgTj8URMgSOsPC/vk
- kKOSwLc0W9YoHjurvSziGQOv+IBT6UyOZ5M9jBRzNNKX51ZDbkdTWgpEycDBOmtWkHFRtwv6vm5
- FiP4xckZeWPIIMmGVE81zVgxjy5hkVDkZAHYhXyBdsye2r+C1Oe2pc65FfucS59BG6s3GaAwZXD
- eAH1t9GNP5IJCja1BCI0aq4hDh6x5A2N3r1ow9yCeOXoZjXVJ8BNdPiTRq/XLDulNqnATR0ZGMm
- Bs8y7w15UlqLXub3mEEPduueqQ0/E4EdYOKQApNiTxTrYKJ364mh6iYlvzu0e/i5lSfNz7T+IF/
- z5qvIEykMv5pwcmmllvXhL20yXiwxmI4+c9DHrKqFnpm0/JxCvUa/lz1uScideQ8SvR0t0yO9US
- n1C3atdIbZaRK+1RfBg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180023
+In-Reply-To: <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org>
 
-Hi Matt, thanks for going through the series.
-
-On 12/15/26 1:03 AM, Matt Turner wrote:
-> On Mon, Dec 14, 2026 at 5:45 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
->> @@ -6,10 +6,11 @@
->>    * Copyright (C) 2010 IBM Corporation
->>    */
->>
->> -
->>   #define pr_fmt(fmt) "mobility: " fmt
->>
->> +#include <linux/cacheinfo.h>
->>   #include <linux/cpu.h>
->> +#include <linux/cpuhplock.h>
+On Thu, Dec 17, 2026 at 10:03:00PM +0100, Danilo Krummrich wrote:
+> On Thu Dec 17, 2026 at 7:52 PM CET, Leon Romanovsky wrote:
+> > The full story can be seen here
+> > https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
+> > and here
+> > https://lore.kernel.org/all/20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com/
 > 
-> <linux/cpu.h> already includes <linux/cpuhplock.h>. The removed blank
-> line above pr_fmt is unrelated to this patch.
+> [...]
+> 
+> > This API is not intended for general use. It is intended for the three
+> > specific callers listed on the EXPORT... line. They perform manual binding
+> > outside the driver core.
+> 
+> Yes, I'm aware.
+> 
+> What I meant is that the commit message does lack information about the race
+> described, which might actually be true in a different way than I thought. :)
+> 
+> > These 3 users are safe as they are having their own locks which prevents
+> > concurrent bind/unbind.
+> 
+> When I read this part of the commit message
+> 
+> 	 Manual attachment can race normal probing and removal, releasing
+> 	 another probe's resources. Callers cannot always acquire the device
+> 	 mutex under subsystem locks.
+> 
+> Since this was sent independently of the device trust series and also did not
+> mention it, I understood the commit message to describe a race that already
+> exists today.
 
-since there are header guards it doesn't matter. I prefer to add if the
-apis are being used. Also its probably right to remove that blank line too.
-We don;t need a separate patch for these coding style issues.
-
+Yes, it was general statement why calling binding driver without
+device_lock() is not so good idea.
 
 > 
->> @@ -367,20 +367,20 @@ void post_mobility_fixup(void)
->>         * We don't want CPUs to go online/offline while the device
->>         * tree is being updated.
->>         */
->> -     cpus_read_lock();
->>
->> +     cpus_read_lock();
->>        /*
->>         * It's common for the destination firmware to replace cache
+> So, I looked at the code and I could come up with e.g.
 > 
-> This separates the comment from the cpus_read_lock() call it
-> describes. I think the original layout should stay.
+> Task 0
+> ------
+> 	rtnl_lock()
+> 	  ...
+> 	    ndo_open()
+> 	      ...
+> 	        phy_connect_direct()
+> 	          phy_attach_direct()
+> 	            device_bind_driver()
+> 	              mutex_lock(&dev->p->driver_lock)
+> 
+> Task 1
+> ------
+> 	phy_driver_register()
+> 	  driver_register()
+> 	    bus_add_driver()
+> 	      driver_attach()
+> 	        __driver_attach()
+> 	          __device_driver_lock()
+> 	            device_lock(dev)
+> 	            mutex_lock(&dev->p->driver_lock)
+> 	              ...
+> 	                phy_probe()
+> 	                  ...
+> 	                    rtnl_lock()
+> 
+> With this we would get
+> 
+> Task 0				Task 1
+> ------				------
+> lock(rtnl_mutex);
+> 				lock(dev->mutex);
+> 				lock(dev->p->driver_lock);
+> lock(dev->p->driver_lock);
+> 				lock(rtnl_mutex);
+> 
+> even without the device trust patches, which is why I said it should probably
+> land with the users (or at least not in different major releases). The race is
+> of course pretty narrow and rather unlikely.
 
-there is no change here. i will see why this showed up.
+Andrew explained the PHY design choices here:
+https://lore.kernel.org/all/019fceab-1b0b-44a5-8cef-1f77d7d6ac07@lunn.ch/
+The reason this cannot deadlock is that the bind is attempted only as a last
+resort, when it is already known that no driver is available for this PHY.
+
+> 
+> > There are several ways to say “no” in English. These maintainers chose
+> > a polite way to express their reluctance to convert the interface.
+> > https://lore.kernel.org/all/20261217114236.GR32164@unreal/
+> 
+> I mean, Andrew said
+> 
+> 	FYI: This code is fragile, and causes issues. I will need to stare
+> 	long and hard at it before accepting it. So i'm unlikely to do that
+> 	until the basic idea is accepted.
+> 
+> which is not a "no", but just deferred.
+
+This is a chicken-and-egg problem. The change cannot be accepted until PHY is
+converted, because the goal is to ensure that all bind operations are
+performed while holding device_lock(), as the documentation requires.
+PHY does not currently do this.
+
+I cannot convert PHY until trust_level lands, and I cannot merge
+trust_level until PHY is converted.
+
+There are two ways to resolve this merge deadlock. We could disregard the
+maintainers' wishes and merge the change without their approval, or provide
+a "legacy" API that lets them migrate away from it once the main series
+lands.
+
+We chose the second option. Are you willing to merge the change and send a
+PR to Linus using the first option?
+
+In addition, Andrew wanted to ensure that the PHY patch goes through
+netdev CI, which does not run when I send patches to branches other than
+net-rc/net-next. This is another reason I need to split the "legacy" API
+from its consumers.
+
+> 
+> Dmitry said
+> 
+> 	Anyway, I would like to get rid of this special probing in serio core.
+> 	Given that the code path is only triggered by explicit user request I do
+> 	not believe we need to worry about supporting trust notion here, so
+> 	please drop it from the series.
+> 
+> which is pretty much "please drop since not necessary", but the discussion did
+> not consider that it would require special casing in the driver core.
+
+If I provide "legacy" API for PHY, it is natural to do the same for serio.
+
+> 
+> Now, the documentation says
+> 
+> 	This compatibility API must not be used in any new code. It prevents
+> 	devices from using the device trust authorization infrastructure.
+> 	New code must use device_driver_attach().
+> 
+> and we even use EXPORT_SYMBOL_FOR_MODULES() to restrict its use to specific
+> modules.
+> 
+> To me that seems pretty significant, considering that I think your original
+> patches are an improvement regardless.
+
+Thanks
