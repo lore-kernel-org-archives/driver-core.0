@@ -1,115 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597574;
-	b=0QIBVviyYBjLCxV/D/XZiipj1ZK8eL0RqmmNVYiMNwDDgOqJKRNAtPErhjyvYdXNnzR9
-	 bBNpZKkQsoL/bD7SyQZs7UdZ/ljg4LAgquOpQusEVg2Q25FfL4xlioipLNFmospBafIMa
-	 RgL2eOIwGJLNFPWQk5I59UhwGHbXyUiG+9hHG28VFQGcGZn1Ht+rE420K8RDDZRzlb/U8
-	 bAXxv0klv6Ifme45f6TFSI3gyzXERzelD7Br/89UUyvtQ9sTzf4JDGLfVWAOkveuQEZn2
-	 A6vxssShYqhFHxH6l7+OOxC5oUth2xApa17KgX1RRuXjMigPdI4Ek4g56MK2gE5beUQ==
+	t=1797600182;
+	b=4KKuUt78qcM7MYQPKt2vHrqT7CNyvPOGNDz5XlbcZheLX0F7WG7qH5nBz7qepr9/Pv/y
+	 7SsJZwbfdr7rrZ3HIUJGZ4XfjXY/RzC42LQKcah5MFyuM2KhwxTqGpMk9x8/nV5QtMZpi
+	 TPOWmhrUZFrO6MYFQ1muoheiD20bJSy/970pciK6KLslcm/nRRnXnSZ0FcXC4itSUh69Q
+	 4rGCKYIFRWoICbeSqzu5MXs9WVF6rhjMMP/c0gERUNtlq6ddUZZZdW4GYgILAO6ebA2G1
+	 ZKaDjVb+0wj7ou4lSb0Yb0mDtACM0b4b6U831eBiaiZ+zfZb/Ox6dnTYblXcgHWNe6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597574;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-	b=ruY4PI42ly4dqsQpDYIVDTybmO8/w5QFv0eFobRTfWJ2pD93VRsgL0Of2hFX9VsHlyq6
-	 kYUfMOsEC3l0+7+86GQSsR5QFiql4WOlwQlmJgMbM715fh0ge3L1zrL0+pWR3AmR4g/VY
-	 bttImsHQ/isP0w+t68VCTXv5wsopw+lTPif+6Osp4hLHR0za19kwzVTft0CYd49cyk/QC
-	 S36TcXVkbyUU8rtLZHrR5Mvioa8TRECvb7EjtvCmaTl9ayIj3qYSC4GVwqjAgF1Lfl34E
-	 21JpuSA16+J0GfJWjF9BT65zR+PHKW0vpwAS8K01T53iaYrgR8T6UCVfvidydbMb4Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600182;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
+	 In-Reply-To;
+	bh=Lq8BVUR2Pnzk5XbZ21pNVNiRnFOh72uicjaj0Uu5/U4=;
+	b=YquP933OWtWilPMSXtRXbJ91mGwp+wTp2b5IIuyNfoTt5hExyTrKFjKZFgRej/0+i3Kz
+	 r0Kyc7fDL2MiKNyQsX+pkqOULYk+ligO6nQvph139cJMJSiImCT0GwONoFC9QtMnqFv/z
+	 grmMLCDUFW8IJdt3U9ylwZuhe3ps3NqG69u+VK7mK3hWQUOurdM1nIVoe8DNw3Podu8zH
+	 45G9GyNUZlf8MdfK/3/euR+WQS+Robg3tjZ2YQx1LrXIgHrw4Aa61ptMqgMK4j3aFmx5P
+	 V/pxGs3+V96pMjygMSoExW2k113dKCdlAoN4IOLWxpR/NQkjZ87LMv+dXCz2Md/En8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nY3O8aU9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VQUgN7OH;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmC4Nhzh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B826606A691
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 12:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B826606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C210B606A32E;
+	Fri, 18 Dec 2026 13:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nY3O8aU9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VQUgN7OH
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBftcV2436784
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 12:39:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=; b=nY3O8aU9Fib0Zode
-	O2IP4LJOnnfx3cYwfm6h/SFRYQXQ9AVB1XpvfeZRnuvt4TX22g7p7BYfhBauvHqk
-	WA0jnDw9717oEE9ui0/QcqjPPHBhrhJTPr8TMouy6MKDCZ+HQwMiNNn+mfmeELiQ
-	/AqkbMAp7ze4XIyxG5dAIWyJMXr9UoyFAyDG9J5OHusbBhNgwvZaRSJpca2/xMe2
-	UrzH5H8ctJTjA1pf6gP5PEbBaaHW+He53mVoNJ5HCs+GS0+I76wAW5Uas7siPGta
-	fUO5bb/79IW5Wy/Z67BrqWNg4KV21ptp4XW2YebdN63bVIzyWeCc+qzR5ikBR588
-	JYExDw==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2n34-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 12:39:27 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f531930252so26484015ad.2
-        for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 04:39:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797597567; x=1798202367; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=VQUgN7OH2JbRdGw4QNYzZ2Y9dXSuVXxuXRWaoWrbeEJVMD74fmvKtahSKBuVmbRq/2
-         BgoljbrVvPyWp/QSEdDPUfdKrPTcR1nZuK9NZDhSuckvhNvA9ueJXJaSqSOQv9PnFAIR
-         PRwwtu4Q4wcEFCnMcXmKRn6ofOO3BqKvE/DxfgA1bSe2oAUULIYeDvJXHH5RnZMJFhHl
-         clkNzbnHWFHvxEYK6QfKKwupHmwd6lc8zf/tEAOuLAQcejxegLWKV3xUaVB4i170Qkto
-         9ut2sy7A7ZVJNJ72i24XRIuyMtBNZQrzPkwQGHDGLHNpcim5p87MAuHpLbSdRocdY5s6
-         S8aQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597567; x=1798202367;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=OOSlo5i3Aiw5O1e/fERd+LE1Jl0LtyACVtzG13YVx2ecQJst47qUgK4wtGkPFHb5Nc
-         JEW+E/FekSZmOWKDGwl1qOu2dxdCSKFotghb86s/lbvbanx/hW8xqIO920cs3jF/NPmc
-         /gZHHYQBdolStieLz+VG41uf5u2D4S3gLW/bHIvarm2HsJhx2yMF8tS7atCzW3hHD/2i
-         fjnTpBagxy0qbHx5Vc35fxNwNDv/Au+dMk2ctlIo7R8mxejzHixQNDApYf3GUZGpA6F4
-         lm2+rXqxYW5yTjKv5lZARQyHV283c3hHO92pbjhQ9S5UtwVpAvNu1A67auD6gNfoGaTJ
-         TFdw==
-X-Forwarded-Encrypted: i=1; AL+hErGon2mUdr+/qvj1VhEJLYNyKVv1j1y7aewxkjNYRLFr+N9dC+n/DI0Fm3VtedgHMnj2jFLRwqjqRjnz1Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGmY5+on2Wk1UK2VQ79VDuPsdWj0xQwnYLEbZhoBJMHAilG6K1y
-	oeHhcjDdj9lbQMPb1acKYEB+MUjLG6Jp7tA3B4beg4o4V7oH2A+p76Qm1BgFYXUk2FKIPpOx9xX
-	ApRmfF3Y9QxrlQrTtZ+9TpP+F3RgAe9JepkppjGLBZX/Xb6XkZYVCHrMkHwqxVaw5my1AbkHLZg
-	==
-X-Gm-Gg: AZFdTZdU6dRnSJbltMMmwIDsAB5HFi5OtTlfjOnh3FKBBNJSL500vU3O8zAgrLqScFt
-	lgHP5wYh2ajyv1hI4ytKpA59wd1Rs76dolgt+RFVihJ1pDmyE2ZnmLQiv0LhuvAi6Lj4b+kElEa
-	VN8QOrxqbXr7AoeTDRZVGRZOiEhH4jc7ZwOMZFUDQI6hlF4e1ZIeLY7RvltF9meVMW2XkNrxvX8
-	SXHMqQae2wZmwY4e1iA8CzMBuxHP0xZZ4uo3iWkF50XHxFU4TfgOzuTbw7XWWU7s3SiBJ8/XNvA
-	wIok0pC5wxxaPh+vk8Pyz+HZyE1PBOL85uS9hjfbbRLmgANwpkDcHI/ahjqNMR3FepTJU6jEDDA
-	tQIke4hw2yzzxsDGIw2J4v6yXIppRYMmp1t6xBIZkFIFojP0QtFZEVrZcKJuKx7DlDZgPKn0XTD
-	JNIVhYd/PIaW+LIe+cab/MEpl44bE+ha0L1HUESOVSeJdv3pJfkixJoIx1elaqv1bet/oxiQtjO
-	ak=
-X-Received: by 2002:a17:903:1b66:b0:2d9:216a:cdd3 with SMTP id d9443c01a7336-2f56b51be8amr20984695ad.18.1797597566791;
-        Fri, 18 Dec 2026 04:39:26 -0800 (PST)
-X-Received: by 2002:a17:903:1b66:b0:2d9:216a:cdd3 with SMTP id d9443c01a7336-2f56b51be8amr20984295ad.18.1797597566300;
-        Fri, 18 Dec 2026 04:39:26 -0800 (PST)
-Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f53583882dsm55746325ad.2.2026.12.18.04.39.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:39:25 -0800 (PST)
-From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 18:08:50 +0530
-Subject: [PATCH v5 3/3] cpufreq: Refresh pressure after CPU capacity
- normalization
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmC4Nhzh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0141F008B0;
+	Fri, 18 Dec 2026 13:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797600182;
+	bh=Lq8BVUR2Pnzk5XbZ21pNVNiRnFOh72uicjaj0Uu5/U4=;
+	h=Date:To:From:Subject:Cc:References:In-Reply-To;
+	b=jmC4NhzhWSNvPFRSFFzs1o3F6kabIGHyAuUSchzK3lTQMbXALOyyNqN7i8qIcyMHK
+	 SpYk3tU82OAqrpzOhPusde+sMM8Hm6Ox1Gn5ffgAHkVGByDgYvyfpnVIn8srHbJL9a
+	 Kuv1XyR+DLL9V+eIoMmHX+owSb/umpzbkBad7E8pfx2H1CyC0y8eT1o14Kz0Zb+uZI
+	 y9zHvYqL8QxtOWfb6JsPi2dtys5NBSVgwoztZ+43Km5S1FlwAD5kiMMTwtfVHl2CMD
+	 4i6spvy+KKMcAuAjT5WWA17SfR45tZm8awLhahhy1ZIcsmY4y11GSrOHdP93a6MK+c
+	 /7YO8CkWIvntw==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -118,152 +48,287 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-schedutil-boost-frequency-handling-v5-3-9724fe992c7d@oss.qualcomm.com>
-References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
-In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Pierre Gondois <pierre.gondois@arm.com>,
-        Jie Zhan <zhanjie9@hisilicon.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        Oleg Keri <okerixx@gmail.com>,
-        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
-        Ananthu C V <ananthu.cv@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797597543; l=3428;
- i=ananthu.cv@oss.qualcomm.com; s=20260903; h=from:subject:message-id;
- bh=0zCz3E2Q1WXoZNNUGjUt5loUyJ9TwKPCZlT4c3Nzo8Q=;
- b=FwhPPkOcZ4saXQJkncc12GssJ7J0g6S9oDWhVIAgcbFb9nCpNPVFQlZDOM30wTwnmJtJa1DVK
- CEeGiJWeUy8DyEQKYq2A6wDFEQuJkJGdm7pBQHIbzMCk6jfBw7FcZZo
-X-Developer-Key: i=ananthu.cv@oss.qualcomm.com; a=ed25519;
- pk=gutNfLSMVTRkB+MxVviMFq9I07C5qPe9xHY2J5XCMpo=
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b25297f cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=qFLU298fBmxsBV3Lb-0A:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX4UJ0k/2mEWAr
- dBtAdIMD3pHG0cfdbFh1IfsxG1GTqqlR5rtpRVkS0dEeTQ6zZThBksipUYix5/8eDuYRw5at7Rx
- c4cEQurxyjVxd+8zf1lsUvTl9D9Nw/moWteHzu+NqKVIcYGyqjQO9R/UTUr+rSVZq2kv6cyFg10
- p4NTVPdEUl9zyjl9lNWkHTYe78l8Jerrh+dK/CQ4LeA+RK6MUumDI7ON7yDLxyq5ZjmO3VEoUD1
- Wzf3LUd3hHZ9NJ4ATlt+6nE6iOVx+BE4yp0oZFDVbNJwQJskjV6KFsJbiQ3gUuLcPfgX+Ql+bK2
- UdeG2JUu3Y75T8jSRS6umVDujpVIizuampISj73tQ+LqJpPxZQAc1nnoG2SFuLIo9RT7zMTuOPK
- l9aEdb/o1IAWAMk09NiLEZB1Jm1FntVcywbfzc135IjOqMg3C/m4+2JCw+Tuydj+7cPem6T6h4v
- zoRVWGeGNr4OfI+Y4+A==
-X-Proofpoint-ORIG-GUID: dxdudkveInMjQwx-sM-wqYb_NecHNDO2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MCBTYWx0ZWRfX6JJfh4VjXzOW
- pn4GuxJ+4AgIYeuEglMqg3xtFmnVeNKeeiYwPElnKu0Icnbxfm2uELlVXDMz6bsl7WJWmsYgpI3
- 9lvkAR5TbVsR90lMUQc6FmNwU4VE/xk=
-X-Proofpoint-GUID: dxdudkveInMjQwx-sM-wqYb_NecHNDO2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180050
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 14:22:59 +0100
+Message-Id: <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+To: "Leon Romanovsky" <leon@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@suse.de>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <andrew@lunn.ch>,
+ <dmitry.torokhov@gmail.com>
+References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+ <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
+ <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
+In-Reply-To: <20261218072916.GH32164@unreal>
 
-On DT systems, CPU capacities are normalized again once all cpufreq
-policies have supplied their frequency references. Policies initialized
-before this final normalization have already computed their cpufreq
-pressure using the previous CPU capacities. Normalizing the capacities
-does not refresh that pressure, so the scheduler can continue to see a
-capacity reduction calculated with stale values until policy limits are
-updated.
+(Cc: Andrew, Dmitry)
 
-This matters when a policy's maximum frequency is below its frequency
-reference, for example when the reference includes boost frequencies but
-boost is disabled. The resulting nonzero pressure depends on the CPU
-capacity and must be recomputed after normalization.
+On Fri Dec 18, 2026 at 8:29 AM CET, Leon Romanovsky wrote:
+> On Thu, Dec 17, 2026 at 10:03:00PM +0100, Danilo Krummrich wrote:
+>> On Thu Dec 17, 2026 at 7:52 PM CET, Leon Romanovsky wrote:
+>> > The full story can be seen here
+>> > https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-48=
+5cc6eddd46@nvidia.com/
+>> > and here
+>> > https://lore.kernel.org/all/20261216-usb-fixes-v2-0-a9e33604eecc@nvidi=
+a.com/
+>>=20
+>> [...]
+>>=20
+>> > This API is not intended for general use. It is intended for the three
+>> > specific callers listed on the EXPORT... line. They perform manual bin=
+ding
+>> > outside the driver core.
+>>=20
+>> Yes, I'm aware.
+>>=20
+>> What I meant is that the commit message does lack information about the =
+race
+>> described, which might actually be true in a different way than I though=
+t. :)
+>>=20
+>> > These 3 users are safe as they are having their own locks which preven=
+ts
+>> > concurrent bind/unbind.
+>>=20
+>> When I read this part of the commit message
+>>=20
+>> 	 Manual attachment can race normal probing and removal, releasing
+>> 	 another probe's resources. Callers cannot always acquire the device
+>> 	 mutex under subsystem locks.
+>>=20
+>> Since this was sent independently of the device trust series and also di=
+d not
+>> mention it, I understood the commit message to describe a race that alre=
+ady
+>> exists today.
+>
+> Yes, it was general statement why calling binding driver without
+> device_lock() is not so good idea.
+>
+>>=20
+>> So, I looked at the code and I could come up with e.g.
+>>=20
+>> Task 0
+>> ------
+>> 	rtnl_lock()
+>> 	  ...
+>> 	    ndo_open()
+>> 	      ...
+>> 	        phy_connect_direct()
+>> 	          phy_attach_direct()
+>> 	            device_bind_driver()
+>> 	              mutex_lock(&dev->p->driver_lock)
+>>=20
+>> Task 1
+>> ------
+>> 	phy_driver_register()
+>> 	  driver_register()
+>> 	    bus_add_driver()
+>> 	      driver_attach()
+>> 	        __driver_attach()
+>> 	          __device_driver_lock()
+>> 	            device_lock(dev)
+>> 	            mutex_lock(&dev->p->driver_lock)
+>> 	              ...
+>> 	                phy_probe()
+>> 	                  ...
+>> 	                    rtnl_lock()
+>>=20
+>> With this we would get
+>>=20
+>> Task 0				Task 1
+>> ------				------
+>> lock(rtnl_mutex);
+>> 				lock(dev->mutex);
+>> 				lock(dev->p->driver_lock);
+>> lock(dev->p->driver_lock);
+>> 				lock(rtnl_mutex);
+>>=20
+>> even without the device trust patches, which is why I said it should pro=
+bably
+>> land with the users (or at least not in different major releases). The r=
+ace is
+>> of course pretty narrow and rather unlikely.
+>
+> Andrew explained the PHY design choices here:
+> https://lore.kernel.org/all/019fceab-1b0b-44a5-8cef-1f77d7d6ac07@lunn.ch/
+> The reason this cannot deadlock is that the bind is attempted only as a l=
+ast
+> resort, when it is already known that no driver is available for this PHY=
+.
 
-Update cpufreq pressure for all active CPUs after CPU capacity
-normalization so that it reflects the final normalized capacities.
+Sure, but AFAICT this only tells us that no driver is bound at the point wh=
+ere
+we check !d->driver in phy_attach_direct().
 
-Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
----
- drivers/base/arch_topology.c |  7 +++++++
- drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
- include/linux/cpufreq.h      |  1 +
- 3 files changed, 32 insertions(+)
+Andrew mentions that the respective driver might be missing from the initra=
+mfs.
+He also describes a use case where the driver becomes available and is load=
+ed
+later.
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-index dd5bd1b73c43..d88f00943ebd 100644
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
- 	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
- 					 CPUFREQ_POLICY_NOTIFIER);
- 	free_cpumask_var(cpus_to_visit);
-+
-+	/*
-+	 * The cpufreq pressure of all policies but the last one has been
-+	 * computed before topology_normalize_cpu_scale(), so update it now
-+	 * that cpu_scale is final.
-+	 */
-+	cpufreq_refresh_pressure_all();
- }
- 
- #else
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 994888e16708..fd565b7b8fef 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
- 		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
- }
- 
-+/**
-+ * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
-+ *
-+ * To be called when arch_scale_cpu_capacity() has changed while the limits of
-+ * the policies have not.
-+ */
-+void cpufreq_refresh_pressure_all(void)
-+{
-+	unsigned int cpu;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
-+			cpufreq_cpu_get(cpu);
-+
-+		if (!policy)
-+			continue;
-+
-+		guard(cpufreq_policy_write)(policy);
-+
-+		if (!policy_is_inactive(policy))
-+			cpufreq_update_pressure(policy);
-+	}
-+}
-+
- /**
-  * cpufreq_set_policy - Modify cpufreq policy parameters.
-  * @policy: Policy object to modify.
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 67629bcab646..62b446daaa3d 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
- void refresh_frequency_limits(struct cpufreq_policy *policy);
- void cpufreq_update_policy(unsigned int cpu);
- void cpufreq_update_limits(unsigned int cpu);
-+void cpufreq_refresh_pressure_all(void);
- bool have_governor_per_policy(void);
- bool cpufreq_supports_freq_invariance(void);
- struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
+What prevents this from happening concurrently with opening the network
+interface, specifically between checking !d->driver and assigning d->driver=
+ in
+phy_attach_direct()?
 
--- 
-2.43.0
+I played around with this a bit and I was able to reproduce the deadlock in=
+ QEMU
+with a stub MAC driver calling phy_connect_direct() from ndo_open().
 
+  1. Task 0 evaluates !d->driver successfully and stops before setting d->d=
+river.
+  2. Task 1 enters phy_probe(), passes !phydev->is_genphy_driven and stops
+     before assigning phydev->sfp_bus.
+  3. Task 0 resumes and reaches device_bind_driver().
+
+I captured the lockdep splat below [1] by temporarily giving each device's
+driver_lock its own lockdep class.
+
+Of course, that's pretty narrow, but it seems possible.
+
+>> > There are several ways to say =E2=80=9Cno=E2=80=9D in English. These m=
+aintainers chose
+>> > a polite way to express their reluctance to convert the interface.
+>> > https://lore.kernel.org/all/20261217114236.GR32164@unreal/
+>>=20
+>> I mean, Andrew said
+>>=20
+>> 	FYI: This code is fragile, and causes issues. I will need to stare
+>> 	long and hard at it before accepting it. So i'm unlikely to do that
+>> 	until the basic idea is accepted.
+>>=20
+>> which is not a "no", but just deferred.
+>
+> This is a chicken-and-egg problem. The change cannot be accepted until PH=
+Y is
+> converted, because the goal is to ensure that all bind operations are
+> performed while holding device_lock(), as the documentation requires.
+> PHY does not currently do this.
+>
+> I cannot convert PHY until trust_level lands, and I cannot merge
+> trust_level until PHY is converted.
+>
+> There are two ways to resolve this merge deadlock. We could disregard the
+> maintainers' wishes and merge the change without their approval,
+
+This is not an option (and I know that you are not actually proposing this)=
+.
+
+> or provide a "legacy" API that lets them migrate away from it once the ma=
+in
+> series lands.
+
+Does that mean that the plan is to remove the workaround in the driver-core=
+ once
+the device trust series did land?  If so, can we please get confirmation fr=
+om
+the corresponding maintainers?
+
+Again, I'm not comfortable with this long term; locking in the driver core =
+is
+tricky and I am spending a lot of time with staring at code, reviewing patc=
+hes
+and looking at subtle race conditions.
+
+Adding yet another locking special case in the driver-core for two subsyste=
+ms
+should require a very good reason, and so far I haven't read one.
+
+That said, I'm perfectly fine to add this temporarily if people agree that =
+we
+look into cleaning this up subsequently.
+
+In that case, let's introduce this together with the corresponding users pl=
+ease.
+
+[1] Lockdep Splat
+
+[    1.545471] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D
+[    1.545506] WARNING: possible circular locking dependency detected
+[    1.545622] 7.4.0-rc3-phy-lockdep #2 Not tainted
+[    1.545686] ------------------------------------------------------
+[    1.545721] load-marvell/36 is trying to acquire lock:
+[    1.545759] ffffffff81b1c8c0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x1=
+2/0x20
+[    1.546151]
+[    1.546151] but task is already holding lock:
+[    1.546195] ff11000000c00568 (&dev->p->driver_lock#39){+.+.}-{4:4}, at: =
+__device_driver_lock+0x3e/0x50
+[    1.546266]
+[    1.546266] which lock already depends on the new lock.
+[    1.546266]
+[    1.546313]
+[    1.546313] the existing dependency chain (in reverse order) is:
+[    1.546359]
+[    1.546359] -> #1 (&dev->p->driver_lock#39){+.+.}-{4:4}:
+[    1.546431]        __mutex_lock+0xb8/0x4b0
+[    1.546471]        mutex_lock_nested+0x16/0x20
+[    1.546500]        device_bind_driver+0x1c/0x40
+[    1.546529]        phy_attach_direct+0x11e/0x3a0
+[    1.546559]        phy_connect_direct+0x25/0x50
+[    1.546588]        stub_open+0x50/0x70
+[    1.546615]        __dev_open+0xd1/0x120
+[    1.546641]        __dev_change_flags+0xb7/0x160
+[    1.546670]        netif_change_flags+0x21/0x60
+[    1.546700]        dev_change_flags+0x25/0x50
+[    1.546728]        dev_ifsioc+0x148/0x430
+[    1.546756]        dev_ioctl+0x3ab/0x420
+[    1.546782]        sock_ioctl+0x33d/0x380
+[    1.546808]        __x64_sys_ioctl+0x724/0x760
+[    1.546838]        x64_sys_call+0xba/0xe50
+[    1.546866]        do_syscall_64+0x8c/0x260
+[    1.546897]        entry_SYSCALL_64_after_hwframe+0x4b/0x53
+[    1.546947]
+[    1.546947] -> #0 (rtnl_mutex){+.+.}-{4:4}:
+[    1.546987]        __lock_acquire+0xd1a/0x1150
+[    1.547017]        lock_acquire+0x13a/0x250
+[    1.547045]        __mutex_lock+0xb8/0x4b0
+[    1.547071]        mutex_lock_nested+0x16/0x20
+[    1.547102]        rtnl_lock+0x12/0x20
+[    1.547127]        sfp_bus_add_upstream+0x21/0x70
+[    1.547158]        phy_probe+0x34e/0x480
+[    1.547184]        really_probe+0xf6/0x230
+[    1.547211]        __driver_probe_device+0xef/0x130
+[    1.547241]        driver_probe_device+0x1f/0x80
+[    1.547271]        __driver_attach+0xee/0x110
+[    1.547299]        bus_for_each_dev+0x7d/0xb0
+[    1.547327]        driver_attach+0x19/0x20
+[    1.547354]        bus_add_driver+0x107/0x200
+[    1.547382]        driver_register+0x9e/0xe0
+[    1.547410]        phy_driver_register+0x8b/0xb0
+[    1.547439]        phy_drivers_register+0x2e/0x80
+[    1.547468]        phy_module_init+0x1c/0x1000 [marvell10g]
+[    1.547641]        do_one_initcall+0xcb/0x230
+[    1.547669]        do_init_module+0x63/0x210
+[    1.547698]        load_module+0x176b/0x18f0
+[    1.547728]        init_module_from_file+0x9d/0xb0
+[    1.547758]        idempotent_init_module+0x12d/0x240
+[    1.547789]        __x64_sys_finit_module+0x62/0x90
+[    1.547820]        x64_sys_call+0xbaa/0xe50
+[    1.547846]        do_syscall_64+0x8c/0x260
+[    1.547876]        entry_SYSCALL_64_after_hwframe+0x4b/0x53
+[    1.547912]
+[    1.547912] other info that might help us debug this:
+[    1.547912]
+[    1.547964]  Possible unsafe locking scenario:
+[    1.547964]
+[    1.547995]        CPU0                    CPU1
+[    1.548021]        ----                    ----
+[    1.548049]   lock(&dev->p->driver_lock#39);
+[    1.548086]                                lock(rtnl_mutex);
+[    1.548127]                                lock(&dev->p->driver_lock#39)=
+;
+[    1.548179]   lock(rtnl_mutex);
+[    1.548207]
+[    1.548207]  *** DEADLOCK ***
