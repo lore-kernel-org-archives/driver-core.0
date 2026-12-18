@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624841;
-	b=Q+wIDGhCdny2l4TvOslTElhGKKfj0/M51jROIFF1RFwl4ilbPAJpkhfuHqhQLyBPKZLd
-	 O4V0w5H6vvURzCySTOne/lZKs2lPD1SFMBofmRYGznoF0G0FOY4JAwkMpuie567mHNs1C
-	 VqwsOS17qN93uvLdatK52ZDz2B5YSE1I/ArB19Pq6IYso9CC7jhVLuC6o1pC5OwL6wvKK
-	 caVLFnm/ciBaErnDmpNENyAsd6Wf65yWOS246lmCJxl00DXNkgXdkY5LJBh8Zx5Ude4F8
-	 YfnMXlBsdlr9P3R6pC4b67gfXj9aIeXCuJXOJ0CbRbeUxAwKKQjwCJXLjJRUL8h+Z1w==
+	t=1797626006;
+	b=Z5WcTEQiTEtHL9doWb/+NQdhULlG2PFjHuf/rPfxnms/iESjuJDh4CPRgxaPvIjhA9/z
+	 6r1t0sTdp/OniVW32KKY9Np2mEyTGuR+othpj6Vd+x7FycfEXtaQm6blflt0mrLhh2kfh
+	 bZbxAXJUudOABoAcks6isjsy60ILeahZNLoUulqEyH95ZgFeqqAnI4lON0ieNIAooG2te
+	 wJukgSiEEa9EgpmwXOHUmhJmXlrXqCzPTF5rSs4KMUq83ij9dWlNDRmbjl2SiVnunslvu
+	 fFUaK/X+90iULCDdxoMWdHEt2TATrjliZiFTY6oH8bh0jvPeqC58avOBVobXCKcb88w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626006;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
 	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
 	 In-Reply-To;
-	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
-	b=h16QxEx767oPlA99aQ7QRZlQH7LCIKMKoVaS6wqZm3NnrApO6ZrHWOg2m7TEzscolwgC
-	 fjV6B/f0I4WkiCMYxHyWRGQ5F4zliDSmlPguhI/wdTtxKyUudPqfYatJ0M4oXt7TdtCrQ
-	 g/vks/uty/0gVnNyBPJEFh+DtZMaBQcxlTU5Ii9VNEwZpk3Y/kjQfuDV42HUN2eo++bIf
-	 K1S1sdRNRVZ7rJgtx0ala0aSlLOqPpuXANHOXi2QrBhtYFlpMzHG1FvbUGzJ48TCuzACv
-	 HFNscoNYFKp/Z7pajiVMdbyyQe8uKI6EarMAUiIlpsT+cjtJvFivI4y19Xyvv3MCsPA==
+	bh=KkxN2cV7CUR980oyPpISmbAdAoZC/UEc6igSR0rDLxA=;
+	b=ebqLT5oNjVt50EOGbf8xaR844kR/MEFR/TZywWl/dwkFM0HWYaHDKeyiHJGFVy3cf70e
+	 DR1l650G3+7q8YXgIX5wQ0lOht/kWZurfxgihw2BVlr4xmgp6a7MA893GFUzcm8jA1VKT
+	 3cSQRloXLBomoW74RjkrUeemjawZ67MYVRjr+zmqi4iEk9oz/vw1yllViCYC6ozXxIwYd
+	 I6+MbC1vkjTrAShLXzXx9g9dUzvZfXhx1M29IPes/UpAn3m+rZV7caXX4a03CidaZv1H3
+	 h4k01MqX0jKHD+Hf2Ow4VcoSg3EVq/jQlLq+OOblV5osUg1rWvvXNmw4t+o7svzAgVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/NWy0dx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DB4606A32D;
-	Fri, 18 Dec 2026 20:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC00606A32D;
+	Fri, 18 Dec 2026 20:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9A21F000D9;
-	Fri, 18 Dec 2026 20:13:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/NWy0dx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5331F000D9;
+	Fri, 18 Dec 2026 20:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624840;
-	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
+	s=k20260515; t=1797626005;
+	bh=KkxN2cV7CUR980oyPpISmbAdAoZC/UEc6igSR0rDLxA=;
 	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=MhLh5XS5uLC4quAQW4xBqnwjmg9wMSptEiQ8xmR0nUSqQWxar0UWZlg36/zTX2BtE
-	 fGBGzPQ8L3zON8qbGwLknm4xEE6VTJO2/WblPXPk7OoDZiGMmOTl6ncqj3nwRTkrUZ
-	 z2quv1bZwtN2gVRbtjewUmeCSkh6zci6YYeDAE1rr6TZro2BRY1YeZSiKTkI4pgTnU
-	 7qkHASjVNDbFpmkYHwHoNLttIOWY3F59vs3WUv+JdE8hsv7y7gKYNlHbknh5bPvq+r
-	 0FuCrdxCJAeqlVnlruUBb06+TySttLnCJM2kMUkKHMQEfTIkOaW8rjO+NouaczA+Jp
-	 p8WTDPd33C1vQ==
+	b=d/NWy0dxY5015EWXGhTCDfXqZbJcjBf+CClOvZ3RlLSIVVNBcxKqb2mWg1jzJFx7g
+	 InRLWBleWeJDzxcYpfczqamMUlbcBZAC9YJpB9zb6EJmTxn6KCvBNWFH++tjlmZwv2
+	 2QGaiDGmCoOhjzfqrXhaxwhg7QzjsLP1uQQzG8jgTXD1b4oduySTxyc9YzY6hO0Vt3
+	 8DVbqSK04KZ7z4pt0dMwhDB8xv6UnYTEgp6FqaDMvC2Nwq0MKd4sCPf1Ms1rs+NATB
+	 etEHrg10QEzfrzljelbvYUbWjotfZ1dRhkqmfQbpqU895t+tc0vFVBwOeyK1+rfS0G
+	 tGLGpkGJehqiw==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -51,17 +51,17 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 21:13:56 +0100
-Message-Id: <DNO4TLHQQ4GW.E7ESG0VVLQAV@kernel.org>
+Date: Fri, 18 Dec 2026 21:33:22 +0100
+Message-Id: <DNO58GWOMVVD.3Q9DWS59YQEDR@kernel.org>
 From: "Danilo Krummrich" <dakr@kernel.org>
 Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
  driver attachment
-Cc: "Leon Romanovsky" <leon@kernel.org>, "Greg Kroah-Hartman"
+Cc: "Andrew Lunn" <andrew@lunn.ch>, "Greg Kroah-Hartman"
  <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
  "Johan Hovold" <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@suse.de>,
  <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
  <dmitry.torokhov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
+To: "Leon Romanovsky" <leon@kernel.org>
 References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
  <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
  <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
@@ -70,57 +70,59 @@ References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
  <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
  <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
  <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
-In-Reply-To: <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+ <20261218190248.GI32164@unreal>
+In-Reply-To: <20261218190248.GI32164@unreal>
 
-On Fri Dec 18, 2026 at 7:37 PM CET, Andrew Lunn wrote:
->> What does it take for your tooling to properly work? Is it enough if a p=
-atch
->> series applies to your tree?
->
-> Base the series on net-next, and use the correct tag in the Subject:
->
-> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
->
-> It will then get picked up and run.
-> =20
->> If so, I think we could split out a prerequisite series that has only th=
-e
->> relevant driver-core and phy changes and subsequently merge it with an i=
-mmutable
->> branch?
->
-> That could work, but it would be more normal to merge the core now,
-> and then all the other parts in the next cycle.
->
->> I'd drop device_driver_attach_unrestricted() and probably go with someth=
-ing
->> along the lines of Leon's original patch in [1]. I could also imagine a
->> device_driver_attach_locked() helper, which would allow phylib to use
->> device_trylock() before checking whether a driver is already bound and h=
-old the
->> device lock throughout the fallback attachment.
+On Fri Dec 18, 2026 at 8:02 PM CET, Leon Romanovsky wrote:
+> On Fri, Dec 18, 2026 at 07:37:36PM +0100, Andrew Lunn wrote:
+>> > What does it take for your tooling to properly work? Is it enough if a=
+ patch
+>> > series applies to your tree?
 >>=20
->> [1] https://lore.kernel.org/driver-core/20261105-device-trust-core-v1-3-=
-1e536825b4eb@nvidia.com/
+>> Base the series on net-next, and use the correct tag in the Subject:
+>>=20
+>> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
+>>=20
+>> It will then get picked up and run.
 >
-> The first version was broken in that it returned EPROBE_DEFER, when we
-> are not in probe context. So that part will need some reworking.
+> It is a little bit awkward to send driver-core series which is supposed
+> to be applied by Greg and/or Danilo with net-next tags.
 
-Yes, that should be fixed.
+The series would contain a networking patch and if we use an immutable bran=
+ch it
+would land in both trees, so that seems fine.
 
-> It can block on a lock, but it cannot fail, there is no recovery path.
+>> > If so, I think we could split out a prerequisite series that has only =
+the
+>> > relevant driver-core and phy changes and subsequently merge it with an=
+ immutable
+>> > branch?
+>>=20
+>> That could work, but it would be more normal to merge the core now,
+>> and then all the other parts in the next cycle.
+>
+> Agreed, given that the merge window is almost here and we are discussing
+> just one function call, needed only in driver core.
 
-Both [1] and device_driver_attach_unrestricted() in this patch can fail on =
-lock
-contention.  The same applies to my suggestion of using device_trylock()
-together with a device_driver_attach_locked() helper.
+Sorry, but I don't see how this patch could make it into v7.4 even if I wou=
+ld
+not have objections.
 
-However, neither [1] nor my suggestion requires introducing an additional m=
-utex
-in the driver-core.
+We are discussing adding a new lock into the the absolute core code paths o=
+f the
+driver-core and v7.4 is expected to be tagged in two days, so this patch
+wouldn't even make it into linux-next before the merge window opens.
 
-If we want to allow blocking acquisition of the device lock, we'd first hav=
-e to
-resolve the lock inversion with RTNL in the PHY probe path. I suspect this =
-would
-require a broader rework.
+Something like this would need significant soak time in linux-next.
+
+> I am also unclear about which part of driver core we are discussing.
+> Andrew and I are talking about providing a "legacy" API with minimal
+> changes to PHY for now, while Danilo is proposing a full PHY conversion.
+> Is that right?
+
+No, although eventually that would be great. :)
+
+For now I'm proposing to *not* add a new driver_lock, but do something clos=
+er to
+your approach from v1 (or rather use device_trylock() together with a
+device_driver_attach_locked() helper).
