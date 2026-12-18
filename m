@@ -1,75 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609389;
-	b=HoissqmRvlOIvZFPugrYRfLjCuQxRD6ObxZcr0gV72tMjKdVNhrz9thRFFAnMlaTNcwY
-	 uld1VFxmDJTYjNFHXwJbNVCLTyRwi/iu/ONmuROZ8/uhDuKWIm1nswc13v0pO0+FMebWr
-	 1YGXgu7rnEs6iHBGTynL11T/KZV1QtAJaLotgSRof7XEd9W2z1T0aGbCN3SnAhU5eARiU
-	 1p2PLjIrCpiG4CwNXWa5NQ40NOUvzD69jIqG3tMjp1V13df0iatXB4Pc3X+xdVs95vabU
-	 QD7Um8v4lATN6SZ+gO29zc8lRXS+vUdLQRT1DknXUz1uEcbc9sk+ZMFzQXmEOqA0ogg==
+	t=1797609903;
+	b=MXcI6mqHnULJDf48/0mK8vrWNzKTj15bpR7JqKQbZM3cjdz6nO+CTNAROQfAcm6t7G+U
+	 FW4CMQME7/rgfHZi3VhMvx3oSJwrfRhrA3M94OCTZRzI1moMlU4C7K4tq9IJD9G+omZZ0
+	 46K/TMGX3/JuipIM4U1Id2iYz3OHCj9+C5QBC8vVBvkio85Gjki8rTjNFIF+ZRKttIAwy
+	 7ZH9Os2lmS0PSmwY/ZESY0FhC3WN13nl/gfvYgoV471Fxl8wgIrqNrky4Tslms6lqHEo9
+	 nP5rgypijYGDC0HP63bJvLJRJ0A/waCMGLdoFnmNAbohIYz8LGjJ06b8v874t14XP9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609389;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	b=dMXnluI9uFRgxm7Q1LHCRVUk/wPcs95dkEyLHGyZ3BZM3DOvYHPcxWVxt271myfO/sOL
-	 m7o8YGKpkSEKM8pjClMmt76hAzatyYRrHVelAq7Qf9N4nXVx+QpIpjmTUj7scBIGfvAY1
-	 t7vkm+VE2ZvWeMFq2BPjrCsLnL0JL8WY0NkV0XFXp9o67MhSKb4AfX1JyeVnVrJbkC0O4
-	 a1JKC9PZJZPrvj6rq6F4OB9i7MgHZey92R48GY0AcGrzMvKlUq1r4wPqahJStw8EiVbSi
-	 pLXHczyUtlg9P08UsUk+pIZr7bOZPqTHLUgQED62O2RILK6nvkuCeVhH7CF+TeDgjwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609903;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=2Iwnx+ocXHgzb2B/miDfa5oWZMneQN0FzP4FzgL/i8s=;
+	b=Xn2gx2SyfLPDQTp2+Rm8tLB5fD/7wepwGGXHSeQO3LFV7C7aNkIY5czYUIbTQueIRUFA
+	 jVi5CvVnD7RTSBFOpERrr8bbvarLZ3gNLAkLkoeEaDvfI85NPc2m7MV0uYKEPxSzPj4Kc
+	 V+2pCGB5K44PR5XdCCWMr7d2ZFPVIEx0nJNw2O/toLn6fPSRpSSXHGTsZWGXvRNwSFptU
+	 UGeLJ1+yJNePuAQfSKCbJZbxj6N3bp+GH/WZcemb57o5PmcLf+lcsnpsceBNI2vh2u5P0
+	 n3BSN5wYXTzdTchVFr4zEDPORYcNBz9E6lb+MeGAuNi6zs4coHrwt9goxCM/7UiImIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F78606A32D;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7A1F000DB;
-	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609389;
-	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EcbgQ7maCMUytyjOk2R1GeOvq+lAcQ0A1Q1cawesUHQPCdY/QMGhTVuQz3OLmb4aJ
-	 pZbRKggTJdqq6vGeA3qhNdhZnYsEAYtfZQWsWrL0AflKbzzPaL9LijAiOg086yP5zE
-	 BiIOnbvm+Z2QMD4po7whtaY9Q+QYPL68BKzKKWd3XJz+j7FO7d9XCgPCCN7Y1yjs2S
-	 VQJRjG/74a8aMtGSjxni9XgQrK10OA9BQjT622795nMvOyrHb12VQ8Lf3QDmV58UZv
-	 tPuyk5OddgnOwp0GhHasyXGFn20afH0D68yKkLyvEYJjCfg6d6gczIVLHeNR7FXiJL
-	 7trhdGqR0VEpg==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xeaJm-0000000D3XR-38wA;
-	Fri, 18 Dec 2026 16:56:26 +0100
-Date: Fri, 18 Dec 2026 16:56:26 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A3C606A33F
+	for <driver-core@lists.linux.dev>; Fri, 18 Dec 2026 16:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20A3C606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xeYjx-000000003nI-16sG;
+	Fri, 18 Dec 2026 16:04:59 +0000
+Date: Fri, 18 Dec 2026 16:04:56 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
-Message-ID: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
-References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
- <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
- <ayKqpChUiPuq5_1e@tzungbi-laptop>
- <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
- <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
- <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
- <ayOc2m3w74jJvnFE@hovoldconsulting.com>
- <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
- <ayVBwFveJMcD--Ws@hovoldconsulting.com>
- <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	driver-core@lists.linux.dev
+Subject: [PATCH] driver core: unbind a supplier only after its consumers
+Message-ID: <4819eb9670354221a49c4d76f2ca989f97349024.1797607011.git.daniel@makrotopia.org>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -81,127 +54,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
 
-On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
-> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
-> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
-> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
-> >> > And it's not just about the implementation, it's also the implications
-> >> > for the driver model where random resources can now go away from
-> >> > underneath a driver that is still in use
-> >> 
-> >> There are no (new) implications for the driver model. The driver model's
-> >> lifetime contract is that device resources must not outlive driver unbind.
-> >> 
-> >> Class device implementations have to synchronize unregister() with the file
-> >> operations of the underlying cdev, such that drivers calling unregister() from
-> >> remove() (or via devres) can safely release their device resources once
-> >> unregister() returns.
-> >> 
-> >> IOW, we have to revoke the association of the underlying cdev and any open files
-> >> with the driver and drain in-flight callbacks to complete before releasing the
-> >> device resources.
-> >> 
-> >> Subsystems use different approaches for this. The most common ones are srcu or
-> >> rwsem and some flag; the revocable implementation makes this more convinient as
-> >> patch 3 demonstrates.
-> >
-> > No one is arguing about any of that.
-> 
-> Great! But then I don't see a reason we can't go ahead with this.
+__device_release_driver() drops the supplier's device lock while it
+unbinds the supplier's consumers. A second unbind of the supplier that
+takes the lock then finds the link of a consumer still being released
+in "supplier unbind", which device_links_busy() does not count, and
+removes the supplier's driver while the consumer's ->remove() runs.
+The first unbind then sets the link, already "dormant", back to
+"supplier unbind", and the next bind of the supplier hits the WARN_ON()
+in device_links_driver_bound().
 
-Because it may not be the right tool for the job.
+Count a "supplier unbind" link whose consumer is still bound as busy,
+and have device_links_unbind_consumers() release that consumer, which
+waits on its device lock for the concurrent release. Stop there once
+the supplier is no longer unbinding, so the unbind that lost the race
+leaves the links alone.
+
+Fixes: 9ed9895370ae ("driver core: Functional dependencies tracking support")
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+What is broken: a supplier's driver is removed while a consumer's
+->remove() still runs, and the device link is left in "supplier
+unbind" with the supplier unbound.
+
+Seen with synthetic platform devices only, in an x86_64 VM and on an
+arm64 board, no report from the field is known:
+ - supplier S, consumer C with a managed link, C's ->remove() sleeping
+   1.5 s by a test knob
+ - two concurrent writes of S to the driver's unbind attribute, then a
+   bind of S
+ - S's ->remove() returned before C's, and the bind hit the WARN_ON()
+ - randomised runs of requests, unbinds, binds and device removal with
+   such a link hit it 0 or 1 times in 300 iterations, with
+   device_schedule_reprobe() [1] as one of the unbinders
+
+Testing in an x86_64 VM, next-20261217 with device_schedule_reprobe()
+v6 [1] and its test-only instrumentation for the synthetic devices,
+KASAN, PROVE_LOCKING, DEBUG_OBJECTS and kmemleak:
+ - reproducer above, without the fix: S removed before C, link left
+   in "supplier unbind", WARN_ON() at the bind
+ - with the fix: C removed before S, link "dormant", bind clean
+ - 300 random interleavings with the link: one WARN_ON() without the
+   fix, none with it
+ - with the fix, the device_schedule_reprobe() test suites: no splat,
+   no kmemleak report
+
+[1] https://lore.kernel.org/all/cover.1796941620.git.daniel@makrotopia.org/
+
+Tool use: found by an LLM coding assistant while stress-testing
+device_schedule_reprobe() with synthetic devices; it reduced the
+reproducer, traced the cause and drafted this fix, which I reviewed.
+
+ drivers/base/core.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 9ac1f18c6b2eb..966f26d0f033e 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -1593,13 +1593,23 @@ void device_links_driver_cleanup(struct device *dev)
+ 	device_links_write_unlock();
+ }
  
-> >> In general the goal is to synchronize an asynchronous scope with driver unbind,
-> >> and not to revoke individual resources.
-> >> 
-> >> (However, there may also be a few cases where this can make sense on a subsystem
-> >> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
-> >> there are (legitimate) cases where a gpio consumer has no lifetime relationship
-> >> with the gpio producer through the driver model.)
-> >
-> > That's the concern, that this particular abstraction promotes the kind
-> > of thinking that this is about individual resources that should be
-> > allowed to go away at any point in time and leaving a crippled device
-> > behind.
-> 
-> I don't see a reason why anyone would need to do this if the subsystems already
-> provide the corresponding synchronization as discussed above.
-> 
-> If this would be a huge intrinsic motivation for drivers to do this kind of
-> stuff, then it would be an indicator that the synchronization of the
-> corresponding subsystem is insufficient.
-> 
-> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU+flag.
-
-Perhaps they should not be doing that.
++static bool device_link_consumer_releasing(struct device_link *link)
++{
++	enum dl_dev_state status = link->consumer->links.status;
++
++	return link->status == DL_STATE_SUPPLIER_UNBIND &&
++	       !device_link_test(link, DL_FLAG_SYNC_STATE_ONLY) &&
++	       (status == DL_DEV_DRIVER_BOUND || status == DL_DEV_UNBINDING);
++}
++
+ /**
+  * device_links_busy - Check if there are any busy links to consumers.
+  * @dev: Device to check.
+  *
+  * Check each consumer of the device and return 'true' if its link's status
+  * is one of "consumer probe" or "active" (meaning that the given consumer is
+- * probing right now or its driver is present).  Otherwise, change the link
++ * probing right now or its driver is present), or if a concurrent unbind of
++ * the device is still releasing the consumer.  Otherwise, change the link
+  * state to "supplier unbind" to prevent the consumer from being probed
+  * successfully going forward.
+  *
+@@ -1619,7 +1629,8 @@ bool device_links_busy(struct device *dev)
+ 			continue;
  
-> Maybe picking a different name narrows the scope enough to make it clear that it
-> is a helper for class device implementations?
+ 		if (link->status == DL_STATE_CONSUMER_PROBE
+-		    || link->status == DL_STATE_ACTIVE) {
++		    || link->status == DL_STATE_ACTIVE
++		    || device_link_consumer_releasing(link)) {
+ 			ret = true;
+ 			break;
+ 		}
+@@ -1643,7 +1654,9 @@ bool device_links_busy(struct device *dev)
+  * If that's not the case, change the status of the link to "supplier unbind"
+  * and check if the link was in the "active" state.  If so, force the consumer
+  * driver to unbind and start over (the consumer will not re-probe as we have
+- * changed the state of the link already).
++ * changed the state of the link already).  A consumer that a concurrent unbind
++ * of @dev is releasing is waited for the same way.  Stop once @dev is no longer
++ * unbinding, as a concurrent unbind has completed or @dev has been bound again.
+  *
+  * Links without the DL_FLAG_MANAGED flag set are ignored.
+  */
+@@ -1654,6 +1667,11 @@ void device_links_unbind_consumers(struct device *dev)
+  start:
+ 	device_links_write_lock();
+ 
++	if (dev->links.status != DL_DEV_UNBINDING) {
++		device_links_write_unlock();
++		return;
++	}
++
+ 	list_for_each_entry(link, &dev->links.consumers, s_node) {
+ 		enum device_link_state status;
+ 
+@@ -1669,7 +1687,8 @@ void device_links_unbind_consumers(struct device *dev)
+ 			goto start;
+ 		}
+ 		WRITE_ONCE(link->status, DL_STATE_SUPPLIER_UNBIND);
+-		if (status == DL_STATE_ACTIVE) {
++		if (status == DL_STATE_ACTIVE ||
++		    device_link_consumer_releasing(link)) {
+ 			struct device *consumer = link->consumer;
+ 
+ 			get_device(consumer);
 
-Yeah, that may be a way forward.
-
-> > GPIO and reset providers generally don't just go away unless root is
-> > unbinding the driver.
-> 
-> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are dynamic
-> GPIO aggregators, etc.
-> 
-> So, a GPIO provider can go away without root having to do anything.
-> 
-> Now, I don't know if it is possible or whether it makes sense to always enforce
-> that GPIO consumers are unbound before the corresponding producer completes
-> unbinding. If so, that'd of course be the better solution.
-
-We have device links that can be used to unbind consumers when their
-providers go away, regardless of how they are unbound.
-
-And that already happens for most cases on OF platforms today with
-fw_devlink.
-
-> > We can deal with that by telling people to go away when they complain
-> > that hitting themselves in the head hurt. And we can enforce that
-> > message by tainting the kernel when they do so anyway.
-> >
-> > We could even consider suppressing unbind attributes.
-> >
-> > And if we really want to spend time on this (when we at the moment are
-> > drowning in real issues that need fixing), then we should look into
-> > unbinding consumers when their resource providers go away.
-> >
-> >> > (just because someone is hell-bent on causing mayhem by unbinding random
-> >> > drivers through sysfs).
-> >> 
-> >> I'm not sure why you are framing this as if we only need this to protect sysfs
-> >> unbind; class device implementations don't know about the underlying bus of
-> >> their associated parent device. So, they have to be capable to deal with device
-> >> unbind e.g. caused by hot-unplug.
-> >
-> > Because this is largely driven by that. Module references used to be
-> > enough to prevent root from unbinding something that's in use. The sysfs
-> > unbind attribute added a backdoor without any safe net, and 15-20 years
-> > later this becomes something that's suddenly a big issue for a couple of
-> > developers.
-> 
-> It is not driven by this at all; remove sysfs unbind entirely and class device
-> implementations still need the exact same synchronization because the underlying
-> bus device might be hot-pluggable.
-
-It sure seems to have been driven by that (gpio, reset) even if
-revocable started out as a way to solve the chardev issue (for misc
-devices because of an implementation detail with those).
-
-We generally don't have any consumers except chardev that stick around
-after hotpluggable resource providers go away. But any such consumer
-would be better to have unbound so that user space is notified, rather
-than keeping it around indefinitely in a broken state.
-
-> > Fixing this at the chardev level for the valid hotplug case may
-> > therefore be desirable
-> 
-> Did you see my reply in [1]?
-
-I only skimmed it. Will take a look again after the break.
-
-Johan
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+-- 
+2.56.1
