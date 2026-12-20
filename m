@@ -1,98 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797755487;
-	b=2x9g6zUZJihpRTTpTF90/nx8nvJw2YdSY5gU5GvSb78QW73VK8iqTnvla0XesCaB4GHO
-	 MPQp3ehEdQe69FF7Wi6beJZyxD/PpXD3DN50TgjTZ1CSwYUKy/N61feNUDsB02mHsx+uu
-	 hbfekGKSLUEvMRkQNhMrRdWgqbYRfUAGemBt0VGEZRgDJJAFgiukuj+iGRVcjxFrWlXL5
-	 GCOx5Hl+fPU4ZcjiPb4ZIK5FSXjBJ4NQW3g4ZXe7SR8yy0NyxwiYRedvp0/mZc78N6abL
-	 mtfBU/mNGwix+mVqjTR/0BC8ytpAfotVXwsaCDdIgc/gBA5Q2N/rD3C2ec3Pv6pWviQ==
+	t=1797758737;
+	b=ObKNG2qFxAF1JR5S5Iaf4T9AP6EcNWkjPRcBMdl63Q1Mwjvm8BvnoCD17jE7upGlJMJY
+	 jbaMXoSvWXg1j1ujDCCq2elXgjvMXvf3txsbYdAkB6W6fskct9NTQV6dQQ6mqJvyix6Gj
+	 HxCCJnrmDpP9tzUJlMregQc3uTjfFbYsc/z7b8H2d+yoKKHFJ0HfHNMGnd9RB/ehx6NTB
+	 jVgL+rK1i7GdFRYESApupyhwnbk32G8yiY7MoD9m0EkrVIaFZW5c6dDw1vVMRVbmQWsA5
+	 ZhZXBaQmNIW3UDx9OhAGDXGqF922zQnI1janorQHIhIVX3iIkMKEslv5b75Xi5fFNsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797755487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UBUuVyQjNh7FPG///SuQF2NRh86jWs1VmQCouLv0qCE=;
-	b=xqvFSkEiDv7GQmoA02zW+zY96Omim22GVxY/wRDt8kiRAnzPVna+GlwB+iT1+9PMb8eB
-	 pEy1nxhBgdaeE08Lklu42+3KIhKac1FZy3URaf3N/sL1JH+VKAQiuENWOl7pPPsMYc+q6
-	 9EXrnx5v+f2HXsH6Gv5NS6ii/OS/aolDJg7zcATy6rK9AO5PbU2mVaAMVgiyZZB9+pcs6
-	 Rt6HpP714JzvTzV0F2mcS/N4tXwv915BXziz0bpgzahAhbwz88Tu1FCZOOlK4rHk8DY15
-	 q81gbyDOl04yZ8DehRVQTBW9EPJcu9SDfqyBVPTwVuQ8ZK4oHkg1al2zyE1kh2cdOBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758737;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
+	b=BY3h/JMjbQHhNhdbElYiW4q0hALlvPk2sgCOfqMtahhzLEBbLhHNXXsvuyUuSsn4sL+i
+	 R7DGM7kRQai/1D5Olotp7top3zmgjDdRsbHosfuoE+2Sub/5M0sx75eBfDMQbZcs/utON
+	 Uy06KSQAVzWyBF1klCZFlDVi00ItYvXnf/B9RXlwx/D+zATWNJ65dx7yrQWy/SxHuxj67
+	 z+o1q+WHvfJUdExkCmWOaPyKFegZ/6y1bE3MLFu6MTFQ+RlocM6UsHtt+kwLodYm3yJOt
+	 GxP4dk5RMwoyL4pQ4z2aVwvLMXcaRqLaIZO6dpB1ooHCxZ9UzN4Qhm2j2xsIOOuJ5PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEBGHwuL;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8A1606A31A
-	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 08:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D2606A31A;
+	Sun, 20 Dec 2026 09:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEBGHwuL
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab585c86aso182224eec.0
-        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 00:31:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797755486; x=1798360286; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UBUuVyQjNh7FPG///SuQF2NRh86jWs1VmQCouLv0qCE=;
-        b=zEBGHwuLTGh94UiNnhFpfOZs2LuQSl/OidIJgnt8/p9+3dyOGHO25/lOrsk3zAztcl
-         /HuenDYGyKF7vpriT2360wNB9Md06FwDZXVg/KEP+DbJuZ23KO+xMEclh9dxXojVhOe8
-         VC3KS64Q6HjwVZeODoPxcBnU/yaicsYucK4UN7FBjmPh3cC3pWMXhr+rpijq+mfu6Zk2
-         sw7kGbWDe7QT8mB6U+VQ4S5d85t9LyZYxvBEESzXsQqRXMiqr3UXAkTApJjQAGl8FcJh
-         pMJgAzqh6f1EqOuXe/YseW3V8hfAJYCoHeHfiC7AU9sB0CWjms9fcZ0uGWc+8vohLyVP
-         21QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755486; x=1798360286;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UBUuVyQjNh7FPG///SuQF2NRh86jWs1VmQCouLv0qCE=;
-        b=pAS8QVfcWlXPknZmZj/BIumzOwzIWVi882S8vLpedKFJqzRSUmkZlrTkSdZXGhPXWA
-         BCsSBQ1DSNqUbX3gdAcixo1OYEOoZfi31A2qv5qSluR+h0FQ6lQvS5haDZGo4YkzfKbC
-         FaSQfsEuKfT2Vbc/lJY/iA18K201Y7NwuScFjawN8G4enPTDc2rQkABqt6fChZIyXEH/
-         sF1ra5CMvtHQdWKgQd4rS20ewWMO726I7yMecGvjj6uLPEugBYwouFdFMqe4NIxYcnus
-         RukrdUTNARRlM+3b+Gk9cmhOy58az1rMfpPkmZpt/rA1I/pSaXqfmIzKEItwJXXlw+G7
-         DSSA==
-X-Forwarded-Encrypted: i=1; AL+hErERXAmpM8S3IuhacOxM0SpUSinzvWSAY0oovXcChukJ5yKJVC6iojxrl+LF7Z1C0Ie1fNfyhfGgTmbrEw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGPJV5akVvxRCuOXLveM0qGhweMw3InFH63el9s1PFOzuB58M0X
-	Ws1AExNBvu2dzxQVpSshPdhOV53rUggRLNfxm8VsOihYmUpCxNy34U8q
-X-Gm-Gg: AZFdTZfoh3AR5yEGyaRSpz9BULw+RpZZdjJpJAKjnjmuhqMdV+0Hvs9xEFPFrtFOAx1
-	ymGKu/NICtVuEMmun2CgFeKl83Y/nN2ptbvPndmf6mbcKDlaQrauXGCb0kxApXRGKuh2dBOjuAJ
-	wDsotYdPP7A6RrZ78W96B5rmS5me0ck4w4U9AKRMnC2dE9oJiLK6CJROHd73o0a+ALpRteWvDyj
-	aoWWT2vbTv8w4pp7qg4+LQMeRawnCdFCU3XxXBEU5oQf2wRB0BZvv1118vTq5FAdvGRPcBfBmSG
-	GyJ8U6ejhKOHbqiGeHmviGQPA1E2dKWAFP2v2EeUKlGzvxLn3z3SlfJXmxmq7vw2/4EogmeY0Gm
-	zp9+RKghmpo3AveFx8XMcWemumdB1aRBWrVc3SDU3LSAfNTbDEX3JYx9KYluyDK0yOVe/mInAuI
-	mq0vVYs0+jhXwP/CIYQW8ldTlsXcYAB7sg7NJB/ELStTf7VqWnby1j0Q7hNJ3TfOFM71UieztBm
-	iyjux39StRaakOzea71ST3e4wEG+Trrx4k+OPCDc2h9vm0omN0/8sgr1YuroHDhFhtaPAVOrmVo
-	KRm2SoQVdUDO6EMawXGbWAtjgpLJfgLQdJwrRJTdxFpLSpgEUURSd5c4ZEZ17lhC
-X-Received: by 2002:a05:693c:2295:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38a9a392ee6mr5648837eec.25.1797755486194;
-        Sun, 20 Dec 2026 00:31:26 -0800 (PST)
-Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm13260660eec.14.2026.12.20.00.31.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:31:25 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: rafael@kernel.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	driver-core@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH v2] driver core: bind an already claimed device even if drivers_autoprobe is 0
-Date: Sun, 20 Dec 2026 08:31:13 +0000
-Message-ID: <20261220083113.59062-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026122037-entwine-varmint-6914@gregkh>
-References: <2026122037-entwine-varmint-6914@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9491F000D9;
+	Sun, 20 Dec 2026 09:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797758737;
+	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=uvW4gRKgpO8nMNrCwu9Ha6ul0LsTy+hTQ8Ql79FNvXbQJPQzN4pJyIgskk2IZYutI
+	 dWPiVJz8gRgHfwQFQRef0j1fwL2KgSFiUmpT7voW6kWXRNhsdNT9WQ2oU/k9t3/ODx
+	 WvkOoCwDZkC8PTl+p/BvwhAGPBrv475WWBk5EhBM=
+Date: Sun, 20 Dec 2026 09:48:16 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+	driver-core@lists.linux.dev, linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] driver core: bind an already claimed device even if
+ drivers_autoprobe is 0
+Message-ID: <2026122040-flanked-outfit-346b@gregkh>
+References: <20261220083029.57763-1-vineet789thakran@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -102,31 +55,67 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220083029.57763-1-vineet789thakran@gmail.com>
 
-On Sun, Dec 20, 2026 at 08:05:53AM +0100, Greg KH wrote:
-> So this isn't a "real" issue?  It's only manually triggered by a fake
-> device and root permissions?
+On Sun, Dec 20, 2026 at 08:30:29AM +0000, Vineet Thakran wrote:
+> usb_driver_claim_interface() can be called on an interface that has not
+> been registered yet. cdc_ncm does this for the data interface from the
+> probe of the control interface. In that case it only sets dev->driver
+> and leaves the bind to the later device_add() of that interface.
+> 
+> device_add() ends in device_initial_probe(), which does nothing at all
+> when drivers_autoprobe of the bus is 0. device_bind_driver() is then
+> never called for the claimed interface: it has dev->driver set, but it
+> is not on the klist of the driver and has no sysfs links. When the
+> device is disconnected, cdc_ncm_unbind() releases the interface with
+> usb_driver_release_interface(), klist_remove() is called for a
+> knode_driver that was never added, and klist_put() dereferences the
+> NULL n_klist.
+> 
+> Only root can write drivers_autoprobe, so this needs a privileged user
+> who changes it while such a device is being probed. It is a crash, not
+> a way to gain privileges, and syzbot reaches it with an emulated device.
+> 
+> A device that already has a driver was chosen explicitly, not matched by
+> autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
+> test dev->driver in device_initial_probe() for that: it is read without
+> the device lock, and a concurrent manual bind through sysfs can set it
+> and clear it again on a failed probe before __device_attach() takes the
+> lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
+> 
+> Always call __device_attach() instead. Give it a flags argument in place
+> of the allow_async boolean, and let device_initial_probe() pass
+> DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. __device_attach()
+> then skips only the branch that looks for a driver, and does so under the
+> device lock. A device that already has a driver is bound with
+> device_bind_driver(), and a device without one still honours
+> drivers_autoprobe.
+> 
+> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+> ---
+> 
+> Notes:
+>     Changes in v3 (Greg KH):
+>      - No more boolean parameters. __device_attach() now takes a flags
+>        argument, DEVICE_ATTACH_ASYNC replaces allow_async and
+>        DEVICE_ATTACH_BOUND_ONLY replaces the new autoprobe bool. Callers read
+>        as device_attach() -> __device_attach(dev, 0), and device_initial_probe()
+>        sets DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. The logic is
+>        the same as v2: the check is still made under the device lock, in the
+>        branch that looks for a driver.
 
-Yes, that is right. The crash needs root to write drivers_autoprobe while
-the data interface of a CDC NCM/MBIM device is claimed but not yet
-registered. syzbot gets there with an emulated device, I reproduced it the
-same way, on dummy_hcd with raw-gadget, no real hardware. It is a NULL
-dereference on disconnect, not something an unprivileged user or a device
-can trigger on its own. The sysfs race from the sashiko review can only be
-hit with a widened window, I could not hit it on stock code.
+You should split this into two, one that makes this a bit field, and one
+that adds your new change.  And don't use an unsigned int, use a field
+that you know the size of at all times (or an enum?)
 
-I have said so in the commit message and dropped the Cc: stable in v3. I
-kept the Fixes tag, because the bug is real, but it is fine with me if you
-decide this is not worth taking.
-
-> You can agree that having random boolean values in function parameters
-> is a horrible thing to do, right?
-
-Yes, agreed. v3 replaces both with a flags argument
-(DEVICE_ATTACH_ASYNC, DEVICE_ATTACH_BOUND_ONLY), so no call site has a
-bare true/false any more. The v3 is in a new thread, with the test
-results in the notes.
+And this is for the next release after this one, the tree is closed for
+7.5-rc1, there is no rush here.
 
 thanks,
-Vineet
+
+greg k-h
