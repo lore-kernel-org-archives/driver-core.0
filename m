@@ -1,51 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758737;
-	b=ObKNG2qFxAF1JR5S5Iaf4T9AP6EcNWkjPRcBMdl63Q1Mwjvm8BvnoCD17jE7upGlJMJY
-	 jbaMXoSvWXg1j1ujDCCq2elXgjvMXvf3txsbYdAkB6W6fskct9NTQV6dQQ6mqJvyix6Gj
-	 HxCCJnrmDpP9tzUJlMregQc3uTjfFbYsc/z7b8H2d+yoKKHFJ0HfHNMGnd9RB/ehx6NTB
-	 jVgL+rK1i7GdFRYESApupyhwnbk32G8yiY7MoD9m0EkrVIaFZW5c6dDw1vVMRVbmQWsA5
-	 ZhZXBaQmNIW3UDx9OhAGDXGqF922zQnI1janorQHIhIVX3iIkMKEslv5b75Xi5fFNsg==
+	t=1797761664;
+	b=YtFathQqyKrHH5L3BaIUhrGsCNY+AzUZ0Kc4/Ho9utHOQ1CfwwocmRQaCc18TWj/2yq8
+	 VVToNEN9i7VfpRmMLH/KeFHQbezd67wKdOsjiXeutfuTapN+IyDcSG+eB3zh/e4HeXCiw
+	 bBGCPdLRQAiaMvdjF9Fl4p2IXYgKd9AOSn/Tz7Rd7ddYQV2Z7zviY1gTe4Cp8oUYpqokd
+	 EGguthRby0Tnjh+mhzqadPAZ8VlDf47IV4SLmB8TSJb3ey5tjewQG2jyI0UlK1bulKuS4
+	 W5K4U4DJem29rLeVv4Kf82iJBJnVUEYN+VqQNshK69TCB6LRZp+w9YpvJ96tMhFfeeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758737;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
-	b=BY3h/JMjbQHhNhdbElYiW4q0hALlvPk2sgCOfqMtahhzLEBbLhHNXXsvuyUuSsn4sL+i
-	 R7DGM7kRQai/1D5Olotp7top3zmgjDdRsbHosfuoE+2Sub/5M0sx75eBfDMQbZcs/utON
-	 Uy06KSQAVzWyBF1klCZFlDVi00ItYvXnf/B9RXlwx/D+zATWNJ65dx7yrQWy/SxHuxj67
-	 z+o1q+WHvfJUdExkCmWOaPyKFegZ/6y1bE3MLFu6MTFQ+RlocM6UsHtt+kwLodYm3yJOt
-	 GxP4dk5RMwoyL4pQ4z2aVwvLMXcaRqLaIZO6dpB1ooHCxZ9UzN4Qhm2j2xsIOOuJ5PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V9j2FGj85cLtvHmtINDhaPU9g+99qiBUnWEgvkHTOwY=;
+	b=nsWbwl02j1xdC+0T3SCEg7iZUTqQATDFBehUJf6C5l1eBig3sGNU8MuzNLa1Nk87aYIB
+	 wdgXMD7L49T8mGr9NsfVaLNTzKINMs3iItkTMLf5TDQOy//pbXVxquQCt/Q+rqEidoGtA
+	 IsppnGatnFH8q/aEYjuD2f3LgBsRm35ZGMM95AZhog3JbYInB/EMDfCVdX1dEWwRn6ANC
+	 u1bbarFazio/P7Ukp724I8rF93EvzSmQZ18LdhbuvSDRbF6ZJ47Oxzb+vTUU3Qs1v9iKd
+	 m5hISE0xlFwJ00arcinqdNsmVmNarFfBqi/HNeVPL4izcimDlqZ3EoE7Tsu8ZlC8l2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YV0KWaOy;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D2606A31A;
-	Sun, 20 Dec 2026 09:25:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2043B606A31A
+	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 10:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2043B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvW4gRKg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF9491F000D9;
-	Sun, 20 Dec 2026 09:25:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797758737;
-	bh=lGy7rZBtfhuuTu0gVGAboIiPuzqRNKmo6CQq1YF2aR4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=uvW4gRKgpO8nMNrCwu9Ha6ul0LsTy+hTQ8Ql79FNvXbQJPQzN4pJyIgskk2IZYutI
-	 dWPiVJz8gRgHfwQFQRef0j1fwL2KgSFiUmpT7voW6kWXRNhsdNT9WQ2oU/k9t3/ODx
-	 WvkOoCwDZkC8PTl+p/BvwhAGPBrv475WWBk5EhBM=
-Date: Sun, 20 Dec 2026 09:48:16 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-	driver-core@lists.linux.dev, linux-usb@vger.kernel.org,
-	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] driver core: bind an already claimed device even if
- drivers_autoprobe is 0
-Message-ID: <2026122040-flanked-outfit-346b@gregkh>
-References: <20261220083029.57763-1-vineet789thakran@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YV0KWaOy
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso11784725ad.0
+        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 02:14:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797761662; x=1798366462; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V9j2FGj85cLtvHmtINDhaPU9g+99qiBUnWEgvkHTOwY=;
+        b=YV0KWaOykV55+kxfHUM1Ko5iT3Uati+NgRymKbk5M80VZv0+rKGhH2Kw3sMy9CeL5W
+         OJcrvfTjKychve5ptwHhoeoBofCz8pFwqnRVRP/YozNzTOZqarYaHnGO5nR/ktTu+DLA
+         9CFZtMsogqIe5+Wi4tDILws8Tv4/y6kr3IXNu48RnSDHYt3pgZak6RGNZZo2+Dvlycj3
+         jwruFIT75L+hU7Dncyl6Rh2XrcYrvgTBbUD10vb2AKTxeK38JSuNxr1iWdUC+NKWiGzx
+         nIPx8GUBRpHhwXs6hyDLMuFY1ztUOHr6U6sanD5FChluokt8d4FvF64ouicCacjz9mbk
+         3t6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797761662; x=1798366462;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V9j2FGj85cLtvHmtINDhaPU9g+99qiBUnWEgvkHTOwY=;
+        b=ah09NBSpEWqe0SrDs1mH1EKG0IVqUJAKrXvvyksTcIacXSc8Qb7j4FEjyEewYiLl6X
+         2s4yQBuGDVHELlOGcaUYma8XvSmslOh+zoHneQjBuv93YIbEmuoamxd5pk/5vU3/08w5
+         JDhqGI1Q+hjbp5fe0h0DlqT22YaN3Ox20nK1kOHPp4nAkCrFeJUjWD66dPMEUm+EROtB
+         0Z6rJlJ7GiZbNJiITBTqAdWnnfsgtgdrJA9bxp4kfxOW+zsBUizdF2p0U3RVJNoTtmhj
+         tJ/1A+LSWmDX19Bp6cs76OPk7xs5rBusM8boq8Ou1MGHop05IFQ9yrx/qmRcgmrq7/+n
+         rUcw==
+X-Forwarded-Encrypted: i=1; AL+hErHuqAHuEBCpSO3IbMhXBJgO0jk55TLc162E8N5WhJhAPdLDkLNRp+26wLyF0REAcfPGmMyOpe8Lvt8UHQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHYqKqTwGTqE0qPSoXVE9g4/ztHHb/9oASoqx/RE2daIbJqTNS5
+	o6Xk7x9nYyiHD3QsQZccMqwJtLT8vi4/6ysfP/Ka8pTCXfn4a3HJWBC+
+X-Gm-Gg: AZFdTZddWHfaZiK9g/lgPu8efKxz6ZE8pMX1ktgl4dCVAYhlxhtxRNvjAz7yYq91d2/
+	pjzJ15+Qzr0eQcI1cssVPuKRMjzHRd956hs+Dsm0Gj2X9iQpGNjSw84zR6Y17EJwHaOpXZkOu11
+	2v7dsZJdA+hOW0vGGkI5L/AeiS6mkYPR2kdU6IJDIJHM9PgCPoMIVtBtIlpFvcWETC5JdP7h+7g
+	SamQCT4OnUD+McKXVwYgObc8QK5+cr7eD4ED5iIYoGy3CDEkF6lDJOQFYnz+p0kMGgbM0rrenDy
+	3tweQQp32XgNWTBeNtNAi5EAgdYNC7U/f3I89uMecwaML5Mrdb43UvM5/Zr3sut7dx2OSLvwDZw
+	EGcByQya5OysqDgLNlfs7XWwfnp7BUejNpaBZ1zWFcX45YvYNKoWNOJL4xeq1q1q79EalcYuVBx
+	wT7p53rIFt8XkLN9yFO/a9zwn/ptx/2lRCX+4gzRMQPAJ57KY34ZOgLD/gdfhYxSh+222X9PC/p
+	opr4ztJEvwOg3UgXL5xNAsdqvQGHX/50XLS3tNkW0yKh9cv9QJBcoOQaMOxksQ5gDvl4VUfAlDH
+	yhiQH8J/7SYikkZdbPSKnttoq82jc+HQTIMjEGmcLW4LNsoI8BChlA==
+X-Received: by 2002:a17:903:1b67:b0:2f0:22fe:65e5 with SMTP id d9443c01a7336-2f58cfc4944mr31672685ad.60.1797761662211;
+        Sun, 20 Dec 2026 02:14:22 -0800 (PST)
+Received: from AERO17 ([2001:49f0:d142:0:1fa4::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm23808435ad.2.2026.12.20.02.14.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 02:14:21 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Doug Berger <opendmb@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Yixun Lan <dlan@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	linux-gpio@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/9] gpiolib / reset: resolve GPIO references via gpiolib
+Date: Sun, 20 Dec 2026 18:14:01 +0800
+Message-ID: <20261220101410.70485-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -55,67 +110,110 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220083029.57763-1-vineet789thakran@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 08:30:29AM +0000, Vineet Thakran wrote:
-> usb_driver_claim_interface() can be called on an interface that has not
-> been registered yet. cdc_ncm does this for the data interface from the
-> probe of the control interface. In that case it only sets dev->driver
-> and leaves the bind to the later device_add() of that interface.
-> 
-> device_add() ends in device_initial_probe(), which does nothing at all
-> when drivers_autoprobe of the bus is 0. device_bind_driver() is then
-> never called for the claimed interface: it has dev->driver set, but it
-> is not on the klist of the driver and has no sysfs links. When the
-> device is disconnected, cdc_ncm_unbind() releases the interface with
-> usb_driver_release_interface(), klist_remove() is called for a
-> knode_driver that was never added, and klist_put() dereferences the
-> NULL n_klist.
-> 
-> Only root can write drivers_autoprobe, so this needs a privileged user
-> who changes it while such a device is being probed. It is a crash, not
-> a way to gain privileges, and syzbot reaches it with an emulated device.
-> 
-> A device that already has a driver was chosen explicitly, not matched by
-> autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
-> test dev->driver in device_initial_probe() for that: it is read without
-> the device lock, and a concurrent manual bind through sysfs can set it
-> and clear it again on a failed probe before __device_attach() takes the
-> lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
-> 
-> Always call __device_attach() instead. Give it a flags argument in place
-> of the allow_async boolean, and let device_initial_probe() pass
-> DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. __device_attach()
-> then skips only the branch that looks for a driver, and does so under the
-> device lock. A device that already has a driver is bound with
-> device_bind_driver(), and a device without one still honours
-> drivers_autoprobe.
-> 
-> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
-> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> ---
-> 
-> Notes:
->     Changes in v3 (Greg KH):
->      - No more boolean parameters. __device_attach() now takes a flags
->        argument, DEVICE_ATTACH_ASYNC replaces allow_async and
->        DEVICE_ATTACH_BOUND_ONLY replaces the new autoprobe bool. Callers read
->        as device_attach() -> __device_attach(dev, 0), and device_initial_probe()
->        sets DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. The logic is
->        the same as v2: the check is still made under the device lock, in the
->        branch that looks for a driver.
+This series moves fwnode GPIO reference parsing and translation for
+reset-gpios into gpiolib and adds explicit bank ID support for
+multi-bank controllers sharing a single firmware node:
 
-You should split this into two, one that makes this a bit field, and one
-that adds your new change.  And don't use an unsigned int, use a field
-that you know the size of at all times (or an enum?)
+- Patch 1 updates software_node_get_reference_args() to return the
+  stored ref->nargs when nargs_prop is NULL and nargs is 0, with a
+  KUnit check in property-entry-test.c.
+- Patch 2 adds bank_id and has_bank_id to struct gpio_chip and struct
+  gpio_device, exports gpio_device_get_bank_id(), and adds internal
+  gpio_device_find_by_fwnode_and_bank().
+- Patch 3 sets the bank ID in multi-bank controllers sharing one
+  fwnode, uses it directly in of_gpio_threecell_xlate(),
+  of_gpiochip_add_pin_range(), of_gpiochip_add(), and
+  gpiochip_irq_select(), and removes of_node_instance_match.
+- Patch 4 adds PROPERTY_ENTRY_GPIO_BANK() and teaches gpiolib-swnode
+  to parse 2-cell and 3-cell references while preserving 0-arg
+  swnode_gpio_undefined references.
+- Patch 5 adds gpio_device_find_by_reference() for OF and software
+  nodes.
+- Patch 6 updates gpio_shared_dev_is_reset_gpio() to resolve the
+  reset-gpio software node via gpio_device_find_by_reference() and
+  match the resolved gpio_device and offset against entry->offset.
+- Patch 7 makes reset-gpio read fwnode_reset_n_cells from
+  platform_data and return 0 from reset_gpio_fwnode_xlate().
+- Patch 8 converts __reset_add_reset_gpio_device() to use
+  gpio_device_find_by_reference() and encode a 3-cell software-node
+  reference when gpio_device_get_bank_id() returns a bank ID.
+- Patch 9 adds KUnit tests in drivers/gpio/gpiolib-kunit.c covering
+  3-cell bank lookup, multi-bank deferral, and
+  gpio_device_find_by_reference().
 
-And this is for the next release after this one, the tree is closed for
-7.5-rc1, there is no rush here.
+Changes since v3:
+- Rebased onto gpio/for-next (7744d7b5ca3e).
+- Replaced v3 Patch 2 with explicit bank ID support on gpio_chip and
+  gpio_device plus 3-cell software-node references as suggested by
+  Dmitry Torokhov (Patches 1 to 4).
+- Avoided premature fwnode->secondary fallback in
+  swnode_gpio_get_reference() by invoking fwnode_call_int_op()
+  directly, and guarded of_gpio_flags_quirks() with if (lflags) in
+  of_gpio_device_find_by_reference().
+- Updated gpio_shared_dev_is_reset_gpio() to use
+  gpio_device_find_by_reference() so both 2-cell and 3-cell reset-gpio
+  software nodes are handled.
+- Expanded KUnit tests for 3-cell bank references, deferral on
+  unregistered banks, primary deferral with secondary fwnode, and
+  invalid nargs.
 
-thanks,
+Changes since v2:
+- Replaced gpio_device_find_by_fwnode_args() with
+  gpio_device_find_by_reference(fwnode, propname, args, offset,
+  lflags).
+- Reused of_find_gpio_device_by_xlate() and of_xlate_offset_flags()
+  in gpiolib-of.c.
+- Simplified reset_gpio_fwnode_xlate() to return 0 directly.
+- Added KUnit tests.
 
-greg k-h
+Changes since v1:
+- Moved specifier translation from drivers/reset/core.c into gpiolib.
+- Added support for non-2-cell devicetree GPIO bindings, multi-bank
+  single-fwnode controllers, and OF flag conversion.
+- Updated gpiolib-shared reset-gpio matching to use entry->offset.
+- Derived fwnode_reset_n_cells from platform_data in reset-gpio.c.
+
+Verified with KUnit (drivers/gpio/.kunitconfig with
+CONFIG_DRIVER_PE_KUNIT_TEST=y: 30 passed, 1 skipped due to
+CONFIG_OF=n) and W=1 -Werror builds for arm64 with COMPILE_TEST,
+x86_64 with CONFIG_OF=n, and x86_64 with CONFIG_GPIOLIB=n.
+
+Pufan Jin (9):
+  software node: return stored argument count when nargs is 0
+  gpiolib: add explicit bank ID to gpio_chip and gpio_device
+  gpio: use explicit bank ID in multi-bank controllers
+  gpiolib: swnode: support 3-cell bank references
+  gpiolib: add gpio_device_find_by_reference()
+  gpiolib: shared: match reset-gpio against translated entry offset
+  reset: gpio: derive fwnode_reset_n_cells from platform data
+  reset: core: use gpio_device_find_by_reference() for reset-gpios
+  gpiolib: kunit: add tests for bank references and
+    gpio_device_find_by_reference()
+
+ drivers/base/swnode.c                   |   2 +
+ drivers/base/test/property-entry-test.c |   9 +
+ drivers/gpio/gpio-brcmstb.c             |   1 +
+ drivers/gpio/gpio-lpc32xx.c             |   1 +
+ drivers/gpio/gpio-mt7621.c              |   1 +
+ drivers/gpio/gpio-spacemit-k1.c         |  13 +-
+ drivers/gpio/gpiolib-kunit.c            | 476 ++++++++++++++++++++++++
+ drivers/gpio/gpiolib-of.c               |  99 ++++-
+ drivers/gpio/gpiolib-of.h               |  20 +-
+ drivers/gpio/gpiolib-shared.c           |  74 +---
+ drivers/gpio/gpiolib-swnode.c           |  95 ++++-
+ drivers/gpio/gpiolib-swnode.h           |   8 +
+ drivers/gpio/gpiolib.c                  | 133 ++++++-
+ drivers/gpio/gpiolib.h                  |   7 +
+ drivers/reset/core.c                    |  75 ++--
+ drivers/reset/reset-gpio.c              |   6 +-
+ include/linux/gpio/driver.h             |  44 ++-
+ include/linux/gpio/property.h           |   3 +
+ 18 files changed, 898 insertions(+), 169 deletions(-)
+
+
+base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
+-- 
+2.56.1
+
