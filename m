@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761679;
-	b=2CyILl+TQkHtgM4QUZ5N1H6PjtVj3iKcPJbGTg0SDw+5LfzjbRUeKnj7Wy16EeAzyAwc
-	 wPjSn2JqBDVBtHhMVvZUgkH2cHh3tGz6nb/oMcGV/KU1EDTpa+z7/UrOvJwxpPYS6ce1d
-	 4W7u8FF9QeztO8/soKiTacsGHLx3kqjNkyoSd/51S9FUgDcoX3jNOeaWRVN47Z1m+YTmv
-	 aTKCx/Vhjq+RUqBlE/6Yqrt6rFHDbUqrPmQex6czsgIwGBoauKO1q7a5xs2r0dmbmiqUT
-	 fqTkTkNzB53dOgEh6xnh9NzvP+BI0qezmXAN2lJvRG138zplvUEUfbwJewU0KvF8Alg==
+	t=1797761688;
+	b=YuSnXP2bJ/O1EEEl0KJ3ld76TO2H5P4tj1Lnv2H3B+PanVs+aG2oCYI3nVhy014W3Lx8
+	 p1OmZt2tuUZTWnMlfCdOQFOhw+bn5yH58O9XP1x01YjFK7KqqRU/ETwyDWQ/tbXZEY9xE
+	 AaQF3lIHmaMn6PNtM/VX8RSDERIJiakVocQONZJUZRVWpIIYBTrznG5SJG8XnxfX5l8kc
+	 Y8qIcUYnnYoRIJ67d2VyCsPODPeAwGRBlrBuALh3/NRr5ADLePctLsVjwUS3D8OxqxLPV
+	 whdkG4gQRsd7q2671e5vOor+2E5eZUaS7G2ZfzeqlbaS2Rz4xqGDcdyNhbyzxOQAhrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qq9rJhj3fee3xw1mHB/KVXODb2+pIrG8n1ezSOG+5ZI=;
-	b=1DYYuAAjWmTKgtZfGLSM6fQhjod5lac6YU91eSXHBsIad3LCESwLtnyqmi38oFQMzZej
-	 CEx7XSgsAQzzLwjESv9Au7hCEspX9i3964mpjKwV1ygb0apQWDmfNwoLNHh+zQzXyRReq
-	 qY9BAIb/4pVaTRWSnrAy2BPp5MH7SSe10xydSmZ+YN2Vk3WUYXaK5h3y6k8x0TD0ZUKUY
-	 BTJw2+4tgJNBwdQNyG25eE62/4wh7w/LAENJxf6kbj3xk2qDtfpK/5YHb3J6HMOU4wbEh
-	 WhvrmZrnOUs+8wLRBFJ5BNGfgUaOFT3EZkzXFhJZ+uoqRRTwF/ELzk4Ho0KvYdZbTkA==
+	bh=CoPE3XMNCvt5vEnsR0yN3XhuuG7L8QPELKe9JPbG9d8=;
+	b=EyGxgKgBhEcRZuu184YYzxAXqLy4f9g+Ie7mMejRnm+Ogh7vbL9KV4hfNIGUYXUpugTC
+	 aG7FTWlAHrTNNXUl8GJLIOmvIVmhdprkrC5NfWqdw4pqN8Pz76dk55FKOsJePCldWG2BQ
+	 bnWLHBCuOAYbAzHXFMkZ2wCi1pK04Bhl33HPs9/J3nly+92m9/eWU7WKocGvpEM2WkrhG
+	 /5GnLgefaYQNGbypg5fxSlOLr7ToT2ZfLlMyxa67lPpWT0rPW0MaGnL0c1I6qTOmGFuyq
+	 hBsTWd0YESkTQ7tWyEqd88bUwa2dUOLneSWlKVAmOS6PXF4x0fMYDin/WtcFz6gZCYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWqEb8j9;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+SOEsAi;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27923606A31A
-	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 10:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27923606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF909606A32F
+	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 10:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF909606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWqEb8j9
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so14964205ad.1
-        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 02:14:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+SOEsAi
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f04158d3cbso11785155ad.0
+        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 02:14:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797761679; x=1798366479; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797761687; x=1798366487; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qq9rJhj3fee3xw1mHB/KVXODb2+pIrG8n1ezSOG+5ZI=;
-        b=YWqEb8j9ndSynzORKCRTxeiysxqmliOMlBRbetvy5iyB0x8v2oR36ijmJ78iFwyFF7
-         AA/ik9AhVJ4EEnZb5+SSOz0F13qjGh1YttZMFqqm6xJbDy4TiXnCsP2tuPuWvIHpMN7S
-         ER6UrzBFMpYoLHvgVgm+AclK5HCYT1UeQVfx2Xx0BsFxFhfGy6mGQSs4RNnz+cbbIvIx
-         Sp4qIUg2Z3aqC2nhTSoMTwcc80vBUAhTXNLuP/CN/1pYfUlEZFqPovb9WOeqhOKh/y37
-         gT6hdJEmzKelDDtCC5JEXt3t7i5S2OWZopvUongjyAbaHw+/Ld49KZ4N3KrTsS7w56gQ
-         9hGw==
+        bh=CoPE3XMNCvt5vEnsR0yN3XhuuG7L8QPELKe9JPbG9d8=;
+        b=m+SOEsAiv+a2qKzPfqV36CjVnyn6VGLux4r7156Sr9qz8YmsEZqTVGUiwNCSut0geU
+         PqWUeXmw4BoWroIpgbU9IFrZFs14bWJYKT5JUA4W1XTxhAXqwRd9IpZcuVcCT2jbxe01
+         DNxKMNe0u9BFPA7iYFlKXVKZW/y/rgpQkXvt+LfUPWxLENeTuIXIOADxKkLJEuDPjW3D
+         iif626ABGCqEAqw3/gdotVOYJtMjN7YhyzjRENWaJ2RNz1pS9c/KkhzNsq1v9+CHhuqB
+         FaVd6ELLwmxx3ceB6YRnxFLDc1z5S8ufIuAXGmow0xqsV7451DHjlLkZ/VAJI97OhKHe
+         /9rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797761679; x=1798366479;
+        d=1e100.net; s=20260707; t=1797761687; x=1798366487;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qq9rJhj3fee3xw1mHB/KVXODb2+pIrG8n1ezSOG+5ZI=;
-        b=jaeqF51b7mcPN5FiCdDER1PfKv5ctuVBxCHaw4+I4wF26hwfm4QlcnDPErwAtrzoev
-         /9kuecjjwh3Q7wmuAjl1pCTC57WSu2haeLxx6lMYxn6fTdfl94V+VM7CIR5tlBqmNH3G
-         2Bj9hyf64aZmJ1HqUR1NTvgrb+AgGA4TkJi99UqAQfI4KqJ6I3rr3cTrG5zKrsrBrzIH
-         hLt+zaBKsjdhVBrGuzo/PZ6Gc9yw8oZbXZTf+AemSKvT+aA3TPefzHPIjEDd+GNnn4yw
-         Jy9uoZboObPRdetz2C/WP6nFwqeEHVsSVFdld00O5ADe95THk1cK3JzesVH+SCne+gri
-         YG7w==
-X-Forwarded-Encrypted: i=1; AL+hErHBMzK6kIlCGFgR3sK1NuXjoI6RQz7RUqRjlIT79TPSjBoKoCQa+SzB9DIulcsYgMWL1eVA3zrfG8xD3A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFeWzmSVEmENzvZly1Y65y/syVDvRivAYpuTB0Xmirr7YxKGFkC
-	OQR1+mLRcSo9Z3mR/KABR+KZY6vGbZPWjzrKPsl8AvykCPL8c/PNjvsE
-X-Gm-Gg: AZFdTZez26pMsSzTOJa3oIJFlRj+N7aH1qa8b3pB4MdRBy7mh00YFg0F+1NZFOIK9HR
-	63tk/sTUX6u7tvkKECuAocaE/KZyTWVLNQ6vEz5uB8tpNgQnFL3Z8lOXKUuSOTQR65b+0KNouqo
-	SD7RBzvv+1L4AQXqrfizz0LTweimyNPmyq5ZE7Oc98kVfWA0VP9W7LgT1J6vSKwsVxJaJpB95PS
-	DFRhZLUm1CVNajAtt0JLPx6Krlv4CWBW6cjC5YlWcV8C2Y8YqzeTT/fLMu2fuB3sbbjyQF1Fo5E
-	qsM+lo1lhKS/J6JemEcKj9MLktPpickASoHs8EcR17E5KKCz2NrDsiz/J/vVwZifc+yI67xY8Bk
-	o0gXrg9DgluTSUPZw0cVcPoXIVh8oFCis2aD/TnIL6QGYE6yIkRAs7DyJd4C7yYj8JJXy5myFhW
-	+khdXwLO1fyDLP97bvy1dhEJN6NFbdRB+v46bUqriCUYOX8zYsgRALcVXbS2ZchhvPsb9U8BUGN
-	PJjZnbvEZb9BaPmJdZzO2ecn0p/4vehWeNNNJnQYZdLCzsqcJHq5fO0FPj2Je6c3dW9rGhZjzE9
-	e8tOOJwqkaRz+N6C2xXZbX5v7AG5w0jf
-X-Received: by 2002:a17:902:d58d:b0:2e9:5c55:c46a with SMTP id d9443c01a7336-2f58cb322b8mr31218845ad.7.1797761678362;
-        Sun, 20 Dec 2026 02:14:38 -0800 (PST)
+        bh=CoPE3XMNCvt5vEnsR0yN3XhuuG7L8QPELKe9JPbG9d8=;
+        b=JlEEQeZVwzLBbU8FPzdxRySfDoPDqjlz/47ADX+Ot9GJ33CJsxcpMUI1Hs7kHx/YlW
+         H9LBJH+cT9fNeaY2o50P+AUTnc6Us1l4kcfTO6Qi03H83BFFkGXJkxbjHsXGz5wJIcpq
+         a3IMLsjtzPc+3L+tY0HK/Snr8C5K/5fDyiHjUKJtJJoyZasqTFrE3bYnB+ej3SM4ENvh
+         a27sH35Oo0+ubAiQK7x/ZoYnChkSZUSYILauvtHaMCMM5uM7ZZkGkTTMaqrikW3Ium1H
+         wWbsUFMc5KwtDj6BNVVlf2jp0LojhOQabv+KklUIWPMdqauD1JAEseNT/dp6dK87tohV
+         jEIA==
+X-Forwarded-Encrypted: i=1; AL+hErHPtBcWLE07bEm8n1iLj7raJ2Gepml0NfaYm5nfMPDlZSd2A0SETpA7ahgVTD+2cWxBUOd9M+MYevUhQQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEF6Sc0HqqGiWgPov3GCpQ8AfRwBqtWrBGQzrBSwCE2zBGE/6rj
+	lgwLaIVJl1CvR0drB/zNxd+SeydxD7q+x9dneCYVClgHdIDSV9/qmhI2
+X-Gm-Gg: AZFdTZcQsx6zlq7nk3r9LiZFmneH8tWt+76DnJDgo/kFlgQqlsHnRJPKdUh0FU8NdpF
+	r58+O1poT924s2j2R7Ewcf4QxwQclm/IdbruOATJ9oA6Vw8rZv7FHJexMsDCnMDb/TGE8aTzPhh
+	kqEYmTiNKSS+uIfeao6t9SDyTE+Q+x0ZU8PFWJvofMXE8fGmD1L2j5QRF1mxZvgEsv7IWZwusEV
+	bcDTV8x7qq7VxEksr6m4UAyWezQyJ4KoVJPiebvR+OXPw716ASUgePCX4v6nLFDx/TBwGBXGkxp
+	77N2qK8ly9B9KcspsVD2yyit+6FYo2BZBev5GVlRBXeJA8DURGrHRWJT2EVm4hwbWXo5APmJQkc
+	CE2iQHPuKxQcGbZr7JGQ4m8NH6MIoKw0Pme7Eh36n6wpcHFuifMwSmbzFWurP3iCaG96MBBp6rN
+	xOW4gzKnMDygNOLKoIoGMb9Rr6JXyeBs8A6hYTh4se2yv7kwRc6oyZqwhwzKo4//NZ1DZnrq+ZD
+	RaPXcp1zP1BB2TkWWjIYtbpz++nFqjyeU+dFnIc1249PiIISPVkk0dQXd6f8hnTFIpJFt0tq6ig
+	pNiEsG6g2KxOEqbQcu66IY0w/6BHaXdI
+X-Received: by 2002:a17:902:f60d:b0:2f1:950d:f7d1 with SMTP id d9443c01a7336-2f58ca7d4famr32260165ad.0.1797761686934;
+        Sun, 20 Dec 2026 02:14:46 -0800 (PST)
 Received: from AERO17 ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm23808435ad.2.2026.12.20.02.14.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm23808435ad.2.2026.12.20.02.14.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:14:38 -0800 (PST)
+        Sun, 20 Dec 2026 02:14:46 -0800 (PST)
 From: Pufan Jin <cyan2254650260@gmail.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
@@ -98,9 +98,9 @@ Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	linux-gpio@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/9] gpiolib: add explicit bank ID to gpio_chip and gpio_device
-Date: Sun, 20 Dec 2026 18:14:03 +0800
-Message-ID: <20261220101410.70485-3-cyan2254650260@gmail.com>
+Subject: [PATCH v4 3/9] gpio: use explicit bank ID in multi-bank controllers
+Date: Sun, 20 Dec 2026 18:14:04 +0800
+Message-ID: <20261220101410.70485-4-cyan2254650260@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220101410.70485-1-cyan2254650260@gmail.com>
 References: <20261220101410.70485-1-cyan2254650260@gmail.com>
@@ -115,209 +115,212 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Multi-bank GPIO controllers that register multiple gpio_chips under a
-single firmware node have no generic, bidirectional bank identifier on
-struct gpio_chip or struct gpio_device. The existing
-of_node_instance_match() callback is one-way and OF-only, so callers
-holding a gpio_device cannot query its bank ID and gpiolib cannot look
-up a specific bank by (fwnode, bank_id).
+Set the explicit bank ID via gpiochip_set_bank_id() in multi-bank GPIO
+controllers that register multiple gpio_chips under a single firmware
+node: gpio-spacemit-k1, gpio-lpc32xx, gpio-mt7621, and gpio-brcmstb.
 
-Add bank_id and has_bank_id fields to struct gpio_chip and struct
-gpio_device along with gpiochip_set_bank_id(), export
-gpio_device_get_bank_id(), and add internal
-gpio_device_find_by_fwnode_and_bank().
+Use has_bank_id and bank_id directly in of_gpio_threecell_xlate(),
+of_gpiochip_add_pin_range(), of_gpiochip_add(), and
+gpiochip_irq_select() (also ensuring gpiochip_irq_select() verifies
+d->fwnode and d->bus_token before matching the bank index). Remove the
+now-unused of_node_instance_match callback and
+of_gpiochip_instance_match().
 
 Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
- drivers/gpio/gpiolib.c      | 59 +++++++++++++++++++++++++++++++++++++
- drivers/gpio/gpiolib.h      |  7 +++++
- include/linux/gpio/driver.h | 19 ++++++++++++
- 3 files changed, 85 insertions(+)
+ drivers/gpio/gpio-brcmstb.c     |  1 +
+ drivers/gpio/gpio-lpc32xx.c     |  1 +
+ drivers/gpio/gpio-mt7621.c      |  1 +
+ drivers/gpio/gpio-spacemit-k1.c | 13 +------------
+ drivers/gpio/gpiolib-of.c       | 20 ++++----------------
+ drivers/gpio/gpiolib-of.h       |  6 ------
+ drivers/gpio/gpiolib.c          |  8 +++++---
+ include/linux/gpio/driver.h     | 10 ----------
+ 8 files changed, 13 insertions(+), 47 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index e41289ff19..8610bbae2c 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -307,6 +307,20 @@ int gpio_device_get_base(struct gpio_device *gdev)
- }
- EXPORT_SYMBOL_GPL(gpio_device_get_base);
+diff --git a/drivers/gpio/gpio-brcmstb.c b/drivers/gpio/gpio-brcmstb.c
+index ed4f97e6d3..042201d6fe 100644
+--- a/drivers/gpio/gpio-brcmstb.c
++++ b/drivers/gpio/gpio-brcmstb.c
+@@ -736,6 +736,7 @@ static int brcmstb_gpio_probe(struct platform_device *pdev)
+ 		}
+ 		gc->of_gpio_n_cells = 2;
+ 		gc->of_xlate = brcmstb_gpio_of_xlate;
++		gpiochip_set_bank_id(gc, bank->id);
+ 		/* not all ngpio lines are valid, will use bank width later */
+ 		gc->ngpio = MAX_GPIO_PER_BANK;
+ 		gc->offset = bank->id * MAX_GPIO_PER_BANK;
+diff --git a/drivers/gpio/gpio-lpc32xx.c b/drivers/gpio/gpio-lpc32xx.c
+index dfa18058ab..8c92c727b7 100644
+--- a/drivers/gpio/gpio-lpc32xx.c
++++ b/drivers/gpio/gpio-lpc32xx.c
+@@ -519,6 +519,7 @@ static int lpc32xx_gpio_probe(struct platform_device *pdev)
  
-+/**
-+ * gpio_device_get_bank_id() - Get the bank ID of this GPIO device
-+ * @gdev: GPIO device
-+ *
-+ * Returns:
-+ * Non-negative bank ID if the driver registered this GPIO device with an
-+ * explicit bank ID, or -ENOENT otherwise.
-+ */
-+int gpio_device_get_bank_id(struct gpio_device *gdev)
-+{
-+	return gdev->has_bank_id ? gdev->bank_id : -ENOENT;
-+}
-+EXPORT_SYMBOL_GPL(gpio_device_get_bank_id);
-+
- /**
-  * gpio_device_get_label() - Get the label of this GPIO device
-  * @gdev: GPIO device
-@@ -1199,6 +1213,9 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	int base = 0;
- 	int ret;
+ 	for (i = 0; i < ARRAY_SIZE(lpc32xx_gpiochip); i++) {
+ 		lpc32xx_gpiochip[i].chip.parent = &pdev->dev;
++		gpiochip_set_bank_id(&lpc32xx_gpiochip[i].chip, i);
+ 		if (pdev->dev.of_node) {
+ 			lpc32xx_gpiochip[i].chip.of_xlate = lpc32xx_of_xlate;
+ 			lpc32xx_gpiochip[i].chip.of_gpio_n_cells = 3;
+diff --git a/drivers/gpio/gpio-mt7621.c b/drivers/gpio/gpio-mt7621.c
+index 93baaded50..4674dec9b1 100644
+--- a/drivers/gpio/gpio-mt7621.c
++++ b/drivers/gpio/gpio-mt7621.c
+@@ -417,6 +417,7 @@ mt7621_gpio_bank_probe(struct device *dev, int bank)
  
-+	if (gc->bank_id && !gc->has_bank_id)
-+		return -EINVAL;
-+
- 	gdev = kzalloc_obj(*gdev);
- 	if (!gdev)
- 		return -ENOMEM;
-@@ -1254,6 +1271,8 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	}
- 
- 	gdev->can_sleep = gc->can_sleep;
-+	gdev->bank_id = gc->bank_id;
-+	gdev->has_bank_id = gc->has_bank_id;
- 	rwlock_init(&gdev->line_state_lock);
- 	RAW_INIT_NOTIFIER_HEAD(&gdev->line_state_notifier);
- 	BLOCKING_INIT_NOTIFIER_HEAD(&gdev->device_notifier);
-@@ -1568,6 +1587,46 @@ struct gpio_device *gpio_device_find_by_fwnode(const struct fwnode_handle *fwnod
- }
- EXPORT_SYMBOL_GPL(gpio_device_find_by_fwnode);
- 
-+struct gpio_fwnode_bank_match {
-+	const struct fwnode_handle *fwnode;
-+	u16 bank_id;
-+};
-+
-+static int gpio_chip_match_by_fwnode_and_bank(struct gpio_chip *gc,
-+					      const void *data)
-+{
-+	const struct gpio_fwnode_bank_match *m = data;
-+
-+	if (!gc->gpiodev->has_bank_id || gc->gpiodev->bank_id != m->bank_id)
-+		return 0;
-+
-+	return gpio_chip_match_by_fwnode(gc, m->fwnode);
-+}
-+
-+/**
-+ * gpio_device_find_by_fwnode_and_bank() - find a GPIO device by fwnode and
-+ *                                         explicit bank ID
-+ * @fwnode: Firmware node to look up
-+ * @bank_id: Bank ID to match
-+ *
-+ * This function may sleep.
-+ *
-+ * Returns:
-+ * Reference to the matching GPIO device or NULL. The returned reference must
-+ * be released with gpio_device_put().
-+ */
-+struct gpio_device *
-+gpio_device_find_by_fwnode_and_bank(const struct fwnode_handle *fwnode,
-+				    u16 bank_id)
-+{
-+	struct gpio_fwnode_bank_match match = {
-+		.fwnode = fwnode,
-+		.bank_id = bank_id,
-+	};
-+
-+	return gpio_device_find(&match, gpio_chip_match_by_fwnode_and_bank);
-+}
-+
- /**
-  * gpio_device_get() - Increase the reference count of this GPIO device
-  * @gdev: GPIO device to increase the refcount for
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index d5eb47e5c5..8e5f450676 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -44,6 +44,8 @@ struct fwnode_handle;
-  * implying that they cannot be used from atomic context
-  * @base: GPIO base in the DEPRECATED global Linux GPIO numberspace, assigned
-  * at device creation time.
-+ * @bank_id: bank identifier for multi-bank controllers sharing a firmware node
-+ * @has_bank_id: true when @bank_id is valid
-  * @label: a descriptive name for the GPIO device, such as the part number
-  * or name of the IP component in a System on Chip.
-  * @data: per-instance data assigned by the driver
-@@ -75,7 +77,9 @@ struct gpio_device {
- 	spinlock_t		desc_lock;
- 	unsigned int		base;
- 	u16			ngpio;
-+	u16			bank_id;
- 	bool			can_sleep;
-+	bool			has_bank_id;
- 	const char		*label;
- 	void			*data;
- 	struct list_head        list;
-@@ -282,6 +286,9 @@ int gpiochip_add_hog(struct gpio_chip *gc, struct fwnode_handle *fwnode);
- int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
-+struct gpio_device *
-+gpio_device_find_by_fwnode_and_bank(const struct fwnode_handle *fwnode,
-+				    u16 bank_id);
- 
- /* With descriptor prefix */
- 
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index caea551802..83b394144a 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -388,6 +388,10 @@ struct gpio_irq_chip {
-  * @offset: when multiple gpio chips belong to the same device this
-  *	can be used as offset within the device so friendly names can
-  *	be properly assigned.
-+ * @bank_id: bank identifier for controllers registering multiple gpio_chips
-+ *	on a single firmware node; valid only when @has_bank_id is true.
-+ *	Drivers should use gpiochip_set_bank_id() to set it.
-+ * @has_bank_id: flag indicating whether @bank_id is valid.
-  * @names: if set, must be an array of strings to use as alternative
-  *      names for the GPIOs in this chip. Any entry in the array
-  *      may be NULL if there is no alias for the GPIO, however the
-@@ -462,8 +466,10 @@ struct gpio_chip {
- 	int			base;
- 	u16			ngpio;
- 	u16			offset;
-+	u16			bank_id;
- 	const char		*const *names;
- 	bool			can_sleep;
-+	bool			has_bank_id;
- 
- #ifdef CONFIG_GPIOLIB_IRQCHIP
- 	/*
-@@ -526,6 +532,12 @@ struct gpio_chip {
- #endif /* CONFIG_OF_GPIO */
+ 	rg->chip.gc.of_gpio_n_cells = 2;
+ 	rg->chip.gc.of_xlate = mt7621_gpio_xlate;
++	gpiochip_set_bank_id(&rg->chip.gc, bank);
+ 	rg->chip.gc.ngpio = MTK_BANK_WIDTH;
+ 	rg->chip.gc.label = devm_kasprintf(dev, GFP_KERNEL, "%s-bank%d",
+ 					dev_name(dev), bank);
+diff --git a/drivers/gpio/gpio-spacemit-k1.c b/drivers/gpio/gpio-spacemit-k1.c
+index 98f0177ff5..b68da2b8ca 100644
+--- a/drivers/gpio/gpio-spacemit-k1.c
++++ b/drivers/gpio/gpio-spacemit-k1.c
+@@ -179,17 +179,6 @@ static struct irq_chip spacemit_gpio_chip = {
+ 	GPIOCHIP_IRQ_RESOURCE_HELPERS,
  };
  
-+static inline void gpiochip_set_bank_id(struct gpio_chip *gc, u16 bank_id)
-+{
-+	gc->bank_id = bank_id;
-+	gc->has_bank_id = true;
-+}
+-static bool spacemit_of_node_instance_match(struct gpio_chip *gc, unsigned int i)
+-{
+-	struct spacemit_gpio_bank *gb = gpiochip_get_data(gc);
+-	struct spacemit_gpio *sg = gb->sg;
+-
+-	if (i >= SPACEMIT_NR_BANKS)
+-		return false;
+-
+-	return (gc == &sg->sgb[i].chip.gc);
+-}
+-
+ static int spacemit_gpio_add_bank(struct spacemit_gpio *sg,
+ 				  void __iomem *regs,
+ 				  int index, int irq)
+@@ -232,7 +221,7 @@ static int spacemit_gpio_add_bank(struct spacemit_gpio *sg,
+ 	gc->ngpio		= SPACEMIT_NR_GPIOS_PER_BANK;
+ 	gc->base		= -1;
+ 	gc->of_gpio_n_cells	= 3;
+-	gc->of_node_instance_match = spacemit_of_node_instance_match;
++	gpiochip_set_bank_id(gc, index);
+ 
+ 	girq			= &gc->irq;
+ 	girq->threaded		= true;
+diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
+index 8bc4562608..979397d2a4 100644
+--- a/drivers/gpio/gpiolib-of.c
++++ b/drivers/gpio/gpiolib-of.c
+@@ -920,11 +920,7 @@ static int of_gpio_threecell_xlate(struct gpio_chip *gc,
+ 	if (WARN_ON(gpiospec->args_count != 3))
+ 		return -EINVAL;
+ 
+-	/*
+-	 * Check chip instance number, the driver responds with true if
+-	 * this is the chip we are looking for.
+-	 */
+-	if (!gc->of_node_instance_match(gc, gpiospec->args[0]))
++	if (!gc->has_bank_id || gc->bank_id != gpiospec->args[0])
+ 		return -EINVAL;
+ 
+ 	if (gpiospec->args[1] >= gc->ngpio)
+@@ -990,9 +986,9 @@ static int of_gpiochip_add_pin_range(struct gpio_chip *chip)
+ 		 * With multiple GPIO chips per node, check that this chip is the
+ 		 * right instance.
+ 		 */
+-		if (chip->of_node_instance_match &&
++		if (chip->has_bank_id &&
+ 		    chip->of_gpio_n_cells == 3 &&
+-		    !chip->of_node_instance_match(chip, pinspec.args[0]))
++		    chip->bank_id != pinspec.args[0])
+ 			continue;
+ 
+ 		/* Ignore ranges outside of this GPIO chip */
+@@ -1077,7 +1073,7 @@ int of_gpiochip_add(struct gpio_chip *chip)
+ 
+ 	if (!chip->of_xlate) {
+ 		if (chip->of_gpio_n_cells == 3) {
+-			if (!chip->of_node_instance_match)
++			if (!chip->has_bank_id)
+ 				return -EINVAL;
+ 			chip->of_xlate = of_gpio_threecell_xlate;
+ 		} else {
+@@ -1109,11 +1105,3 @@ void of_gpiochip_remove(struct gpio_chip *chip)
+ 
+ 	of_node_put(np);
+ }
+-
+-bool of_gpiochip_instance_match(struct gpio_chip *gc, unsigned int index)
+-{
+-	if (gc->of_node_instance_match)
+-		return gc->of_node_instance_match(gc, index);
+-
+-	return false;
+-}
+diff --git a/drivers/gpio/gpiolib-of.h b/drivers/gpio/gpiolib-of.h
+index 9ca540d93f..461b91a53a 100644
+--- a/drivers/gpio/gpiolib-of.h
++++ b/drivers/gpio/gpiolib-of.h
+@@ -23,7 +23,6 @@ struct gpio_desc *of_find_gpio(struct device_node *np,
+ 			       unsigned long *lookupflags);
+ int of_gpiochip_add(struct gpio_chip *gc);
+ void of_gpiochip_remove(struct gpio_chip *gc);
+-bool of_gpiochip_instance_match(struct gpio_chip *gc, unsigned int index);
+ int of_gpio_count(const struct fwnode_handle *fwnode, const char *con_id);
+ int of_gpiochip_get_lflags(struct gpio_chip *chip,
+ 			   struct fwnode_reference_args *gpiospec,
+@@ -38,11 +37,6 @@ static inline struct gpio_desc *of_find_gpio(struct device_node *np,
+ }
+ static inline int of_gpiochip_add(struct gpio_chip *gc) { return 0; }
+ static inline void of_gpiochip_remove(struct gpio_chip *gc) { }
+-static inline bool of_gpiochip_instance_match(struct gpio_chip *gc,
+-					      unsigned int index)
+-{
+-	return false;
+-}
+ static inline int of_gpio_count(const struct fwnode_handle *fwnode,
+ 				const char *con_id)
+ {
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 8610bbae2c..f679e406d7 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -2102,11 +2102,13 @@ static int gpiochip_irq_select(struct irq_domain *d, struct irq_fwspec *fwspec,
+ 	struct gpio_chip *gc = d->host_data;
+ 	unsigned int index = fwspec->param[0];
+ 
++	if (!fwnode || d->fwnode != fwnode || d->bus_token != bus_token)
++		return 0;
 +
- char *gpiochip_dup_line_label(struct gpio_chip *gc, unsigned int offset);
+ 	if (fwspec->param_count == 3 && is_of_node(fwnode))
+-		return of_gpiochip_instance_match(gc, index);
++		return gc->has_bank_id && gc->bank_id == index;
  
- 
-@@ -832,6 +844,7 @@ struct gpio_device *gpiod_to_gpio_device(struct gpio_desc *desc);
- 
- /* struct gpio_device getters */
- int gpio_device_get_base(struct gpio_device *gdev);
-+int gpio_device_get_bank_id(struct gpio_device *gdev);
- const char *gpio_device_get_label(struct gpio_device *gdev);
- 
- struct gpio_device *gpio_device_find_by_label(const char *label);
-@@ -871,6 +884,12 @@ static inline int gpio_device_get_base(struct gpio_device *gdev)
- 	return -ENODEV;
+-	/* Fallback for twocells */
+-	return (fwnode && (d->fwnode == fwnode) && (d->bus_token == bus_token));
++	return 1;
  }
  
-+static inline int gpio_device_get_bank_id(struct gpio_device *gdev)
-+{
-+	WARN_ON(1);
-+	return -ENODEV;
-+}
-+
- static inline const char *gpio_device_get_label(struct gpio_device *gdev)
- {
- 	WARN_ON(1);
+ static const struct irq_domain_ops gpiochip_domain_ops = {
+diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+index 83b394144a..deeed209a4 100644
+--- a/include/linux/gpio/driver.h
++++ b/include/linux/gpio/driver.h
+@@ -511,16 +511,6 @@ struct gpio_chip {
+ 	 */
+ 	unsigned int of_gpio_n_cells;
+ 
+-	/**
+-	 * @of_node_instance_match:
+-	 *
+-	 * Determine if a chip is the right instance. Must be implemented by
+-	 * any driver using more than one gpio_chip per device tree node.
+-	 * Returns true if gc is the instance indicated by i (which is the
+-	 * first cell in the phandles for GPIO lines and gpio-ranges).
+-	 */
+-	bool (*of_node_instance_match)(struct gpio_chip *gc, unsigned int i);
+-
+ 	/**
+ 	 * @of_xlate:
+ 	 *
 -- 
 2.56.1
 
