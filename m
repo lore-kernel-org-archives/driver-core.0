@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797802813;
-	b=AyV55Y7wS5oCPF6xxO7b5S0H5aFQOqMHyxpLv51WZ1ltsymwt81n3dfsiLghUyQsH6sH
-	 nl/MN9/JC69gSZX7+su3cA/XUUsqxKCDxUgyw3HXLa9R8P6VBjSLZeW4c4tFhYU6BUvpy
-	 xIfUoJRulNncwD6uPim3bQATrE2AyrQIIV63Bv7pup24nq/RthiPwl7Eu7nuEC4566X/C
-	 1EKfvlZ72mmmboWdmaEAhEQw8YKppDNbD969t0nc/CqY4qClCb3faxRj7oIVJ65siAwlC
-	 OGxdAAr7sHlCGT8aZefFseUdCde1DIfCKR9CY46TtuweTpjuRu1dpY8xgE+J6lyfREQ==
+	t=1797807081;
+	b=EPhTBaP9vFVs9mC93ua53/GqVnPJWmRAk6UqS72iOUHonkOqy4+Q5kZ6LkqHXuUBUNt5
+	 lTQl7CUuhTG2GSY12fuxbhNTaHoVN8YA3nC3xuYd6GaIgrt1vlGz8VCLmyTmyt6HMl7K8
+	 uh6FpEyq2LcVDOJ7wbVbOl5wo20ppQXBKcpv/7CpwIm2vNPNDWhOVq7ErCI4h94NQktsf
+	 umsqQugY36owEEV0SNxrSlEDdiV+rJ713uQ7e9ViS5CRdo2yNylYO1euYLqE9tKfE5MyX
+	 XphzU9o5Uv/ILDyEBe+OamyknDyztX28qgj2Xs7XGTA9vP2nmWyHInIWi3XGasJyKYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797802813;
-	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:X-HE-Tag:
-	 X-HE-Meta;
-	bh=9T0Hl/gUBENczh9VEUBv6BplRmTp+DOsYYyX2tEYTaQ=;
-	b=k6GLjat41hK9/+Gg63zryOLvSIDiNwkQLopiJrKEM7BGvwKjG/aIFZdhH7E8ZDcO2wsI
-	 DGny38jhAQ6aUBbRT/7QIx/+e2dJw+otOjzsflf52B+5qsxIMBCtq1h9WloQLW74JwT4v
-	 JDv3B6u5jrx6U6LnBtv2IPi/hYGvAXkLK28LP4lsGdbKjA32D0wBm3CaLDxrzuh+aUAS/
-	 zlhF1PCElAFBcEFIiX9Xoh3MyunFhfeejLxcvbHH0CD2P10IqJQTx+rqBRkX4oFD5Dzsc
-	 iv61Itfmk7atkYtqAI6ASorU2wBuOcFbJ5WfhK8A2+WH+At69scpEZQvM+aDM/t/61Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807081;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
+	b=N/3/ON5y7GuyqENp1ipbJBV/rEBWaVqHO/GGehYrgmz1rk+ct80qydM1jo5K/L14iqQp
+	 Vzv0oOdu9l4XVtrgH22rB6teCJTnKsgkUyz7tIuEVEUQOCyWN5bjVX+n+7+9gk3zGaOKg
+	 1tOuRCX0PgSGbramv2TgjQMgJQS7tO8oMSCkJQBiM6ytMltJIHEXQkMYJE0p+Nbv2l3Wx
+	 i5QG7e3fbfDYDfqq35G4zr8H68KyNSQBdQ/DW2OdCkwSJ6AeGhc2Q5np4JHDorRQapcXZ
+	 oKiRYkaehHJptUzho0FDmPcyBmpz10mKSx4Z0QE7GrCv5EQVgX+rwzML8v5k65WZ/JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=perches.com;
-	spf=pass smtp.mailfrom=perches.com;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F39606A31A
-	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 21:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F39606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D6DEA121235;
-	Sun, 20 Dec 2026 21:40:11 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf17.hostedemail.com (Postfix) with ESMTPA id EB30A18;
-	Sun, 20 Dec 2026 21:40:09 +0000 (UTC)
-Message-ID: <bfc8b912ff213357bb262ec2877a338f71d142cb.camel@perches.com>
-Subject: Re: [PATCH] checkpatch: don't match __must_init as an identifier
- prefix
-From: Joe Perches <joe@perches.com>
-To: Danilo Krummrich <dakr@kernel.org>, apw@canonical.com
-Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev
-Date: Sun, 20 Dec 2026 13:40:08 -0800
-In-Reply-To: <20261220180712.1586392-1-dakr@kernel.org>
-References: <20261220180712.1586392-1-dakr@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3874606A32F
+	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 22:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3874606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=w4YIy9GS
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jsxT10s40zKm57;
+	Sun, 20 Dec 2026 23:51:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797807077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rAQU0fZdFlFVzxgipCOVX9gMmL8Q+xOGAKCvzdBvFSA=;
+	b=w4YIy9GSLgmslJeWeCZOC+pEOWr1F3nSikKuxgMLcNhAxHoDVsorgd+WGjApc8V9jN+tKA
+	iHGaiezOgj7NqdVhzm+xMjjhgLlKSOwFUHF6DNNTUhjbyD+o8KYnm4wyoEW6Pn6SqSQGR0
+	umqpU7KCd32v9vuDuxO1zoLR7qcI/SoySldhT9s44JrHZyJD7C5XIgPwvn7x2zmH0Qestx
+	Zn8m4CAXbV2miw9+Kw31UahtHQH0hFq7GZrwf7lunGSVpyaLiguyL8CTg4peF/WaZZTNuh
+	hf5OCHUqCVAayDCpXo8tGXQE7/zdXN/lq5KjnyAKGQDpVKZ/Ndi+dDCRPp1mew==
+Message-ID: <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+Date: Sun, 20 Dec 2026 23:51:12 +0100
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -58,52 +62,150 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: EB30A18
-X-Stat-Signature: 8uzzpz67h7cuzpizbsgnw1kqarr7wmg3
-X-Session-Marker: 6A6F6540706572636865732E636F6D
-X-Session-ID: U2FsdGVkX1/yupJ+nKmgY/955KrHk3BtHd85Wy9RODc=
-X-HE-Tag: 1797802809-463180
-X-HE-Meta: U2FsdGVkX1/uvpS88YJJTdCWXXiYKVQzvTV5mkzsWLH1DOpHMJQTRisS4E4rVgIgCYgF9Ax4mLZwZKaJ6zTjsIz8Rlo8saP/HatzCdfgnHxfOkY/89mPDweTYIo4TssnxpOYpXK3AUiRk2TQUPveVFSiVYjk7HAmn6sTtGpMOrHMYj9rn2tJxvBVR5QouO5/BQODQDnB4qoD1IWKrnvQknHQ9KcLAhv38VLmTKyjGQDwf9Zz2WQnxKkLwZWZm7xHR9zP7yknhbnzOGP3GbzhuvWugzqIem/b8IAnz5VmaV5Yhn1ZvrQcQYOItqT9AtfaRWlncaaWrRQDI+xOqxVtK0bODd7JAOHe
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner
+ <mattst88@gmail.com>, Christian Zigotzky <chzigotzky@xenosoft.de>,
+ Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+ Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+ chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
+ dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
+ mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
+ sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+ kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
+ yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
+ blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+Content-Language: en-US, de-DE
+From: Erhard Furtner <erhard_f@mailbox.org>
+In-Reply-To: <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: ajokfr4nm8te7iig65apri3st7pqq69n
+X-MBO-RS-ID: 0252ff5aba3ba345176
 
-On Sun, 2026-12-20 at 19:04 +0100, Danilo Krummrich wrote:
-> checkpatch treats __must_init as an attribute even when it's only the
-> prefix of a longer identifier.
+On 12/17/26 07:03, Shrikanth Hegde wrote:
+> Hi Matt, Thanks for trying it. Appreciated!
+> 
+> On 12/15/26 1:00 AM, Matt Turner wrote:
+>> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde 
+>> <sshegde@linux.ibm.com> wrote:
+>>> Please test this series on other PowerPC platforms, particularly those
+>>> with different device-tree cache descriptions.
 
-Presumably that's true for every $Attribute.
-Perhaps add the \b to the $Attribute definition instead.
+I tested the v4 series on top of v7.4 on my PowerMac G4 DP:
 
->=20
-> For example, checkpatch --strict misses the space after the cast in:
->=20
-> 	return (int) __must_init_foo();
->=20
-> Require a word boundary after __must_init in $Attribute, as for __init.
->=20
-> Fixes: 4a5312eee1d5 ("checkpatch: Recognize __must_init as a type attribu=
-te")
-> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-> ---
-> Andy, Joe, please let me know if you'd like me to take this one through t=
-he
-> driver-core tree as well. I plan to send a -fixes PR to Linus before -rc1=
-.
-> ---
->  scripts/checkpatch.pl | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-> index 67b0e3c98854..0d291e3030af 100755
-> --- a/scripts/checkpatch.pl
-> +++ b/scripts/checkpatch.pl
-> @@ -556,7 +556,7 @@ our $Attribute	=3D qr{
->  			____cacheline_aligned_in_smp|
->  			____cacheline_internodealigned_in_smp|
->  			__weak|
-> -			__must_init|
-> +			__must_init\b|
->  			__alloc_size\s*\(\s*\d+\s*(?:,\s*\d+\s*)?\)
->  		  }x;
->  our $Modifier;
->=20
-> base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
+  # lscpu
+Architecture:          ppc
+   CPU op-mode(s):      32-bit
+   Byte Order:          Big Endian
+CPU(s):                2
+   On-line CPU(s) list: 0,1
+Model name:            7455, altivec supported
+   Model:               3.3 (pvr 8001 0303)
+   Thread(s) per core:  1
+   Core(s) per socket:  1
+   Socket(s):           2
+   BogoMIPS:            83.78
+Caches (sum of all):
+   L1d:                 64 KiB (2 instances)
+   L1i:                 64 KiB (2 instances)
+   L2:                  512 KiB (2 instances)
+   L3:                  4 MiB (2 instances)
+
+The script shows FAILED with following output:
+
+  # ./validate-cacheinfo.sh compare before after
+
+Comparing cache sysfs values excluding id and uevent...
+cache sysfs values excluding id and uevent: PASS
+
+Comparing CPU online mask...
+CPU online mask: PASS
+
+Comparing CPU offline mask...
+CPU offline mask: PASS
+
+Comparing CPU possible mask...
+CPU possible mask: PASS
+
+Comparing CPU present mask...
+CPU present mask: PASS
+
+Comparing lscpu topology without cache IDs...
+lscpu topology without cache IDs: PASS
+
+Expected generic-cacheinfo additions:
+   Before IDs:     0
+   After IDs:      4
+   Before uevents: 0
+   After uevents:  8
+
+Cache IDs exposed by generic cacheinfo:
+CPU  INDEX   ID
+0    index2  0
+0    index3  0
+1    index2  1
+1    index3  1
+
+Validating generic cache IDs...
+ERROR: cpu0/index0 has no shared_cpu_list
+ERROR: cpu0/index1 has no shared_cpu_list
+ERROR: cpu1/index0 has no shared_cpu_list
+ERROR: cpu1/index1 has no shared_cpu_list
+Cache ID validation: FAILED
+
+Informational files for manual inspection:
+   before/lscpu-cache.txt
+   after/lscpu-cache.txt
+   before/lscpu-extended.txt
+   after/lscpu-extended.txt
+
+The lscpu CACHE column may legitimately change from contiguous
+userspace-generated values to sparse kernel-provided cache IDs.
+
+The new id and uevent files are treated as expected ABI additions
+and are excluded from the compatibility diff.
+
+Overall result: FAILED
+  # cat before/lscpu-cache.txt
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      64K    8 Data            1  128                      32
+L1i       32K      64K    8 Instruction     1  128                      32
+L2       256K     512K    8 Unified         2  512                      64
+L3         2M       4M    8 Unified         3 2048                     128
+  # cat after/lscpu-cache.txt
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      64K    8 Data            1  128                      32
+L1i       32K      64K    8 Instruction     1  128                      32
+L2       256K     512K    8 Unified         2  512                      64
+L3         2M       4M    8 Unified         3 2048                     128
+# cat before/lscpu-extended.txt
+CPU CORE SOCKET NODE L1d:L1i:L2:L3
+   0    0      0    - 0:0:0:0
+   1    1      1    - 1:1:1:1
+  # cat after/lscpu-extended.txt
+CPU CORE SOCKET NODE L1d:L1i:L2:L3
+   0    0      0    - 0:0:0:0
+   1    1      1    - 1:1:1:1
+
+> So far, we haven't seen split L2 caches, Which sashiko was quite
+> confident of.
+> 
+> Let me cc few mores folks in MAINTAINERS file and ones i see may have
+> a different platform. Apologies in case i have missed anyone.
+> 
+> Feel free to shout at me if it breaks your system.
+> 
+> If i don't hear from anyone about split L2/L3 cache, i  plan to drop
+> PATCH 4 "cacheinfo: Support higher level split caches"
+
+Also tested the series with patch 4 reverted and the G4 still boots.
+
+Regards,
+Erhard
