@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797752385;
-	b=UPYN5d2rPx1DGOjLswcBWvorbzQtji+6gRUY9Dn6Fg/Di90OnfFkl3eZah9443kBYD5S
-	 9iWNCsiMC3w/EGz1V/5i9gw5W0QvSi8xrF0oIB+1+y2h4XjdA092WkhHGdIuRw4ojQHcX
-	 Qg8MH44phySgohGkm/NNHOtD9yiWCbNmMzKrLbA2jBKf7urAuFnXwSKwzobjTeklzg7oH
-	 oLXkOJuTOPec1Na8YJe0otj0gLApWmEgASQR7M6BMC492+uPbwmZu04x202lKypcXBmoc
-	 mXvutEBbfNiHS14VMHnHSFt7k4oJW+P92r/tm+Am77ZCdfMtoXKmpmg8OSszMCAStkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797752385;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/DuUQoOzAElP8g5D/pFfU+6RBiYU1dimiijRO5bSNVM=;
-	b=iVrddSSt5+Xi3zN4K/NnbyomCN2fICfAug2nEgrxpZiyUI6QOLOzWzOwRFuIKxseFz6j
-	 QK/7UexDOc+UdqB6V4tbczRP7cqGjAkTB/qx34bqBZOUFrUcMvASE79np9je71BjBYcZQ
-	 KXg/DlcGMITu0sojdeQ45ZMRGlehueradA0Et9oOLcexiu7fJ/mQe5m53T+iQchzZFOy2
-	 SuK4vxp+MCWouonIDVP/WiIvs/Ov2N/kWbr0V747BPe29AhaefVZf80pOkZEGsmopllfO
-	 74nYDq+16+KwzXfqrmhOdrefQBqCWEDCx4GFs7I95kgW9Dr0tMDqdx4841aH4z90BPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mTVh5fJe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.34
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012034.outbound.protection.outlook.com [40.93.195.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797755465;
+	b=Yn3qcVkgGGXH+JokWbTqf+eLKFRrxZFL7XqnlsyQW6rHgjijzFhKbgsGjuBxNrGAcsjk
+	 dljyQJC7Rm+ORLVd/rIoor+OBkz7Vc0NA/fG47mH/aQd0yl6bCl9yiRNQmUVYFSUy4mua
+	 sdgpRys5QmFEcGkMCH7MCSBvpeNiftbpI0O9ZSx38iMNPtMimm5uhFXgfUkWCS0UoNrfG
+	 LuQrKbqtkGiVaXP0kl20awUw16y+Dzc4jAeT24qRkUv3NfqshrkQUSDbheY5Ly4x6Kkdf
+	 5UQGzkxXIPVMnyYsjE3CkHSE0y+pzlCk/OUEVn6zYvR2qXsL5Ilux8JTLd28cL7gVOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797755465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+	b=IAChI+Xbz6Wyd0DiNnEbL1PbO/lK0OtYm1IZt4+VW2VINTO5kyEniN83FEDaQGEb6C8n
+	 f16eYC+xVxSVTFbj6auY7dKQ/qU4joErxwg+AZ5CGBccufil+NAWcWdgcHgSlQcZOHjTW
+	 Qm/qHGqDwM2FUYlk2UWMqS7Aj1vgpqeSvQ93rhv/7VtpoxtU4JT1gDoeUwtoPj/F3kaWo
+	 x0uhURNnmySOupsln7N1CXXwch2BIHJMJwyAKGqboPP5G2gl65unS+xKrGr0tbj2ne/xU
+	 9udPaWFfFFGa/gu5slvzZ+H70TFkrUo1wfZvcCK133GnceyjmGps5mb5FHUGLuGrArA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4rOuHEM;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86B7606A334
-	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 07:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E86B7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30139606A333
+	for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 08:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30139606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mTVh5fJe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BFT7Dsx1gllVyCwUdzSXej8EIBbjql4FPiZTGhQ0KpnvEl9SYSGdlOjFMiIZfqpDmAbIsrjidlq/5Gx2YD+ybqF+HvcoQnyq3BLX1TCZHPT3Qu5jIDiZTKwDEFDvwhKRy+lCK173XiKUJmnEjZpKGGfIubC8Z0kpyAqaQC7fC7u1/gaUxOzrN3CfLMAkU71qWKbgNCXUXOz6B3Q8Q51uwrhNcoG3bEdm8XcxkyOWv/55T49VSc6x9oi1T4xeQgVcAHGq60+jmew02Phb4DwxGaU5+vU+uYsxT1Jxjltve8UFe5Tc5IbElqUIbLRjWYZRIrZJHGOI1JhgF2BfT1r5lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/DuUQoOzAElP8g5D/pFfU+6RBiYU1dimiijRO5bSNVM=;
- b=LpcMr6nQe/I9hcIDGfp7SazMMlkslUbwv1/ZiY8e5bHOG46aoiQqOOOCID/RxLObQRHKsMjClH5lQGfRm3XQAolkbF3KQNjUUQJ8rDWLTtQEZahbvYhh7O0frT2X3wiIOit8gArPQB/k0c7ykRYcLbiclpYfJyqFwxTzZQb7Armbcu99R6vK94Twud6UU9c7ZzeUigFDt5iIdn2AZdRWKIvY/E9SYoSYTnsUmNKY5hT/ZG/mZMLNX9BKBLNWv28gjQYZYwJhFGrCCVMNca017zTYkA0yqgE+rPnVAKxKkBKWsDgIGanRAYUUsQD6FIosprv9ah7kGNWFMllfOtceCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/DuUQoOzAElP8g5D/pFfU+6RBiYU1dimiijRO5bSNVM=;
- b=mTVh5fJe4bnOaPSA/hYioOMKfVPCmUsR4tbrZMoBNd32sdn+yiu3uaZLVdFrL+6EnFwYvfNJrLJYUj5oyLWfN7BSNnCEu0ciEyK1sgNAmTCZSPJib1SqLRJGxKuh4hecA/VwMkGg6TeAhqXbk9k82Zbf6qnzKNFm8l12UW1Fr5/86+Kr2SP8WtnuHxDxGePvHAujf2iwkHQFzcYJaTpRaImTFU8WbeO6ZdhEQnQ3dc5Q1lTKiPPmOSZGx19A/W2vheg67xC6w3/5hPwovcrkl5jkfxwNCNHsQ2colgmHVKiotyDFqaVryix3d77KRLcNx0TWM1VLQWKwx7b/I6ToCA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CH3PR12MB8972.namprd12.prod.outlook.com (2603:10b6:610:169::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sun, 20 Dec
- 2026 07:39:38 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 07:39:38 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 20 Dec 2026 16:39:35 +0900
-Message-Id: <DNPE13UF5PA8.2PQJ74Y0X5PW0@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>,
- <driver-core@lists.linux.dev>, <rust-for-linux@vger.kernel.org>
-Subject: Re: [BUG] rust: dma: Attrs::not can reintroduce
- DMA_ATTR_NO_KERNEL_MAPPING
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>
-References: <CAESH5odB_YXo5wsY5b94=nXVyUk6R4xtSSaN-_xpZauMTPPs2g@mail.gmail.com>
-In-Reply-To: <CAESH5odB_YXo5wsY5b94=nXVyUk6R4xtSSaN-_xpZauMTPPs2g@mail.gmail.com>
-X-ClientProxiedBy: TYCP286CA0157.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:383::12) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4rOuHEM
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa699ce1cso1164903eec.1
+        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 00:31:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797755464; x=1798360264; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+        b=N4rOuHEMXAoExl8Djo+qRJgYGx82YwjrNWqqARWMRkSP6BkZi9nCsIMZxXIy6hbn3i
+         9Du+PBhO0QYV5odqfVSQBcq0V/0SIqzzO+RUVK32ctalEDRsgxA3V3YYkrHhmfNVJ0Xy
+         oAM7SieoOPt4M0Aj3UkJirg9Ge52D8iJViOvatRYO7wRmMT+7x3UrL6v+3PXpqTh1VoI
+         sZfbFu8782BwbGVuxHF91BJNwgnlnhH+xYow/Z+KB6Q/P3Xs+s/t53AmL5q6m/8mI/7U
+         i9Rp5eUtauRR5RZV4xdpXsSbGiyOMqpT+vZEbXqA1Nh6EqlrTfaoYo+oAgyxy79EqLJ0
+         r+dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797755464; x=1798360264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+19WgB6BlKUCmRkcNnwVnBEdBXoFUsUYTWryvc3Ijfk=;
+        b=kvvjYQFcc9/aV3dCs73B9d6NjqxcPU8pGXqeacEQ4rIkTp5ptIb88i5zXAAnGGEuxK
+         wLkIo+e7D1w+WFU2kys+lmP/oflPzHqtnxz4CIeKb/2cXwVenHlevBhuCw6xkI2jEe8/
+         4bs+HkdcXCkOSz2PlDn8EbscweK51og1UOmZXQwcrvbTGMukOm+KeYMQQRYHJBj0zhr3
+         pxwYIZOhkgn3aeLq/3RI6P1qjhGe2g1K8IzG5DbW7rhQeiNyXKAnOml/4TfU8JvjOp2+
+         ULqawfIW2IktzuLYz/Ru3c1O4iwwtf1vGs2RlaPlRkE8TH/+UjSNbz3BYHq9Bncgptap
+         WY8A==
+X-Forwarded-Encrypted: i=1; AL+hErFkRzjPWq5ahle+e5ZDUaWek4JcO6yXl09HSKEpgMF9bN8nzrKFLAARyJjKC1rsM9HEeKdYy1jZ6Jim6A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFyskRZe2Q5NJMmlGW0lD5boxvRXsNeMu4/AdOPYnrpiJmUlKSc
+	d2R+eDmlZskVBi2BAF7LIKuNloJkRUTodsOQz96mvuiEj6oh0KkAxY/2
+X-Gm-Gg: AZFdTZdeVtly6eTZvAO6OsuCSkhhgwb6p5PK+T0UQ8pZPqnml90QeDGvCkDqeEp/Yc/
+	de4JD/Z9NTDLqIrq14cMNi1EbGBkvsf9ieXmjRpbBNk8oGm6O8pAb2s7iFdTLkgekFCobK39wGz
+	ZuoYdNHMNLDzFEerLikKmpSc7AJspFv3cjnagN89zg1KXPp7SXu4R3hf3j3VSQYvGwJWT01qHHS
+	9djnZwklVbf8BIpristWZ/jxJInV8RDEQeyLKuQDn8tdUQwfbS2g72Vim9mCGQWCvorT+JFkzGd
+	vrmCUOTQmtmvXdIxSuQRLIt68mthWGWgNf1aR5t+cj++XLIahuAMJi9bNr0Dvzm3dlnFCsokJbp
+	55pUxKSlt/Kvp12Ii2BhXpwZLCNKEE/EC9DDs0zYBat/2zqUvquQgt7bdhU39g0tC5XPmeVgFZH
+	zOI4sD8HGlO+P5kdEuZKZNxZbg+UlDhlms8LoNR/NHMz9ifDBZd3P6GJf49QiMcvqwM5d7oEXA8
+	DjlnxVgw4btniA74MCcitb2XI5zejN5OQtYeLe3oNANwCOMchQWueBSzzY8g+OeKCOLjH6GGE/B
+	kW4x5x6lf5XPQukpXm0Sa+7619mrkHGXrdYs9YuS6vr75i82Jjy5QbwyHflKchQm
+X-Received: by 2002:a05:7300:546:b0:386:a728:6c11 with SMTP id 5a478bee46e88-38a9a111bb2mr5605957eec.17.1797755464034;
+        Sun, 20 Dec 2026 00:31:04 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm14116111eec.7.2026.12.20.00.30.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:31:03 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH v3] driver core: bind an already claimed device even if drivers_autoprobe is 0
+Date: Sun, 20 Dec 2026 08:30:29 +0000
+Message-ID: <20261220083029.57763-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -96,99 +99,184 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CH3PR12MB8972:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0bc1a83e-f35c-4341-fd8c-08df5e6c66c4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|10070799003|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261009223027099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|56012099006|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	cgr7IDB5QantjJygB9cxuSi7WZ3FHogrqz5saKQigbsdf9S7cvUruKFCQU4XPQKfZ5N1JuMlh9h8l8lhVP8TgVVdGFnF+FPNJB684twc480cCfFwqDAPMGA6ayR2Ke9Gb18JBUyUwtnnJGmLyt9XOxcNJz2SzOjwtqtW19ZDuSBC1OmI3Qry3/VGRvnNKVQNZVDqDt2ld/MJit78hJDloGuQJooz+YRXvLFSrg5+5kja0jHQ7jhnUDHPPikTM4DuIYSwX7sJuZefGUVCOlw11WycsUDCo5mEIxNZpojOUfYkPJrVlKQXwbfuVvKzrmU7ZjiEvrCw80eKM7Bhym9u4FOP9snreWoIK0xv6NucVI7x7VqL3xMJTDSdldZWtDSO9lf+QzpMwfRrkRBxRT7Llgq+LoOjFkGajqcIpXQ+1uxkneN6rKfLKJQYnvSDY9m4EPqB8wn+mXqVMm2gFkAWO+gI79uXw4smp+02l7Y7SMnCediTI8Rok5jFAUZmd9rVZ9hZcixXlZFJf8wpFhkD4huKsvxHlEP57bayEEZ8t6lJCtOpfihAD8hbgbM95Tx1KxOjotuWu8HwJEdtk0xHMOar2niRbCiBwcTHtia3G5gKOXiwzqq+tnqDM8DWzsEiAutxfGBgNeBbTZDFyFmmpuqmctEBwkBKoBwX/aD4Tc8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(10070799003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261009223027099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MHNWdW5wbmJ3cCtRRlNoMURtc2czS083ZURRYjVrWllkbzFIS2JWanMyS0FV?=
- =?utf-8?B?ZEdFa3hWOXV6NHpMZ0czMzRycWZWZGdOSzFvYWNnZmgxWkdHSFVsVC9WMnBp?=
- =?utf-8?B?RlFYdVl1cGhMVy9sOFg2WUpyZTNrU2F3RXZGWk1ES1RtdTVtT1JyeWZsS0Iw?=
- =?utf-8?B?UUVYVmd2Vm1vd3BZNC9KM1kxcVBTSVJNbTVtYUtjeG91QmhCMkFiM2szYVkv?=
- =?utf-8?B?SjNkTUVWNzhETklxbUJrNlA1eDlNYlVkYkVmUGVURFlDbGViZ1BiQ3p4NUkr?=
- =?utf-8?B?ek14OGZ6UzNDWTZVVjQxWktPcnljeGhITzdMZ1lhQ0ZsVTNoMVVWMUticlZG?=
- =?utf-8?B?SWhmRTQ4L1BkbFZnRXFicjFab1NWQW00VjhuNE1qN29ETXpIaldKeGFXeEFB?=
- =?utf-8?B?dmNEOXJjbC93YTg2N0ljZmtobTlCMmN0NWJNZ3lzZlVMS0JaOGhpNHRmZ2pp?=
- =?utf-8?B?bEpLNGRxRlAwRE5VL1VpNnZyTEIzUWRmN01NV3lSUWwrSVY1VFZSbmwyRjd3?=
- =?utf-8?B?cWZ5eHdKM09ra1hmZ3gwWkdwZGh5TERhRkt2VVoxVU1kdWpOb1ZPSnlVL0E5?=
- =?utf-8?B?VlNzSmZkYkhpVXFJVm13alJmWkhaeTk0NDNuYzMvN3RkWnBEL0FMTE85cXhi?=
- =?utf-8?B?RDZlaGVxKzNocFRmTTNPUGpQK0w5VEZTSkRqNTBYa0RxOGdnQnpVRE13Unhz?=
- =?utf-8?B?cnY5Vzdna1daSzJHMGtUQWZIWEl4THFVS3JtaStadmcyWTNOSjJuaFE0L1hF?=
- =?utf-8?B?ZnJDKzBCeVYrQjF1emQvTTdDZUp2amVjc2hLcTkvZGhwNzE0TzdSUWVaWTc4?=
- =?utf-8?B?bXF2TUlpRWVzRXo5cTRSSlUzQ1NpWmlrNUVZVS9jWDVLQVU5SEY3QjlYM2lu?=
- =?utf-8?B?SWRCM2szMHNnaUxJemkrelViTjV3SFhEemFmUE0yajlsMWhrSEhELzRDUm1H?=
- =?utf-8?B?MnFreXdOMWZjSndzanpHZmhVa3FBY2lod0FodUdJVXo4V1M3Mi9BTy83K0VO?=
- =?utf-8?B?S3YwL2ZaUC8wSElHeVhPdGFhMmcxTWFzTW9kMVJPTm4wczh4YUhLVmdTQVRE?=
- =?utf-8?B?SVo0YVZXQ3pPNzhDZ1RnWVZvNHEwcHhkZTFWWjM4UVpTaDhaTHUzdnU4U1Rp?=
- =?utf-8?B?UkU1c2IxU1VrWGtFRDhpbzlDNHptM0xTRTRzd2R1QXhvOUIyWWNMa2JOcUIz?=
- =?utf-8?B?V0dsWEYyL3FTVEU1ZytkNk9Ld3F0ZzVhVkZXZEFIVjJoU0gzelRaNWtZNnV5?=
- =?utf-8?B?ZTVBM0pjcXE3UDFPY1ZNajlwSXVKZ0ZWMVdXbEprZ1Q0dlJDa0JPWGt0dHZm?=
- =?utf-8?B?Y01Xd3l3d0M4SU03U1E4SHhjUFU5SFZpMGpUclhkdlRNY0pCaW9IRDZYSEtJ?=
- =?utf-8?B?KzNxYjFvY2ZkYk5kbml5Z3N0TjdZOHhCMGtBWFdMdjd6UW1RUkYvQ0pjZjA2?=
- =?utf-8?B?aCt3RDYraVEwYjdVQ1JvQlZ6b1llNVNPcm9HVVc0Y0VCaTdIbHhETndOWXR1?=
- =?utf-8?B?WHpBc1lVR202bkZYM3J6VmZ6dGMyM205QzYzMGdFRFI2RG10MlBRVEZMbUsy?=
- =?utf-8?B?bUppVnFzR0Y3RjZiZG1mSXFTWnU2TklxeGpkU01LQ0E1eHQ0ZVJDNEJ4OTlh?=
- =?utf-8?B?VVR5MVFDSTc4WW9DQjdUMHJMZ3Y4bFh2Qyt5SGxXKzNuaHlnbWk2TkZOMnFO?=
- =?utf-8?B?U2JTeXYvNXdINFFveFc3cmdRK1haWmQzUFZ1dUVZREhJSWxpMXQxOGRKU2hh?=
- =?utf-8?B?Y1N4bXhoSVRiWmdrcGgyVXIwWG13RFpjRktRNGQ3U21HWlFEOGI0bStRUFph?=
- =?utf-8?B?TnVTTTJDK2pTbHU0UkJIR3NkcDcveHhDNW9PemRza1l0eWNydy9wVldpcGhW?=
- =?utf-8?B?bTNmTEw1WTJ0Mnh2WWNIM0h4eEJaK2hYTGs1VlFwWnBEakpWaGp2TGZrbHg2?=
- =?utf-8?B?TFZnT2x0bWYwd2EwSFloa3JINUVObFRNcjZoUzlsMmtZWnJyZzBDME9jMHI4?=
- =?utf-8?B?bWVxbG5QRUlCM1BKWnNIWUFMZmp0Q0xmSG1kNDQ0V0kxelFsM0M0Q1Y3cjdh?=
- =?utf-8?B?c2sxSmNFVzF2OUlkSkpXWDdsRTJsRGlRbmNBSjFsMkc5VTN2KzRScnBjMWUy?=
- =?utf-8?B?enYzdk9OZWxlbzNhbzN2eE5mZkpaZ0ovMUpYTVZBRk1zUkRqdityMzd3OFpU?=
- =?utf-8?B?c1VrczBoTW84b1UxelZCOXBtMzNydlMxcERueS93WDc0VWo1RU0xTXdFc0w3?=
- =?utf-8?B?RWZkOXJPaGZMQUxLOEpDRHZDekJYeThaN0wrNzh5MlVwc29pU0RlOXJtM0VN?=
- =?utf-8?B?N3lHTWxhcHhVN0RLWFBZSzdJaGUzTEg2OTViUHo0WWphcjBkNXpxdStlMVJo?=
- =?utf-8?Q?DSeKEgAyeyQNIVXSdgbGF6RCwJUDah1gjYfzgolQkQ+5x?=
-X-MS-Exchange-AntiSpam-MessageData-1: ao35qlL371sg5w==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0bc1a83e-f35c-4341-fd8c-08df5e6c66c4
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 07:39:38.5626
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 38WoAiWNzhi2FGt6h8Px4GkChhkAegiNVsZVKPHt3V9J7F+frTPmVqUXtaoiu7NgP9nKSV730PN95/1L5uo/WQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8972
+Content-Transfer-Encoding: 8bit
 
-On Sun Dec 20, 2026 at 3:08 AM JST, Georgios Androutsopoulos wrote:
-> Hi,
->
-> Commit 18fb5f1f0289 ("rust: dma: remove DMA_ATTR_NO_KERNEL_MAPPING
-> from public attrs") [1] removed this attribute from the public
-> constants, but Attrs::not() can still create an Attrs value
-> containing it.
->
-> On v7.2 (8d3ae59288f1), I reproduced corruption of struct page
-> metadata through safe Rust using CoherentBox.
->
-> On v7.4-rc7 (0c2bc7e77f8a), the same allocation returns ENOMEM due
-> to the checks introduced by commit b5ef0dd28e11 ("dma-direct: use
-> __DMA_ATTR_ALLOC_CC_SHARED in alloc/free paths") [2], but the
-> underlying issue remains.
->
-> Would it be preferable to explicitly exclude this attribute from the resu=
-lt
-> of Attrs::not(), or to restrict the result to publicly exposed attributes=
-?
+usb_driver_claim_interface() can be called on an interface that has not
+been registered yet. cdc_ncm does this for the data interface from the
+probe of the control interface. In that case it only sets dev->driver
+and leaves the bind to the later device_add() of that interface.
 
-Mmm I was wondering why `dma::Attrs` is not using `impl_flags`, and then
-realized it was introduced *before* `impl_flags`!
+device_add() ends in device_initial_probe(), which does nothing at all
+when drivers_autoprobe of the bus is 0. device_bind_driver() is then
+never called for the claimed interface: it has dev->driver set, but it
+is not on the klist of the driver and has no sysfs links. When the
+device is disconnected, cdc_ncm_unbind() releases the interface with
+usb_driver_release_interface(), klist_remove() is called for a
+knode_driver that was never added, and klist_put() dereferences the
+NULL n_klist.
 
-The correct fix IMHO would be to convert `Attrs` to use `impl_flags`.
-Now is the good time since it has no user AFAICT.
+Only root can write drivers_autoprobe, so this needs a privileged user
+who changes it while such a device is being probed. It is a crash, not
+a way to gain privileges, and syzbot reaches it with an emulated device.
 
-In case this is too much to backport in stable, we could also have a
-stable-specific fix that makes `Not` mask against `Attrs::ALL`, where
-`Attrs::ALL` is defined to be the combination of all the valid flags.
+A device that already has a driver was chosen explicitly, not matched by
+autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
+test dev->driver in device_initial_probe() for that: it is read without
+the device lock, and a concurrent manual bind through sysfs can set it
+and clear it again on a failed probe before __device_attach() takes the
+lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
+
+Always call __device_attach() instead. Give it a flags argument in place
+of the allow_async boolean, and let device_initial_probe() pass
+DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. __device_attach()
+then skips only the branch that looks for a driver, and does so under the
+device lock. A device that already has a driver is bound with
+device_bind_driver(), and a device without one still honours
+drivers_autoprobe.
+
+Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
+
+Notes:
+    Changes in v3 (Greg KH):
+     - No more boolean parameters. __device_attach() now takes a flags
+       argument, DEVICE_ATTACH_ASYNC replaces allow_async and
+       DEVICE_ATTACH_BOUND_ONLY replaces the new autoprobe bool. Callers read
+       as device_attach() -> __device_attach(dev, 0), and device_initial_probe()
+       sets DEVICE_ATTACH_BOUND_ONLY when drivers_autoprobe is 0. The logic is
+       the same as v2: the check is still made under the device lock, in the
+       branch that looks for a driver.
+     - Dropped Cc: stable. The commit message now says that only root can
+       change drivers_autoprobe, so this is a crash in a privileged corner
+       case and not a security issue. The Fixes tag is kept.
+    
+    Changes in v2 (sashiko review):
+     - v1 tested dev->driver in device_initial_probe() without the device
+       lock. A manual bind through sysfs can set dev->driver and clear it
+       again on a failed probe before __device_attach() takes the lock, and
+       __device_attach() would then autoprobe the device although the bus has
+       drivers_autoprobe == 0 (it is also an unlocked read of a WRITE_ONCE()
+       field). __device_attach() applies drivers_autoprobe under the device
+       lock, in the branch that scans the drivers.
+    
+    v2: https://lore.kernel.org/r/20261219174243.288845-1-vineet789thakran@gmail.com
+    v1: https://lore.kernel.org/r/20261219171711.234455-1-vineet789thakran@gmail.com
+    
+    Testing, QEMU arm64, KASAN, lockdep, next-20261211 base, v3 applied.
+    Everything ran on dummy_hcd with a software emulated device, no real
+    hardware, no other bus than USB and platform.
+    
+    A. The syzbot case (raw-gadget CDC MBIM emulation, drivers_autoprobe
+       written to 0 while the data interface is claimed but not registered):
+       - v3, 3 runs out of 3: no KASAN, no lockdep, no WARNING, no oops.
+         1-1:1.1 has a driver link to cdc_mbim and is listed by the driver,
+         "cdc_mbim bound devices: 1-1:1.0 1-1:1.1", and the disconnect is
+         clean.
+       - base (no fix), same test, 3 runs out of 3: KASAN null-ptr-deref in
+         cdc_ncm_unbind() on disconnect, 1-1:1.1 has no driver link.
+       - control, drivers_autoprobe left at 1, on v3: bound and clean, same as
+         before the patch.
+       - drivers_autoprobe = 0 before the device is connected, on v3: no
+         interface is bound (driver link NONE) and nothing crashes, same as
+         before the patch.
+    
+    B. The race that the sashiko review of v1 describes. There is no way to hit
+       it on stock code, the window is a few microseconds. So a TEST-ONLY
+       patch (not part of this series) widens it: bus_probe_device() sleeps
+       2 s for one platform device, and a test platform driver has a probe
+       that sleeps 5 s and fails with -ENODEV. The test writes 0 to
+       /sys/bus/platform/drivers_autoprobe, waits for the device, and does
+       "echo ptest > drivers/ptest/bind". The manual probe holds the device
+       lock and has dev->driver set when the delayed device_initial_probe()
+       runs, then fails and clears it. The number of probe calls is counted,
+       1 is correct.
+       - base (no fix):   1 probe
+       - v1:              2 probes, 3 runs out of 3, the second one is an
+                          autoprobe with drivers_autoprobe == 0
+       - v3:              1 probe, 3 runs out of 3
+    
+    The v3 runs use the same scripts and the same test-only patch as the
+    base, v1 and v2 runs, only the kernel under test changed. The base and v1
+    numbers above are from the earlier runs of these scripts.
+    
+    Not covered: KCSAN, other buses, real USB hardware.
+
+ drivers/base/dd.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+index 06ebe7ee8b8f3..94f8636b2512c 100644
+--- a/drivers/base/dd.c
++++ b/drivers/base/dd.c
+@@ -1099,7 +1099,10 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+ 	put_device(dev);
+ }
+ 
+-static int __device_attach(struct device *dev, bool allow_async)
++#define DEVICE_ATTACH_ASYNC		BIT(0)
++#define DEVICE_ATTACH_BOUND_ONLY	BIT(1)
++
++static int __device_attach(struct device *dev, unsigned int flags)
+ {
+ 	int ret = 0;
+ 	bool async = false;
+@@ -1119,10 +1122,10 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 			device_set_driver(dev, NULL);
+ 			ret = 0;
+ 		}
+-	} else {
++	} else if (!(flags & DEVICE_ATTACH_BOUND_ONLY)) {
+ 		struct device_attach_data data = {
+ 			.dev = dev,
+-			.check_async = allow_async,
++			.check_async = flags & DEVICE_ATTACH_ASYNC,
+ 			.want_async = false,
+ 		};
+ 
+@@ -1131,7 +1134,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 
+ 		ret = bus_for_each_drv(dev->bus, NULL, &data,
+ 					__device_attach_driver);
+-		if (!ret && allow_async && data.have_async) {
++		if (!ret && (flags & DEVICE_ATTACH_ASYNC) && data.have_async) {
+ 			/*
+ 			 * If we could not find appropriate driver
+ 			 * synchronously and we are allowed to do
+@@ -1175,23 +1178,25 @@ static int __device_attach(struct device *dev, bool allow_async)
+  */
+ int device_attach(struct device *dev)
+ {
+-	return __device_attach(dev, false);
++	return __device_attach(dev, 0);
+ }
+ EXPORT_SYMBOL_GPL(device_attach);
+ 
+ void device_initial_probe(struct device *dev)
+ {
+ 	struct subsys_private *sp = bus_to_subsys(dev->bus);
++	unsigned int flags = DEVICE_ATTACH_ASYNC;
+ 	int ret;
+ 
+ 	if (!sp)
+ 		return;
+ 
+-	if (sp->drivers_autoprobe) {
+-		ret = __device_attach(dev, true);
+-		if (ret == 2)
+-			__device_attach(dev, false);
+-	}
++	if (!sp->drivers_autoprobe)
++		flags |= DEVICE_ATTACH_BOUND_ONLY;
++
++	ret = __device_attach(dev, flags);
++	if (ret == 2)
++		__device_attach(dev, flags & ~DEVICE_ATTACH_ASYNC);
+ 
+ 	subsys_put(sp);
+ }
+-- 
+2.43.0
+
