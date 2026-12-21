@@ -1,82 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830880;
-	b=0aS/t+Bw+6/6EICmjx0Joe+D3bZYiIXwk2No370f0n6VM8duwcLrJM3ErpEvFyzNbJmY
-	 /RCxAUnnio5GcvKPiLm0H3wUBJ7ErogsIx7OheRIhC0X4bflgCWOJ54yQmY3Po9rkiglW
-	 5jXxp3NxDZG7NMTI1HWKpu+TBaYTPfYPBw7H1QfbtU3wxAIemD1R7xiA+u6LhaxZV+ySx
-	 fpmWcKfOiIB67xZZMsHkBUUslsroaPYuYwpVX+OEIhbewGFPKg8Xv2fYccM+/I/Iu7Xus
-	 BUa0umOoCbS4mAz1/8cAEzoBnPU3kVkeEBaMuPEee6fqtr0YlVy6a0sNgl3t5uguubA==
+	t=1797832744;
+	b=Y/6261ben+/LCsWVLkoquChzOibirGaSz16fdIIsBrJa2l8l3m/z9ajIEVudb1Mg9QT5
+	 r5Ej+dhN0EU6RP6DwMXdLfC1gjS47Ly5S2A9MQNhm2NfkChzfFhaDWejqQKvbk241oGB1
+	 5Ps78ub/rpd1cUdjyztDprWklOvpavTrWNkU704G7wZWRXguoTF4AW5We57Od9vxWGQ8G
+	 8cWE3cOJp9LqZ95SHcqkfomAN/h4PT4fwbzcHv46U5miJQRZ4A2/GTVlwUmBE+2OK6Zp+
+	 YKrUTlNFn44i2ddLCDmN86p1JaNa1IpOIa9Rpu5b1UXUqKhCJE/U6nVktkEnjPJPwNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830880;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EH04PgY/QMwFhIWJWJts6RyWpFwB1VJqSli/T8tYH+Q=;
-	b=vJilLyNe3ZsanoECgtivRRe+wJksaOgA0XnqZd9olktNBqTfzjZvmIJlSUDGiz9PgSSh
-	 YiCxCaB3/IVYXpwCHarcjol4quU8CTwzFJUZEfogeDZ7DokGL3sGuhaU0ZEuipnPWzFjg
-	 2kqGbR/BL54JXLkCoHu51fmt98mWunr1T08UMjbYVm9hZ2zhOKv1EdOijdjbKGkhhyl6S
-	 pfHBYnSbREL0N2GECJ8Z1VZXslshej04aAchiD4BnMzNS6E8bbP0RYCgKvHLljsaOtMlT
-	 kzHZC3VsdLR8rbssA3pQbOhqGUo8ZJIa+PyYEFK2IkJdIO3KaUAAQnDJIccWoJ8+CfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
+	b=mAsASICBFo9zuksVYT3IamJrQ/QIzhwizSXTtKRLFhDCuTi/Zv7Ga2y78irKtmDhapIj
+	 irFHL7z9BNI4nvimHft2An0e3ZTZVQUuE/9uUrstE7/WPwcTFXrmml68oLqlyq+bT+P7E
+	 14uRauXJjrOvGj4mbONyWRafC2j7OcNAiIaWK9fbU48SLoBqXQCluumS565x4Gw4XWeTE
+	 xpDfp4/U7SVxy36hrwqjCg/gkuK3DegKQZBpOpRYcbvW2TIZXEYmdQm33CG0BFsV9SOB6
+	 EI3goyA37aMWlZ6K/Evb+PGq7JKpDlczB+hxbLmFe9K9kVUp/4bgDl/Xmi00nlqe6+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lbGaU18b;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4vcPCiC;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC66606A31A
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 05:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EC66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B47606A334
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 05:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B47606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lbGaU18b
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50Ec13096302;
-	Mon, 21 Dec 2026 05:27:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=EH04Pg
-	Y/QMwFhIWJWJts6RyWpFwB1VJqSli/T8tYH+Q=; b=lbGaU18baZpyVIBDf5lLa9
-	f+kSx3wSgCUi4rb6bulNkuoyWbd41/MGDugNF4YaoW7QsWhs/yub/a9SgbusaGHp
-	umkLYMWl2EU+O2XzpBIk3Cf0L/ysFV3NxMDDqF/eeSjnJUrPz4WJ2uSKQyUiVMWW
-	T0QErTN1KwAFA4ouWxMM015JUJHgafqnsNNnqPTmtY/QzX6zM3PskYneNcNjj0rC
-	nzrOm82be4fs6wjL5piom1iFUzs1lY1SuRL0cAJSDbi/TJnw1aPW98DOpSw+uERi
-	nhsjK19TeNKBbTiiIZ6fQsPiPn7YJnanZ8EnBfjjnW2taRwOyagrDNMkzj+pPOrw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkpky894-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 05:27:30 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4agfC2769179;
-	Mon, 21 Dec 2026 05:27:29 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pupc9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 05:27:29 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL5RPXl38928730
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 05:27:25 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8FD5420043;
-	Mon, 21 Dec 2026 05:27:25 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 331E420040;
-	Mon, 21 Dec 2026 05:27:09 +0000 (GMT)
-Received: from [9.124.211.236] (unknown [9.124.211.236])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 05:27:08 +0000 (GMT)
-Message-ID: <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
-Date: Mon, 21 Dec 2026 10:57:08 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4vcPCiC
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab8092b33so1176389eec.1
+        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 21:59:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797832743; x=1798437543; darn=lists.linux.dev;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
+        b=D4vcPCiCB8JIN4W7p4H/op4G9bQDpW1/jEElwx0vJxqx7HWWzljODJc9WTxdAm/jQv
+         tMlUelLkCDKgqoOzrfdvf83uVt+kW+ZQNafhBLiIOR4o8rL66WX42Ec4BwSLEXPvYeQX
+         vPB4pyMD1OXBohcIf+ZC3ZT10+h2FoCgUsUNngDxnGj4ubSLIOfSvO0HIR5TWFePxutO
+         iFYsejsxiCgVawD+AjX9eS+boXjZY7+L5rdcnZvWeJUvIP9hTPWIhkNagjEzdIiUCJSA
+         0Hi+DRwWiiwJuSsjB5vXE7V/r1LAu5upU9q7BkhMtAc7iMRPfpKmsgllQdFE+rMV2HND
+         xFgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797832743; x=1798437543;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
+        b=jt8wrp5/Gr+CRbUR0bwOpUWNDVLAu0iizw6/ab+qKLaUvXO/6woiI5y9sM9WKCAw+j
+         y7zvEvRHRN3Tyknxqi+O9doxYxE7JsEN9BKNoAi3ZA/HPzujJEMxSMec/utB7DP9NvrE
+         HW3byLV36EUt3vZcCpwMf/3f1TDw+9CVBcvvpFnGHB1nq/YpYCwx2YL72umdbjlOqvhr
+         mkM9L7hyCuFVQLf2JVIk+iMjxfWfDStHWcje0naNR/D3HbGzCndoS2hm8PLg2FVpQ2Zz
+         DsB7MT1gWDvncRzJJMWjGi3YxbvExGO3C2fZP1bPFlg3vr1Y0WwURj2BGB7M7jNOAiM4
+         RgIw==
+X-Forwarded-Encrypted: i=1; AL+hErEYediDiIJqPPZqd7x/V+wWlab5iRRDbCUgObum479DG3JDwpLUu67kaHN9DthBdbo5ADyWBblrjB4u+g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGqSo9Lr9wMRg/thZQ+72xVaEAyBwNaJff+jHxr+FmFs32Yd8mI
+	Sp6mvFi+MejD6czsUS0HljHl5QhMzhU5plQmYThfBWrerSN35NXYv+t7
+X-Gm-Gg: AZFdTZdZQSOI+MMjbr8bMTSHiFNMvbtQ70d+tQqS8wx3Dxe4KyTNnwPTlJdtPfH4gSm
+	ngZcQbxTFYlACRgOoupKLazmnyrb9eS9g2nbMWAcKVOvIIImmwZkltRQTTOd0eWsrCRQG7j3Gxc
+	AokDSE043w0sb8++/QYJWnzzuGeJxLv07h7mfJprmRbHfFnqcjYKWUiT01Vu7MJx1gdnKpn4d6o
+	9fFlk+9KoREbbL1UT0pYvcY41/vl7ROlN7t7C20NYOHx8ySZXIGaq6LIqaj8rbYQHyNRueuTrCU
+	FN+vJGsvwiPeY46B4Q5u5/NfdBx6useCNz2iOgw6ilSB6ljiIBePlah5ZMN4CWVV0TBD+aughQu
+	w2nTlQUJTwOS6jKVjvMihSm9az91t9iKoq11/Jvwu13Kcj5JT/tRCD9j5d4TNoeUChoSoELvFaF
+	sP59WnvZN0cYtcVv4bsmxyetgkAZ/RgTjU0g8l3YPVChgrPTuUJRAqN1mqSg3pZY2hZd5tQZhuG
+	kxrZzMEXFWPLXwm+IhjHn8bqwhQiL1AUxTjXxkL6HBb6rbIKcrm3ohWfPSGiU7WVsyV42h2WI4B
+	uIzM/lbcBDewajLEx7TADlJt7lCAEodoxKdVqFOnxUIFGQd/k8DoQt0WEYH1z3cZCz7lCqnjk3r
+	IuiLuVbMTPZXnZb3ptdAvftGiZxVpa9CR78MK
+X-Received: by 2002:a05:701a:6999:20b0:1c4:eeca:e052 with SMTP id a92af1059eb24-1c4eecae12bmr2449955c88.8.1797832742674;
+        Sun, 20 Dec 2026 21:59:02 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm20814952c88.3.2026.12.20.21.59.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 21:59:02 -0800 (PST)
+Date: Sun, 20 Dec 2026 21:59:01 -0800
+Message-ID: <dd4b40fd5c64af616ae3fa6a70a71e71@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Pufan Jin <cyan2254650260@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Doug Berger <opendmb@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Vladimir Zapolskiy <vz@mleia.com>,
+	Yixun Lan <dlan@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	linux-gpio@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/9] software node: return stored argument count when nargs is 0
+In-Reply-To: <20261220101410.70485-2-cyan2254650260@gmail.com>
+References: <20261220101410.70485-1-cyan2254650260@gmail.com> <20261220101410.70485-2-cyan2254650260@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,199 +115,53 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Erhard Furtner <erhard_f@mailbox.org>, Matt Turner <mattst88@gmail.com>,
-        Christian Zigotzky <chzigotzky@xenosoft.de>,
-        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
-        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
-        chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
-        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
-        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
-        kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
-        samir@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
- <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
- <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
-Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfXxhGxqBLUGYUf
- Hop73zpOJeOkol7xS2gRyYaXrEHw5pjelZX7Di7r3OxBDyQS/iY7QxdhW6rTno3KT34wO6c65AL
- 35KEuILq/iZZ3nvl9Mfeb6h8lzQxXK8cQjuCe+pzA8Umn3H8I0iPPPONtWl2zjqN51WKggMbPVz
- SVSi6WV9AB1nBfez1WtQZBAHlyrfos6VIxpil1lU7KlhJGJLI6GlM5iNdY7LpShviuLGBT9gskt
- RVdmjqEsa3JtCnjIqCeDIFPEHYBJYTMDs5ixs4iGXkMNxJ5I0EMf4WsHkUvbF515RGYKkhHYjKF
- mfm+lHs5FCURXe6NJIknzvDZ8gT13JDA6loXeajwX94HeuTNOGkuEABNg62ijxTFnoJ4gMJ4Qdl
- tTUuV70cox+VjcLLnnDIS4XEfKhRSqht3MAZG2lPJ5/34V8cEsMduaFj5zoieZx/KzZwAySRbgL
- SUj4DnY+7BBntGe7zww==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMyBTYWx0ZWRfX8xU5eRNBPdq9
- 67jJyWiDHkY6WapJqB/V6gmCCktkwx8ghmAiQeJX3WbZTnfUQkwBmOgwIh+ZVdR18dQd2VgO5tf
- LRWv8BbwgsOf2dmRZN+D8pr6ZtmrVwg=
-X-Proofpoint-GUID: BbUi9YzaCy80BTCJUJnLZ8bfFqcva7_Z
-X-Authority-Analysis: v=2.4 cv=fphJ914f c=1 sm=1 tr=0 ts=6b28b8c3 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=dWhxD-HpUao1Cyyjin4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: GzDlbM3L4BVE2w8hjznKMy-xSxVqgqs2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 malwarescore=0 adultscore=0 impostorscore=0 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210013
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Hi Erhard. Thanks for testing.
-
-On 12/21/26 4:21 AM, Erhard Furtner wrote:
-> On 12/17/26 07:03, Shrikanth Hegde wrote:
->> Hi Matt, Thanks for trying it. Appreciated!
->>
->> On 12/15/26 1:00 AM, Matt Turner wrote:
->>> On Mon, Dec 14, 2026 at 5:44 AM Shrikanth Hegde <sshegde@linux.ibm.com> wrote:
->>>> Please test this series on other PowerPC platforms, particularly those
->>>> with different device-tree cache descriptions.
-> 
-> I tested the v4 series on top of v7.4 on my PowerMac G4 DP:
-> 
->   # lscpu
-> Architecture:          ppc
->    CPU op-mode(s):      32-bit
->    Byte Order:          Big Endian
-> CPU(s):                2
->    On-line CPU(s) list: 0,1
-> Model name:            7455, altivec supported
->    Model:               3.3 (pvr 8001 0303)
->    Thread(s) per core:  1
->    Core(s) per socket:  1
->    Socket(s):           2
->    BogoMIPS:            83.78
-> Caches (sum of all):
->    L1d:                 64 KiB (2 instances)
->    L1i:                 64 KiB (2 instances)
->    L2:                  512 KiB (2 instances)
->    L3:                  4 MiB (2 instances)
-> 
-> The script shows FAILED with following output:
-
-Script was written for powerVM. It may need more modification for
-PowerNV. As jirka mentioned ways_of_associativity might be populated
-as 0 in addition.
-
-> 
->   # ./validate-cacheinfo.sh compare before after
-> 
-> Comparing cache sysfs values excluding id and uevent...
-> cache sysfs values excluding id and uevent: PASS
-
-This is a good indicator that values are same.
-
-> 
-> Comparing CPU online mask...
-> CPU online mask: PASS
-> 
-> Comparing CPU offline mask...
-> CPU offline mask: PASS
-> 
-> Comparing CPU possible mask...
-> CPU possible mask: PASS
-> 
-> Comparing CPU present mask...
-> CPU present mask: PASS
-> 
-> Comparing lscpu topology without cache IDs...
-> lscpu topology without cache IDs: PASS
-> 
-> Expected generic-cacheinfo additions:
->    Before IDs:     0
->    After IDs:      4
->    Before uevents: 0
->    After uevents:  8
-> 
-> Cache IDs exposed by generic cacheinfo:
-> CPU  INDEX   ID
-> 0    index2  0
-> 0    index3  0
-> 1    index2  1
-> 1    index3  1
-> 
-> Validating generic cache IDs...
-> ERROR: cpu0/index0 has no shared_cpu_list
-> ERROR: cpu0/index1 has no shared_cpu_list
-> ERROR: cpu1/index0 has no shared_cpu_list
-> ERROR: cpu1/index1 has no shared_cpu_list
-> Cache ID validation: FAILED
-
-> Informational files for manual inspection:
->    before/lscpu-cache.txt
->    after/lscpu-cache.txt
->    before/lscpu-extended.txt
->    after/lscpu-extended.txt
-> 
-> The lscpu CACHE column may legitimately change from contiguous
-> userspace-generated values to sparse kernel-provided cache IDs.
-> 
-> The new id and uevent files are treated as expected ABI additions
-> and are excluded from the compatibility diff.
-> 
-> Overall result: FAILED
->   # cat before/lscpu-cache.txt
-> NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-> L1d       32K      64K    8 Data            1  128                      32
-> L1i       32K      64K    8 Instruction     1  128                      32
-> L2       256K     512K    8 Unified         2  512                      64
-> L3         2M       4M    8 Unified         3 2048                     128
->   # cat after/lscpu-cache.txt
-> NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
-> L1d       32K      64K    8 Data            1  128                      32
-> L1i       32K      64K    8 Instruction     1  128                      32
-> L2       256K     512K    8 Unified         2  512                      64
-> L3         2M       4M    8 Unified         3 2048                     128
-> # cat before/lscpu-extended.txt
-> CPU CORE SOCKET NODE L1d:L1i:L2:L3
->    0    0      0    - 0:0:0:0
->    1    1      1    - 1:1:1:1
->   # cat after/lscpu-extended.txt
-> CPU CORE SOCKET NODE L1d:L1i:L2:L3
->    0    0      0    - 0:0:0:0
->    1    1      1    - 1:1:1:1
+On Sun, Dec 20, 2026 at 06:14:02PM +0800, Pufan Jin wrote:
+> struct software_node_ref_args stores the argument count in ref->nargs,
+> but software_node_get_reference_args() ignores ref->nargs and always
+> uses the caller-supplied nargs when nargs_prop is NULL.
 >
+> This prevents callers such as gpiolib-swnode from distinguishing
+> references with different argument counts, such as 2-cell (offset,
+> flags) and 3-cell (bank, offset, flags) GPIO references, without
+> querying a provider property like "#gpio-cells".
+>
+> When nargs_prop is NULL and nargs is 0, use ref->nargs in
+> software_node_get_reference_args(). Existing callers passing a non-zero
+> nargs or referencing zero-argument entries keep their current behavior.
+> Add a KUnit check in property-entry-test.c.
+>
+> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+...
+> diff --git a/drivers/base/swnode.c b/drivers/base/swnode.c
+> index cf495e67f0..99281e2d34 100644
+> --- a/drivers/base/swnode.c
+> +++ b/drivers/base/swnode.c
+> @@ -571,6 +571,8 @@ software_node_get_reference_args(const struct fwnode_handle *fwnode,
+>  			return error;
+>  
+>  		nargs = nargs_prop_val;
+> +	} else if (!nargs) {
+> +		nargs = ref->nargs;
+>  	}
+>  
+>  	if (nargs > NR_FWNODE_REFERENCE_ARGS)
 
-This is also a good indicator that values are same.
+I agree with the bot here. Overloading nargs == 0 makes
+fwnode_property_get_reference_args() behave differently for software
+nodes than for OF and ACPI, which return 0 arguments. It also forces
+patch 4 to call fwnode_call_int_op() directly instead of using a public
+helper.
 
-  
->> So far, we haven't seen split L2 caches, Which sashiko was quite
->> confident of.
->>
->> Let me cc few mores folks in MAINTAINERS file and ones i see may have
->> a different platform. Apologies in case i have missed anyone.
->>
->> Feel free to shout at me if it breaks your system.
->>
->> If i don't hear from anyone about split L2/L3 cache, i  plan to drop
->> PATCH 4 "cacheinfo: Support higher level split caches"
-> 
-> Also tested the series with patch 4 reverted and the G4 still boots.
-> 
+I think it would be cleaner to export a dedicated
+software_node_get_reference_args() helper that uses ref->nargs directly
+without falling back to fwnode->secondary, leaving
+fwnode_property_get_reference_args() alone.
 
-Good to know. So far, no split L2/L3 caches in field. Will wait until next year.
+Thanks.
 
-> Regards,
-> Erhard
-
-Happy holidays!!
-
+-- 
+Dmitry
