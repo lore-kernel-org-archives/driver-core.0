@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832744;
-	b=Y/6261ben+/LCsWVLkoquChzOibirGaSz16fdIIsBrJa2l8l3m/z9ajIEVudb1Mg9QT5
-	 r5Ej+dhN0EU6RP6DwMXdLfC1gjS47Ly5S2A9MQNhm2NfkChzfFhaDWejqQKvbk241oGB1
-	 5Ps78ub/rpd1cUdjyztDprWklOvpavTrWNkU704G7wZWRXguoTF4AW5We57Od9vxWGQ8G
-	 8cWE3cOJp9LqZ95SHcqkfomAN/h4PT4fwbzcHv46U5miJQRZ4A2/GTVlwUmBE+2OK6Zp+
-	 YKrUTlNFn44i2ddLCDmN86p1JaNa1IpOIa9Rpu5b1UXUqKhCJE/U6nVktkEnjPJPwNg==
+	t=1797832980;
+	b=V+9u53BBxdP3TIOeVNmqW/Geb9nmA3UwAgo7vhS3pQQgVAXuGklUkJabCADrxiIsKasE
+	 bl1Zowd3NzlmAi75GmJQtrpVQjgix1YIeTkoOq3oYlFWUpXTgsGyBxIPgnSL/7I+mJupN
+	 IxovFJ2wBeO0YtOS1XxlPe2y+GvOK8l8vodNWybPMlOcPZmTxkrGCGPsF+a8QZZuwvYK6
+	 sUZO3goRMD8VQWWDoJm7Xw0cfusqTCceIM6xCe67XA2O4Si/x8RpWa2fWgzDr2PL9yC+l
+	 uuB9/Utx4l7bMWHcdmYZ9GvhnvQdbzw6T8TSyAnXODB9Gp4Jj5BbeLKjsb9L0gOuO4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Content-Disposition;
-	bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
-	b=mAsASICBFo9zuksVYT3IamJrQ/QIzhwizSXTtKRLFhDCuTi/Zv7Ga2y78irKtmDhapIj
-	 irFHL7z9BNI4nvimHft2An0e3ZTZVQUuE/9uUrstE7/WPwcTFXrmml68oLqlyq+bT+P7E
-	 14uRauXJjrOvGj4mbONyWRafC2j7OcNAiIaWK9fbU48SLoBqXQCluumS565x4Gw4XWeTE
-	 xpDfp4/U7SVxy36hrwqjCg/gkuK3DegKQZBpOpRYcbvW2TIZXEYmdQm33CG0BFsV9SOB6
-	 EI3goyA37aMWlZ6K/Evb+PGq7JKpDlczB+hxbLmFe9K9kVUp/4bgDl/Xmi00nlqe6+g==
+	bh=hN3kXwKDdN49mEJpr5RUgg9awtsd7Z1RKpDM3oBuStk=;
+	b=FZN88jb9f+RrTI63oU7GF7Meho1EOs193NedcvkMdUVWoaSE49OWZHYHg45ktPnuViQX
+	 8b+1nYcz60f2vMbUpvZ+yEBvPgqLUJ5ZsD0+iT361GeyxLrDujDG9ncc5xJkTna1xYX9S
+	 3IxY/pDeQiDriBAm8lPISBH4vnsfokOuqZ/4sI5V7oGUzs7tQsmVr3zagN/dRcaQ4qrTy
+	 2JQ0OlXpaRxvgqO7/6WJb/Q2xilgSmuV0T87BdNCMOs9s5vQctw46+MyLg/nWE8SO8rJA
+	 jGTmzoFCSrTOkouXbznFCvNhxXY2Cja1UKEKCqDtt3nPNLToTSNox3P9Lol5WXcOu2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4vcPCiC;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6LmK0kv;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B47606A334
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 05:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B47606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C62606A334
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 06:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C62606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4vcPCiC
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab8092b33so1176389eec.1
-        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 21:59:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6LmK0kv
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso6635177c88.0
+        for <driver-core@lists.linux.dev>; Sun, 20 Dec 2026 22:03:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832743; x=1798437543; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797832979; x=1798437779; darn=lists.linux.dev;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
-        b=D4vcPCiCB8JIN4W7p4H/op4G9bQDpW1/jEElwx0vJxqx7HWWzljODJc9WTxdAm/jQv
-         tMlUelLkCDKgqoOzrfdvf83uVt+kW+ZQNafhBLiIOR4o8rL66WX42Ec4BwSLEXPvYeQX
-         vPB4pyMD1OXBohcIf+ZC3ZT10+h2FoCgUsUNngDxnGj4ubSLIOfSvO0HIR5TWFePxutO
-         iFYsejsxiCgVawD+AjX9eS+boXjZY7+L5rdcnZvWeJUvIP9hTPWIhkNagjEzdIiUCJSA
-         0Hi+DRwWiiwJuSsjB5vXE7V/r1LAu5upU9q7BkhMtAc7iMRPfpKmsgllQdFE+rMV2HND
-         xFgA==
+        bh=hN3kXwKDdN49mEJpr5RUgg9awtsd7Z1RKpDM3oBuStk=;
+        b=u6LmK0kvWdsjIrT3sEEB/20aYvDWCwWaHhc/2hUjVnHZqBpMf99ybU2tJ7/xQFYMNO
+         cKIw+cVPm1oXvbjX+nXDZbCQrpFfFYBhreEMvS0H7fBnFs/9J4XSI2s4lNh7t8I4wCdJ
+         yj+Z2wg0CnSfx16kmRvCqC3x9dRLrFViBURT5qgDnEbjT8cLjG2LEvObscrjt7I+1s8s
+         K8LaX+tsuFZ8O9xphcvQUTbIf9ApkCFv049s/ORP4G1FxNJobqSf/RVYhQlKoR/cH5YE
+         +pvPmAXIIkbPHvGLV1xBXGIUD7Yhcj/0TD4O604fQbhe+LxWehx3QM8pwP8n2rm92sLz
+         YgNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832743; x=1798437543;
+        d=1e100.net; s=20260707; t=1797832979; x=1798437779;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=6aeQYZ+O/pmyJyP1i8E/mKhoKdetwiNlfjZ48Q83jt8=;
-        b=jt8wrp5/Gr+CRbUR0bwOpUWNDVLAu0iizw6/ab+qKLaUvXO/6woiI5y9sM9WKCAw+j
-         y7zvEvRHRN3Tyknxqi+O9doxYxE7JsEN9BKNoAi3ZA/HPzujJEMxSMec/utB7DP9NvrE
-         HW3byLV36EUt3vZcCpwMf/3f1TDw+9CVBcvvpFnGHB1nq/YpYCwx2YL72umdbjlOqvhr
-         mkM9L7hyCuFVQLf2JVIk+iMjxfWfDStHWcje0naNR/D3HbGzCndoS2hm8PLg2FVpQ2Zz
-         DsB7MT1gWDvncRzJJMWjGi3YxbvExGO3C2fZP1bPFlg3vr1Y0WwURj2BGB7M7jNOAiM4
-         RgIw==
-X-Forwarded-Encrypted: i=1; AL+hErEYediDiIJqPPZqd7x/V+wWlab5iRRDbCUgObum479DG3JDwpLUu67kaHN9DthBdbo5ADyWBblrjB4u+g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGqSo9Lr9wMRg/thZQ+72xVaEAyBwNaJff+jHxr+FmFs32Yd8mI
-	Sp6mvFi+MejD6czsUS0HljHl5QhMzhU5plQmYThfBWrerSN35NXYv+t7
-X-Gm-Gg: AZFdTZdZQSOI+MMjbr8bMTSHiFNMvbtQ70d+tQqS8wx3Dxe4KyTNnwPTlJdtPfH4gSm
-	ngZcQbxTFYlACRgOoupKLazmnyrb9eS9g2nbMWAcKVOvIIImmwZkltRQTTOd0eWsrCRQG7j3Gxc
-	AokDSE043w0sb8++/QYJWnzzuGeJxLv07h7mfJprmRbHfFnqcjYKWUiT01Vu7MJx1gdnKpn4d6o
-	9fFlk+9KoREbbL1UT0pYvcY41/vl7ROlN7t7C20NYOHx8ySZXIGaq6LIqaj8rbYQHyNRueuTrCU
-	FN+vJGsvwiPeY46B4Q5u5/NfdBx6useCNz2iOgw6ilSB6ljiIBePlah5ZMN4CWVV0TBD+aughQu
-	w2nTlQUJTwOS6jKVjvMihSm9az91t9iKoq11/Jvwu13Kcj5JT/tRCD9j5d4TNoeUChoSoELvFaF
-	sP59WnvZN0cYtcVv4bsmxyetgkAZ/RgTjU0g8l3YPVChgrPTuUJRAqN1mqSg3pZY2hZd5tQZhuG
-	kxrZzMEXFWPLXwm+IhjHn8bqwhQiL1AUxTjXxkL6HBb6rbIKcrm3ohWfPSGiU7WVsyV42h2WI4B
-	uIzM/lbcBDewajLEx7TADlJt7lCAEodoxKdVqFOnxUIFGQd/k8DoQt0WEYH1z3cZCz7lCqnjk3r
-	IuiLuVbMTPZXnZb3ptdAvftGiZxVpa9CR78MK
-X-Received: by 2002:a05:701a:6999:20b0:1c4:eeca:e052 with SMTP id a92af1059eb24-1c4eecae12bmr2449955c88.8.1797832742674;
-        Sun, 20 Dec 2026 21:59:02 -0800 (PST)
+        bh=hN3kXwKDdN49mEJpr5RUgg9awtsd7Z1RKpDM3oBuStk=;
+        b=nxslnrmEOuE54/az+F8TeppoatnOV37QmsPncm8WIJtvi5V/idDI3dXYTZLELwqFd9
+         6Gs2dRBPh8QkKp6lrRM15theaDe2sjMg3d2V3D6XiBzwaCFxDoYhCwn7FV1z/9tp8U8r
+         qJwbFf7FvvMGws/wS1MDz3yFhEGhN5ETPZShgkTpHYwjI6yY1KFnHiw+QHYD6JjoEmOt
+         Gf+enrW3/mlYcebMwFAdmBzA1iVw27Ds9uPw7WAgaxJUqvWH5ioPejzSIWXsBtKIM3K4
+         2TR7lAAcveElGLXEwWtyiS7167C1HmSzj3wr5gHV2mQtKbHriSd633ToYf7LyQUD6r0G
+         6Atg==
+X-Forwarded-Encrypted: i=1; AL+hErFPd/RbvRKPiacSYk32+3U/+G/5qE0OzNVXNHqetko81gQzRuDWOG+cakpafRAqWnuTER0DZcpVv3LIUA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG3IlQJ6uwscxm/M/CfT45lQ5gtPFM41c2MCt9UEdsafJm7b8WR
+	nPeNRwAuW4QivjlUyrq5myj6I+SfSMPoyeEYeJU80/PUmZG5MwktMxIW
+X-Gm-Gg: AZFdTZd8uevnxQzkjtyaGMlY86g08owdiIys7cXSmdcD9Q+wRvl3p7h1OVtbit9Cq6z
+	I09zQEuJWxvXWiA1ToEyXewL4tlnTgGM/n9HnnfqSLdbvcw3mKDSA2ly+aiF8Q890J1K7511giH
+	GgFCiRmBEVcg+6HLKzYZhQnt5nxSE0R+cSykNPALW0ptmkNKo/oo1ajkqVEkg+dvz4Rv5EM8yRn
+	DJDM5XgD9QLRxwvKpQaPsbPRS6pNm5uWLtOuZ2LhHIye2sLWsmH2syJlRfEA4ewT+Bo5n4GPrnb
+	yt2m7SUtN/bvJ8XKf8r8jUopysi46qsV7+6uHNRUdZh8m7qcBEWOd5TDCB3esPhV0rsMEwiKik2
+	JnmSX9Z1VdJ9A0UxlgcSEgabcEAzk5gBai2UpBtm/sLbLYh2BvPOefBojNFcplz4ayzk6vT7bUg
+	aSbduzvpRImMc7j95NMfB0AzvpvySe3rNUPBrTjB/Ehbi9YtAiA/8KCOr0hFP4FpfCnsgKumBCT
+	/3SXwQPv5ZQJXqG+Vdmtu+edFXeULeLf/dSDF6Bp0kzz1NIPRddT2imSIBOBgxx923vjKGwenh1
+	zZgw71KFRFpTMwPfaVN8SoPK7wQtTyXTSMQzrHlrmNR62VM0bTtPDq+WphgLgr40IimzLsZNg7B
+	uhfVPjTTaN6I01Xk=
+X-Received: by 2002:a05:701a:cb90:10b0:1b3:a927:f17a with SMTP id a92af1059eb24-1c14dd4c74amr5731751c88.5.1797832979449;
+        Sun, 20 Dec 2026 22:02:59 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm20814952c88.3.2026.12.20.21.59.02
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm20645546c88.13.2026.12.20.22.02.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:59:02 -0800 (PST)
-Date: Sun, 20 Dec 2026 21:59:01 -0800
-Message-ID: <dd4b40fd5c64af616ae3fa6a70a71e71@gmail.com>
+        Sun, 20 Dec 2026 22:02:59 -0800 (PST)
+Date: Sun, 20 Dec 2026 22:02:58 -0800
+Message-ID: <e609899fafea2bcb4ee5da6bfbd8f57e@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: Pufan Jin <cyan2254650260@gmail.com>
 Cc: Bartosz Golaszewski <brgl@kernel.org>,
@@ -103,9 +103,9 @@ Cc: Bartosz Golaszewski <brgl@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/9] software node: return stored argument count when nargs is 0
-In-Reply-To: <20261220101410.70485-2-cyan2254650260@gmail.com>
-References: <20261220101410.70485-1-cyan2254650260@gmail.com> <20261220101410.70485-2-cyan2254650260@gmail.com>
+Subject: Re: [PATCH v4 2/9] gpiolib: add explicit bank ID to gpio_chip and gpio_device
+In-Reply-To: <20261220101410.70485-3-cyan2254650260@gmail.com>
+References: <20261220101410.70485-1-cyan2254650260@gmail.com> <20261220101410.70485-3-cyan2254650260@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -119,47 +119,49 @@ Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-On Sun, Dec 20, 2026 at 06:14:02PM +0800, Pufan Jin wrote:
-> struct software_node_ref_args stores the argument count in ref->nargs,
-> but software_node_get_reference_args() ignores ref->nargs and always
-> uses the caller-supplied nargs when nargs_prop is NULL.
->
-> This prevents callers such as gpiolib-swnode from distinguishing
-> references with different argument counts, such as 2-cell (offset,
-> flags) and 3-cell (bank, offset, flags) GPIO references, without
-> querying a provider property like "#gpio-cells".
->
-> When nargs_prop is NULL and nargs is 0, use ref->nargs in
-> software_node_get_reference_args(). Existing callers passing a non-zero
-> nargs or referencing zero-argument entries keep their current behavior.
-> Add a KUnit check in property-entry-test.c.
->
-> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+On Sun, Dec 20, 2026 at 06:14:03PM +0800, Pufan Jin wrote:
+> +int gpio_device_get_bank_id(struct gpio_device *gdev)
+> +{
+> +	return gdev->has_bank_id ? gdev->bank_id : -ENOENT;
+> +}
+> +EXPORT_SYMBOL_GPL(gpio_device_get_bank_id);
+
+Instead of exporting gpio_device_get_bank_id() and having reset/core.c
+open-code the 2-cell vs 3-cell SOFTWARE_NODE_REFERENCE() branching and
+reach into parent->fwnode, I think gpiolib should export a helper like
+gpio_device_init_swnode_ref() to build the software_node_ref_args. That
+keeps the encoding in one place if other callers need it later.
+
 ...
-> diff --git a/drivers/base/swnode.c b/drivers/base/swnode.c
-> index cf495e67f0..99281e2d34 100644
-> --- a/drivers/base/swnode.c
-> +++ b/drivers/base/swnode.c
-> @@ -571,6 +571,8 @@ software_node_get_reference_args(const struct fwnode_handle *fwnode,
->  			return error;
->  
->  		nargs = nargs_prop_val;
-> +	} else if (!nargs) {
-> +		nargs = ref->nargs;
+> @@ -1254,6 +1271,8 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
 >  	}
 >  
->  	if (nargs > NR_FWNODE_REFERENCE_ARGS)
+>  	gdev->can_sleep = gc->can_sleep;
+> +	gdev->bank_id = gc->bank_id;
+> +	gdev->has_bank_id = gc->has_bank_id;
 
-I agree with the bot here. Overloading nargs == 0 makes
-fwnode_property_get_reference_args() behave differently for software
-nodes than for OF and ACPI, which return 0 arguments. It also forces
-patch 4 to call fwnode_call_int_op() directly instead of using a public
-helper.
+Once the existing multi-bank drivers are converted, it would also be
+good to warn when adding a chip if another gpio_device already uses the
+same fwnode without distinct bank IDs, so new multi-bank drivers do not
+silently break lookups.
 
-I think it would be cleaner to export a dedicated
-software_node_get_reference_args() helper that uses ref->nargs directly
-without falling back to fwnode->secondary, leaving
-fwnode_property_get_reference_args() alone.
+...
+> +static int gpio_chip_match_by_fwnode_and_bank(struct gpio_chip *gc,
+> +					      const void *data)
+> +{
+> +	const struct gpio_fwnode_bank_match *m = data;
+> +
+> +	if (!gc->gpiodev->has_bank_id || gc->gpiodev->bank_id != m->bank_id)
+> +		return 0;
+> +
+> +	return gpio_chip_match_by_fwnode(gc, m->fwnode);
+> +}
+
+If the finder takes has_bank_id alongside bank_id and returns
+ERR_PTR(-EINVAL) when a chip exists for fwnode with a mismatched
+has_bank_id, gpiolib-swnode can reject both 2-cell-to-banked and
+3-cell-to-unbanked mismatches directly instead of silently matching
+bank 0 or deferring forever (see patch 4).
 
 Thanks.
 
