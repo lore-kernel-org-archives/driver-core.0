@@ -1,92 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797894653;
-	b=kDN/ax1RumwBQ0xVoqj4rXY98EETlu+OeOz1isURF5ClZALpK5ouTuoupWX7QlUjI7yN
-	 N68BifkA//q2kqmkk5PCxOFcTKTAy/wsq9OQS+k/bBG9kQXfiIHuHiMFPMWy+o9pvis6a
-	 ieEERQVnOEH8+vSt3L93fjvsyLgqlw+9nT/hQkOSNxd1BC9r5zRrmT8L04OZRLEt/Z9g6
-	 pEZGo7EqmUs19fKYiJzeBq23morejO60AyPMEmqBDy175nc7uIr21tPwo+tu4zf66kEcg
-	 onyJSSI/y2fR/tCvMrnfvx4LoENEMUmnzgIN+tHc8VOorPOjJOMXT77bfrLkJSzzpcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797894653;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Cc:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-	b=whKbCsLdg1zF9/S9dryeMoEiJbk9VOOwZ2IWX9ILUkoxSPZJkTFCrHqL0Sv3QGWkoKsN
-	 avfitOGcdI0Hu7YScUupHUKZ+FGRhyIDqUv/wyZsFez877dey/BDzO01PCM4Nx9xdNxGU
-	 cT0QIUG//Ou6xE7pLDBoUUQEVobiv04AXQtgVphIiJZyQy6Rr3o8EY49XW/HWjNIVeLjk
-	 DjBDBX57/2GZ1I2Ai/mwzW4QElLbIGh/0ztIuOUzkQ8S5OC+p6vTVu+8xLFUBu2KLCxOr
-	 mY8oXtW5+FuVcoLwAfR7dr158fSyoy6UeWg+8Pb/hfdQDu9UDZ4jdKhZsa9ovJvDalQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E;
-	arc=none smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797894676;
+	b=RLveKGt/ueUHab9uGSNSBCU16tX6/wssdDLOf1mVM4+cMGe2XNct/KRkwvjNLQXFVZ8I
+	 rqQqrvFdtw89qMQ6I49vrKXuqFvdiD3VZBTcfqu1P31Hq8Xqn8YX3Sua/nU6tDuU0dcog
+	 WPTedLtOnxevSq2y+AB9L6iftvpH/RjfW4IVryYknbqxUfuvOEdD4vdqOj7UarN368yNl
+	 PsHgTbRnICLcGpL6BsKVkd5eiyuBrdIj/bSvhNpq3WMTMPeutYLr5hCV9VBiCTK/+efzX
+	 9q1w7VwnTuluYNt5ayGQ27WFwNackRlGcLbwmStLlR3Bscg2ZECirt8480M4imRpJKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894676;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=08j/2kd8Wt/ltajAluVATIsTANAIwqu8fw/B3BC/Ej0=;
+	b=CwsQfzOospsKmtC+VgPNpNgBczRX2q8UDxWDCSpINzvKp8qDr+1He5k4J61Xc0h2xc9P
+	 axIEQTCMej8jiu8jLU7JCGb7A3P4u+HFaVJdYzwxlJkNswhZDutvpjExP8byXFgXUv5ih
+	 Txkt8NVR+iafraCvCdAJtppk9LjZR5punonCNClMYijlBAgdnE2zGER8WywL5faTCUKQ0
+	 QUsAaOUPRZAEG+Z7DaLYNqr3dv7ndBrZvyTlNiq2FXKJky+d9g1vPHhqtdk5lbl+yeO5+
+	 iDpFkNc3NtLpn/YCGHYymap3Cad6BJvYmOOg9P/OpNSf6v/oF3jgxL7tTasjXVYh9gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RrlI7dqm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.1
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012001.outbound.protection.outlook.com [40.107.200.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13073606A31A
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 23:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13073606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1106E606A333;
+	Mon, 21 Dec 2026 23:11:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1106E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3bc6a51ef9cso2082071fa.3
-        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 15:10:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797894651; x=1798499451; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :cc:subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-        b=T7waRo3EYudM24NsbEh1EPsp0Y9om3/jxP8sPM0LHgOd2XddSHP8/Esf52VHJO61eY
-         okSSrra7WIcMy18SqphjSGkoalHpf8pab7MYpLxuh/9F2I43I2uI1dkdhQSE1BL8DDCn
-         8E8BueBFc8Uu1Xzq7PD7+cKSrWdCM2asJ/J4h3S0ukTYnFMPw9EdO8QFuAcIFHPTVHaS
-         bPEulsA3ZQKG50HlXkneCbApdLkzH7DkYIZvbYq0ysk4Kt2GpF2ghplU0OaMD3GPdR0J
-         cT+vSz4ZjgDZfAIDh/3U3yUU/24qX+Yyf2OO3yJ3N2mT+hOSoX9FSV7krmaHqSOTA1Nb
-         Q8Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797894651; x=1798499451;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :cc:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
-        b=jaTCGuxsB9QJ4CfZeSmlwTRryQcjggXOG9YU88KAzHiGlCvN5gUocIbIcA/7cL6b5d
-         uDjgxjxLwDLJxs02zO5ut74nSi8LBgExEGrIc5dZGXsKLHdkUC+/Qz+uZPyvIH8XA7YG
-         m4Zd+2h6aVHLHAXqCwGsXZo20j8QnEprAwF+7XvQ6rpUqrdl0ipo3dlF3z1agzIQCpK/
-         V/zf2XeZQeIQJdpQl9Z2qLN3XzWOiHDOt7CnN9/h+Mc13qXKmzIwGSbw5GSq/WuCUsFQ
-         klZ+De1ohZC1xsEVAbfJ+hkv1mwjyvBKrLFFyEW6z1snlqf4/GGFLHAWycWZymoge2h9
-         GflA==
-X-Forwarded-Encrypted: i=1; AL+hErErIng6coYMNZtck2/20pBf+xIXoYBgeFf+N8S4wlS/HVNJl/IBoKS3O8Lci/1I5PuaKpC7js+4Y+bYUg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFLOZdHk6vrAXHxzcIIzsIWt/YnDUPkbOjHIxP2N4DcmbrhPtak
-	Bjs5GZDppyDKDz5OK0VnTttzvwEscmAByl3LHPz6e5imG/83L3jShEu0
-X-Gm-Gg: AZFdTZdY9SYiM8sDrl1u950wA8Wmt4g4rZmiy4ahsq9qnWmOucXJQy3xgvvHRqwoVkX
-	KOT7H+0LCq3vk6wIyzRJe1TZOksQpfKXLwChO3zBSKrBk6VOX9ZWbDgW6vlHjrB7iRMnxS/cr9i
-	7A1c2GjBhwXuKMZsYzfA/7jgblO2cB0qQEXwgLpIiJM1CjhO73IsrbjkuWqjOkNDz4qBQKlAEDy
-	JHAqkvz6HaBlpf3n7JyP3v9dY8PrXUFWwD+U/SPHsW+FdXzvgqfg0/ddteXMc/UUsPew6O7zKxE
-	A0UIKeX0CP9jg7IB2cwW1OxiLSxOxKfaPCFpa36Z6Zjy76jbRM/275eqp3VqC49KfVb5SVVpRkl
-	366MAFcPtb8LrSmETvMN/XMiNJRAdmXLOSabBtGlm9fsq3F/RS70LY4uM0/vPm2B+CpgLNlrnKn
-	OBlNos9hG1YirErJ+r0b6sUV6G9HrreBjzp6LwBxwTx29fUENkkrZ1pHwWlLx8rK3sn12OV+DZx
-	eL4/0JQtU7FtvLBFCIEz+mMobE585pN5YIvsfm8/MD6RgiX0cGqp0XQfj9Dx/qJxVdZP2Rte/Rj
-	XUQtrhdstD/sYcEYYPJurITNYGnTuMEq3xAtNgf7fno6HKyYBo9MYyUEL+U4KCUaVaVaf4pexyO
-	7ZRUmRQ==
-X-Received: by 2002:a05:651c:a110:20b0:3a9:db75:823b with SMTP id 38308e7fff4ca-3c253f37c68mr348901fa.17.1797894650935;
-        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
-Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258bcsm20547371fa.2.2026.12.21.15.10.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
-From: Oleksii Voronov <alex0plays007@gmail.com>
-To: rafael@kernel.org
-Subject: [PATCH] PM: sleep: Fix deadlock on devices added after dpm_prepare()
-Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn, sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu, matthew.leach@collabora.com, linux-pm@vger.kernel.org, driver-core@lists.linux.dev, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 22 Dec 2026 01:10:22 +0200
-Message-ID: <179789462207.15228.13611865095687990943@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=RrlI7dqm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CrUBl8tFr6CHkD2CS5yzqtbBc2ExBJHqIGZ1BX/ybh1zH9jlAjtNvrTQ04F3PIPIm6hTDhM9qRp7HhXrE8ijb6dIJ3llOc75Vuy7lx/IO2VBZ5zepAGEBzrb25m3jybLUOxvz/ULezA4U4QUmEbLpptG97LSnQAZl4z7UMaSwul46qi9NQw89XvEqU1BgRiahx0l5tfN3k10FbV0DNT5mu+exGD2BHTS5eYZrZ886W5R4gglqFsLrsXImthHLMjzMFcaoc34mT8hW0cpjFyXb5UjKV+BZmPVJf33Rqe4Lq5ZdC1hV1omRjMyR2MEBk6FvxyHGRMNIesWRvVxIYcEwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=08j/2kd8Wt/ltajAluVATIsTANAIwqu8fw/B3BC/Ej0=;
+ b=qCwnN6aBCbiaGJ8rIKBbGjo2On9vMYRbCMRA3Uzi16RpNmhmoY9+k83NTfDzJomUnw/nP4pCzUA1e1PlknIc6BxwJhoq3Vyt5lwOZ7qD4dbawngwh4c+e3oYlroKHnRwIYPRh6xiO2z2c70AdYgDSOZjCqiDlvBXkGWgotGSUIcHUwupYmD08u3jzshHwtiQLz7LfdxtSJCNwQ1QQJfKJHtPpZsV6rJKyl/MwLa4FKIxR9sGB4RMlvyG8pJa6C+6WgI6Cr8fxMZ6xTserm6WCMKO7b5Vn2xeIBtIxes3Vhl616Wph5GnUIWhXhb87YPa49olEYX2Nl7GE+CXd6xxaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=08j/2kd8Wt/ltajAluVATIsTANAIwqu8fw/B3BC/Ej0=;
+ b=RrlI7dqmZXq/bb8nd/gTtpTjnEGZkDeXnPpJ0J17X7Dkxpa0ziyo7UsTYCPYjyfSjjgm3/DQ3cm4LUvZIyefyeYd54k2yd8kcCKHVkHrpf/sxeSBUp8AvBqlJSTj6A9zj/Pn3+Y7C6HCDjiI6dZh9MuPt/XtSNZAZFmDgbD8k/7DcIdvmr+MpEBvHQirUP98uIVtetEhvMBZ6/e5ztfaXf2p77Y0boMpCpX7lwSAC04ialTgRumYp5kAGGiiBeuhLayFSUrkKPVXn3GQISUvGKdIjtwWvv0ApMHxuUb1/J0TwxtJrtuux8ZqikrFRZ1+xdLZviRoGChbf5nq1T1WFg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS7PR12MB8371.namprd12.prod.outlook.com
+ (2603:10b6:8:e9::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 23:11:07 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 23:11:06 +0000
+Date: Mon, 21 Dec 2026 19:11:05 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Mostafa Saleh <smostafa@google.com>, linux-kernel@vger.kernel.org,
+	iommu@lists.linux.dev, driver-core@lists.linux.dev,
+	Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 5/6] iommu: Use the blocking domain for a bypassed
+ confidential vIOMMU
+Message-ID: <20261221231105.GB357007@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <940a7b791a0dd92686f885e0ade80cc75f9a9a58.1796069375.git.nicolinc@nvidia.com>
+ <179675319894.947151.6138163221081549696.b4-review@b4>
+ <13fb5b58-1945-4c4d-9b68-0dd6d048405e@arm.com>
+ <20261211203448.GA3108195@nvidia.com>
+ <axx1rksrpuHf7Yg8@nvidia.com>
+ <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e68352b9-7f0e-406f-80c2-680a239a9839@arm.com>
+X-ClientProxiedBy: YT3PR01CA0086.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:84::34) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -96,95 +113,120 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS7PR12MB8371:EE_
+X-MS-Office365-Filtering-Correlation-Id: b533bd46-c1e5-4186-93f5-08df5fb7b113
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	/FgXkxuAqBajJcP8OMMsgu9trYIbEpcan6l8i/5g3h1d/54xojHcWmuo1MTWxqql9zS/58tfEG4D5Phm67aOtjlO4DODiA+QrPfwzBlo5Kkv9qtt21s9hb2juK9pCrztQk8ZeI5+q+4fNtPWVl2c77jge9oQilfz7WkSKhILLvzK/ZkN4FWO22bSbn4cBQI+fFi0PRJPUwJxFFR0UoED4L9b7HTxwqL21qtpt5Y7mDnpawv5N4pGeCj/kWWOWV9Qen3MEayiSsDKSlR0WsZGdDrMmDaNaLbtDyN4VKfyFrZFCxjzgI4y8I4SLjyUDU02ZgqUkfTiWX1A52mRzlIHE371l8AwYv7x1dMmEgswQmfoKd74Ncq+Xk0WftN7L29rxNdeYlLEFPrCHB1esRAR1vUAbzy81Avd8B5qdsgLK+xxdjs6GjrYTuMtU+j9/TyNmw3G02XOe51h3TSSxVLyJLlHg8cHbZQ3RUKjrJ14M3aUwGP87259WUNnlRDUon2P2QMnyj7gQUz2bziuLBAK/ro9X0fSpcMp4UR/D4sh3V5WhAuWHPkYJjTZGaxJlT0NRMOM/NBST0Y1ZpDZyQyXuv6bMf7A9A+7zFzMo4CeDHp3sD2Em8nMdGSwHgOUtIEbd1OHNhmsxGFbvw2Q0EcKc8mLlVAAW9wotYVsMLzNWqk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ptjmYXa04ppb27ZexWgrJGbnkc9L78y5/KdjKs+yO27dxZvNTvOqGWP7Z2kZ?=
+ =?us-ascii?Q?FegNJMg78KetoVeDP8EDYSRlNoHeFLO940sYzob48jIRTLqeqvCjg3rV/+ZA?=
+ =?us-ascii?Q?dzXOTjNDFSL3cmomLhADi9BBV9//em/anIVSGvjp78fA+tyWjUceBbohTJ+K?=
+ =?us-ascii?Q?ihkWcuHlY7FZVG9HahGtooBQu0Rz7wfAcsOv3XxLOW69O56QYth76iGrghB2?=
+ =?us-ascii?Q?2/qcsEXmHrD4P/zRQo+JW/gd8/QwzWJtzcBhx1ZJPEimgPD04ZDXkTZ+kJnz?=
+ =?us-ascii?Q?LMNITrQW1GrzdTrVTXVMZCVATtjUWYX/TGZtWOj/qYJTvO51qE3L93thPCHz?=
+ =?us-ascii?Q?S6ukBlMtI0TuVSvv7V+gZFn4E2zcU8sKqYp8q7o/kVG6O/C+dCpBC+27JLj0?=
+ =?us-ascii?Q?zBPqLIz88RCWqwy/AzIO+w3RS7sqXz3Bvj3xC2ZJAwybUfxwnR7F4hK4bIvD?=
+ =?us-ascii?Q?Y7Gr1k+p2Kd5EmZyV0bpYezGqChs24yG9XE0hwRO/1ZqOdYbUGOquiu2AOD9?=
+ =?us-ascii?Q?S/fllEAzmmHyd42UFZeWqTYJw1n432eycKqJwPrqH33yaWKY5OGJ6Dz95ycs?=
+ =?us-ascii?Q?QK7uEQHbaKZf9P0/RVVj6ICSX4kTC22IyPVQsVAb19/qWw69K9Pzgthuw9Vn?=
+ =?us-ascii?Q?nm0kq2Z1XchEaj1R9gchbPjOZgJm/KkA31utKpA9cjEoVWOGwKvjDP7lI5K8?=
+ =?us-ascii?Q?403q4aR37p3/YeTeDIcJZEgJAYO2dVzsotdC+lm9Zac+2U6uP82WqcEflggU?=
+ =?us-ascii?Q?KEsQArB2oXAnt/N0Wnn7s01hhYZts7gtEj+Rinj7gI6xYdqYd75w2KEddzcp?=
+ =?us-ascii?Q?/P7O2GqQMkIVVCGNnW6s0wKteuEK86zfy+dCujqBm3Pqki0HEdJhhla/g3QV?=
+ =?us-ascii?Q?OiFxQ7ZwNnwF2r504YmoT0Ed7UBwlUZ1hX+myQMADn72HiM4dtzIOFrL84VD?=
+ =?us-ascii?Q?a4k1HCwhcxXUqCcuB/X1Gh99o0jPZFx73AfSU8maTBcpJpWxaVRaTUozDZDH?=
+ =?us-ascii?Q?d9YdWP6UY245my+vqZ9CsI/MaJJnIfBSFnBMjAEgE3rzAHuY/dcaEukUAYSD?=
+ =?us-ascii?Q?fDeS4GgzB/FEwNwahL1nE9RpoF5rMXjVLmyyYBLW4bBt3uE5quinGN21BIGF?=
+ =?us-ascii?Q?Le6r/JbQyI9VUMUaNrSG952P8ono5Ho+QwRdixj4y7q8mb671IKpElQFanmz?=
+ =?us-ascii?Q?7gI4RydOECuX+I1kc2qMV7gdC2MQKi38fMjGAMpnuLafVOxBNySgytTSfLAl?=
+ =?us-ascii?Q?sJ4PBJR9v7A31fn9iCcjN/4YmiLTyB+BUn3hjWL9qv2RalRrcXHpvhW6YZY3?=
+ =?us-ascii?Q?p+ATe8j1N3lu024sQE+FSTTO6mOtMJK5TFFL6JwiE0ApIku+8akkXwRbnICS?=
+ =?us-ascii?Q?rLSvfWvCXkUNVKWPwbF3/DdZIxjaEYTFs+DjXSHl4GZAXzei01nv8SjPXwRL?=
+ =?us-ascii?Q?xB5F7yKVQ1QwdJVhiIsuaS87IUOTilNBdRoMJhYbQXBVfc7iBGWAn85iSEbi?=
+ =?us-ascii?Q?AMjN9vLU6hK6GOyUjTsMcegi0DvED4F2BTle3FGvZPo4otjDMuPwggLyocBp?=
+ =?us-ascii?Q?nd9XYbgn4oahUOIMzmJSrUULm7tMcM7sfx9M2m/RdthivGevCRmpwHwJ/+fT?=
+ =?us-ascii?Q?qd8yEIMiMlywy2DpOpK0ouE49Dt9ZdMqf52Z7f0Zl6iNkyMNvsT6+lep7xQN?=
+ =?us-ascii?Q?ewA846fn/iD0Oz8fQPpE0snTAGuHsodbQ586umywl9+2U2Dh?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b533bd46-c1e5-4186-93f5-08df5fb7b113
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:11:06.5764
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fUSJK3JUL0j80Wzt1lY+S9WITK7Twb9lQKmdksTVEej5E9zoN2/6Pozc/W5A2Rsh
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8371
 
-Hibernation hangs hard if a USB device is connected while the image
-memory is being preallocated. The last messages on the console are:
+On Wed, Dec 16, 2026 at 04:06:12PM +0000, Robin Murphy wrote:
 
-  PM: hibernation: Preallocating image memory
-  usb 1-2: new full-speed USB device number 5 using xhci_hcd
-  usb 1-2: PM: parent usb1 should not be sleeping
-  PM: hibernation: Allocated 4799091 pages for snapshot
-  Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
-  printk: Suspending console(s) (use no_console_suspend to debug)
+> > In that case, maybe arm_smmu_rmr_install_bypass_ste() should error
+> > out for T=1 vSMMU, instead of silently skipping?
+> 
+> Yes, that is where I believe we should start from, at least. If we're
+> booting up our confidential environment and find we're being told "oh hey
+> here's this unidentified device you didn't necessarily ask for and by the
+> way you must give it uninterrupted access to all your private memory at all
+> times", does it really seem like a good idea to blindly accept that?
 
-Nothing is reported afterwards, because the hung task detector is
-disabled during hibernation.
+Well, in the full solution the ACPI tables will be measured and in
+theory someone is checking that those measurements don't include
+things like RMR attacks.. There are many bad things ACPI can do, so we
+end up with this model where we measure it then just trust it.
+ 
+> > > I would love that, unfortunately we still rely on RMR to setup the MSI
+> > > mappings for the guest due to the unresolved issues over there..
+> > > 
+> > > Ah, but maybe we just shouldn't do that anymore?? If there is no T=0
+> > > vIOMMU then we don't need the RMR!
+> 
+> Right. the VMM still needs to do all the host-side S2 IOMMUFD stuff to
+> marshal T=0 traffic same as any regular Non-Secure assignment, accordingly
+> with however it's doing any kind of interception and rewriting of MSI
+> address/payload data, but all of that is invisible to the Realm itself,
+> since the Non-Secure (T=0) address space is entirely separate from even the
+> Realm (T=1) view of shared pages from NS PAS.
+> 
+> Also remember that IORT RMRs can't specifically express "MSI" regions
+> anyway, so it would take some pretty grotty hacks in the IORT code to
+> attempt to guess what might mean what beyond the existing hard-coded
+> HiSilicon quirk.
 
-Commit 3855941f1e40 ("PM: sleep: Use complete() in
-device_pm_sleep_init()") made the initial state of power.completion
-satisfy only one waiter, on the grounds that dpm_clear_async_state()
-reinitializes it before every transition. This is not the case for
-devices added after dpm_prepare(). They are put on dpm_list, while the
-suspend phases only walk the lists of devices that have been prepared, so
-their completion is neither reinitialized nor completed. The parent waits
-for all of its children in each phase: it consumes the only token in
-dpm_suspend() and then blocks forever in dpm_suspend_late().
+The guest doesn't know the RMR is for MSI. The RMR is used to setup
+the ITS page at a known IOVA offset that happens to match the ITS page
+the kernel uses. The MSI intercept replaces the guest MSI S1 mapped
+ITS page (which points at garbage) with the address fixed into the
+kernel.
 
-This used to be hard to hit, but since commit 783c81098445 ("PM:
-hibernate: call preallocate_image() after freeze prepare") and commit
-41112a787f91 ("PM: hibernate: Freeze kernel threads after image
-preallocation") the image memory is preallocated after dpm_prepare() and
-with kernel threads still running. That takes about 3 seconds on the
-affected machine, during which the USB hub workqueue can add devices.
+> > > Though I heard rumors we might see T=1 MSI down the road, so we'd have
+> > > to really fix the MSI troubles before we get there.
+> 
+> As I've said before, T=1 should actually be much less of a concern, because
+> the fact that the MSI-X capability is locked means that VFIO-style
+> interception is then impossible from the host side anyway.
 
-Call complete_all() from device_pm_add(), so that nobody blocks on a
-device which is not handled by the transition in progress. The next
-transition reinitializes the completion as usual. Unlike
-device_pm_sleep_init(), device_pm_add() acquires a mutex, so it is never
-called from atomic context, and the issue addressed by commit
-3855941f1e40 does not come back.
+I don't know if T=1 MSI will come with locked MSI-X too? If so that
+would be easier for sure as the RMM would have to entirely handle the
+interrupt routing somehow and we don't need to worry about Linux.
 
-The root cause analysis, the fix and this changelog were produced with
-the help of an AI assistant (Claude Code). The reproduction and the
-testing were done by hand on real hardware.
+> The VMM just has to make sure that whatever the Realm might program
+> into the endpoint will work, which means the only real option is
+> presenting a vITS topology which can just be statically mapped to
+> the underlying Realm ITS(es) at S2 (and the main issue is getting
+> the Realm ITS driver to agree with the RMM/host about EventIDs).
 
-Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
-Link: https://lore.kernel.org/all/20260829094750.574649-1-mdawid@gmail.com/
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
----
-How to reproduce: write "test_resume" to /sys/power/disk, start hibernation
-and replug any USB device while "Preallocating image memory" is the last
-message (visible with netconsole). Test results, counting only the attempts
-in which the device was disconnected and connected again in that window:
+This eventid mirroring has been the sticking point in Linux, AFAICT...
 
-  v7.4                                                  1 of 1 hung
-  v7.3.9 (1 vanilla, 4 with the CachyOS patches)        5 of 5 hung
-  v7.4 + this patch                                     0 of 6 hung
-  v7.3.9 (distribution build), /sys/power/pm_async = 0  0 of 3 hung
-  v7.3.9, 41112a787f91 and 783c81098445 reverted        0 of 9 hung
-  v6.18.68 (distribution build)                         0 of 6 hung
+I also thought I heard a future GIC could walk guest memory to solve
+the EventID issue so maybe that will be how T=1 mode works.
 
-Two of the v7.3.9 hangs were not provoked: a USB UPS (0665:5161) dropped off
-the bus and came back by itself while the machine was hibernating.
-
-I could not get a stack trace of the blocked task, so the place where it
-blocks is derived from the code and from the effect of the patch.
-
-The link above is a report of the same commit breaking s2idle on 6.12.y. It
-was reverted from 6.12.y and older, but 6.18 and newer still have it.
-
- drivers/base/power/main.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
-index 88a31e09e..5d6ce0d0f 100644
---- a/drivers/base/power/main.c
-+++ b/drivers/base/power/main.c
-@@ -153,6 +153,11 @@ void device_pm_add(struct device *dev)
- 	pr_debug("Adding info for %s:%s\n",
- 		 dev->bus ? dev->bus->name : "No Bus", dev_name(dev));
- 	device_pm_check_callbacks(dev);
-+	/*
-+	 * A device added after dpm_prepare() is not handled by the transition
-+	 * in progress, but its parent may still wait for it in every phase.
-+	 */
-+	complete_all(&dev->power.completion);
- 	mutex_lock(&dpm_list_mtx);
- 	if (dev->parent && dev->parent->power.is_prepared)
- 		dev_warn(dev, "parent %s should not be sleeping\n",
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.56.1
-
+Jason
