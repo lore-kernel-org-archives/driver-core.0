@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852212;
-	b=NRb80hcoVKId/0Yb2bLXM/3MnXY/VCzaAZFIq/ZzxZFaxbGKHzEl2UTpMS2vjr35MYLB
-	 HuI/ZZLZaarxVcI7mDoRAv25nA9ZzI5Rp1IZczbzVQMpmtjgedqdmmkEviQYhxCNA7xkJ
-	 l2qIdrjiBL/AAbjwkG0GDhq5guqUsPqU+xcRz1B2CDqYW/gzNp2XBQ2njUzAU9cFExpqO
-	 BD+1Jn1WpcrBi2DKmysBI+5IIyU4xBfapCIunfHoc/IeAbE+PZK2qX7c/PJo8+RMY28mF
-	 Zr6OfIcmnVCqtc5SviY6/JoXjTiQtLxpvpWFm0ZL2qLqpHpkGaPOs0+pFuvx8FE+tMQ==
+	t=1797858421;
+	b=lSypICC5jQQrZGiP0tqYzNwgJLIJi3Jhwf3ITqshtW17LY0qtXasPR2rtsGPhG51hBfB
+	 4tf5S9F0D9n8ZTc476Auqx5ZN5r+WhTdF8axlruVgqrIzd3k1hKqSZgFyD1msdAnrsoRG
+	 RYMqkimqsDhVynNeBukl01smz58h5VK3fq98Qay2mu2yO2UYwzG6wWxu/BloWtxnrgtyU
+	 6/EI0gEr7kzvpQmQJvbLU0qhF9O61ZkjjngybJlLpI/mg1hU/dZbMXEHIgO1vfMtTmBE6
+	 JQdcHipxQw+uVXb6MDuzBZVUZC2Gdhb2aaPsvsNqeGVDQ1G5aFHMsTclxvHOJF+Uhcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852212;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
-	b=pqb6oTEkJsXR1jj+5ip7bXJlXMwUtxXyQ8+dXBRZgfS/71lSNLdkfcumSnYkT0vBkrpr
-	 xpaDcg3mRKT1SDt1QAu2vFTaKSewd2jKA344x8aPDAJBHfQOfo6bL/yb3bUWSDaOImr/1
-	 9461fezYCy+3XJzw8xvwvSk9aqDt7ndsO7+MedlakQDySOnQ8jxi4ZRDRdaYaR6peksT3
-	 BSedBd/JUWLWzFwq7hMv8pRrI/no8IZ8BOQFpkekg12PrPMWbytH+46tZ/u2RH4i2MBmW
-	 YnVYoweEGufiLS0PdTabeSA5WlKHzo8AmTbn4LZFQBNcXcoOXXrU439mNGB2i/1HqVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858421;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=ZmHE2xOlP/oUE1IVTW8ru1CH2qy6s38DW9Ge+OC9Esw=;
+	b=pC5C4d+kxD53ANmpqwY6NBK3sHOQIxotWQGptj62APdmnnJQu3FXHHhF2PXMzputhVs8
+	 jt41UI9QQ1GFuRkF0ow+qfh3D5tSo9+xhmcMfmtz/aXqjzgqExsCfdcDvUcX5hLCXz/7G
+	 hG6HSaRh6+TDz73GaBd9RsIDVxM3GDEiqnDO/bOLfIwoXLxFEa4/WltCOW3vMM611Uy2j
+	 DbKebPPIzfDNzgWQrWSfp9c7EwccsOkql0AjfCz7a7dsmb/a2SlL9dH5J01DA7qwLxx57
+	 TPbVvYBc8JjH48JdoUfFgjQjeJoJpsqZeaR0f+OlNVStYY9UE3RtYNms4tZ0Urc5xLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=O8DfsTG3;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55141606A31A
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 11:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55141606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BA3606A333
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 13:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BA3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797852211;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=O8DfsTG3
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jtJS95yLtzKmLg;
+	Mon, 21 Dec 2026 14:06:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797858409;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
-	b=HysbmJzvrOB4nKw+oxwv7IkbOlPPDJu2CvaWdmFDbs/K8ptgUjiV7p6LbLbMrlj3JyJskl
-	1mJGXQRTeXtnh6s/vErwQ42pGB3tMiWs9MDFgJGE6xXz5WRATjb5xzO37NZgoskii5Cm4X
-	Rn72ThMGhuAGiIMjJ8KdyBk+0fkm4tE=
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
- [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-391-Xo8xW4l1NV6AZ-0rDQpCiQ-1; Mon, 21 Dec 2026 11:23:29 +0000
-X-MC-Unique: Xo8xW4l1NV6AZ-0rDQpCiQ-1
-X-Mimecast-MFC-AGG-ID: Xo8xW4l1NV6AZ-0rDQpCiQ_1797852209
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1dabc0cceso1880710e0c.3
-        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 03:23:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797852209; x=1798457009;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
-        b=gKOiclZca2EGjlSq81tN/pzSj96L9A4/IJm9CbCozkHkr06h21oXcV8FWPr2sAQzmS
-         ZmkrHa9FTvvsSWrEYm0xW9fsDllWQXG+HEIqT87ldglY3gtTDXf5Ltuim22V+pDuiqK7
-         5yEU4vGPsLzUMBNQNwzzoE3/6jhb4smITMZcSYuY21jLYb2wKRhG/+Dhe2Tb13swkyXB
-         Y7/SGTUoDUo7Gmyj2PpqMBDP0fz8T/EUIF6oCtBFui9aB6JA8gZFO6nc3U8mr0eO8vyE
-         mRBaoVwGrGovNZ0ivWFhFXjWOmtoMvU1SpjnO8edq7X0T5VVQjPhfI1PXSTdBjf2cCFv
-         35rg==
-X-Forwarded-Encrypted: i=1; AL+hErHFk88A15vX+D8DeqXk0fvRi5EIvL9DSvcqhtcqoaG0oMyPRGU673V6hjeEIXvWPrUY4mks4+BwiMeFWw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHdhQ5meVUTflhBzDE2r1NVW8cpw8VA05o/8JRT0Z5/7cyjoHW1
-	m50ehsJk0L6d28v4lCUZTtA7B6DpBKR37d4kx99LBpLLSzR28L3czuZ5w7PA2/yUT8bfjgLTSd7
-	P6nR9d+DPLaMtbSaaRIzdximk15Q6ltcGe/8fI/lnnVpj10vS37GQFaosgtig4hE2Cjjww3wwIw
-	O57ZIWjLhjPkO7jJE+dlUPP4Je3Ce9lvmbgg78mWU=
-X-Gm-Gg: AZFdTZdxPeuOrBnx/gjinlWB04rwZ0VzK/Jb2yVst9wjykMTMCbleiixuBu40mRSgdx
-	TMbD2j7TlMUZbFtUpR1xIc0EiVOSrFVB7OfgjWdYGhAaeR4p84zsKYfUMCk/WZPcv8qQd9/FlZk
-	9kC5YHsZ0CZHdXYt6ZggOaV4DXKQMbs1G8O9jzRueLTrG+j0KktsfYSTKwQJW/zUHws4A=
-X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id 71dfb90a1353d-5f1d896c7admr2124274e0c.17.1797852209042;
-        Mon, 21 Dec 2026 03:23:29 -0800 (PST)
-X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id
- 71dfb90a1353d-5f1d896c7admr2124258e0c.17.1797852208634; Mon, 21 Dec 2026
- 03:23:28 -0800 (PST)
+	bh=ZmHE2xOlP/oUE1IVTW8ru1CH2qy6s38DW9Ge+OC9Esw=;
+	b=O8DfsTG3EbG637i/McOOAfYJnSg8GTY3gwWlnSq5MuPqhyBSGbkMdCsBfDNtj52o+fgHQr
+	oR8yokg1F0rx9wGn6ihszYLKjEPZaQne+OklO5s50aTkJVWV9ywLpKqZQWevDxAGrTTBX8
+	rLoGzXGYprdDpIyIHIrbZM0YtLZNWqgatc7PnUHDp04/mYRp0IlVSRSgQ1BVidKw6iiFLo
+	fvZtAt3TKt4IqNl2Fi9z1VDvJcNLABb+noE1/PslSzBxD8HMaxUrV6xCP9mrE3MWaB+gpP
+	AhJqzg5senZf/ZxGsBcRW/KHlduEZ5tRnP7xEPamdZLjCsIQkahLdmgwrsmqaA==
+Content-Type: multipart/mixed; boundary="------------4i2aKPl0I7250qvRHG276CW5"
+Message-ID: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+Date: Mon, 21 Dec 2026 14:06:43 +0100
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -90,49 +62,263 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner
+ <mattst88@gmail.com>, Christian Zigotzky <chzigotzky@xenosoft.de>,
+ Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+ Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+ chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
+ dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
+ mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
+ sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+ kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
+ yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
+ blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com
 References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <CAE4VaGD_J1Dqkg-Z4B7mko1yB9GsPmSN+GemKxvOHPwmNBqfmA@mail.gmail.com> <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
-In-Reply-To: <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Mon, 21 Dec 2026 12:23:16 +0100
-X-Gm-Features: Aa3M54pGc-VP-iCsphSubGy7M3oDp0TEttSlFe7hcsthRGpwTeulmJpRxNNQepo
-Message-ID: <CAE4VaGDCkEzvQP5FqUcRjDt+fbJtgVe6SKZD5OR83ZO4gEN3Kg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
-	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
-	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
-	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
-	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
-	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
-	venkat88@linux.ibm.com, samir@linux.ibm.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 1bzhOhnP1b3o3abYSgjsBlsLgqNrdJdzX5Jft3kR1Gg_1797852209
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+ <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+ <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+Content-Language: en-US, de-DE
+From: Erhard Furtner <erhard_f@mailbox.org>
+In-Reply-To: <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+X-MBO-RS-META: 34ws7p4dt1zqjed6yyd1br3k47gxw5ox
+X-MBO-RS-ID: f14964a603b4c28ebc7
 
-Hi Shrikanth,
+This is a multi-part message in MIME format.
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 5:58=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
-com> wrote:
-> It could skiboot missing the corresponding entry or it is absent HW wise.
->
-> will look into it post the series.
-A data point for when you get to it: on the IC922 the device tree has
-no line or block size for L2 and L3. The cache nodes
-(l2-cache@20000000, l3-cache@30000000) carry only cache-unified,
-d/i-cache-size (512 KiB and 10 MiB) and d/i-cache-sets (8), while the
-CPU node has d-cache-block-size =3D 128 for L1. So the associativity
-cannot be derived for L2/L3: the old powerpc code did not create the
-file in that case, the generic code shows 0.
+On 12/21/26 06:27, Shrikanth Hegde wrote:
+> Hi Erhard. Thanks for testing.
 
-Collected with skiboot v6.5.3-35-g1851b2a06-p6584b0f on two identical
-IC922s: the device tree and the generic-cacheinfo sysfs on a RHEL 9
-kernel (5.14.0-774) with your v4 series backported, the old sysfs on a
-stock RHEL 9 kernel (5.14.0-780.el9).
+Now tested also on my Talos II (Gentoo Linux, ppc64):
 
-Happy holidays!
+  # lscpu
+Architecture:                ppc64
+   CPU op-mode(s):            32-bit, 64-bit
+   Byte Order:                Big Endian
+CPU(s):                      128
+   On-line CPU(s) list:       0-127
+Model name:                  POWER9, altivec supported
+   Model:                     2.2 (pvr 004e 1202)
+   Thread(s) per core:        4
+   Core(s) per socket:        16
+   Socket(s):                 2
+   Frequency boost:           disabled
+   CPU(s) scaling MHz:        87%
+   CPU max MHz:               2503.0000
+   CPU min MHz:               2154.0000
+Caches (sum of all):
+   L1d:                       1 MiB (32 instances)
+   L1i:                       1 MiB (32 instances)
+   L2:                        8 MiB (16 instances)
+   L3:                        160 MiB (16 instances)
+NUMA:
+   NUMA node(s):              2
+   NUMA node0 CPU(s):         0-63
+   NUMA node8 CPU(s):         64-127
 
-Jirka
+Most of the scripts tests were fine, but lscpu-extended.txt differed to 
+a greater extent, so I thought better to report it.
+
+Both lscpu-extended.txt attached.
+
+> Script was written for powerVM. It may need more modification for
+> PowerNV. As jirka mentioned ways_of_associativity might be populated
+> as 0 in addition.
+
+As on this machine:
+
+[...]
+@@ -3576,9 +3830,11 @@
+  127	index2	shared_cpu_map	ff000000,00000000,00000000,00000000
+  127	index2	size	512K
+  127	index2	type	Unified
++127	index2	ways_of_associativity	0
+  127	index3	level	3
+  127	index3	number_of_sets	8
+  127	index3	shared_cpu_list	120-127
+  127	index3	shared_cpu_map	ff000000,00000000,00000000,00000000
+  127	index3	size	10240K
+  127	index3	type	Unified
++127	index3	ways_of_associativity	0
+cache sysfs values excluding id and uevent: FAILED
+
+
+Happy Holidays!
+Erhard
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; name="lscpu-extended_before.txt"
+Content-Disposition: attachment; filename="lscpu-extended_before.txt"
+Content-Transfer-Encoding: base64
+
+Q1BVIENPUkUgU09DS0VUIE5PREUgTDFkOkwxaTpMMjpMMwogIDAgICAgMCAgICAgIDAgICAg
+MCAwOjA6MDowCiAgMSAgICAwICAgICAgMCAgICAwIDA6MDowOjAKICAyICAgIDAgICAgICAw
+ICAgIDAgMDowOjA6MAogIDMgICAgMCAgICAgIDAgICAgMCAwOjA6MDowCiAgNCAgICAxICAg
+ICAgMCAgICAwIDE6MTowOjAKICA1ICAgIDEgICAgICAwICAgIDAgMToxOjA6MAogIDYgICAg
+MSAgICAgIDAgICAgMCAxOjE6MDowCiAgNyAgICAxICAgICAgMCAgICAwIDE6MTowOjAKICA4
+ICAgIDIgICAgICAwICAgIDAgMjoyOjE6MQogIDkgICAgMiAgICAgIDAgICAgMCAyOjI6MTox
+CiAxMCAgICAyICAgICAgMCAgICAwIDI6MjoxOjEKIDExICAgIDIgICAgICAwICAgIDAgMjoy
+OjE6MQogMTIgICAgMyAgICAgIDAgICAgMCAzOjM6MToxCiAxMyAgICAzICAgICAgMCAgICAw
+IDM6MzoxOjEKIDE0ICAgIDMgICAgICAwICAgIDAgMzozOjE6MQogMTUgICAgMyAgICAgIDAg
+ICAgMCAzOjM6MToxCiAxNiAgICA0ICAgICAgMCAgICAwIDQ6NDoyOjIKIDE3ICAgIDQgICAg
+ICAwICAgIDAgNDo0OjI6MgogMTggICAgNCAgICAgIDAgICAgMCA0OjQ6MjoyCiAxOSAgICA0
+ICAgICAgMCAgICAwIDQ6NDoyOjIKIDIwICAgIDUgICAgICAwICAgIDAgNTo1OjI6MgogMjEg
+ICAgNSAgICAgIDAgICAgMCA1OjU6MjoyCiAyMiAgICA1ICAgICAgMCAgICAwIDU6NToyOjIK
+IDIzICAgIDUgICAgICAwICAgIDAgNTo1OjI6MgogMjQgICAgNiAgICAgIDAgICAgMCA2OjY6
+MzozCiAyNSAgICA2ICAgICAgMCAgICAwIDY6NjozOjMKIDI2ICAgIDYgICAgICAwICAgIDAg
+Njo2OjM6MwogMjcgICAgNiAgICAgIDAgICAgMCA2OjY6MzozCiAyOCAgICA3ICAgICAgMCAg
+ICAwIDc6NzozOjMKIDI5ICAgIDcgICAgICAwICAgIDAgNzo3OjM6MwogMzAgICAgNyAgICAg
+IDAgICAgMCA3Ojc6MzozCiAzMSAgICA3ICAgICAgMCAgICAwIDc6NzozOjMKIDMyICAgIDgg
+ICAgICAwICAgIDAgODo4OjQ6NAogMzMgICAgOCAgICAgIDAgICAgMCA4Ojg6NDo0CiAzNCAg
+ICA4ICAgICAgMCAgICAwIDg6ODo0OjQKIDM1ICAgIDggICAgICAwICAgIDAgODo4OjQ6NAog
+MzYgICAgOSAgICAgIDAgICAgMCA5Ojk6NDo0CiAzNyAgICA5ICAgICAgMCAgICAwIDk6OTo0
+OjQKIDM4ICAgIDkgICAgICAwICAgIDAgOTo5OjQ6NAogMzkgICAgOSAgICAgIDAgICAgMCA5
+Ojk6NDo0CiA0MCAgIDEwICAgICAgMCAgICAwIDEwOjEwOjU6NQogNDEgICAxMCAgICAgIDAg
+ICAgMCAxMDoxMDo1OjUKIDQyICAgMTAgICAgICAwICAgIDAgMTA6MTA6NTo1CiA0MyAgIDEw
+ICAgICAgMCAgICAwIDEwOjEwOjU6NQogNDQgICAxMSAgICAgIDAgICAgMCAxMToxMTo1OjUK
+IDQ1ICAgMTEgICAgICAwICAgIDAgMTE6MTE6NTo1CiA0NiAgIDExICAgICAgMCAgICAwIDEx
+OjExOjU6NQogNDcgICAxMSAgICAgIDAgICAgMCAxMToxMTo1OjUKIDQ4ICAgMTIgICAgICAw
+ICAgIDAgMTI6MTI6Njo2CiA0OSAgIDEyICAgICAgMCAgICAwIDEyOjEyOjY6NgogNTAgICAx
+MiAgICAgIDAgICAgMCAxMjoxMjo2OjYKIDUxICAgMTIgICAgICAwICAgIDAgMTI6MTI6Njo2
+CiA1MiAgIDEzICAgICAgMCAgICAwIDEzOjEzOjY6NgogNTMgICAxMyAgICAgIDAgICAgMCAx
+MzoxMzo2OjYKIDU0ICAgMTMgICAgICAwICAgIDAgMTM6MTM6Njo2CiA1NSAgIDEzICAgICAg
+MCAgICAwIDEzOjEzOjY6NgogNTYgICAxNCAgICAgIDAgICAgMCAxNDoxNDo3OjcKIDU3ICAg
+MTQgICAgICAwICAgIDAgMTQ6MTQ6Nzo3CiA1OCAgIDE0ICAgICAgMCAgICAwIDE0OjE0Ojc6
+NwogNTkgICAxNCAgICAgIDAgICAgMCAxNDoxNDo3OjcKIDYwICAgMTUgICAgICAwICAgIDAg
+MTU6MTU6Nzo3CiA2MSAgIDE1ICAgICAgMCAgICAwIDE1OjE1Ojc6NwogNjIgICAxNSAgICAg
+IDAgICAgMCAxNToxNTo3OjcKIDYzICAgMTUgICAgICAwICAgIDAgMTU6MTU6Nzo3CiA2NCAg
+IDE2ICAgICAgMSAgICA4IDE2OjE2Ojg6OAogNjUgICAxNiAgICAgIDEgICAgOCAxNjoxNjo4
+OjgKIDY2ICAgMTYgICAgICAxICAgIDggMTY6MTY6ODo4CiA2NyAgIDE2ICAgICAgMSAgICA4
+IDE2OjE2Ojg6OAogNjggICAxNyAgICAgIDEgICAgOCAxNzoxNzo4OjgKIDY5ICAgMTcgICAg
+ICAxICAgIDggMTc6MTc6ODo4CiA3MCAgIDE3ICAgICAgMSAgICA4IDE3OjE3Ojg6OAogNzEg
+ICAxNyAgICAgIDEgICAgOCAxNzoxNzo4OjgKIDcyICAgMTggICAgICAxICAgIDggMTg6MTg6
+OTo5CiA3MyAgIDE4ICAgICAgMSAgICA4IDE4OjE4Ojk6OQogNzQgICAxOCAgICAgIDEgICAg
+OCAxODoxODo5OjkKIDc1ICAgMTggICAgICAxICAgIDggMTg6MTg6OTo5CiA3NiAgIDE5ICAg
+ICAgMSAgICA4IDE5OjE5Ojk6OQogNzcgICAxOSAgICAgIDEgICAgOCAxOToxOTo5OjkKIDc4
+ICAgMTkgICAgICAxICAgIDggMTk6MTk6OTo5CiA3OSAgIDE5ICAgICAgMSAgICA4IDE5OjE5
+Ojk6OQogODAgICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODEgICAyMCAgICAgIDEg
+ICAgOCAyMDoyMDoxMDoxMAogODIgICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODMg
+ICAyMCAgICAgIDEgICAgOCAyMDoyMDoxMDoxMAogODQgICAyMSAgICAgIDEgICAgOCAyMToy
+MToxMDoxMAogODUgICAyMSAgICAgIDEgICAgOCAyMToyMToxMDoxMAogODYgICAyMSAgICAg
+IDEgICAgOCAyMToyMToxMDoxMAogODcgICAyMSAgICAgIDEgICAgOCAyMToyMToxMDoxMAog
+ODggICAyMiAgICAgIDEgICAgOCAyMjoyMjoxMToxMQogODkgICAyMiAgICAgIDEgICAgOCAy
+MjoyMjoxMToxMQogOTAgICAyMiAgICAgIDEgICAgOCAyMjoyMjoxMToxMQogOTEgICAyMiAg
+ICAgIDEgICAgOCAyMjoyMjoxMToxMQogOTIgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMTox
+MQogOTMgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMToxMQogOTQgICAyMyAgICAgIDEgICAg
+OCAyMzoyMzoxMToxMQogOTUgICAyMyAgICAgIDEgICAgOCAyMzoyMzoxMToxMQogOTYgICAy
+NCAgICAgIDEgICAgOCAyNDoyNDoxMjoxMgogOTcgICAyNCAgICAgIDEgICAgOCAyNDoyNDox
+MjoxMgogOTggICAyNCAgICAgIDEgICAgOCAyNDoyNDoxMjoxMgogOTkgICAyNCAgICAgIDEg
+ICAgOCAyNDoyNDoxMjoxMgoxMDAgICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDEg
+ICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDIgICAyNSAgICAgIDEgICAgOCAyNToy
+NToxMjoxMgoxMDMgICAyNSAgICAgIDEgICAgOCAyNToyNToxMjoxMgoxMDQgICAyNiAgICAg
+IDEgICAgOCAyNjoyNjoxMzoxMwoxMDUgICAyNiAgICAgIDEgICAgOCAyNjoyNjoxMzoxMwox
+MDYgICAyNiAgICAgIDEgICAgOCAyNjoyNjoxMzoxMwoxMDcgICAyNiAgICAgIDEgICAgOCAy
+NjoyNjoxMzoxMwoxMDggICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMDkgICAyNyAg
+ICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMTAgICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzox
+MwoxMTEgICAyNyAgICAgIDEgICAgOCAyNzoyNzoxMzoxMwoxMTIgICAyOCAgICAgIDEgICAg
+OCAyODoyODoxNDoxNAoxMTMgICAyOCAgICAgIDEgICAgOCAyODoyODoxNDoxNAoxMTQgICAy
+OCAgICAgIDEgICAgOCAyODoyODoxNDoxNAoxMTUgICAyOCAgICAgIDEgICAgOCAyODoyODox
+NDoxNAoxMTYgICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMTcgICAyOSAgICAgIDEg
+ICAgOCAyOToyOToxNDoxNAoxMTggICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMTkg
+ICAyOSAgICAgIDEgICAgOCAyOToyOToxNDoxNAoxMjAgICAzMCAgICAgIDEgICAgOCAzMDoz
+MDoxNToxNQoxMjEgICAzMCAgICAgIDEgICAgOCAzMDozMDoxNToxNQoxMjIgICAzMCAgICAg
+IDEgICAgOCAzMDozMDoxNToxNQoxMjMgICAzMCAgICAgIDEgICAgOCAzMDozMDoxNToxNQox
+MjQgICAzMSAgICAgIDEgICAgOCAzMTozMToxNToxNQoxMjUgICAzMSAgICAgIDEgICAgOCAz
+MTozMToxNToxNQoxMjYgICAzMSAgICAgIDEgICAgOCAzMTozMToxNToxNQoxMjcgICAzMSAg
+ICAgIDEgICAgOCAzMTozMToxNToxNQo=
+--------------4i2aKPl0I7250qvRHG276CW5
+Content-Type: text/plain; charset=UTF-8; name="lscpu-extended_after.txt"
+Content-Disposition: attachment; filename="lscpu-extended_after.txt"
+Content-Transfer-Encoding: base64
+
+Q1BVIENPUkUgU09DS0VUIE5PREUgTDFkOkwxaTpMMjpMMwogIDAgICAgMCAgICAgIDAgICAg
+MCAwOjA6ODo4CiAgMSAgICAwICAgICAgMCAgICAwIDA6MDo4OjgKICAyICAgIDAgICAgICAw
+ICAgIDAgMDowOjg6OAogIDMgICAgMCAgICAgIDAgICAgMCAwOjA6ODo4CiAgNCAgICAxICAg
+ICAgMCAgICAwIDE6MTo4OjgKICA1ICAgIDEgICAgICAwICAgIDAgMToxOjg6OAogIDYgICAg
+MSAgICAgIDAgICAgMCAxOjE6ODo4CiAgNyAgICAxICAgICAgMCAgICAwIDE6MTo4OjgKICA4
+ICAgIDIgICAgICAwICAgIDAgMjoyOjE2OjE2CiAgOSAgICAyICAgICAgMCAgICAwIDI6Mjox
+NjoxNgogMTAgICAgMiAgICAgIDAgICAgMCAyOjI6MTY6MTYKIDExICAgIDIgICAgICAwICAg
+IDAgMjoyOjE2OjE2CiAxMiAgICAzICAgICAgMCAgICAwIDM6MzoxNjoxNgogMTMgICAgMyAg
+ICAgIDAgICAgMCAzOjM6MTY6MTYKIDE0ICAgIDMgICAgICAwICAgIDAgMzozOjE2OjE2CiAx
+NSAgICAzICAgICAgMCAgICAwIDM6MzoxNjoxNgogMTYgICAgNCAgICAgIDAgICAgMCA0OjQ6
+MjQ6MjQKIDE3ICAgIDQgICAgICAwICAgIDAgNDo0OjI0OjI0CiAxOCAgICA0ICAgICAgMCAg
+ICAwIDQ6NDoyNDoyNAogMTkgICAgNCAgICAgIDAgICAgMCA0OjQ6MjQ6MjQKIDIwICAgIDUg
+ICAgICAwICAgIDAgNTo1OjI0OjI0CiAyMSAgICA1ICAgICAgMCAgICAwIDU6NToyNDoyNAog
+MjIgICAgNSAgICAgIDAgICAgMCA1OjU6MjQ6MjQKIDIzICAgIDUgICAgICAwICAgIDAgNTo1
+OjI0OjI0CiAyNCAgICA2ICAgICAgMCAgICAwIDY6Njo0MDo0MAogMjUgICAgNiAgICAgIDAg
+ICAgMCA2OjY6NDA6NDAKIDI2ICAgIDYgICAgICAwICAgIDAgNjo2OjQwOjQwCiAyNyAgICA2
+ICAgICAgMCAgICAwIDY6Njo0MDo0MAogMjggICAgNyAgICAgIDAgICAgMCA3Ojc6NDA6NDAK
+IDI5ICAgIDcgICAgICAwICAgIDAgNzo3OjQwOjQwCiAzMCAgICA3ICAgICAgMCAgICAwIDc6
+Nzo0MDo0MAogMzEgICAgNyAgICAgIDAgICAgMCA3Ojc6NDA6NDAKIDMyICAgIDggICAgICAw
+ICAgIDAgODo4OjQ4OjQ4CiAzMyAgICA4ICAgICAgMCAgICAwIDg6ODo0ODo0OAogMzQgICAg
+OCAgICAgIDAgICAgMCA4Ojg6NDg6NDgKIDM1ICAgIDggICAgICAwICAgIDAgODo4OjQ4OjQ4
+CiAzNiAgICA5ICAgICAgMCAgICAwIDk6OTo0ODo0OAogMzcgICAgOSAgICAgIDAgICAgMCA5
+Ojk6NDg6NDgKIDM4ICAgIDkgICAgICAwICAgIDAgOTo5OjQ4OjQ4CiAzOSAgICA5ICAgICAg
+MCAgICAwIDk6OTo0ODo0OAogNDAgICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDEg
+ICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDIgICAxMCAgICAgIDAgICAgMCAxMDox
+MDo1Njo1NgogNDMgICAxMCAgICAgIDAgICAgMCAxMDoxMDo1Njo1NgogNDQgICAxMSAgICAg
+IDAgICAgMCAxMToxMTo1Njo1NgogNDUgICAxMSAgICAgIDAgICAgMCAxMToxMTo1Njo1Ngog
+NDYgICAxMSAgICAgIDAgICAgMCAxMToxMTo1Njo1NgogNDcgICAxMSAgICAgIDAgICAgMCAx
+MToxMTo1Njo1NgogNDggICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNDkgICAxMiAg
+ICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNTAgICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3
+MgogNTEgICAxMiAgICAgIDAgICAgMCAxMjoxMjo3Mjo3MgogNTIgICAxMyAgICAgIDAgICAg
+MCAxMzoxMzo3Mjo3MgogNTMgICAxMyAgICAgIDAgICAgMCAxMzoxMzo3Mjo3MgogNTQgICAx
+MyAgICAgIDAgICAgMCAxMzoxMzo3Mjo3MgogNTUgICAxMyAgICAgIDAgICAgMCAxMzoxMzo3
+Mjo3MgogNTYgICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNTcgICAxNCAgICAgIDAg
+ICAgMCAxNDoxNDo4MDo4MAogNTggICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNTkg
+ICAxNCAgICAgIDAgICAgMCAxNDoxNDo4MDo4MAogNjAgICAxNSAgICAgIDAgICAgMCAxNTox
+NTo4MDo4MAogNjEgICAxNSAgICAgIDAgICAgMCAxNToxNTo4MDo4MAogNjIgICAxNSAgICAg
+IDAgICAgMCAxNToxNTo4MDo4MAogNjMgICAxNSAgICAgIDAgICAgMCAxNToxNTo4MDo4MAog
+NjQgICAxNiAgICAgIDEgICAgOCAxNjoxNjoyMDQ4OjIwNDgKIDY1ICAgMTYgICAgICAxICAg
+IDggMTY6MTY6MjA0ODoyMDQ4CiA2NiAgIDE2ICAgICAgMSAgICA4IDE2OjE2OjIwNDg6MjA0
+OAogNjcgICAxNiAgICAgIDEgICAgOCAxNjoxNjoyMDQ4OjIwNDgKIDY4ICAgMTcgICAgICAx
+ICAgIDggMTc6MTc6MjA0ODoyMDQ4CiA2OSAgIDE3ICAgICAgMSAgICA4IDE3OjE3OjIwNDg6
+MjA0OAogNzAgICAxNyAgICAgIDEgICAgOCAxNzoxNzoyMDQ4OjIwNDgKIDcxICAgMTcgICAg
+ICAxICAgIDggMTc6MTc6MjA0ODoyMDQ4CiA3MiAgIDE4ICAgICAgMSAgICA4IDE4OjE4OjIw
+NjQ6MjA2NAogNzMgICAxOCAgICAgIDEgICAgOCAxODoxODoyMDY0OjIwNjQKIDc0ICAgMTgg
+ICAgICAxICAgIDggMTg6MTg6MjA2NDoyMDY0CiA3NSAgIDE4ICAgICAgMSAgICA4IDE4OjE4
+OjIwNjQ6MjA2NAogNzYgICAxOSAgICAgIDEgICAgOCAxOToxOToyMDY0OjIwNjQKIDc3ICAg
+MTkgICAgICAxICAgIDggMTk6MTk6MjA2NDoyMDY0CiA3OCAgIDE5ICAgICAgMSAgICA4IDE5
+OjE5OjIwNjQ6MjA2NAogNzkgICAxOSAgICAgIDEgICAgOCAxOToxOToyMDY0OjIwNjQKIDgw
+ICAgMjAgICAgICAxICAgIDggMjA6MjA6MjA3MjoyMDcyCiA4MSAgIDIwICAgICAgMSAgICA4
+IDIwOjIwOjIwNzI6MjA3MgogODIgICAyMCAgICAgIDEgICAgOCAyMDoyMDoyMDcyOjIwNzIK
+IDgzICAgMjAgICAgICAxICAgIDggMjA6MjA6MjA3MjoyMDcyCiA4NCAgIDIxICAgICAgMSAg
+ICA4IDIxOjIxOjIwNzI6MjA3MgogODUgICAyMSAgICAgIDEgICAgOCAyMToyMToyMDcyOjIw
+NzIKIDg2ICAgMjEgICAgICAxICAgIDggMjE6MjE6MjA3MjoyMDcyCiA4NyAgIDIxICAgICAg
+MSAgICA4IDIxOjIxOjIwNzI6MjA3MgogODggICAyMiAgICAgIDEgICAgOCAyMjoyMjoyMDg4
+OjIwODgKIDg5ICAgMjIgICAgICAxICAgIDggMjI6MjI6MjA4ODoyMDg4CiA5MCAgIDIyICAg
+ICAgMSAgICA4IDIyOjIyOjIwODg6MjA4OAogOTEgICAyMiAgICAgIDEgICAgOCAyMjoyMjoy
+MDg4OjIwODgKIDkyICAgMjMgICAgICAxICAgIDggMjM6MjM6MjA4ODoyMDg4CiA5MyAgIDIz
+ICAgICAgMSAgICA4IDIzOjIzOjIwODg6MjA4OAogOTQgICAyMyAgICAgIDEgICAgOCAyMzoy
+MzoyMDg4OjIwODgKIDk1ICAgMjMgICAgICAxICAgIDggMjM6MjM6MjA4ODoyMDg4CiA5NiAg
+IDI0ICAgICAgMSAgICA4IDI0OjI0OjIwOTY6MjA5NgogOTcgICAyNCAgICAgIDEgICAgOCAy
+NDoyNDoyMDk2OjIwOTYKIDk4ICAgMjQgICAgICAxICAgIDggMjQ6MjQ6MjA5NjoyMDk2CiA5
+OSAgIDI0ICAgICAgMSAgICA4IDI0OjI0OjIwOTY6MjA5NgoxMDAgICAyNSAgICAgIDEgICAg
+OCAyNToyNToyMDk2OjIwOTYKMTAxICAgMjUgICAgICAxICAgIDggMjU6MjU6MjA5NjoyMDk2
+CjEwMiAgIDI1ICAgICAgMSAgICA4IDI1OjI1OjIwOTY6MjA5NgoxMDMgICAyNSAgICAgIDEg
+ICAgOCAyNToyNToyMDk2OjIwOTYKMTA0ICAgMjYgICAgICAxICAgIDggMjY6MjY6MjEwNDoy
+MTA0CjEwNSAgIDI2ICAgICAgMSAgICA4IDI2OjI2OjIxMDQ6MjEwNAoxMDYgICAyNiAgICAg
+IDEgICAgOCAyNjoyNjoyMTA0OjIxMDQKMTA3ICAgMjYgICAgICAxICAgIDggMjY6MjY6MjEw
+NDoyMTA0CjEwOCAgIDI3ICAgICAgMSAgICA4IDI3OjI3OjIxMDQ6MjEwNAoxMDkgICAyNyAg
+ICAgIDEgICAgOCAyNzoyNzoyMTA0OjIxMDQKMTEwICAgMjcgICAgICAxICAgIDggMjc6Mjc6
+MjEwNDoyMTA0CjExMSAgIDI3ICAgICAgMSAgICA4IDI3OjI3OjIxMDQ6MjEwNAoxMTIgICAy
+OCAgICAgIDEgICAgOCAyODoyODoyMTEyOjIxMTIKMTEzICAgMjggICAgICAxICAgIDggMjg6
+Mjg6MjExMjoyMTEyCjExNCAgIDI4ICAgICAgMSAgICA4IDI4OjI4OjIxMTI6MjExMgoxMTUg
+ICAyOCAgICAgIDEgICAgOCAyODoyODoyMTEyOjIxMTIKMTE2ICAgMjkgICAgICAxICAgIDgg
+Mjk6Mjk6MjExMjoyMTEyCjExNyAgIDI5ICAgICAgMSAgICA4IDI5OjI5OjIxMTI6MjExMgox
+MTggICAyOSAgICAgIDEgICAgOCAyOToyOToyMTEyOjIxMTIKMTE5ICAgMjkgICAgICAxICAg
+IDggMjk6Mjk6MjExMjoyMTEyCjEyMCAgIDMwICAgICAgMSAgICA4IDMwOjMwOjIxMjg6MjEy
+OAoxMjEgICAzMCAgICAgIDEgICAgOCAzMDozMDoyMTI4OjIxMjgKMTIyICAgMzAgICAgICAx
+ICAgIDggMzA6MzA6MjEyODoyMTI4CjEyMyAgIDMwICAgICAgMSAgICA4IDMwOjMwOjIxMjg6
+MjEyOAoxMjQgICAzMSAgICAgIDEgICAgOCAzMTozMToyMTI4OjIxMjgKMTI1ICAgMzEgICAg
+ICAxICAgIDggMzE6MzE6MjEyODoyMTI4CjEyNiAgIDMxICAgICAgMSAgICA4IDMxOjMxOjIx
+Mjg6MjEyOAoxMjcgICAzMSAgICAgIDEgICAgOCAzMTozMToyMTI4OjIxMjgK
+
+--------------4i2aKPl0I7250qvRHG276CW5--
