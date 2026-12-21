@@ -1,112 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862911;
-	b=BnExWV4k5mr48T6ywsjn7BA9lk+XvPnghTrQxdYzq+qr15+aTMaVwFTmZ9faJ2S6xo+I
-	 tUXh+sEIOKkflctRy4xgaRyzM4kAGEG9DMONdMXib90iKZj+bXTI7L4Rc6+xbA7b+Q5cc
-	 M1AVpiYKeVEDAEyPH/YBrP3hO5Mem1VeIlRRzVQ1u2JKlPTqR8E2YX4gY0FNvYV95N5Rj
-	 sXSNY+KA5HC2sJbV/6rxkb2IijlZHeFX2bTEcA/1Ayp77TqY/raZqVBN4blR3WJqtK+PP
-	 3/1i8/869p4TKgOteZ6f+NtfO+Ps6zQFOzsxZT5G1yS9/VDKMld2AtcQUdbmaVu8TCw==
+	t=1797864492;
+	b=iWH/8k1zslTeVL7PJc4l3R/H2Wu864Uakf/Y431rznGOIkYQD3FAh17/D4RlC9DBqy0/
+	 MPIwEqbJhwDD3mTGZzu83m6Xg+Qk6GscGZLAP6quL/ljua2Yp7Irznq8xETSy0L2zQst7
+	 RNYpZHfDYpeK9f6ZF/M/2hmL0WUL4WI8fBL8DGHN0yuZmLExd604wj5Wp3c1wh4yVMLq3
+	 eRZvinkNQjRq0zAxtVRP60umJaEmuxpysKHVCiIZ/aZcJKw7vmafgYnE07WG2gKiisGid
+	 dki4Uuawbi79F5/tbn87DHss7nQ1Q1VFEgTFbgUPMF0eVQzMKHeV65uuW4Pq/dsWumA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862911;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864492;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=JBIp9FPCDEHxwn1CmqvA3pH1a2b+QmcNO69Nnn82eLk=;
-	b=GJrhGeE2WpdaOxLd0U1SDjKuSF8+tvhqnZfhGg8yj3WtON44i074TIV9cUm5qp826P/G
-	 mebdBixdYypHvYB9Y2GnG70rpjF4EuZnrz+E7AUBWYV9bhSpxCISEwX2v+KRGHmWEp4of
-	 MyD5TV7lbUYSPhJQHrWPjDu6cjGoJR428Mz8UUeN/y5zb1ktN26UpVU3NSGHCtHoneZYz
-	 Mjyr+AGPqTuu+bFwhajV+zL0vhzmvO573DglT4dvIb4vZYX2LKvgnMsw7lECyNKG3In5Z
-	 Mp6NY+R5jfabwUOcLDbcpoamlt3l6o1FSNC56d1QlsnVUpcxBYF6HlMvktt2wW8WqPw==
+	bh=TS2+YnoSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=;
+	b=V+ZX7p+pwaeutWc4V7Rhi59KeVde2it3hVr8KRAnZNokMWFmmvPZzw7jEEpPL5LSMp44
+	 hDEYRnOmk9DXLZwBaQFdJfRPkyF7U1BJrDebx99g1qzcQBrIItWi6QKf3HxlyBlUj40DS
+	 Gpaeummbh1UvjFvF8UQlrb4bNlwVp07q10Kus+iq2UfwA1dIH38luq2dsal6LUyrW0xmd
+	 dXE7dwoxMl77lDx/YhPcTREugQqYkGH+c658YGq0c+j08AavIv2iE02YyW0AxKJoHAivV
+	 kjVX4z/nGIYDgB8wjvdkD10YnvXUXLrTB/FIpqMMmDK3SrfjxeWDRh/tWNK9L66CkBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aXnLUm0Y;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gTyEoxm7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B5A606A333
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 14:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B5A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D6D606A31A
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 14:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aXnLUm0Y;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gTyEoxm7
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUs3Y344893
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 14:21:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JBIp9FPCDEHxwn1CmqvA3pH1a2b+QmcNO69Nnn82eLk=; b=aXnLUm0YRs56LOyy
-	mJKJRuHiAHqqM2Nz2sdyNEmicYXWxTjUm+eIsFk2T2pv6rnvCqh53PaEI/4Nub5l
-	T1hinDofhui3Zi/EPjeBj94ZiSksQSoALxXoFrEA/dE9rpAQnDHEVJ+yhmgNPcc7
-	+/hgO8wCeTv9AkdOwWSkNeRC1IP7jAtgnqox6l5w/KIUHQs+3IJiG6ErTKSZFsnl
-	TqzrOqG6qRRALIWIvUT+VICt2UqNwmPdYIZtGXP5If3J5KZZ+n92A0lDnUpGkRJ+
-	I0+tJT8hJMMYnpbOI2AcXktOeGLtzflc3h3Ip9wgMMY1J2ucur/Cu5y2v16Qy9rp
-	obIbmw==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu0nmd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 14:21:50 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bba327a527so606286a91.3
-        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 06:21:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797862909; x=1798467709; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JBIp9FPCDEHxwn1CmqvA3pH1a2b+QmcNO69Nnn82eLk=;
-        b=gTyEoxm7HIMGTMgiaIsm9FrK1tRlL7qomFXzDdjTB+2rbjXKxtacBcyj+IwrB2HWgS
-         22OHTbEf0NuoA43+p/Gy+ennFn9jkZwXkOPuA0NvGCgba6zPO2oQYeD8A4vijkeLn7uB
-         MFQA71cSqOnacmSkvUNHg3+wkwdH7O4S2DMD+WFfd9FdIxmgijKa4XYnXgaWt7trAW5O
-         FyxlMPlMjWIclWYdHTLzaRw7h2XXko4X6oM4viUno1BcAK8mGnKo55j7d+qDzSueFNCx
-         IasZs1y/rXVVPY2TFKg3M7wiHaYUJ4mpSsI9EUACIDpmds0Zlezjgn8xPNyP+Ucwac/K
-         7c7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797862909; x=1798467709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JBIp9FPCDEHxwn1CmqvA3pH1a2b+QmcNO69Nnn82eLk=;
-        b=1xpXLyAQoQTraCc57AlR49zwQAaTJm5ssOaUzTL3cklkTmODyKGcqfY3DG28bPBqSG
-         bc1cLFEQMp6GqkUJGk+nnFyPj+5tp5JFlxuKxfWxHz/YahWHYavt46ZQTbO68LFp2lUY
-         wsuHFRq0jXZZ4/7+6bb3Z5MPR36PAfb7xrf0xBgZ/A48cYYcqy63HZA3+Yk5Uq/CN4yM
-         pbQH4AWrxTrkJy1S0p9SkZjZf94zwRHu4jGsMJdDZr/42dAlx7zShAoCDU7vD1bXPIkn
-         bymGpqcttfi9GQDdIe2mb5AsEqdx59wNCoPAICV/fb/dPHyvB/g5SYuG2iOzgL2gB4rX
-         fM8g==
-X-Forwarded-Encrypted: i=1; AL+hErE388awD5JgTwdMcmMebnVN+bhIvx43LmY3asAgOSTbYnlFCfZoDk7Hsxa9jlFnfTQLGVI7BeXYXpNU0Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGC6mOlLZdkcfQxcJHfc7ZMNHLWGJChPUw/tk1DR5a+oVBUH4aH
-	F3nE9klo0JHUdlAnFZWksvhT+G5DxYlyLk78ram/VV9OtSUNskLM3iuOCj3J/QbJ3s0CHbzn1Y6
-	wuk3acQPzsUiuTTRenN250zqrzZECw9SPhIiQLWPByM4TD4LsUBcNJEO3IvhPpUMVHA==
-X-Gm-Gg: AZFdTZdky+3IyQeACMkrbTOAZGEXHH2KVaqASL52J8G3LpddZrmB/LVE/UY/cQ47lSP
-	n6md3vnejamDpuKudZqlP6PDvEKBhTw0AKXaXvViKXI8b63jqx8ZjWA0QdyVRWyNeSfwW2njbSs
-	vdRJVOJCfE/4FDzSbspSS/VZhYxHOLoSSgvEqlh/LFQLJSUWH5Z3snYdagfRc2XyHba8p2RNoxx
-	kSkqheNhXXziY7UFe8s+6KjrHF0lIACsSloneUuOdd7ATAF26GPrc8fkhL9eKvi814XswqRos4h
-	gnGZN7Y53NWafMgqmCHuy8VEaHe2zzZFHYEPzffHb3jQaQYq+XAFGqtM87XTxB6C8T0u0zYOgIj
-	9EKSBlV1y++/F3OGoMJuyswyBK7FgCffbe651uIfXo8KV4O8InwNzCnvolOWgTTERDuIuOfYBnx
-	OJ8o3V0PC90HMHGLhKjuHplXO+Ybj2UWo6xpOLQzVkQKQ=
-X-Received: by 2002:a17:90b:4a81:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bba3aea1ddmr906412a91.41.1797862909351;
-        Mon, 21 Dec 2026 06:21:49 -0800 (PST)
-X-Received: by 2002:a17:90b:4a81:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bba3aea1ddmr906382a91.41.1797862908772;
-        Mon, 21 Dec 2026 06:21:48 -0800 (PST)
-Received: from [10.133.33.197] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm10560297a91.12.2026.12.21.06.21.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 06:21:48 -0800 (PST)
-Message-ID: <7c78cd28-63ac-4084-8e39-117021e55f59@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 22:21:42 +0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mw+q7tC+
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUUYk174328;
+	Mon, 21 Dec 2026 14:47:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=TS2+Yn
+	oSAIGrVw0OgIXGui8Gy08zib9TxQ3hJ5Yqi9A=; b=mw+q7tC+id+xpjl3p/lqOE
+	PrPcuemOBka3fJ+edsproAOincILXWMIpOzhX2brJGlz83I3Nxg4iLENMd+xGak/
+	E4UFQF7FTh/IiOPFQQz6AyaQgJ4dQ8q0AyjPF2a78gZufrPGitYm0e25bO8SQ4wJ
+	cd1p/pOE11uSHkHRUIm/XrxkaTzAc8WRz8GNwAU3LinesdY/yphxltthPALjIJs1
+	m4Ge08U9Yce3jfYDwY2dvJD4G5S5gIHlaqB/3uCvKYeHMQZlu2ZrbhUftAZCxGUK
+	/AmHLY9OLZc0wSnTBd+9/uo2FuxyBZipJriE20CDZ419D52SIZkNOA8DqYae+Krw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfpche-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:47:42 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBYNPe3214373;
+	Mon, 21 Dec 2026 14:47:41 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp48pwbdu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 14:47:41 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLElct551249552
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 14:47:38 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2AFDE20043;
+	Mon, 21 Dec 2026 14:47:38 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9888720040;
+	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
+Received: from [9.39.19.157] (unknown [9.39.19.157])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 14:47:19 +0000 (GMT)
+Message-ID: <36f41eb1-c9c1-4189-b0bf-ef56b15d3eca@linux.ibm.com>
+Date: Mon, 21 Dec 2026 20:17:18 +0530
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -117,171 +87,147 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
- freq on boost disable
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Pierre Gondois <pierre.gondois@arm.com>,
-        Jie Zhan <zhanjie9@hisilicon.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        Oleg Keri <okerixx@gmail.com>,
-        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
- <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Erhard Furtner <erhard_f@mailbox.org>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+        kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, venkat88@linux.ibm.com,
+        samir@linux.ibm.com, Matt Turner <mattst88@gmail.com>,
+        Christian Zigotzky
+ <chzigotzky@xenosoft.de>,
+        Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+        Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+        chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+ <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+ <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+ <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
 Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+In-Reply-To: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX7T/5bsQdWHym
- hbvceN/8aofsbc5zVtzBj3t7kTdiK7VDYesvF62Kx1cAZnGKmuTFiBjb7/2uv8W76j4mUdE0Cmm
- GYRaAF4HKJCqfgST/syeYsAsLmHGj6Kce/WIuGGcpWTxky4iKZ81/cBZYhz8wAZl3lNEBvacdLd
- BD+FLphvOW7uD4RACGVlUD59K0rg8wE2Y7PilqmcFwKHY/AYeqhPpBQnJ1KwXee9r38YQ+zPQfv
- fHu8fftGhZvraqZd0P6PC2GAOp82+HVG83mNkZtBZ1ewZXt7TWFiRXT+1IWcsXKo6miNczlJI/d
- MmcD7PhyS9/hsVI5RNrmRXqKYUt1yGqITrBPKWGD9iDDofgNZxeA/P3x0rAi0nAHv5xC1F+jRsk
- J7T0tKrAuUDzuYSIZAtiPl2czONiDzfROfn+58f9wkQebEyfXQC55GjX92lq8/c8Ba5GxJGwV7A
- e0CTWzA4ibhQ6eVsphw==
-X-Proofpoint-ORIG-GUID: M7cWXqL0BG1CKGnp3C2GNaNZY74cpfIM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX/l8oZsanjaed
- rm8QxWSsJwVNClJe41zpyD2Y6dInxspmqK/l53WTXCjc/j2n9JmwNfstnUgqJWUHR9ST/VjYLZp
- K5lsvqpV//Nl/Npg32jutRsSYgM4fOY=
-X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b2935fe cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=iRaq9atocQxnE3erAewA:9
- a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-GUID: M7cWXqL0BG1CKGnp3C2GNaNZY74cpfIM
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: iqq0Cinq2L_O5s4psQ3He2PrnymHbVd0
+X-Proofpoint-GUID: DfRiN-msVvgsd5tP44y_gjL2NPSAxBjg
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b293c0f cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=5N12bR9IeXOzZwhgTJsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfXyAWvK4ueLxji
+ yrIGDtnUrIySzaAq5JbiuHpErW8KFzIrMCNX6km36lkKsuUx04oiskcXkpv3SG5KyAPiUZ3tG+r
+ 6urRASwDozuytLXLD4AmTdBN6lnakhY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzNSBTYWx0ZWRfX20NoCyiPkUIg
+ 1N5Gha3CF26pUH4kakxISQD3M9DuGiLcbFftO2E4iwPeLRa7helvWwmRjzm0mIFmROb3FyTfsp7
+ Duav1aPWc32QQ4oCiTh8tmIL6q8Il22A2ecBMi9s9Lf4Ah50Z+W8sFuirQaXBuQC/yt/DMtkZwp
+ JOYkyCtEY3QdRXsJT6DMUGUQf/64cPRg/w3Px9dyYmJeN77zb1qKRAYeDgDTZiPCRcv3vrdj9Qk
+ CWsTvbTSMz3VPMz+KUT7SoeTX42f7xTB4AmNXOgMJWwCXfs+lBN71Di8RzN6+gSUweoVulvCM2t
+ YZv2hm2anOoYk71Q0gUSlguBZRnTCqqBMywV83Q+HTYHnudlpiFlrJStgFaEneWf3sLI7ONE03K
+ OKAQBjyHTCGjvrH36ST64rTNDc2RnvYQ90ZOreMY4/+3YX//Y1eM61NLW44YMOTXeVY+njofMYI
+ tdWloOTQgWcv7v+piOQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1011 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210035
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210035
 
-Hi Ananthu,
+Hi Erhard.
 
-
-On 12/18/2026 8:38 PM, Ananthu C V wrote:
-> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
-> max boost is known") introduced a guard for cpuinfo max updates to only
-> increase, to preserve driver-set values above the freq table maximum.
-> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
-> init") dropped the 'policy->max = max_freq' assignment from
-> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
-> path for cpuinfo max and consequently policy max to be updated, causing
-> both values to be stuck at boost frequency even when boost is disabled.
+On 12/21/26 6:36 PM, Erhard Furtner wrote:
+> On 12/21/26 06:27, Shrikanth Hegde wrote:
+>> Hi Erhard. Thanks for testing.
 > 
-> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
-> use it when changing the software boost state. This allows
-> cpuinfo.max_freq to decrease to the highest non-boost table frequency
-> when boost is disabled. Keep the existing guard during frequency table
-> validation to preserve driver-provided maximum frequencies.
-> 
-> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
-> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-
-Should the Fixes tag be 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS
-request") instead?
-
-My v2 test [1] only read scaling_max_freq right after disabling boost.
-At 6e39ba4e5a82 that value is still written directly by
-cpufreq_frequency_table_cpuinfo(), but boost_freq_req keeps the boost
-value. On SM8850 with performance:
-
-   # echo 1 > boost
-   # echo performance > policy6/scaling_governor
-   # echo 0 > boost
-   # cat policy6/scaling_max_freq policy6/cpuinfo_cur_freq
-   3916800
-   4185600
-   # echo performance > policy6/scaling_governor
-   # cat policy6/scaling_max_freq policy6/cpuinfo_cur_freq
-   4185600
-   4185600
-
-Could you double check on your side? Sorry for the confusion in v2.
-
-[1] 
-https://lore.kernel.org/all/4f0915c0-5950-4e45-a72b-0db2942f00b5@oss.qualcomm.com/
-
-
-> ---
->   drivers/cpufreq/cpufreq.c    | 2 +-
->   drivers/cpufreq/freq_table.c | 6 +++---
->   include/linux/cpufreq.h      | 2 +-
->   3 files changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 48b2ccaa8c0b..994888e16708 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
->   	if (!policy->freq_table)
->   		return -ENXIO;
->   
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
->   	if (ret)
->   		pr_err("%s: Policy frequency update failed\n", __func__);
->   
-> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-> index ea994647abc8..2650fa98c263 100644
-> --- a/drivers/cpufreq/freq_table.c
-> +++ b/drivers/cpufreq/freq_table.c
-> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
->   	return false;
->   }
->   
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
->   {
->   	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
->   	unsigned int min_freq = ~0;
-> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
->   	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
->   	 * it as is.
->   	 */
-> -	if (policy->cpuinfo.max_freq < max_freq)
-> +	if (forced || policy->cpuinfo.max_freq < max_freq)
->   		policy->cpuinfo.max_freq = max_freq;
->   
->   	if (min_freq == ~0)
-> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
->   		return 0;
->   	}
->   
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
->   	if (ret)
->   		return ret;
->   
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index be1eaa43aeb0..17beab6eac69 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
->   		else
->   
->   
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
->   
->   int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
->   
+> Now tested also on my Talos II (Gentoo Linux, ppc64):
 > 
 
+Thanks again!
 
--- 
-Thx and BRs,
-Zhongqiu Han
+>   # lscpu
+> Architecture:                ppc64
+>    CPU op-mode(s):            32-bit, 64-bit
+>    Byte Order:                Big Endian
+> CPU(s):                      128
+>    On-line CPU(s) list:       0-127
+> Model name:                  POWER9, altivec supported
+>    Model:                     2.2 (pvr 004e 1202)
+>    Thread(s) per core:        4
+>    Core(s) per socket:        16
+>    Socket(s):                 2
+>    Frequency boost:           disabled
+>    CPU(s) scaling MHz:        87%
+>    CPU max MHz:               2503.0000
+>    CPU min MHz:               2154.0000
+> Caches (sum of all):
+>    L1d:                       1 MiB (32 instances)
+>    L1i:                       1 MiB (32 instances)
+>    L2:                        8 MiB (16 instances)
+>    L3:                        160 MiB (16 instances)
+> NUMA:
+>    NUMA node(s):              2
+>    NUMA node0 CPU(s):         0-63
+>    NUMA node8 CPU(s):         64-127
+> 
+> Most of the scripts tests were fine, but lscpu-extended.txt differed to a greater extent, so I thought better to report it.
+> 
+> Both lscpu-extended.txt attached.
+> 
+
+This is expected.
+
+cacheinfo_get_arch_id likely returned -ENOENT and hence the ID is
+derived from firmware hardware CPU numbering.
+
+Looking at those big numbers, hex version makes it quite clear.
+
+2048 = 0x800
+2064 = 0x810
+2072 = 0x818
+2088 = 0x828
+2096 = 0x830
+
+lscpu puts continous values if id value is absent. Since id values are
+present with generic cacheinfo, extended version will differ.
+
+>> Script was written for powerVM. It may need more modification for
+>> PowerNV. As jirka mentioned ways_of_associativity might be populated
+>> as 0 in addition.
+> 
+> As on this machine:
+> 
+> [...]
+> @@ -3576,9 +3830,11 @@
+>   127    index2    shared_cpu_map    ff000000,00000000,00000000,00000000
+>   127    index2    size    512K
+>   127    index2    type    Unified
+> +127    index2    ways_of_associativity    0
+>   127    index3    level    3
+>   127    index3    number_of_sets    8
+>   127    index3    shared_cpu_list    120-127
+>   127    index3    shared_cpu_map    ff000000,00000000,00000000,00000000
+>   127    index3    size    10240K
+>   127    index3    type    Unified
+> +127    index3    ways_of_associativity    0
+> cache sysfs values excluding id and uevent: FAILED
+> 
+
+Yes. I had observed this and jirka had pointed out it too. Will see
+to it post this series if it turns out be an concern.
+
+> 
+> Happy Holidays!
+> Erhard
+
