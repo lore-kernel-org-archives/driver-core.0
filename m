@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850585;
-	b=aJxjctS8LoFFuZ0gaQJokL6+suhRh+Vmr+YaWcM3N4ZRZde6tpVmWXh9HVi4hBWvh/qn
-	 QN9bpRokeWl4pmDUr00it99J3aDSBcQYhV6piyjrMfQP23nIT4cB+R5kPpjxlohHfKTHH
-	 AUdwY21rxSAx+GhFpLY5xbfJ3saz7gz2/eAAD0Db18xoZYRieo5WAiVApDSVjPXBCq8FN
-	 wWwQXQdYGUkaWuqp3g4KTAVf+Clv85e3Nrxoj/IzaSgdhZaSXPjzXkYrn2/RmQjxccoWa
-	 ZIuDZmK6SbsS0Dbj0JBvJaBYwM+1ttMX7LaT0l9d212OlWIiAsDsxbFhYX5LWeOXPlw==
+	t=1797852212;
+	b=NRb80hcoVKId/0Yb2bLXM/3MnXY/VCzaAZFIq/ZzxZFaxbGKHzEl2UTpMS2vjr35MYLB
+	 HuI/ZZLZaarxVcI7mDoRAv25nA9ZzI5Rp1IZczbzVQMpmtjgedqdmmkEviQYhxCNA7xkJ
+	 l2qIdrjiBL/AAbjwkG0GDhq5guqUsPqU+xcRz1B2CDqYW/gzNp2XBQ2njUzAU9cFExpqO
+	 BD+1Jn1WpcrBi2DKmysBI+5IIyU4xBfapCIunfHoc/IeAbE+PZK2qX7c/PJo8+RMY28mF
+	 Zr6OfIcmnVCqtc5SviY6/JoXjTiQtLxpvpWFm0ZL2qLqpHpkGaPOs0+pFuvx8FE+tMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850585;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797852212;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-	b=xzepbV2cq+cldk9HTARqP1mJiGlK2OZsJvIEdiQx+SAtYXrbPxiaQrbIQYn+5NzNU+hO
-	 Vju6aWgwjZPr9tI6DRRyv89oC2/EBQb0PWgsS8FccikaVrW7Q99e8rjXyXzSe7O0gcJsn
-	 LyZW+YQQmA45epk4TitR8Hu+cL3AT1bA+cZEHxgHyK1Y0FsKT9p7k0QEOXW2OY7MU0SAX
-	 /tGeA3Tq8GYzJqTcQGskDnTmk3q4W5xUwMbvAroKi3uw64IWdB0Hw/7obc0JrpoxVDKXA
-	 AhRDGdkifkAnYilKwXSgfZbrDB4BvJLY42CWLT8LqwTRsTQf99Ccb9j2k2sAUH3kyOg==
+	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+	b=pqb6oTEkJsXR1jj+5ip7bXJlXMwUtxXyQ8+dXBRZgfS/71lSNLdkfcumSnYkT0vBkrpr
+	 xpaDcg3mRKT1SDt1QAu2vFTaKSewd2jKA344x8aPDAJBHfQOfo6bL/yb3bUWSDaOImr/1
+	 9461fezYCy+3XJzw8xvwvSk9aqDt7ndsO7+MedlakQDySOnQ8jxi4ZRDRdaYaR6peksT3
+	 BSedBd/JUWLWzFwq7hMv8pRrI/no8IZ8BOQFpkekg12PrPMWbytH+46tZ/u2RH4i2MBmW
+	 YnVYoweEGufiLS0PdTabeSA5WlKHzo8AmTbn4LZFQBNcXcoOXXrU439mNGB2i/1HqVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kdlw6/3y";
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB60E606A332
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 10:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB60E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55141606A31A
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 11:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55141606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kdlw6/3y
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f47db694b9so18800755ad.0
-        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 02:56:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797850584; x=1798455384; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-        b=kdlw6/3yGoh7LgVXy4C3YO+92znKyWJPgW5MKSti2txwi4IqmI+KrVBAdjpY8MYB27
-         K7kopLINK8LW42i5CvDrt3Ux6xNlDK1QZ4tPU/krC2tabbsdI8HENSOSxq763O0Et84p
-         5d8E4NwDfcRt1YqJOU3+FTEBUpPo8Uf4A/mZH/r7F1+aATwODcE79oP+ZI9LTzB+m2Ws
-         weT+8L3rdZPcnHLrl2boHtHOyBGzJTMn/mSQB4Y7aUrTrivxTY1KchcECjeCNP6gX9Tk
-         X8VnQYgxo2Xid5k6nJyEIRXDVoMC3FBUn1wTX4qH/eV01QS11JGFuqY9iZVcZkhROcfN
-         4GFg==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HysbmJzv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797852211;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+	b=HysbmJzvrOB4nKw+oxwv7IkbOlPPDJu2CvaWdmFDbs/K8ptgUjiV7p6LbLbMrlj3JyJskl
+	1mJGXQRTeXtnh6s/vErwQ42pGB3tMiWs9MDFgJGE6xXz5WRATjb5xzO37NZgoskii5Cm4X
+	Rn72ThMGhuAGiIMjJ8KdyBk+0fkm4tE=
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
+ [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-391-Xo8xW4l1NV6AZ-0rDQpCiQ-1; Mon, 21 Dec 2026 11:23:29 +0000
+X-MC-Unique: Xo8xW4l1NV6AZ-0rDQpCiQ-1
+X-Mimecast-MFC-AGG-ID: Xo8xW4l1NV6AZ-0rDQpCiQ_1797852209
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1dabc0cceso1880710e0c.3
+        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 03:23:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797850584; x=1798455384;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9Uf3yvfzfR4lRRANEhp9MXZA/DenhstPsC+Jqhy5M4=;
-        b=WOK378UaPY7QUX2TccXFuCy5kpS4/cAX1ZLzWU0IjU0n+2GDul5QkUH4THMx7vm2MP
-         8UlbLhvGJVkBqyQJDFnLPIqqxSf8o0ER8kggfSb/2HVjNQa3f5P5CjNhkc8WHzTlHJra
-         I1EaIlw82zzuuf/PqtxQ9Moim21c2BNSfApCE/6M9voLfDtutgcNHvbsNcq+5a90ZzyY
-         aRJsT08DPIW4n+nLczbnTDbu7sL1H/QdTAroYP8DvvB4osBU938cyp62pkNw7iaqtJKU
-         n+fnaM4uAByn+44pDj9g2p9KeINdMzInxsk7D25Zq1an07ff5mJMHmaLMxEfZe07CXCq
-         LIIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkaGJAdd93lO0oZlxbNbN4ycpnWotQJlOccZxgNsd6uH+g+KNOuzQqniFByasMAgxBJAV8mCZgOvextQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uENgULRVkrYul7xtewWK/zUaBpShVlNzzWkKBwzMq4lOG8MbSGQ
-	KrCytBVCbOiU0i/nUNmQhADp9P/vNCKHS3R8Q8WdqahGtcFBJ1LFfhd2
-X-Gm-Gg: AZFdTZeB5efOY8rjRC5oq1YE524mddgi5/WlOkMxxvrHt+A0Qdbjj4bazXQ6rnDUwgO
-	WSHoKwPUpua+SI6UtG31QajT+CUNqsppWysg9Zci5iwtYyjIiBX+u4mCnNCobfePMR6GNfx7Z+7
-	rW1Slwb/935SKnOm/8s+XNmrbE2Hba2KIPIfXr1iaPyyk7aWPkS3kY5YWgscDj9FAqzlGf/31dg
-	roFkDZ+EwKEEevjKFQTjCMh9P7eopmHLfXvDmPfD8Si74R43boUa3UASUOq3a8TwfVlCls4lE97
-	70AsRmOaRCWWde95MlRAReC5JZ2q6VeShyj25vrcLlCFZSgxhgtSUEhzYdE16lcOXYZciBMJ6cU
-	ZGXiNQ0aGPMYCsWX7jbhSkoYUlJcSU5NB401AtoTnUfbkeF1Kj6UkhMn//Q/BUWmz+DQtaLtj03
-	EyufP8NXYDPx7evccrcoJ3u+EwWaDiaQRMRmgMHrF2YLzS8mLMTulq/PT8EwA7zG+S5NGiXb3Co
-	45B9If+tI8W5QcWQ36TdCXLfdgv0o/+LWrpf3mji9r6kvfirkUrOXbSBTB323q5eWmHzjYwzVf6
-	lOi71QaZL7At1s5QFAPSSt8MFqRgWwGUFDLm4L6Tvbtmw8+T6GkyvlsxJIl51Q==
-X-Received: by 2002:a17:903:1b44:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f58ccd6f18mr50388245ad.46.1797850584062;
-        Mon, 21 Dec 2026 02:56:24 -0800 (PST)
-Received: from [198.18.0.1] ([2001:49f0:d142:0:1fa4::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afd35cfsm5394135ad.51.2026.12.21.02.56.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 02:56:23 -0800 (PST)
-Message-ID: <eb0dd38d-b3b4-4131-bf40-7045c8b447c2@gmail.com>
-Date: Mon, 21 Dec 2026 18:56:12 +0800
+        d=1e100.net; s=20260707; t=1797852209; x=1798457009;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MBizA7uDR2CkIfaZMNXrpM85DPp3i7VWfr7fFxssJaM=;
+        b=gKOiclZca2EGjlSq81tN/pzSj96L9A4/IJm9CbCozkHkr06h21oXcV8FWPr2sAQzmS
+         ZmkrHa9FTvvsSWrEYm0xW9fsDllWQXG+HEIqT87ldglY3gtTDXf5Ltuim22V+pDuiqK7
+         5yEU4vGPsLzUMBNQNwzzoE3/6jhb4smITMZcSYuY21jLYb2wKRhG/+Dhe2Tb13swkyXB
+         Y7/SGTUoDUo7Gmyj2PpqMBDP0fz8T/EUIF6oCtBFui9aB6JA8gZFO6nc3U8mr0eO8vyE
+         mRBaoVwGrGovNZ0ivWFhFXjWOmtoMvU1SpjnO8edq7X0T5VVQjPhfI1PXSTdBjf2cCFv
+         35rg==
+X-Forwarded-Encrypted: i=1; AL+hErHFk88A15vX+D8DeqXk0fvRi5EIvL9DSvcqhtcqoaG0oMyPRGU673V6hjeEIXvWPrUY4mks4+BwiMeFWw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHdhQ5meVUTflhBzDE2r1NVW8cpw8VA05o/8JRT0Z5/7cyjoHW1
+	m50ehsJk0L6d28v4lCUZTtA7B6DpBKR37d4kx99LBpLLSzR28L3czuZ5w7PA2/yUT8bfjgLTSd7
+	P6nR9d+DPLaMtbSaaRIzdximk15Q6ltcGe/8fI/lnnVpj10vS37GQFaosgtig4hE2Cjjww3wwIw
+	O57ZIWjLhjPkO7jJE+dlUPP4Je3Ce9lvmbgg78mWU=
+X-Gm-Gg: AZFdTZdxPeuOrBnx/gjinlWB04rwZ0VzK/Jb2yVst9wjykMTMCbleiixuBu40mRSgdx
+	TMbD2j7TlMUZbFtUpR1xIc0EiVOSrFVB7OfgjWdYGhAaeR4p84zsKYfUMCk/WZPcv8qQd9/FlZk
+	9kC5YHsZ0CZHdXYt6ZggOaV4DXKQMbs1G8O9jzRueLTrG+j0KktsfYSTKwQJW/zUHws4A=
+X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id 71dfb90a1353d-5f1d896c7admr2124274e0c.17.1797852209042;
+        Mon, 21 Dec 2026 03:23:29 -0800 (PST)
+X-Received: by 2002:a05:6122:330e:b0:5f1:a6df:44a6 with SMTP id
+ 71dfb90a1353d-5f1d896c7admr2124258e0c.17.1797852208634; Mon, 21 Dec 2026
+ 03:23:28 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -92,64 +90,49 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] gpiolib / reset: resolve GPIO references via
- gpiolib
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Linus Walleij <linusw@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, Doug Berger
- <opendmb@gmail.com>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Vladimir Zapolskiy <vz@mleia.com>, Yixun Lan <dlan@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>, linux-gpio@vger.kernel.org,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261220101410.70485-1-cyan2254650260@gmail.com>
- <92ad2e1432ed562377e51ea76abefda3@gmail.com>
-Content-Language: en-US
-From: Pufan Jin <cyan2254650260@gmail.com>
-In-Reply-To: <92ad2e1432ed562377e51ea76abefda3@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAE4VaGD_J1Dqkg-Z4B7mko1yB9GsPmSN+GemKxvOHPwmNBqfmA@mail.gmail.com> <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
+In-Reply-To: <def64c7d-2dfd-4d06-a952-e0537355b46b@linux.ibm.com>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Mon, 21 Dec 2026 12:23:16 +0100
+X-Gm-Features: Aa3M54pGc-VP-iCsphSubGy7M3oDp0TEttSlFe7hcsthRGpwTeulmJpRxNNQepo
+Message-ID: <CAE4VaGDCkEzvQP5FqUcRjDt+fbJtgVe6SKZD5OR83ZO4gEN3Kg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
+	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
+	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
+	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
+	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
+	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
+	venkat88@linux.ibm.com, samir@linux.ibm.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 1bzhOhnP1b3o3abYSgjsBlsLgqNrdJdzX5Jft3kR1Gg_1797852209
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi Shrikanth,
 
-On 12/21/26 2:24 PM, Dmitry Torokhov wrote:
-> Hi Pufan,
+On Mon, Dec 21, 2026 at 5:58=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm.=
+com> wrote:
+> It could skiboot missing the corresponding entry or it is absent HW wise.
 >
-> On Sun, Dec 20, 2026 at 06:14:01PM +0800, Pufan Jin wrote:
->> This series moves fwnode GPIO reference parsing and translation for
->> reset-gpios into gpiolib and adds explicit bank ID support for
->> multi-bank controllers sharing a single firmware node:
-> ...
->> Changes since v3:
->> - Rebased onto gpio/for-next (7744d7b5ca3e).
->> - Replaced v3 Patch 2 with explicit bank ID support on gpio_chip and
->>    gpio_device plus 3-cell software-node references as suggested by
->>    Dmitry Torokhov (Patches 1 to 4).
-> Thanks for picking up the bank ID approach. I left some comments on the
-> individual patches.
->
-> FWIW, I also worked through the bank ID, software-node, and multi-bank
-> gpiolib-shared pieces locally while checking the corner cases. If you
-> and Bartosz would like to split that part out into a prep series so this
-> series can stay focused on gpio_device_find_by_reference() and
-> reset-gpio, or if you just want to see it for reference, I am happy to
-> post it.
->
-> Thanks.
+> will look into it post the series.
+A data point for when you get to it: on the IC922 the device tree has
+no line or block size for L2 and L3. The cache nodes
+(l2-cache@20000000, l3-cache@30000000) carry only cache-unified,
+d/i-cache-size (512 KiB and 10 MiB) and d/i-cache-sets (8), while the
+CPU node has d-cache-block-size =3D 128 for L1. So the associativity
+cannot be derived for L2/L3: the old powerpc code did not create the
+file in that case, the generic code shows 0.
 
-Hi Dmitry,
+Collected with skiboot v6.5.3-35-g1851b2a06-p6584b0f on two identical
+IC922s: the device tree and the generic-cacheinfo sysfs on a RHEL 9
+kernel (5.14.0-774) with your v4 series backported, the old sysfs on a
+stock RHEL 9 kernel (5.14.0-780.el9).
 
-Yes, please go ahead and post the prep series.
+Happy holidays!
 
-I'll rebase on top of it for v5 and drop the bank ID and multi-bank
-changes from this series.
-
-Thanks,
-Pufan
-
+Jirka
