@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797888658;
-	b=A1e0l6+UDpFx4Hi0RFtqDgznhf2j/eMLSOMl+jKFWF2u2qCCfoEixm4hAwzq2cJIC5L8
-	 ebkuvf5OrIiQxWGgpZ19wK3nNf1l03mtOuedlF7tdihTvgEBe42SufIzt0BDASu4pdV3Z
-	 5Zew9VwOEEtwRQ8/GFHuErKZFUpG3+QY9fipgpd88VjSTJRm/DoxUWbpmVA9TAROmKAtM
-	 Lbo/lOdTfCc1c1UnroQc4WErv0jmklbfQ9MzT7LNVQeigdn3GHcvyIkmtrlh4NJVf57Fl
-	 XbgCo8vmzQCkk75NLVGZzG4CXsKboFg/qnr/grAAW7MeQmow8eprSlWdIAr7/vTG0BA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888658;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vRNzo60R4Za9N4ONFtGTxR07eIMxEs1dYVYl+HUq8+E=;
-	b=y8BLCEB9H9bnkFMp1LhL6j2kZ/tEyD1ZgQZnECtlTXrEAfAzKZ7GO5i336WSY3D9I31W
-	 KrIbc2TU3StZ3u0R/aLCzxda0AIUj6SRpe0f8lh3F0l0DvtUe+fETqeKKIgvTfSOUDMrV
-	 D7MhhK0nDUbBnPcySW9tIemrEZTq1yk3BKhhDm5YuJzl1J3IW2wszuUSG0efW+XyoiwVx
-	 tvFJ3y8bZXgiUXBeFlWRjUCYOcibXoferxapieU7Rnsns/d2i3+J1c391IN6WMSCmZCu3
-	 wW+b6lkl15lkk7nhNMxaoj+qQFYK9fvvV3GrXNMWRBT5x0Grr8HGsG2PEDO5FJiplHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRXxYNj3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE7C606A33D;
-	Mon, 21 Dec 2026 21:30:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRXxYNj3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797888658;
-	b=K1GPE1wlRUwjg2VliQJmKa2d3BhWTIP2pLN1LC4sjc5mcorFmbj1c+lnC7ngCts6ySHV
-	 Z3DhuuQHUlzedpdrKjQbsDsht+a27Nn6clNYGHGPn6WStzikwxP6N7UWvyD/AORsSNYmA
-	 ORDOp6thqqtFyXF4NBLKWwFk2etg21gyAWhD5qdLY2+GJbqByGWUmDVhB4ohjHjNVTLwH
-	 k2YmWB5aXj27THJegXU34cHKTvBWa6VKmC3Qqb4+avckUoygYlyYELlDsi7oEkbpZzJSv
-	 03gb514hHj2kuXfqsK6ih9EXkNotxnTlwU7ILf1zASBj/5h9AjkhwFC6XQZgvvGyZnA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797888658;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vRNzo60R4Za9N4ONFtGTxR07eIMxEs1dYVYl+HUq8+E=;
-	b=U/avZHzn548z4aepxLnwdiO1KKuaWFUFrNgJk+T7SAd+2kvwqFu/oSkacmuivNAc7Eib
-	 n5CkPgWvnJHpL84Jrd68Cmbki85Icvc6dS45IOf3kVbsP31IQh2B63phx0CAsajwJu/7W
-	 O2RkJnF5sxzaiI0dmU124wVIfqzR0Vo43wK6Qde/cylpV7h921UpxIJKGeexFV+H6yrDq
-	 29kQF3km5nm/mg6FtDGbJuzO9mQRqwIJOr99UzxLtk3K6Y8LqyR2IcZw1Aq758/imGwf5
-	 +HZxAbGVaFC+trcS5IkOf1Nl0ZkcwEWZZC6meqNRk6hHNcJUju+KHciJADp9YJr15Bg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797894653;
+	b=kDN/ax1RumwBQ0xVoqj4rXY98EETlu+OeOz1isURF5ClZALpK5ouTuoupWX7QlUjI7yN
+	 N68BifkA//q2kqmkk5PCxOFcTKTAy/wsq9OQS+k/bBG9kQXfiIHuHiMFPMWy+o9pvis6a
+	 ieEERQVnOEH8+vSt3L93fjvsyLgqlw+9nT/hQkOSNxd1BC9r5zRrmT8L04OZRLEt/Z9g6
+	 pEZGo7EqmUs19fKYiJzeBq23morejO60AyPMEmqBDy175nc7uIr21tPwo+tu4zf66kEcg
+	 onyJSSI/y2fR/tCvMrnfvx4LoENEMUmnzgIN+tHc8VOorPOjJOMXT77bfrLkJSzzpcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Cc:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+	b=whKbCsLdg1zF9/S9dryeMoEiJbk9VOOwZ2IWX9ILUkoxSPZJkTFCrHqL0Sv3QGWkoKsN
+	 avfitOGcdI0Hu7YScUupHUKZ+FGRhyIDqUv/wyZsFez877dey/BDzO01PCM4Nx9xdNxGU
+	 cT0QIUG//Ou6xE7pLDBoUUQEVobiv04AXQtgVphIiJZyQy6Rr3o8EY49XW/HWjNIVeLjk
+	 DjBDBX57/2GZ1I2Ai/mwzW4QElLbIGh/0ztIuOUzkQ8S5OC+p6vTVu+8xLFUBu2KLCxOr
+	 mY8oXtW5+FuVcoLwAfR7dr158fSyoy6UeWg+8Pb/hfdQDu9UDZ4jdKhZsa9ovJvDalQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E;
+	arc=none smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A6B01F000DA;
-	Mon, 21 Dec 2026 21:30:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888658;
-	bh=vRNzo60R4Za9N4ONFtGTxR07eIMxEs1dYVYl+HUq8+E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jRXxYNj3nfNins0dIkgfnNQlABbvt0jECnTRQznFcVGWLNt8UPL1EIC8u0a1Q+K0i
-	 lPZuUHHNVDlundFN9qPaK5eUiz9R16kWqHKa2wIOncBk71jTf7QDBqT0s/LNERBsfu
-	 aqPIVi8OzSGwIsutCOnp2CjE0rCvpzwli9tswYj7PeCIckjkykow5uMd9Rkx4hVqJs
-	 RD8wUDXQr8gbYqZ+vYz7NHpD0DPwaUn0Ll7woqT3DvTcLVq6Bwf76zOHcPzWr6eB6z
-	 Sq8jBIgjyudfyontzfkTaPTaszskOCfPKEZLcaMuwivW7KKfmOQxw//TDKnjUKhuDl
-	 mSNHKKAl9MzwA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0B77C56485;
-	Mon, 21 Dec 2026 21:30:57 +0000 (UTC)
-From: Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>
-Date: Mon, 21 Dec 2026 22:30:53 +0100
-Subject: [PATCH v3 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13073606A31A
+	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 23:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13073606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7waRo3E
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3bc6a51ef9cso2082071fa.3
+        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 15:10:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797894651; x=1798499451; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=T7waRo3EYudM24NsbEh1EPsp0Y9om3/jxP8sPM0LHgOd2XddSHP8/Esf52VHJO61eY
+         okSSrra7WIcMy18SqphjSGkoalHpf8pab7MYpLxuh/9F2I43I2uI1dkdhQSE1BL8DDCn
+         8E8BueBFc8Uu1Xzq7PD7+cKSrWdCM2asJ/J4h3S0ukTYnFMPw9EdO8QFuAcIFHPTVHaS
+         bPEulsA3ZQKG50HlXkneCbApdLkzH7DkYIZvbYq0ysk4Kt2GpF2ghplU0OaMD3GPdR0J
+         cT+vSz4ZjgDZfAIDh/3U3yUU/24qX+Yyf2OO3yJ3N2mT+hOSoX9FSV7krmaHqSOTA1Nb
+         Q8Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797894651; x=1798499451;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=jaTCGuxsB9QJ4CfZeSmlwTRryQcjggXOG9YU88KAzHiGlCvN5gUocIbIcA/7cL6b5d
+         uDjgxjxLwDLJxs02zO5ut74nSi8LBgExEGrIc5dZGXsKLHdkUC+/Qz+uZPyvIH8XA7YG
+         m4Zd+2h6aVHLHAXqCwGsXZo20j8QnEprAwF+7XvQ6rpUqrdl0ipo3dlF3z1agzIQCpK/
+         V/zf2XeZQeIQJdpQl9Z2qLN3XzWOiHDOt7CnN9/h+Mc13qXKmzIwGSbw5GSq/WuCUsFQ
+         klZ+De1ohZC1xsEVAbfJ+hkv1mwjyvBKrLFFyEW6z1snlqf4/GGFLHAWycWZymoge2h9
+         GflA==
+X-Forwarded-Encrypted: i=1; AL+hErErIng6coYMNZtck2/20pBf+xIXoYBgeFf+N8S4wlS/HVNJl/IBoKS3O8Lci/1I5PuaKpC7js+4Y+bYUg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFLOZdHk6vrAXHxzcIIzsIWt/YnDUPkbOjHIxP2N4DcmbrhPtak
+	Bjs5GZDppyDKDz5OK0VnTttzvwEscmAByl3LHPz6e5imG/83L3jShEu0
+X-Gm-Gg: AZFdTZdY9SYiM8sDrl1u950wA8Wmt4g4rZmiy4ahsq9qnWmOucXJQy3xgvvHRqwoVkX
+	KOT7H+0LCq3vk6wIyzRJe1TZOksQpfKXLwChO3zBSKrBk6VOX9ZWbDgW6vlHjrB7iRMnxS/cr9i
+	7A1c2GjBhwXuKMZsYzfA/7jgblO2cB0qQEXwgLpIiJM1CjhO73IsrbjkuWqjOkNDz4qBQKlAEDy
+	JHAqkvz6HaBlpf3n7JyP3v9dY8PrXUFWwD+U/SPHsW+FdXzvgqfg0/ddteXMc/UUsPew6O7zKxE
+	A0UIKeX0CP9jg7IB2cwW1OxiLSxOxKfaPCFpa36Z6Zjy76jbRM/275eqp3VqC49KfVb5SVVpRkl
+	366MAFcPtb8LrSmETvMN/XMiNJRAdmXLOSabBtGlm9fsq3F/RS70LY4uM0/vPm2B+CpgLNlrnKn
+	OBlNos9hG1YirErJ+r0b6sUV6G9HrreBjzp6LwBxwTx29fUENkkrZ1pHwWlLx8rK3sn12OV+DZx
+	eL4/0JQtU7FtvLBFCIEz+mMobE585pN5YIvsfm8/MD6RgiX0cGqp0XQfj9Dx/qJxVdZP2Rte/Rj
+	XUQtrhdstD/sYcEYYPJurITNYGnTuMEq3xAtNgf7fno6HKyYBo9MYyUEL+U4KCUaVaVaf4pexyO
+	7ZRUmRQ==
+X-Received: by 2002:a05:651c:a110:20b0:3a9:db75:823b with SMTP id 38308e7fff4ca-3c253f37c68mr348901fa.17.1797894650935;
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258bcsm20547371fa.2.2026.12.21.15.10.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+From: Oleksii Voronov <alex0plays007@gmail.com>
+To: rafael@kernel.org
+Subject: [PATCH] PM: sleep: Fix deadlock on devices added after dpm_prepare()
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn, sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu, matthew.leach@collabora.com, linux-pm@vger.kernel.org, driver-core@lists.linux.dev, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 01:10:22 +0200
+Message-ID: <179789462207.15228.13611865095687990943@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -83,108 +96,95 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
-References: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
-In-Reply-To: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Peter Rosin <peda@lysator.liu.se>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
- linux-iio@vger.kernel.org, Fabio Forni <development@redaril.me>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2676;
- i=development@redaril.me; h=from:subject:message-id;
- bh=Lb4nzkFCUv4x11w+gYD08L26ew1v97I1Fff8aWC5OjQ=;
- b=owGbwMvMwCXWeKho1tqFWemMp9WSGLI1Z02459p592E4S/UrSYnZXMYmcwIXH96x/9vZhZtCN
- vLHFNyp6ihlYRDjYpAVU2T572S0qdvMxOhWv0QtzBxWJpAhDFycAjCR20cZ/gd2ChxlK/F/Vuo4
- 69vn6TJWGz5FOE8xDuZ3CGn7E1l39jvDX7k172d/2/Vshpztk8WqPQbTYw/uk5vxzeXz0YADLN2
- 6XLwA
-X-Developer-Key: i=development@redaril.me; a=openpgp;
- fpr=FF4232B28B363432DA8F187D81C2729AADA16A67
-X-Endpoint-Received: by B4 Relay for development@redaril.me/default with
- auth_id=1033
-X-Original-From: Fabio Forni <development@redaril.me>
-Reply-To: development@redaril.me
-Content-Transfer-Encoding: 7bit
 
-From: Fabio Forni <development@redaril.me>
+Hibernation hangs hard if a USB device is connected while the image
+memory is being preallocated. The last messages on the console are:
 
-device_get_match_data() retrieves driver data through the device's
-fwnode. However, software nodes don't implement
-fwnode->device_get_match_data(), so for a platform device that is
-dynamically instantiated, device_get_match_data() is of no use.
-platform_get_device_id() can be used instead, but this doesn't make the
-driver code abstract enough.
+  PM: hibernation: Preallocating image memory
+  usb 1-2: new full-speed USB device number 5 using xhci_hcd
+  usb 1-2: PM: parent usb1 should not be sleeping
+  PM: hibernation: Allocated 4799091 pages for snapshot
+  Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+  printk: Suspending console(s) (use no_console_suspend to debug)
 
-Add the platform_get_match_data() helper, so that driver data can be
-retrieved from platform_device's fwnode *or* device_id as a fallback.
-Similar helpers exist for other subsystems, like
-spi_get_device_match_data() and i2c_get_match_data().
+Nothing is reported afterwards, because the hung task detector is
+disabled during hibernation.
 
-Signed-off-by: Fabio Forni <development@redaril.me>
+Commit 3855941f1e40 ("PM: sleep: Use complete() in
+device_pm_sleep_init()") made the initial state of power.completion
+satisfy only one waiter, on the grounds that dpm_clear_async_state()
+reinitializes it before every transition. This is not the case for
+devices added after dpm_prepare(). They are put on dpm_list, while the
+suspend phases only walk the lists of devices that have been prepared, so
+their completion is neither reinitialized nor completed. The parent waits
+for all of its children in each phase: it consumes the only token in
+dpm_suspend() and then blocks forever in dpm_suspend_late().
+
+This used to be hard to hit, but since commit 783c81098445 ("PM:
+hibernate: call preallocate_image() after freeze prepare") and commit
+41112a787f91 ("PM: hibernate: Freeze kernel threads after image
+preallocation") the image memory is preallocated after dpm_prepare() and
+with kernel threads still running. That takes about 3 seconds on the
+affected machine, during which the USB hub workqueue can add devices.
+
+Call complete_all() from device_pm_add(), so that nobody blocks on a
+device which is not handled by the transition in progress. The next
+transition reinitializes the completion as usual. Unlike
+device_pm_sleep_init(), device_pm_add() acquires a mutex, so it is never
+called from atomic context, and the issue addressed by commit
+3855941f1e40 does not come back.
+
+The root cause analysis, the fix and this changelog were produced with
+the help of an AI assistant (Claude Code). The reproduction and the
+testing were done by hand on real hardware.
+
+Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
+Link: https://lore.kernel.org/all/20260829094750.574649-1-mdawid@gmail.com/
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
 ---
- drivers/base/platform.c         | 28 ++++++++++++++++++++++++++++
- include/linux/platform_device.h |  2 ++
- 2 files changed, 30 insertions(+)
+How to reproduce: write "test_resume" to /sys/power/disk, start hibernation
+and replug any USB device while "Preallocating image memory" is the last
+message (visible with netconsole). Test results, counting only the attempts
+in which the device was disconnected and connected again in that window:
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 3593d45f4a7a..a896ffcff8d0 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -1090,6 +1090,34 @@ int __init_or_module __platform_driver_probe(struct platform_driver *drv,
- }
- EXPORT_SYMBOL_GPL(__platform_driver_probe);
- 
-+/**
-+ * platform_get_match_data - get match data from fwnode or device ID
-+ * @pdev: platform device to get data of
-+ *
-+ * Get match data from fwnode if available, otherwise get match data
-+ * from pdev's platform_device_id->driver_data. driver_data is
-+ * cast into a void* pointer.
-+ *
-+ * Return: match data, or NULL if no match data is available.
-+ */
-+const void *platform_get_match_data(const struct platform_device *pdev)
-+{
-+	const struct device *dev = &pdev->dev;
-+	const struct platform_device_id *id;
-+	const void *match;
-+
-+	match = device_get_match_data(dev);
-+	if (match)
-+		return match;
-+
-+	id = platform_get_device_id(pdev);
-+	if (!id)
-+		return NULL;
-+
-+	return (const void *)id->driver_data;
-+}
-+EXPORT_SYMBOL_GPL(platform_get_match_data);
-+
- /**
-  * __platform_create_bundle - register driver and create corresponding device
-  * @driver: platform driver structure
-diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-index 3bd0f1f0d870..426148768b38 100644
---- a/include/linux/platform_device.h
-+++ b/include/linux/platform_device.h
-@@ -326,6 +326,8 @@ static inline void platform_set_drvdata(struct platform_device *pdev,
- 	dev_set_drvdata(&pdev->dev, data);
- }
- 
-+const void *platform_get_match_data(const struct platform_device *pdev);
-+
- /* module_platform_driver() - Helper macro for drivers that don't do
-  * anything special in module init/exit.  This eliminates a lot of
-  * boilerplate.  Each module may only use this macro once, and
+  v7.4                                                  1 of 1 hung
+  v7.3.9 (1 vanilla, 4 with the CachyOS patches)        5 of 5 hung
+  v7.4 + this patch                                     0 of 6 hung
+  v7.3.9 (distribution build), /sys/power/pm_async = 0  0 of 3 hung
+  v7.3.9, 41112a787f91 and 783c81098445 reverted        0 of 9 hung
+  v6.18.68 (distribution build)                         0 of 6 hung
 
+Two of the v7.3.9 hangs were not provoked: a USB UPS (0665:5161) dropped off
+the bus and came back by itself while the machine was hibernating.
+
+I could not get a stack trace of the blocked task, so the place where it
+blocks is derived from the code and from the effect of the patch.
+
+The link above is a report of the same commit breaking s2idle on 6.12.y. It
+was reverted from 6.12.y and older, but 6.18 and newer still have it.
+
+ drivers/base/power/main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
+index 88a31e09e..5d6ce0d0f 100644
+--- a/drivers/base/power/main.c
++++ b/drivers/base/power/main.c
+@@ -153,6 +153,11 @@ void device_pm_add(struct device *dev)
+ 	pr_debug("Adding info for %s:%s\n",
+ 		 dev->bus ? dev->bus->name : "No Bus", dev_name(dev));
+ 	device_pm_check_callbacks(dev);
++	/*
++	 * A device added after dpm_prepare() is not handled by the transition
++	 * in progress, but its parent may still wait for it in every phase.
++	 */
++	complete_all(&dev->power.completion);
+ 	mutex_lock(&dpm_list_mtx);
+ 	if (dev->parent && dev->parent->power.is_prepared)
+ 		dev_warn(dev, "parent %s should not be sleeping\n",
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
 2.56.1
-
 
