@@ -1,112 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873868;
-	b=BN4pQpFIbzBCiTkcKHAxg1lylRVyxkY1WJ79Qm52HgR8582Ti/SDu7IPCF6KPVzCydIW
-	 AqoUOh/Ggi6cjZY1M3ENPoElYcbWRNZ6b4oOGiwk3W8OKJhrERqZ0vxXqTMF7XxDwTNXg
-	 prlPKTu6rKYXFOsO9t9wxdAcMd28aB6/8O3+6KkccX0tFm/lV7FHfLh8Hc/qxfsbfO53b
-	 HWi5xc/N4OC5l4M8NQDo5LcjTTWwwBxVbNnVeWH4Y5wlePFHDVFGCJHCwJreYVEheQZGD
-	 zm/++GQTKAg9S0k71Qy8qtvQEO5KZvxlzTKGdS9abqrrl4898C7oBG5A9K1KYwxOMTQ==
+	t=1797882756;
+	b=qrTQlAgQA7/f0J+e3+aho2geD4y64OohUvRJwKrymaltK90Gf1m0NRpL0olNddbrJwoz
+	 XtLebC347NSxMV8sQafIE87aeNaqx+MjgvxDc0N4zFkdLQKwe4t/pbrTWUzHa38Ve6ehG
+	 Q/4GqnN21UU16gWS8CVBCO49M3drwE9WeVi78P/8SVkWbRMSOfjRGzZDXYw/nDH6qA7ST
+	 XvRZd9nzxCDu6JYiYBHk7PUsC6VrBm9C+pqyl9yKkxe4v1QpUsIfO7zAVEfGq8SZnQXpn
+	 pSbrdCtILt2yZjLgZx1LcBjbUScsOaTw4P+VcIT+yliVo8p/zv3Vy4QoMn8Us89lgxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-	b=n3VVH5Jqq/JWCxkI42WcB1N0sjsK0WhRxJP6E8Wz5vQ8NzamWjfiBKu+f7o+ZXUxGmM+
-	 02vFTWD5Fzut8oR3URPHwDDaq20TBKnwDW6xedkx8KtSkOx1ZKwA3ymiX1HUYSnylyfhh
-	 FsI1nKbCbsWCJUQs7TC98OJupukvtRGTatdG815YNZ4Ap+/A3qG2AFFG2jkT1dcBcUk1F
-	 a99yQTBvSwx1d8H1JC7GaRXiFbkUw0MJTTB7NhnjhWIwLRU3M6g+2BlNR3HSUp3H9+N2D
-	 5yQPFs1LKYGEGawBnkSTmlM3ehPxvYgzWWxw9qjV4mOke1uHCCZOh6MKBifxJulh/VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882756;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=fZQxZCse5OHwgWD7KdTtUiHuQO7V9RQ0LBABd7MJzLI=;
+	b=qeIGyiWH6H2nD36T2/eE0b9LZI+Gxy1K5I5Yzj4cst14+ocLO6Xx//10IYqgaEJZEEgT
+	 HEuU2WXq5x/Et2VO0zPv3qPTTU6lUfSDOYrHPx4NGGI2x5e7pdSoSr3iWTQ133ZG9eKR7
+	 V75CqQ2mti4YF/hkeQTiaCIxmz8hwMOlOpIsqQBPn3hwrNP0WYkz1lf0Le5iDATSBQdgP
+	 wbc4ftxn4QiV9H1pst5WkT+ZrApcnbCxPrUDGuwJJQtkwpmolWSx8D4iMn3YfPoY8ThvD
+	 cVnH8+QyRZeH4KJAw94aiKQ7TIv6txhURO4f1lcXiQusWCP0wanKoYVZNWXCkI0dPcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NC9Uff7l;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL+uRHvf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2C2608681C
-	for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2C2608681C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E2A606A681;
+	Mon, 21 Dec 2026 19:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NC9Uff7l
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cc751eddf25so3249068a12.3
-        for <driver-core@lists.linux.dev>; Mon, 21 Dec 2026 09:24:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873868; x=1798478668; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=NC9Uff7lGbd2jrmOYbn06HShrqvZ03qrOchNwD0Tl7Yqgp0lYLyIY59JBQWjyG/Qrw
-         DjIcoATZgF74nBU05jJ0MlgKgxxu+IBmJaNpPqjWqdTiSIgurPgHvW57jcqK4MMgLZEU
-         q+OYqnqwY+K0pa5OxRewWfBgNeH0yPgzEagQzQgm1MVrBVOLzaqOQfD2x/flaWqsTxcA
-         IMCzXz4tIoLHoO1RoW5X8cCwfzS2X5uo+4zRyKx/z5gi1oMbUrmwrchdMjy6vAhmZx2e
-         FpBJeZq3ffatBw3/peXe4y+74COMv6JWV/LpsfYFEijMh6QSDbGbLAV8GBX0KWq8hzCh
-         oIhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873868; x=1798478668;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=HZYeUH5zclgPSQwgIWoAd04IawFjjlLCNSdeIk3TsBVS3DYqAVYjb5b6S+v12y9aW8
-         b55ewU0BWFcHtZpPNFgbkXh/zC5U8yNXGx9fOBvB2OxPLTdZ7L+I0Mvh+YWmQ0P7JaIh
-         ahZxZiv5wPrmy1oXp3xI2WI+e//aJ3DOTxud51WcKwWISMH9rC1i/4JASnYbm/SEjU0N
-         YdkyWo3DQAqJTiOsvWXMXUAlM4I8TtnUOa3HU9ZSm6Jo5YCcD8QSeD/V07hNho0xz8I5
-         e1L1tSKKYpxZFDf4TSaCWWVgMLNFdUlimlQuDPBPfhsaNSJczSNGpUvGe0wx7rBV/q1U
-         OBOA==
-X-Forwarded-Encrypted: i=1; AL+hErGlsf+OnHTN+32jyOEvljOQB9uBuokjx2uTIDmyub2UZxDYFrMAZM7INeL2quPxEmYFw8qP+XWeldANmA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF8BCdlfbK5HC0P8J12NILPKyTeu4H8JsLR977OBvqMkGXl9f0O
-	YboeXlUiXVkVuZOn0R78Bcyp69nLK9IlWo9PTpAzbX4K5xUJeWGp1aUt
-X-Gm-Gg: AZFdTZfwEwvKxqFBMngI9o4bRjpWQdyN3aMt97g6oDXwZ1kzZIgHRPnJejA1wSSpDE4
-	dFJYJ8KaVyU9C+Rauz4agCDK4t4Jxp2HPpaJytlP81MIiVLkHC1hp/JW70F8O6M8FruO/D7xKBz
-	CojStFt/A7p1tHqlgO+/vI3e72jVTAkzwpGjynEV/GsCOnlizsDfB7Kor3bW7jKwIbmymBalayT
-	5yGtG7VECyVu3PEkHOl49niiJF+I5LDYtPWRsSPwNNPU0OG8S76Ilo5D3QkoVjWyy/59oe3z5xG
-	57w47wUwEqkm8rZGtYRnWDpczmoIGUT9UO/SLLkX/o82KxLqJ1vnmaCUbzmdTf47o6NIVdEbP+t
-	9LnfPR358EiC9NPpDWoLXc6Ixmp9ZLd0jsM2m6KI5Ecali1UOz9odqTf0itH96zlo7BNLjAcFRd
-	NLyLMAFLOLWsADrQPUej+cLVj4czIp6dssn7ReedYx7SFvuM8pUI+8fgshRvJ10feHCpchiJp7U
-	FDQ518kjxL1BtoSOJEfyzw3YPDl2w3k3ALSDMgA/GL6cHVKIXvvuSM3IJjQ+Qa8zfL76H07S81R
-	AfC1DKaXHYkM+HIuI9YwRqk3mSmIE8IK7yEtbvcNRdEpN5kMWEStiNUlLMUqcocvUovE4pzCoYv
-	v4V40Kje+uCVLlzg=
-X-Received: by 2002:a05:6a21:8210:b0:42a:1a1e:7c98 with SMTP id adf61e73a8af0-42cb67a2b32mr6627805637.34.1797873867643;
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-Received: from localhost.localdomain ([182.8.41.239])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Bruce Robertson <brucer42@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v9 4/4] iio: position: add Rust driver for ams AS5600
-Date: Tue, 22 Dec 2026 00:23:57 +0700
-Message-ID: <20261221172358.4635-5-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PL+uRHvf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086AC1F000D9;
+	Mon, 21 Dec 2026 19:52:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797882755;
+	bh=fZQxZCse5OHwgWD7KdTtUiHuQO7V9RQ0LBABd7MJzLI=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=PL+uRHvfuUUYuF85auWBhD+jM1LW/tvxXNc0j8ldN+BQfYoTFlOvkuwjkUpWH9PG/
+	 lQM7XZn/Mm+7C3/3P4PS4zY0FmO6g/TNEXDbgSua9QGwdbLN0c7GnY+JI/6u4PZx+B
+	 mwFGKCRnuqFgVl0Mmh1gFV6RnL+2+YVSzdTvxrugtJY9gQk04HPiTClf6nY+8caFND
+	 k41y4PecaD9yRyiS9KcA+vKscu2xoGO5wHS/zBcpN+2bd8tRJ+gd/SKQlVbSSP7GL8
+	 Qlwb7F21gI5U/Ck46roYkt2JuuNcjDlplvNMNCY8PS3VzF57FmjSN4747ipKmXLCCO
+	 wTL2YGIaNlDVg==
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -115,339 +48,43 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 20:52:31 +0100
+Message-Id: <DNQO8TVHAMEL.3SRG5F7IZRXJQ@kernel.org>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Cc: "Johan Hovold" <johan@kernel.org>, "Tzung-Bi Shih" <tzungbi@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>,
+ "Bartosz Golaszewski" <brgl@kernel.org>, "Linus Walleij"
+ <linusw@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <linux-gpio@vger.kernel.org>, "Laurent Pinchart"
+ <laurent.pinchart@ideasonboard.com>
+To: "Jason Gunthorpe" <jgg@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+ <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
+ <ayVBwFveJMcD--Ws@hovoldconsulting.com>
+ <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
+ <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
+ <DNO0J0IX2G5W.186F5CEEXNFS7@kernel.org>
+ <20261221145933.GB130723@nvidia.com>
+ <DNQKLZW0FEC0.1PDDR4AUKJDUQ@kernel.org>
+ <20261221170923.GG130723@nvidia.com>
+In-Reply-To: <20261221170923.GG130723@nvidia.com>
 
-Add a Rust driver for the ams AS5600 12-bit magnetic rotary position
-sensor and add its driver entry to MAINTAINERS.
+On Mon Dec 21, 2026 at 6:09 PM CET, Jason Gunthorpe wrote:
+> If you have narrowed the purpose to only be a helper to only fix fops,
+> I would call it exactly that (fops sync or something) and I'd look to
+> implement it using the negative atomic scheme kernfs uses and
+> generalize that existing code.
 
-Expose the raw angle and scale through the IIO sysfs interface in direct
-mode, allowing modular IIO builds. Read the status register before each
-angle sample and return ENODATA when the magnet-detected bit is clear.
-Serialize the status and angle transaction sequence with a mutex and
-propagate I2C transport errors directly to userspace.
-
-Capture a bound I2C client reference during probe and store it in the
-IIO private data. The registered IIO device carries the same bound
-lifetime, keeping the client valid throughout read_raw callbacks.
-
-The AS5600 stores the raw angle with the high byte at register 0x0c.
-Use the byte-swapped SMBus word helper, mask the result to 12 bits, and
-compute the nano-precision scale from PI shifted by the 12-bit scale
-factor.
-
-Add usize bit and mask helpers for constructing the IIO channel
-information mask.
-
-Suggested-by: Shuai Liu <847807867@qq.com>
-Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
----
- MAINTAINERS                    |   1 +
- drivers/iio/position/Kconfig   |  11 ++
- drivers/iio/position/Makefile  |   1 +
- drivers/iio/position/as5600.rs | 201 +++++++++++++++++++++++++++++++++
- rust/kernel/bits.rs            |  29 +++++
- 5 files changed, 243 insertions(+)
- create mode 100644 drivers/iio/position/as5600.rs
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3626179b7bb0..62c6188709e8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12975,6 +12975,7 @@ F:	drivers/iio/multiplexer/iio-mux.c
- IIO RUST SUPPORT
- M:	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
- S:	Maintained
-+F:	drivers/iio/*/*.rs
- F:	rust/helpers/iio.c
- F:	rust/kernel/iio.rs
- 
-diff --git a/drivers/iio/position/Kconfig b/drivers/iio/position/Kconfig
-index 1576a6380b53..dedddb540448 100644
---- a/drivers/iio/position/Kconfig
-+++ b/drivers/iio/position/Kconfig
-@@ -6,6 +6,17 @@
- 
- menu "Linear and angular position sensors"
- 
-+config AS5600
-+	tristate "ams AS5600 12-bit magnetic rotary position sensor"
-+	depends on I2C=y && RUST
-+	help
-+	  Say Y here to build support for the ams AS5600 12-bit
-+	  contactless magnetic rotary position sensor with I2C
-+	  interface.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called as5600.
-+
- config IQS624_POS
- 	tristate "Azoteq IQS624/625 angular position sensors"
- 	depends on MFD_IQS62X || COMPILE_TEST
-diff --git a/drivers/iio/position/Makefile b/drivers/iio/position/Makefile
-index d70902f2979d..2d26f6d6ace3 100644
---- a/drivers/iio/position/Makefile
-+++ b/drivers/iio/position/Makefile
-@@ -4,5 +4,6 @@
- 
- # When adding new entries keep the list in alphabetical order
- 
-+obj-$(CONFIG_AS5600) += as5600.o
- obj-$(CONFIG_HID_SENSOR_CUSTOM_INTEL_HINGE) += hid-sensor-custom-intel-hinge.o
- obj-$(CONFIG_IQS624_POS)	+= iqs624-pos.o
-diff --git a/drivers/iio/position/as5600.rs b/drivers/iio/position/as5600.rs
-new file mode 100644
-index 000000000000..37767da85e06
---- /dev/null
-+++ b/drivers/iio/position/as5600.rs
-@@ -0,0 +1,201 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+//! ams AS5600 12-bit magnetic rotary position sensor driver.
-+//!
-+//! Exposes `in_angl_raw` and `in_angl_scale` through the IIO sysfs interface
-+//! in `INDIO_DIRECT_MODE`.
-+//!
-+//! Datasheet: AS5600, document DS000365.
-+
-+use kernel::{
-+    bindings::{
-+        iio_chan_info_enum_IIO_CHAN_INFO_RAW,
-+        iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
-+        iio_chan_spec,
-+        iio_chan_type_IIO_ANGL,
-+        INDIO_DIRECT_MODE, //
-+    },
-+    bits::{
-+        bit_u8,
-+        bit_usize,
-+        genmask_u16, //
-+    },
-+    device::{
-+        Bound,
-+        Core, //
-+    },
-+    i2c::{
-+        DeviceId,
-+        Driver,
-+        I2cClient,
-+        IdTable, //
-+    },
-+    i2c_device_table,
-+    iio::{
-+        Device,
-+        IioChanInfo,
-+        IioDriver,
-+        IioVal,
-+        Registered, //
-+    },
-+    io::Io,
-+    module_i2c_driver,
-+    of,
-+    of_device_table,
-+    prelude::*,
-+    sync::{
-+        new_mutex,
-+        Mutex, //
-+    }, //
-+};
-+
-+const AS5600_REG_STATUS: u8 = 0x0B;
-+const AS5600_REG_RAW_ANGLE_H: u8 = 0x0C;
-+
-+const AS5600_STATUS_MD: u8 = bit_u8(5);
-+const AS5600_RAW_ANGLE_BITS: u32 = 12;
-+const AS5600_RAW_ANGLE_MASK: u16 = genmask_u16(0..=(AS5600_RAW_ANGLE_BITS - 1));
-+
-+// Scale factor: radians per LSB = 2 * pi / 4096 = pi / 2048.
-+// PI scaled by 10^9 (nano precision), shifted right
-+// by log2(2048).
-+const AS5600_PI_NANO: u32 = 3_141_592_654;
-+const AS5600_SCALE_SHIFT: u32 = AS5600_RAW_ANGLE_BITS - 1; // log2(2048)
-+const AS5600_SCALE_NANO: i32 =
-+    ((AS5600_PI_NANO + (1 << (AS5600_SCALE_SHIFT - 1))) >> AS5600_SCALE_SHIFT) as i32;
-+
-+module_i2c_driver! {
-+    type: As5600,
-+    name: "as5600",
-+    authors: ["Muchamad Coirul Anwar"],
-+    description: "ams AS5600 12-bit magnetic rotary position sensor",
-+    license: "GPL",
-+}
-+
-+i2c_device_table!(
-+    I2C_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(DeviceId::new(c"as5600"), ())]
-+);
-+
-+of_device_table!(
-+    OF_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(of::DeviceId::new(c"ams,as5600"), ())]
-+);
-+
-+struct As5600Channels([iio_chan_spec; 1]);
-+
-+// SAFETY: `iio_chan_spec` is a plain C struct with no interior mutability.
-+// All pointer fields (`event_spec`, `ext_info`, `extend_name`, etc.) are
-+// NULL - set via `zeroed()` and never reassigned - so no shared mutable
-+// state exists behind them. The static is a compile-time constant with no
-+// `&mut` access path, making concurrent shared access safe.
-+unsafe impl Sync for As5600Channels {}
-+
-+static AS5600_CHANNELS: As5600Channels = As5600Channels({
-+    let mut chan: iio_chan_spec = pin_init::zeroed();
-+    chan.type_ = iio_chan_type_IIO_ANGL;
-+    chan.info_mask_separate = bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_RAW)
-+        | bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_SCALE);
-+    [chan]
-+});
-+
-+#[pin_data]
-+struct As5600Priv<'a> {
-+    client: &'a I2cClient<Bound>,
-+    #[pin]
-+    io_lock: Mutex<()>,
-+}
-+
-+// SAFETY: AS5600_CHANNELS contains one valid, immutable IIO_ANGL channel
-+// exposing only RAW and SCALE. It has no event or extension callbacks,
-+// and all optional pointer fields are null.
-+unsafe impl IioDriver for As5600Priv<'_> {
-+    fn read_raw(&self, _chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal> {
-+        match info {
-+            IioChanInfo::Raw => {
-+                let _guard = self.io_lock.lock();
-+                let client = self.client;
-+
-+                let io = client.smbus_io();
-+                // Read status register to verify magnet presence before
-+                // reading the angle.
-+                let status = io.try_read8(usize::from(AS5600_REG_STATUS))?;
-+
-+                if (status & AS5600_STATUS_MD) == 0 {
-+                    return Err(ENODATA);
-+                }
-+
-+                // Word read at register 0x0C returns big-endian data.
-+                // smbus_read_word_swapped() handles the byte swap.
-+                let raw = client.smbus_read_word_swapped(AS5600_REG_RAW_ANGLE_H)?;
-+                let angle = raw & AS5600_RAW_ANGLE_MASK;
-+                Ok(IioVal::Int(i32::from(angle)))
-+            }
-+
-+            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, AS5600_SCALE_NANO)),
-+        }
-+    }
-+
-+    fn channels(&self) -> &'static [iio_chan_spec] {
-+        &AS5600_CHANNELS.0
-+    }
-+}
-+
-+struct As5600;
-+
-+#[pin_data]
-+struct As5600Data<'bound> {
-+    _iio_dev: Device<'bound, As5600Priv<'bound>, Registered>,
-+}
-+
-+impl Driver for As5600 {
-+    type IdInfo = ();
-+    type Data<'bound> = As5600Data<'bound>;
-+
-+    const I2C_ID_TABLE: Option<IdTable<Self::IdInfo>> = Some(&I2C_TABLE);
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+
-+    // `try_pin_init!` returns a concrete anonymous type that may expose more
-+    // bounds than the trait signature declares (e.g. auto-traits like `Send`).
-+    // This refinement of the RPITIT return type is intentional.
-+    #[allow(refining_impl_trait)]
-+    fn probe<'bound>(
-+        dev: &'bound I2cClient<Core<'_>>,
-+        _id_info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        try_pin_init!(As5600Data {
-+            _iio_dev: {
-+                // Deref coercion: I2cClient<Core<'_>> -> I2cClient<Bound>.
-+                let client: &'bound I2cClient<Bound> = dev;
-+
-+                let priv_init = pin_init!(As5600Priv {
-+                    client,
-+                    io_lock <- new_mutex!(()),
-+                });
-+
-+                let unregistered =
-+                    Device::build_device(dev.as_ref(), c"as5600", INDIO_DIRECT_MODE, priv_init)?;
-+
-+                // SAFETY:
-+                // - The returned `Device` is stored directly inside `As5600Data<'bound>`,
-+                //   which `i2c::Adapter` owns via `set_drvdata()` and drops in
-+                //   `post_unbind_rust` (both on unbind and on post-probe failure in
-+                //   `really_probe()`); it is never leaked or exposed to safe callers.
-+                // - Dropping `As5600Data<'bound>` runs `iio_device_unregister()` before
-+                //   destroying `As5600Priv<'bound>` and before `'bound` ends (`dev->driver`
-+                //   and `i2c_client` remain valid until after `post_unbind_rust`;
-+                //   `As5600Priv` uses no bus-managed devres resources torn down by
-+                //   `i2c_device_remove()`).
-+                // - `LocalModule` is this module (`as5600`), which defines `As5600Priv`,
-+                //   `AS5600_CHANNELS`, and `c"as5600"`; `module_i2c_driver!` unregisters
-+                //   the I2C driver (unbinding all devices) before module unload.
-+                // - Nothing else holds a raw pointer to unregister or free this `iio_dev`.
-+                unsafe {
-+                    unregistered.register(kernel::module::this_module::<crate::LocalModule>())?
-+                }
-+            }
-+        })
-+    }
-+}
-diff --git a/rust/kernel/bits.rs b/rust/kernel/bits.rs
-index 2daead125626..a6537a668dd6 100644
---- a/rust/kernel/bits.rs
-+++ b/rust/kernel/bits.rs
-@@ -41,6 +41,7 @@ pub const fn [<bit_ $ty>](n: u32) -> $ty {
- impl_bit_fn!(u32);
- impl_bit_fn!(u16);
- impl_bit_fn!(u8);
-+impl_bit_fn!(usize);
- 
- macro_rules! impl_genmask_fn {
-     (
-@@ -203,3 +204,31 @@ pub const fn [<genmask_ $ty>](range: RangeInclusive<u32>) -> $ty {
-     /// assert_eq!(genmask_u8(0..=7), u8::MAX);
-     /// ```
- );
-+
-+impl_genmask_fn!(
-+    usize,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # #![expect(clippy::reversed_empty_ranges)]
-+    /// # use kernel::bits::genmask_checked_usize;
-+    /// assert_eq!(genmask_checked_usize(0..=0), Some(0b1));
-+    /// assert_eq!(genmask_checked_usize(0..=3), Some(0b1111));
-+    /// assert_eq!(genmask_checked_usize(1..=3), Some(0b1110));
-+    ///
-+    /// // `200` is out of the supported bit range on all platforms.
-+    /// assert_eq!(genmask_checked_usize(0..=200), None);
-+    ///
-+    /// // Invalid range where the start is bigger than the end.
-+    /// assert_eq!(genmask_checked_usize(5..=2), None);
-+    /// ```
-+    ,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::bits::genmask_usize;
-+    /// assert_eq!(genmask_usize(0..=0), 0b1);
-+    /// assert_eq!(genmask_usize(0..=3), 0b1111);
-+    /// assert_eq!(genmask_usize(1..=3), 0b1110);
-+    /// ```
-+);
--- 
-2.50.0
-
+Maybe fops sync is a bit too specific, as there may also be subsystem callb=
+acks
+that do not (directly) originate from fops. I'd rather name it after the
+synchronization point, which is unregister() of the class device.
