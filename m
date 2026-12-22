@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797948650;
-	b=gmSvBML1VcOeYWRhg/xaq27ZbYlqkGalNSassdvrSIzr8A1sXHMiNuWcBx4VOpCwz4Cr
-	 za8jNyFD+vwmPFDiE8gR7Q03jThTxSUvF+LbxcZVFgl/NAur2Sidxkl4a7LmeXx6sagYQ
-	 5Az30xBBsh/R7eCfPhqid0ymAl6lqFVR1eLqcCYUL/4DmzKE9Tq2EW1lLYUvERJAidSDf
-	 VRYG6FABlj/H94CCEnOD/3NkwbPAHB/OUKxKYAgLzNdIwdnlnIwJ/kQuGwtkhNJw14LQw
-	 Lo5dHmzBBdVJy6a/w0MDVbxTJAiiFb0YJRRU95uwim1DM+i3qfJRiqDc0ycD1SJBSdA==
+	t=1797948651;
+	b=m2Yuied5brqLucEydhARRDMdvUB5p+3g2u+Sr+9kgiYZ7is9K4jwJOgWKLMsReuEc/Wg
+	 D3k0wtVIW4gNP8EL5vUvGmXoIMYhZxm7Rnhh4Bdqd+79gq5qb9eqfq7/udBoKTncxUYsI
+	 h67Hydu1cbFNuvH2e9Spldrjz59jshyuQyRTQ6FwpbbrfhjJIcHVU8exIXGBggeeLuYV2
+	 DevionL4eEUeWmO8UZ4RZVAqiu8UGcBL4OJwlzXj5IMazM2mPokQg3E4uaahF9Kklst7+
+	 OMotfY48Pfh3MdCF5sZlY1Pb1y/c02cddxf+0CZnhYcuQzlF9jxBWrD9/zuDHIvPwCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948650;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
-	b=19gRx2MtalmcfCpsfafS9iFL0fS5866hyUyvQieatZjCLfJfgms6pEFMzjgvMa9M56YA
-	 NWQo9VcFu7jAfuuKM//AkmZ9kp4WiBTIBSt6i8GiJLLQnKHa08w9KpZmpV6skhABuy7dx
-	 ojexiVJ5PZ9XtJX/CITy4Lq6rYoB4auxiRWZKt7E/6QDfkISDlj6KEgK/Bq+lKpbOJKZ5
-	 m2AY7vV245jZsStKyVAlOVxF1lXyAm8UTG+tX0citdCkhbXd3K8LnmiODtIHXVAceMf/q
-	 k+zig/6tb7LKssNb3pMS6yaT7TKF56kintkPQdygGD2dDfTmD27gwV8C5aAL+OVF+/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948651;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S8weRUwJpEjoOqk5uKPSM0wmtj4Mk4qG3tCFl6Sjk1c=;
+	b=HJRq25QLLqlblfPIhVGOAlSsnFW47WREbH7mhKRsA4egwQ8bHOzi/23kZ5E+WqZ1CDYo
+	 XFdgoXyN1nomJdvNq5FOC2UguEMI8EW/YbLcay51f8OjosEO6wrurFqPAPoYnMd//5sAb
+	 0a3b4w3eMnm4Nbp3VlcT1/2wXh56ciVE3iIkXE1apcJyxNtHAVSO1x/q+E2O3Z9djGKxe
+	 CwRNcMkB+sqpHhUs3v1uAyff/XNzTBQLbbxbm/b+k7jr/EymLuUhENlBlXOK+eICpjL8U
+	 maEzKic/RYzxGK5IRcT1UuJnGKPv7HBcQiaf+a9SIW2ydcgy2dQyQ5UDakWgRjJ1mlw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKvdYNht;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoZDDEwb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0FB606A31A;
-	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E6B606A338;
+	Tue, 22 Dec 2026 14:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKvdYNht
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hoZDDEwb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797948650;
-	b=VrwyCsYYnrL1RPynlQl8gfLmNTSECjshDBEFXXOxxeduCK65UD3rjzGJaqJ9wifA/A43
-	 yN+AoK9TBKOFQ4f+Cq3jR68aYtZC1/IjQ1YhC25F/NKCRB3ZRfwmX0VlGIfInfYKVBet8
-	 rq5n+hlZV3K7XiILpX2hdSl2eDWD2CDmZWL2vs9iUecb0crcSxJ+UQcp1MSLAm8s7lzk2
-	 Y6G+D7RJ0te7/YunBJq6DZP8BNRP/0onNJ4Cm45dOwUVOXl/vG/DrvDsfKvBdwD/xksCv
-	 JhidWig4Ze6Be18yCJ6K/8UqoUhsVEg0ZLcu6jQ94N7ynPwvlD7QRUzTyJ6klIa/XJg==
+	t=1797948651;
+	b=joM3Xidaav5Meko3po/pthzkGqb7NKkrCpF4SXTqWs72eGzes/OESXpbgfZ8HWQf9F6H
+	 cX2iRKyYJXuNa880efuCgi39OTs8hU5Gm8YOhCTgyPc66ZuNOkup67amomUzBxNWkQPOD
+	 3z2XwQbMPPBy1JLWZq8Y7+AY77snMqPafU06mg3VqxyeGkzbomESydIqjgayBhWbRgF1D
+	 fss4djhIt66cZN2DI4JtUoQUQgNSns2uj1iKa19agq9poyuoKu1LA1o1EL4YxeJeoznPC
+	 dG2gh+U6WQQxLFBRm3rbplt3DBnjaYCQfsRPenrx9EMsOEzDyIWB1JnBedhi1aPJlnw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797948650;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
-	b=0AJAnjg8eQbFZpdGlelW0xPwQsHBAh5avwKFM8oyWbNE+bjgQFXnt01iXzNHmvAOcqcZ
-	 Nc6rxqiS3cw8kb99aXU2zzxb/BbpgLalCf5Q0g5WWgnXLGvBfahf3HQhj1X1GW3qrn6/R
-	 SEnLUsPwmyRsZ8W2O7K0cR4NgBWJtG8sUIszTw38aJjUXAdxZHZP+g0ob7rUKP0aUn8dy
-	 332cvBHdKIj08lemNIVMyi14H4axcDoE+1NVsbhaR871UQ2cxfph5YCDy5wK/Zq9VbuHj
-	 wZo3qG+fYWEZ6XBODpGo8mUpyvG0558YMU0ZpauYIQRLmfEU/8KyRFBnPbeziRH2X/Q==
+	c=relaxed/relaxed; t=1797948651;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S8weRUwJpEjoOqk5uKPSM0wmtj4Mk4qG3tCFl6Sjk1c=;
+	b=guVvb7gXulblDwXokfL7+wklcBCoCf+9VVW1xrkAeDQ5VkU9T5y8gGA2n5HNqmQSsHwn
+	 lWVRyBJLJKb+zAkboyQLkGO+T++7/AJwHp1SQgL2gGjauVEiNDTBychmCHMptG0H+QwSq
+	 3EjZurhwF9wLz/VIhS28U7Mpr0uWtE1zJwUivhoE5aTdFNb0Upf3Wxp+TYV/bCLl4KsyZ
+	 ghEevHS9SoIoDRpIq538RyBZJfQPJy/DmOkaHR0Wmeyezl0Fjf3g9L1tei7A+Dx8mQUdL
+	 kSg4kxzL/vxN2jihuvekCTUQqbd4QvIU4Vup6tyTF5ZnLbhdBQvAePdRVLwdcCRYJCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B0531F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6997F1F000DB;
 	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797948650;
-	bh=ULKNzbtmQCA/XbGwIaQO8EAHcUfS68W/ArdgorO1o3s=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=TKvdYNhtZqagY7odGehsVgJ1jBesS1/CHCA34uqj/BHGMprzWd8+cMTenyI2QCpOB
-	 ZAfT/9taJpSTCFKP/EDzo9nmbD8OlD0BUZd4PrzYAPyW2WcXXyf/WsKvXyMng+oOBw
-	 KO9DHMGwoUoKAKCJPesu2Ab1rvV5v0o945B416rZ2jDZzZgfbDr8KVu3EQiZtALZuT
-	 hZPdJFQ+Cxfn4dOAk9onFBirT2o2VPYiD8+z0GXZ9naq20vMu3rN3RvzFMFrdGdv92
-	 lkAJFHnWqSwCOuqIGGLIvTdjKwDAwG7VAsaA38o/Y4dZ3mcvKsXGC1eEH3qFPzzXTj
-	 Su3FIrYxV5XwQ==
+	s=k20260515; t=1797948651;
+	bh=S8weRUwJpEjoOqk5uKPSM0wmtj4Mk4qG3tCFl6Sjk1c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hoZDDEwb2HUkxG2Zz2fkgVAugkcJm+H+aAtFHbh211QVR2NfbxUtT32qEodSzZq6q
+	 6yhNuYG1aUp4/ffYhEqJLwhCqutMh9M1mn/Z+Kdq+wZwBpFf6C3DG6PvWlGP31INJe
+	 fH8sVhohI8FbzDVeXdVkv7Sr8OuHpHaf+GIO0bCD+E+uWGVCy2nBcwmLEopPfW2G8H
+	 q83PNG8eJ+1nPfaimS9sDRWjxq2DFLfEAHH/Zu80mStX0VJC3ZMXFiTj8nMQT+A1PR
+	 ZuxVTtnJ9IYBmfrgaK4fhgrkcpVl5lZjWBL5FGZPyiXkLIinMGTOLxFSmipWBgINGy
+	 BzCGbkKSW8+oA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ABB8D5682E;
+	by lkml.kernel.org (Postfix) with ESMTP id EBB0956832;
 	Tue, 22 Dec 2026 14:10:49 +0000 (UTC)
 From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Subject: [PATCH 0/3] regmap: Fix the cache after failed raw writes
-Date: Tue, 22 Dec 2026 16:10:40 +0200
-Message-Id: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
+Date: Tue, 22 Dec 2026 16:10:41 +0200
+Subject: [PATCH 1/3] regmap: Drop the right registers when a raw write
+ fails
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -84,71 +84,127 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrDvQTImBXkW6iMmoU6qGif0B8
- e6NuvwW762QWYUz3KsVlD+SZZ4KzKWCMPipZ5RYDHSl2hARKvejTxh1Tth5eXHEr8rCGO2tts4
- 525oAJU/KnfyOdfM4nd/tk8Oy/2Db/uQDMVR8AAAA
-X-Change-ID: 20261222-regmap-drop-failed-write-d53657775b1c
+Message-Id: <20261222-regmap-drop-failed-write-v1-1-7a0782c6d469@ahmedabdelfattah.dev>
+References: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
+In-Reply-To: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
 To: Mark Brown <broonie@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>
 Cc: Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
  linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797948649; l=1872;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797948649; l=3622;
  i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=U5ZNaflA7iunkpa7gl78DCCVIH9VzDp4vGIaztCLr/Y=;
- b=1ZQUlfCnK0VPzW0UY6c7yFKWqOveByrUEzmG7JKFDX6oLlwTKJizryO0D0a9g+2wCzga7/jB9
- XSr5m6F3SdHC6eWCiF09N5MDYEAFAjUoZPF4yS4Ty+urCv5Yqq9kUQL
+ bh=PbMybrWt6CqvM+xqasTp/PHtts9MfvGSaxWaONceCPc=;
+ b=tGJm2u6IMn39Ft9t8ugmQ5Jt0nHZVh9slO9QmPWUzKTxZmiPBxCrNNUgyPb1E8IyXIZwxPZtb
+ eXjsHxAG2DgCm/C4a8dYTEdLwllCutxhZjhITBQbEoMvuyp1zk4MSwV
 X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
  pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
 X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
  auth_id=1438
 X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 Reply-To: me@ahmedabdelfattah.dev
+Content-Transfer-Encoding: 7bit
 
-When a raw write to the device fails, regmap drops the registers from the
-cache, so that the next read asks the device. It drops the wrong ones, and
-on some error paths none at all. The cache then holds values that the
-device never got, and a good value of a neighbouring register can get
-lost.
+From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-I found this with a small module that lets the bus write fail. This is
-the cache of registers 0 to 7 with a maple cache on 6.18, after a failed
-write of register 2 (it held 12) and then a failed bulk write of a2 to a5
-to registers 2 to 5 (-- is not cached):
+_regmap_raw_write_impl() updates the cache before it writes to the
+device. If the write fails, it drops reg to reg + 1 from the cache, so
+that the next read asks the device. This is the wrong range in three ways:
 
-                              0  1  2  3  4  5  6  7
-  before                     10 11 12 13 14 15 16 17
-  write fails                10 11 -- -- 14 15 16 17
-  bulk write fails           10 11 -- -- a4 a5 16 17
-  same, without gather       10 11 a2 a3 a4 a5 16 17
+- The last argument of drop() is the last register to drop, so a failed
+  write of register 2 drops register 3 as well. The cached value of
+  register 3 was fine, and regcache_sync() no longer restores it.
 
-Patch 1 fixes the range, patch 2 the error paths that did not drop
-anything, and patch 3 adds KUnit tests for both.
+- A raw write can cover many registers, but only the first two are
+  dropped. The others keep values that the device never got.
 
-The new tests fail without the fixes and pass with them. All regmap KUnit
-tests pass on UML, and on x86_64 with KASAN and lockdep.
+- reg is a device address at this point: the page, reg_base and
+  reg_shift have already been applied. With any of these the wrong
+  registers are dropped, and the ones that failed keep the new values.
 
-Asynchronous writes have the same problem and are not changed here.
+Remember the register before it is translated, and drop exactly the
+registers that the failed write covered.
 
+Fixes: 815806e39bf6 ("regmap: drop cache if the bus transfer error")
+Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 ---
-Ahmed Abdelfattah (3):
-      regmap: Drop the right registers when a raw write fails
-      regmap: Drop failed raw writes from the cache on all error paths
-      regmap: kunit: Test the cache after failed raw writes
+ drivers/base/regmap/regmap.c | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
- drivers/base/regmap/internal.h       |   5 ++
- drivers/base/regmap/regmap-kunit.c   | 134 +++++++++++++++++++++++++++++++++++
- drivers/base/regmap/regmap-raw-ram.c |  25 +++++--
- drivers/base/regmap/regmap.c         |  47 +++++++++---
- 4 files changed, 195 insertions(+), 16 deletions(-)
----
-base-commit: 91c93871bc4f958ad8b2d930d70d08c2fcc5c920
-change-id: 20261222-regmap-drop-failed-write-d53657775b1c
+diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+index 7f816876f7d8..ead1e9bba8ea 100644
+--- a/drivers/base/regmap/regmap.c
++++ b/drivers/base/regmap/regmap.c
+@@ -1696,10 +1696,33 @@ static unsigned int regmap_reg_addr(struct regmap *map, unsigned int reg)
+ 	return reg;
+ }
+ 
++/*
++ * The cache is updated before the device.  If the device write fails we don't
++ * know what the registers hold, so forget the new values.
++ */
++static void regmap_drop_failed_write(struct regmap *map, unsigned int reg,
++				     size_t val_len, bool noinc)
++{
++	unsigned int last = reg;
++
++	if (map->cache_bypass || !map->format.parse_val)
++		return;
++
++	if (!noinc)
++		last += regmap_get_offset(map, val_len / map->format.val_bytes - 1);
++
++	/* regcache_drop_region() takes lock that we already have,
++	 * thus call map->cache_ops->drop() directly
++	 */
++	if (map->cache_ops && map->cache_ops->drop)
++		map->cache_ops->drop(map, reg, last);
++}
++
+ static int _regmap_raw_write_impl(struct regmap *map, unsigned int reg,
+ 				  const void *val, size_t val_len, bool noinc)
+ {
+ 	struct regmap_range_node *range;
++	unsigned int cache_reg;
+ 	unsigned long flags;
+ 	void *work_val;
+ 	void *buf;
+@@ -1743,6 +1766,9 @@ static int _regmap_raw_write_impl(struct regmap *map, unsigned int reg,
+ 		}
+ 	}
+ 
++	/* reg becomes a device address below, the cache needs the original */
++	cache_reg = reg;
++
+ 	range = _regmap_range_lookup(map, reg);
+ 	if (range) {
+ 		int val_num = val_len / map->format.val_bytes;
+@@ -1760,6 +1786,7 @@ static int _regmap_raw_write_impl(struct regmap *map, unsigned int reg,
+ 				return ret;
+ 
+ 			reg += win_residue;
++			cache_reg = reg;
+ 			val_num -= win_residue;
+ 			val += win_residue * map->format.val_bytes;
+ 			val_len -= win_residue * map->format.val_bytes;
+@@ -1883,12 +1910,8 @@ static int _regmap_raw_write_impl(struct regmap *map, unsigned int reg,
+ 		ret = map->write(map->bus_context, buf, len);
+ 
+ 		kfree(buf);
+-	} else if (ret != 0 && !map->cache_bypass && map->format.parse_val) {
+-		/* regcache_drop_region() takes lock that we already have,
+-		 * thus call map->cache_ops->drop() directly
+-		 */
+-		if (map->cache_ops && map->cache_ops->drop)
+-			map->cache_ops->drop(map, reg, reg + 1);
++	} else if (ret != 0) {
++		regmap_drop_failed_write(map, cache_reg, val_len, noinc);
+ 	}
+ 
+ 	trace_regmap_hw_write_done(map, reg, val_len / map->format.val_bytes);
 
-Best regards,
---  
-Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+-- 
+2.55.0
 
 
