@@ -1,76 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936650;
-	b=wDMOw8QFAeQ+8/0XNX0vpEG0QAZcDE1L0fa/3/pbBxwtwcCJIVGZyKnCvRAbBD9OyAeJ
-	 pB86lg0SlycN9hxP7Ww+BiKWTsYtkGs/Xm7loYEtLwYbRXBA81KKyy+qEIMTlIubLLD9C
-	 p9kYeJFXUuH1oyXKd6fSxHJVFbcPbhtBk1nOBtQ6pjsd4hI2q7J2R02GHdQQGV/SOjyok
-	 CB8nO6pvW7hc38pbSu7/LG9l5CqfU3pul4nMR9nA5rNLYDSh/PubgsH1RDZ09hAtvbEdM
-	 aUdfFmeEfAOUCRE9FNgopa1dN7Y60pj/z9zBL2eQwu/MCrBHY5vBZjqOTIMqLE1gb3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936650;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=iNZz4f8JI2du105D1uhl1wURWCymo14zNmMqaNavj0U=;
-	b=i+MYqtVgECLvf97l4x5sxdvGidrQR/RPzSWctx2Yp2XFQuxtvNdwg3IH+ID82U0uUtRP
-	 qtV+mu/yJJYX7fCgAq7YOFF8kVS+SmME6maT+Es4rCkhA7nRZrSvWlqqUzI8rRpkXCoQu
-	 MhaBm+DCRFPvTdBP9SYE3K9umym8HqmNbJw8dDm3SBSIyomtC637V2G9nFKx7ZlKhdzE1
-	 FHCHFYp/2xW9+PeUAXdZS8am75ESJSIQ8DDHPSw2Ke0mmtMqkObD92zsyaCWBEIjyLfFC
-	 kjfHR7ud6JGYaQGFvCS2b/Yf3RZKTI5x295oMSa9CZTuCotpQpPgWnXfJ66zbTkrQZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Xo5zcRHh;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797940563;
+	b=Kri/sLVO7XuY+SjOiQsgGnG5fAk8eNda18n0LoIohpJaMHv4dmPYjdpAHgl1cTkZye+/
+	 fU7m4O6SwIEKY7CwJ4YbIKRUxHlNrn8AiOsj3rLGhzVUgGWhLgkAnIj4AqnmU9nN9hGXz
+	 pL61SEZQY3IubW20GD2D40V35nmhhsya8HBB+aad/QC8U0hlzmlDgKKa8LE834puCG5yH
+	 7wzqJhU2EWQdB4MkWptXAz5XDyCpLtO5XBymj/ojcE/fp46DOoHkPjdT2UxHps1Us9jw9
+	 nWIPygKcoifk5M1yC6dRNAzPCdW9DD8+tev3MvGtoUJPc+0HZ3vlMJY4Z5mJbqZ7hdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940563;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pTV8FG3y8ppA4JsLThB3KrD3ylk+MhGOd1K13rn2uZo=;
+	b=eFJODJmqq3Ser60HsY2pez1h6SbQ72R+j25u+qX50tKVRi152GPKMZ+I2FAYxXz+VZdk
+	 Gp4Nf4oj78+j4+wx633M+1i+G1L+jcZ3w/KC2kIHsekNjsq5OP5JSmPGtEqipyIU2/fss
+	 CIRTbfU9DCzsNJZjV2gwUty55pzobjoBYvS2B0yqdMKgul+VtaLxQMI6aDH+n0novW4TC
+	 0SMtxEPe8pDhmETKHobB+xOYHvf6eu5fd/iiW4L37V81SRrSyYtc/yLA7Qa1bsd7usRWR
+	 wIWe74j7M2hg8vrRFD/8HiGhiGlqggjNQKEMSyJWYUAELL8o6tpNpGBw5xDAwRH/GAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="U/u8Iyb/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.38
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010038.outbound.protection.outlook.com [40.93.198.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BA606A333
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54BA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C41E606A333
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 11:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C41E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Xo5zcRHh
-Received: from epcas1p4.samsung.com (unknown [182.195.41.48])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261222105041epoutp024e3366955f8db54e34bf47121bcdd1bb~zjdmF10C62673926739epoutp02j
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:50:41 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261222105041epoutp024e3366955f8db54e34bf47121bcdd1bb~zjdmF10C62673926739epoutp02j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797936641;
-	bh=iNZz4f8JI2du105D1uhl1wURWCymo14zNmMqaNavj0U=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=Xo5zcRHhBUGNCnNvdhF69dEmunm1t20xlxLA1RVZ58/rcxigP41RcpWh+wwMoTg7l
-	 ASFv0C2EmpQAtRf3aAL9kzGWhAb6b0hAF/zcL2Ha/QBCrVm6Xq1NR3xUfwMqQJnwx4
-	 A4TFyHrp2ozBCewBAm2604GV7XNQfFfgNG5WIxKs=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas1p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261222105041epcas1p1e4dd65fe670dfcdb90bd32e93985bad0~zjdlnEOE20862908629epcas1p17;
-	Tue, 22 Dec 2026 10:50:41 +0000 (GMT)
-Received: from epcas1p3.samsung.com (unknown [182.195.38.194]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jtsNc6V5nz6B9mB; Tue, 22 Dec
-	2026 10:50:40 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48~zjdk2MyJ10085500855epcas1p2j;
-	Tue, 22 Dec 2026 10:50:40 +0000 (GMT)
-Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222105040epsmtip1dea5c08f106b5b863e4b1ada039b4095~zjdky_gAq2232922329epsmtip1R;
-	Tue, 22 Dec 2026 10:50:40 +0000 (GMT)
-From: Sangmoon Kim <sangmoon.kim@samsung.com>
-To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-	johan@kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, Sangmoon
-	Kim <sangmoon.kim@samsung.com>
-Subject: [PATCH] driver core: add device_shutdown tracepoints
-Date: Tue, 22 Dec 2026 19:50:07 +0900
-Message-ID: <20261222105026.10340-1-sangmoon.kim@samsung.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=U/u8Iyb/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JWJ0EYJEFANKqpdxw0sS28zkMUmHJoveIq9nxR8aKF3yRa3DTaZUM42vU5uxXTK/LGdI6EgFdlsx0CPvqvlcN8xktp9YGNduPHr82ia45qkl73x5GbhxF/+6BbyzWt+Gq5HTzlM6yL13v4+IBO/E9Yf97L2uAt2Dhprdohg4VdzJQdmChV1mljSFwdaPs3IxmqCmf7DmkQteCUbDUf15ePrWrSZcwIDNmbpUKaFYx87GAfAk44SUeRdxXC7M6McwGxV75AK057xognZjrFxmc1nq3mtVG5eFjoFguCH75UtoSi8JC8LFlD/tyuVsymmZ9HgkBoS7s8l6I4CiB/DxoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pTV8FG3y8ppA4JsLThB3KrD3ylk+MhGOd1K13rn2uZo=;
+ b=nqXYfCgETIzGvzmr86QObUggxUIzSf30o0KryH869rcQWiV3/6WBTqZFZyKHDEzWtON7W0PYM3Uw3ue8IDPuECFVcPp8xcbjO6jefmGxRlcug2CUZG2zCfFD7VwWYq5eAR7Wy4oIe0hRshr2fmyADqIDaKuO2s0NwXt2rD26uZGnvb0KWTf01+l0NvDEDIVSNbMXtER/cnLBrZvhrMpcScoD5eyl4bTauIU+fnslJ745sF6vRRvjhm+kedomr1x5Ns77fpX41EkA3D/0Ka/+Rb2Sf+Fqk4MXAJ+3omn+lH3pE7ixssenAjKShEh4kIpM98Mo8cgUH7tPnW7eZy09QQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pTV8FG3y8ppA4JsLThB3KrD3ylk+MhGOd1K13rn2uZo=;
+ b=U/u8Iyb/4z+YE46e0bSpp7GSVnpbRlFSenP3hclxanf3oItOqc5Vn5lIDm4eHRgZNoQUXvESW8AM5tXf+9n6oHA7NMIi2RN6cbDtGfZkkF46Fh7yO1s4C0pkPdCPRG/+Sx7ipcdvFaBuPXDrRg/6Bzpv+IvgAmAHb9Ki2ApoxNw0KnJ4naEGsbEj5xb18oOlzmvgWQV2elNaGXm+G4Iwu295Uh9Vzb2S3D7NF82fhuGRV6HiClFBPvS0FCZ/gaIKHeDh2hlPBzlEQIo2SPkMbkH3SEss8t3dBl+ktZfqs7UTRVod4fYs9XxDBWAXmA3c0DGtxpHtZz+7Mi6Zr3NIqQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by LV8PR12MB9205.namprd12.prod.outlook.com (2603:10b6:408:191::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 11:55:59 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 11:55:57 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 20:55:54 +0900
+Message-Id: <DNR8QG33XGJN.GQNDRE4A7XLY@nvidia.com>
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>
+Cc: <dakr@kernel.org>, <aliceryhl@google.com>,
+ <daniel.almeida@collabora.com>, <ojeda@kernel.org>, <boqun@kernel.org>,
+ <gary@garyguo.net>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <tmgross@umich.edu>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <driver-core@lists.linux.dev>,
+ <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: io: restrict resource request flags
+References: <20261222063310.614883-1-georgeandrout13@gmail.com>
+In-Reply-To: <20261222063310.614883-1-georgeandrout13@gmail.com>
+X-ClientProxiedBy: TY6PR01CA0019.jpnprd01.prod.outlook.com
+ (2603:1096:405:3bb::15) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -80,128 +100,123 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 101P
-cpgsPolicy: CPGSC10-712,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48
-References: <CGME20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48@epcas1p2.samsung.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|LV8PR12MB9205:EE_
+X-MS-Office365-Filtering-Correlation-Id: b6564723-cfad-450d-665e-08df602289ed
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261009223027099003|261022105027099003|261021121427099003|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261021135927099003|261021123027099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	N5h6lM9oiPduUnkBT/YxCXcsqob44MJ2ROTJ/0IsRq+UtqRtxL7pXMttdjnLY8TXedbvpMvmFnXIH6pvhVy8eVPyZBNyFloI+p4AR6l8z3/08LUqJbdT+JYd8yLvj41hUKebw/I8lmdLemD9F/sdiQ/PWSW4Q7+gGL4KKZBxn5TCkeA7sSHy6cf8LGR/FspgY91GV1A9OL8tLAnjxy/6xuMHbvKxl0L1kDUg+wsyhGuUfL0grxfUQt1cLHVcDkFdzkAxbp2Fit/UHXelvU2mPnakkOBSBWawIPZsjTsqCrXfYOgi9BjlAEvpR52Z4AhagfhfAE7LS4Fri8chwpZyKF8YeB4kSBxgZ86iSyr6EWv7jIm0iSyFmpwU0vGiRXDRjnDGNYoFhTdrSXtOOhn4Xe1nSge4r3SI4QXg3hKNwhJy1uAImEWBEibP37DNn+vQuObHC/i1CxjWkNCIucgr5UqPyKtweKURYv+XAGDdEyD4LE8bvGk+7LWvJ322ULXjJ/5I97cR9Nshaa3kzd/LL3hkzalZwvsQPXpHZNYsDO7J7ZOj2CXXlqcykUyWbTdO67IOSBJdIQkvHpInW64JgnJms3DRzFSkAjL6fakfxz5yVrnJWXQQb2zAhmslUlT+2LQc7+QkLSOD2uFRHFsTfWh9JGcMZiMhJUDJFVbUBkg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021135927099003)(261021123027099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?K2VLVDMvcUZxaXRUL3c2UWRBN1Ntc2ZaSXpteklIRVdjcHVWNEE4elhLTXB3?=
+ =?utf-8?B?WCt0WGh6Y0ovT1Y1VmloM05WaGRPMTE0TWF4L0laRVZuNFpDcHU3TGJXWUNs?=
+ =?utf-8?B?d2ZtV0J3OUJhQUs5dStlMXY1cnhMRHY2YytkM2lYckMvK0NjY3RjWG9nRzJQ?=
+ =?utf-8?B?VTZEWWJkTHhBSWRMK0M1SjRrc25qUlArTm5HREcvb1hBSTBvajZwQWFBQUdT?=
+ =?utf-8?B?QkpFZHlCUVZNTjMxN0k1dWFjWWxqSXorb2phVTFGcGpqZFk4ZTVPcWpJZ29U?=
+ =?utf-8?B?c0poeXBESk1FL2tYL09ySk0vUk1JV09lQTk2Q0IrcUx4VlF1S2lMYW1RcjBw?=
+ =?utf-8?B?Z3NoUHcraFNSQjJzMzJlUHQ1cSt0dXl1SWhzWCtrWXd5TlkyMml0bFhYazRX?=
+ =?utf-8?B?d2o4WnBJbzhGLzFSdlR5WWs4MHRmLzE3aGF4S2pIbTdKaFlaNHdSVVZJVk16?=
+ =?utf-8?B?VlFBR0lvdzcxaXJEajlCcnJ6a2U0U0RHZ3cxelQ3cTNvUlhCbnJBY0NuSGN2?=
+ =?utf-8?B?OTFTM0ljMWwwU1dHbXRUbDYrNlJFRnRCVUh0eGJOWlNUckNvTWV0NjFRcktp?=
+ =?utf-8?B?WENVejJEeXFNZlh5STRTbGMyOGhtLzhwWDk4QU4yTEpoQ2pFK210RVZqQ2Ra?=
+ =?utf-8?B?Ry9JdFVjSCtrVFhXTWN4WDJ3YjQzb0JLZ3JFYlJ5Ym9PTy9FN1JCb1VlaU1m?=
+ =?utf-8?B?TmlGSHJKbC9xT0hjbnFxZmhFa21UeWdIWUFDZEJYWFZzeDVTODJLRzQwano1?=
+ =?utf-8?B?ZkhzcEpzTHltNHBHakZ1WUZwTm1UcUQ1V2w1TVJ1YThtdjdwTnJvc0VFaEp1?=
+ =?utf-8?B?SlNaQURGWnVYZmZnVDl4d1c0d0MrcFNsSXFXeUlBY3BnTTJydHZZcUVQQStR?=
+ =?utf-8?B?ckxqMWZKSnRHSHhRMGZ2M3dPSG5pbjQ1SjMrOUZHUUpibnB1QVlxYnFzNHZS?=
+ =?utf-8?B?MGZnZy9zRVcyd1ZrendGZDJHdzJ6aDQ2ZmxKYkc2ckJiVG1OU216Y3FhcFM2?=
+ =?utf-8?B?TzQyOXI2MkFXdzZFK21CVitoQnJiMHZCOTF6WThrcS90cUVkNFBTVTJIUkpz?=
+ =?utf-8?B?azZXMEFOZ01DVjZRQi8wQUgrc0hURmJzek1DbDBXTkRXMVViYWYvYmszdThO?=
+ =?utf-8?B?enBxVEdXN2F2dnIxT2k3dkxJVnh4dWVTbzBQRXZHRUhMZnhJbWtxYWFCeDZD?=
+ =?utf-8?B?OVZTSHlGS3VEcjZSUnBKTHZjMUt6L29vNEV5dzhuU0tyMStGVmJNU0FYOFdQ?=
+ =?utf-8?B?UTFrT1ZJaFQvZmVPYTg4V3ZvWlB5MXpRN0txRXorVUVlNjNNUVZ3SzQyTWJF?=
+ =?utf-8?B?VmZQWXQ2LzVoUmhKMklwZ2xlWGt0QXVuNXBxcUJkem90djhqTCt4MDhmejdn?=
+ =?utf-8?B?SnV6VkQ1TllZejZUZDA4Znc0YTJDWk5XNG9wZTR1M0RQTkNxOHVDa2l5TFhC?=
+ =?utf-8?B?YmUxMnJ3OFArR05Hck5taFlyc2hLNnJNaEpxeHE0ZVdsRUpDNWMxQlIwUUZr?=
+ =?utf-8?B?QXdjaC9DMVJZTXZVZld2M2JuZGh4LzdkdlJXSnptdG5aZHFaUFpaNTNTa1JL?=
+ =?utf-8?B?MkM5a2NKRnNNaFRKRU9JbGtLcWpqQVJ4NGYrSW5BNkRBZWY4ZU9UenNwcENR?=
+ =?utf-8?B?THBnVlBoSUx2bmQ2czZqM0lwcklrY1dGUEZtcDJ2SWJlQ3J5SGsvUWJtakRW?=
+ =?utf-8?B?LzRITDVyMjFoMXlmRzhudVI0eTdPOHRTOHRKNUJlcFlneDBZb21pc08ySzBx?=
+ =?utf-8?B?RkpzdEsvc21Lbks3MDUrWjhIWTJkeU5OZFY5UENhYkZGUTk2eExYdWthck1m?=
+ =?utf-8?B?SXpTSDljWjd1M2Fqa1V3RWFLbHRhV2d3Z0kwQkpQeC9MSm9jTWJneUJQLzcv?=
+ =?utf-8?B?TlJZR0FkSmV6V0lIcjZWWnFIa3l5T2c1b0NQdzZHWkF0L05ac3llVEN1S05C?=
+ =?utf-8?B?cnIzcS9ZR1hzM3Jwc2lKSGw4R0NKalFYakdzWFY1azZkU0VsSlIyd0RlbDRt?=
+ =?utf-8?B?UnJYVjQyNUtsUWJrbjBEbC8ySFNLYzJMQ1k2ZkRobVVZVDRZNEsweXQ5SFZN?=
+ =?utf-8?B?SkhWeGlTVkVOYzZ0RjFIeGFsaDhRWFk1U1pSMEVLYXZuS1k2cE9yYmI2TG1T?=
+ =?utf-8?B?YmJPTHFqcFZYK1JJTi9nMFhuV1FLSWxHU2NJak42L3ZkMyt2T2xYdmRhUTMy?=
+ =?utf-8?B?WWMvU1J5cjVYZDFpK0ZKbDBZTENpUlhMZnpTTHh4L2crN1Q2OUJwd3VYS3Zw?=
+ =?utf-8?B?SkJCRE02U2FnVndTcnFIVnNnT25ZQ2YrcmxFUEtzVHh0VmxHZGhQVXVpRzhr?=
+ =?utf-8?B?WEFVYXhoVFhTSkpCQTJsMVJMREkzcUlkME1yQ3A2UDdUWEF6TGlhdzl2R3Zv?=
+ =?utf-8?Q?8/Iw8TGzvvJRLvynwjemPAX23kQEbzKCIysV/lhs+IIv4?=
+X-MS-Exchange-AntiSpam-MessageData-1: AZJoatciifRu6A==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b6564723-cfad-450d-665e-08df602289ed
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:55:57.0941
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YlhHRlcXbPVjdK0Toa2Fwl/2KQcEv2WhLpTovbmmSQp78JTorhNvVb2AGHil/85cj+VTOW6WNgNbL9Eny2aCfQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9205
 
-Add device_shutdown_start/end tracepoints so that a hang during
-device_shutdown() can be attributed to the device whose shutdown did
-not complete: the last start event without a matching end event
-identifies the device, its driver and its parent.
+On Tue Dec 22, 2026 at 3:33 PM JST, Georgios Androutsopoulos wrote:
+> Resource::request_region() passes arbitrary resource flags to
+> __request_region(). This allows safe Rust code to incorrectly mark
+> non-RAM resources as System RAM.
+>
+> Consequently, memremap() can return an invalid direct-map address.
+>
+> Mask out flags other than IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE
+> to prevent callers from overriding the resource type.
+>
+> Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
+> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+> ---
+>  rust/kernel/io/resource.rs | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>
+> diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
+> index 29771355cfce..78ead20bb06a 100644
+> --- a/rust/kernel/io/resource.rs
+> +++ b/rust/kernel/io/resource.rs
+> @@ -98,6 +98,9 @@ impl Resource {
+>      /// Exclusive access will be given and the region will be marked as =
+busy.
+>      /// Further calls to [`Self::request_region`] will return [`None`] i=
+f
+>      /// the region, or a part of it, is already in use.
+> +    ///
+> +    /// Only `IORESOURCE_MUXED` and `IORESOURCE_EXCLUSIVE` are used.
+> +    /// All other flags are ignored, and the resource type is inherited =
+from the parent.
 
-The shutdown phase currently has no ftrace coverage: pm_print_times
-and the existing device_pm_callback_start/end events only cover the
-suspend/resume callbacks. These events mirror device_pm_callback_start/end
-and are consumed the same way: live tracing, or post-mortem analysis
-of a persistent ring buffer (reserve_mem / trace_instance) after a
-soft reset.
+Technically this works, but look at the only caller of this method so
+far, `ExclusiveIoMem::ioremap`:
 
-For example, attributing a shutdown hang from a persistent buffer
-after a watchdog reset:
+    let region =3D resource
+        .request_region(
+            ...
+            io::resource::Flags::IORESOURCE_MEM,
+        )
 
-  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
-  device_shutdown_end:   gpio-keys gpio-14
-  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
+With this patch `IORESOURCE_MEM` is silently masked, which is the
+correct behavior, but the actual issue is that we can call
+`request_region` with an invalid parameter in the first place.
 
-Here foo-dev has a start event but no matching end, so the shutdown
-hung there.
+The problem is that `Flags` mixes the resource type, type modifiers and
+request modifiers in a single location. A better fix would be to break
+it down into separate types (preferably using `impl_flags!`, if
+possible) and use the right one in `request_region`, so it can only be
+called with valid parameters. That way we could also add
+`IORESOURCE_EXCLUSIVE` which is mentioned in the comment but currently
+absent from `Flags`.
 
-Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
----
- drivers/base/core.c          |  6 ++++++
- include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 48 insertions(+)
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d..1efcfe8c0 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -33,6 +33,8 @@
- #include <linux/swiotlb.h>
- #include <linux/sysfs.h>
- 
-+#include <trace/events/power.h>
-+
- #include "base.h"
- #include "physical_location.h"
- #include "power/power.h"
-@@ -4907,6 +4909,8 @@ void device_shutdown(void)
- 		list_del_init(&dev->kobj.entry);
- 		spin_unlock(&devices_kset->list_lock);
- 
-+		trace_device_shutdown_start(dev);
-+
- 		/* hold lock to avoid race with probe/release */
- 		if (parent)
- 			device_lock(parent);
-@@ -4935,6 +4939,8 @@ void device_shutdown(void)
- 		if (parent)
- 			device_unlock(parent);
- 
-+		trace_device_shutdown_end(dev);
-+
- 		put_device(dev);
- 		put_device(parent);
- 
-diff --git a/include/trace/events/power.h b/include/trace/events/power.h
-index 4d17eb307..3e5798941 100644
---- a/include/trace/events/power.h
-+++ b/include/trace/events/power.h
-@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
- );
- #endif
- 
-+TRACE_EVENT(device_shutdown_start,
-+
-+	TP_PROTO(struct device *dev),
-+
-+	TP_ARGS(dev),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+		__string(parent, dev->parent ? dev_name(dev->parent) : "none")
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+		__assign_str(parent);
-+	),
-+
-+	TP_printk("%s %s, parent: %s",
-+		__get_str(driver), __get_str(device), __get_str(parent))
-+);
-+
-+TRACE_EVENT(device_shutdown_end,
-+
-+	TP_PROTO(struct device *dev),
-+
-+	TP_ARGS(dev),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+	),
-+
-+	TP_printk("%s %s",
-+		__get_str(driver), __get_str(device))
-+);
-+
- TRACE_EVENT(suspend_resume,
- 
- 	TP_PROTO(const char *action, int val, bool start),
--- 
-2.55.0
-
+Then no need to mask things at runtime since the type system enforces
+correctness.
