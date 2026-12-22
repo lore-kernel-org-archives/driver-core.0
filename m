@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935691;
-	b=xxZIqF3iRK848ZY4wDJZmbUuOZOunOVJY4DRpAcpcPXGB/Bse5tJiXjbCl6LcZ3N527n
-	 qK9WPlIAL2spcNil/31o0Nd2D1sMoH/WGomshKwzKyOOiEEH0lRHWGN3HU9O02XwSm0i4
-	 DW0uE39xZeyqbC8J1fcc/XU3L1JoveIZGWmKxxaEwUJf9yNW64hII+FWChszjzBcuWwPA
-	 CMPkuAgmV5p6KE5GVc/aQjC8w1gl6weY1WatkNVHVehze7j6O+qi4n7GWoI8G8F7gakCt
-	 KQWaTawwv6T1lLc74jhGhS+H/vnhmF1iAvei+GHP9oDnIP5j76pvunll4bECNggqKag==
+	t=1797936650;
+	b=wDMOw8QFAeQ+8/0XNX0vpEG0QAZcDE1L0fa/3/pbBxwtwcCJIVGZyKnCvRAbBD9OyAeJ
+	 pB86lg0SlycN9hxP7Ww+BiKWTsYtkGs/Xm7loYEtLwYbRXBA81KKyy+qEIMTlIubLLD9C
+	 p9kYeJFXUuH1oyXKd6fSxHJVFbcPbhtBk1nOBtQ6pjsd4hI2q7J2R02GHdQQGV/SOjyok
+	 CB8nO6pvW7hc38pbSu7/LG9l5CqfU3pul4nMR9nA5rNLYDSh/PubgsH1RDZ09hAtvbEdM
+	 aUdfFmeEfAOUCRE9FNgopa1dN7Y60pj/z9zBL2eQwu/MCrBHY5vBZjqOTIMqLE1gb3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935691;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 DKIM-Signature;
-	bh=b5+EvxC/v/s9vyF1wjqSFWvhx97ssO/PICqvnds/Zto=;
-	b=N7NmQwGdjCRsliEn6sZ6rvcMeSaALL3LRJMOnqNvIZCXkvoIC3WEfSGk3Q4BlNbNT7Ap
-	 QexzsykbSxYNQk0C1ndMd0ZzGsKU64Yzf23zjxrvk13c6V4tEEPnwu5SJRzzdOvgBsE8G
-	 FPAQv/nIl1+0wkp8qOQileCnXKm9wZISa+lBxLdNw6rhzYi9/225GMRwsBkbtNvpd1QKy
-	 +h3BKBqlb+vPV0PMD4/nWLexNJNMWF9YrYZIbCa3TlGebL5E/x0UkEybXJvy2u/TNvzYE
-	 komB4gW47MAKAVKJGlcED1T5b4rxhxjOzRwRZ0PgiQxQ2MNZljsW10YGIe9cN4T5OtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936650;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=iNZz4f8JI2du105D1uhl1wURWCymo14zNmMqaNavj0U=;
+	b=i+MYqtVgECLvf97l4x5sxdvGidrQR/RPzSWctx2Yp2XFQuxtvNdwg3IH+ID82U0uUtRP
+	 qtV+mu/yJJYX7fCgAq7YOFF8kVS+SmME6maT+Es4rCkhA7nRZrSvWlqqUzI8rRpkXCoQu
+	 MhaBm+DCRFPvTdBP9SYE3K9umym8HqmNbJw8dDm3SBSIyomtC637V2G9nFKx7ZlKhdzE1
+	 FHCHFYp/2xW9+PeUAXdZS8am75ESJSIQ8DDHPSw2Ke0mmtMqkObD92zsyaCWBEIjyLfFC
+	 kjfHR7ud6JGYaQGFvCS2b/Yf3RZKTI5x295oMSa9CZTuCotpQpPgWnXfJ66zbTkrQZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=poczta.fm;
-	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=c5X+CXN4;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Xo5zcRHh;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729AA606A333
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729AA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BA606A333
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:50:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54BA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=c5X+CXN4
-Received: from nr200 (unknown [80.68.231.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 22 Dec 2026 11:34:40 +0100 (CET)
-Date: Tue, 22 Dec 2026 11:34:38 +0100
-From: Slawomir Stepien <sst@poczta.fm>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-	johan@kernel.org, driver-core@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] driver core: bind an already claimed device even if
- drivers_autoprobe is 0
-Message-ID: <aypSPporLQRNYe0D@nr200>
-References: <20261220083029.57763-1-vineet789thakran@gmail.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Xo5zcRHh
+Received: from epcas1p4.samsung.com (unknown [182.195.41.48])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261222105041epoutp024e3366955f8db54e34bf47121bcdd1bb~zjdmF10C62673926739epoutp02j
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:50:41 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261222105041epoutp024e3366955f8db54e34bf47121bcdd1bb~zjdmF10C62673926739epoutp02j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797936641;
+	bh=iNZz4f8JI2du105D1uhl1wURWCymo14zNmMqaNavj0U=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=Xo5zcRHhBUGNCnNvdhF69dEmunm1t20xlxLA1RVZ58/rcxigP41RcpWh+wwMoTg7l
+	 ASFv0C2EmpQAtRf3aAL9kzGWhAb6b0hAF/zcL2Ha/QBCrVm6Xq1NR3xUfwMqQJnwx4
+	 A4TFyHrp2ozBCewBAm2604GV7XNQfFfgNG5WIxKs=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas1p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261222105041epcas1p1e4dd65fe670dfcdb90bd32e93985bad0~zjdlnEOE20862908629epcas1p17;
+	Tue, 22 Dec 2026 10:50:41 +0000 (GMT)
+Received: from epcas1p3.samsung.com (unknown [182.195.38.194]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jtsNc6V5nz6B9mB; Tue, 22 Dec
+	2026 10:50:40 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48~zjdk2MyJ10085500855epcas1p2j;
+	Tue, 22 Dec 2026 10:50:40 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261222105040epsmtip1dea5c08f106b5b863e4b1ada039b4095~zjdky_gAq2232922329epsmtip1R;
+	Tue, 22 Dec 2026 10:50:40 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, Sangmoon
+	Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH] driver core: add device_shutdown tracepoints
+Date: Tue, 22 Dec 2026 19:50:07 +0900
+Message-ID: <20261222105026.10340-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -58,47 +80,128 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220083029.57763-1-vineet789thakran@gmail.com>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797935682; bh=b5+EvxC/v/s9vyF1wjqSFWvhx97ssO/PICqvnds/Zto=;
-	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	b=c5X+CXN4BjQRg0IMjCi4GPVL5NXGks+C45oywN4qMCgMjM6qVusWKEbypASN2CBA1
-	 ClwRq3z8tvDi4Xm6s2doDAiNtDiLIxViLQyhECXcLDcxB2Qsbml7j+yJDvi3yaaiIM
-	 awG70G5FZpDOScAGrTxqzHvRWD8x2UuSdP65M3Uw=
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48
+References: <CGME20261222105040epcas1p272e27438bac5464edb2642bfbc8a6d48@epcas1p2.samsung.com>
 
-Hi!
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-On gru 20, 2026 08:30, Vineet Thakran wrote:
->  (...)
->  void device_initial_probe(struct device *dev)
->  {
->  	struct subsys_private *sp = bus_to_subsys(dev->bus);
-> +	unsigned int flags = DEVICE_ATTACH_ASYNC;
->  	int ret;
->  
->  	if (!sp)
->  		return;
->  
-> -	if (sp->drivers_autoprobe) {
-> -		ret = __device_attach(dev, true);
-> -		if (ret == 2)
-> -			__device_attach(dev, false);
-> -	}
-> +	if (!sp->drivers_autoprobe)
-> +		flags |= DEVICE_ATTACH_BOUND_ONLY;
-> +
-> +	ret = __device_attach(dev, flags);
-> +	if (ret == 2)
-> +		__device_attach(dev, flags & ~DEVICE_ATTACH_ASYNC);
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-The sybot AI's PATCH for this issue (https://lore.kernel.org/all/b73ae1ce-daa0-46ac-a67d-300916f56d9e@mail.kernel.org/)
-used sp->no_drivers (introduced by Rafael's 57c59c0bda8b) here, so the whole ACPI bus is skipped. I
-guess it is worth considering? Not sure how big "gain" would be anyway...
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
->  	subsys_put(sp);
->  }
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
+
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+---
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..1efcfe8c0 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4907,6 +4909,8 @@ void device_shutdown(void)
+ 		list_del_init(&dev->kobj.entry);
+ 		spin_unlock(&devices_kset->list_lock);
+ 
++		trace_device_shutdown_start(dev);
++
+ 		/* hold lock to avoid race with probe/release */
+ 		if (parent)
+ 			device_lock(parent);
+@@ -4935,6 +4939,8 @@ void device_shutdown(void)
+ 		if (parent)
+ 			device_unlock(parent);
+ 
++		trace_device_shutdown_end(dev);
++
+ 		put_device(dev);
+ 		put_device(parent);
+ 
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..3e5798941 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
+ #endif
+ 
++TRACE_EVENT(device_shutdown_start,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, dev->parent ? dev_name(dev->parent) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
+ 
+ 	TP_PROTO(const char *action, int val, bool start),
 -- 
-Slawomir Stepien
+2.55.0
+
