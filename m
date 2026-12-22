@@ -1,107 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955426;
-	b=YcRzCqmHJ417wNaICv+mHyZLkPB5o09tNgaJ1ZXCVKX7wkJqetPI5AkB95A34tcgzUvd
-	 Ep/e38wLzgl+7G6QeWDhuN7ymwtEUqhQ2CozYwt2+HQf2g04Xz+FQuCowHC+6zETdiOqc
-	 lOvCfCXF+6ZJ5I1apbWM/Qc6w1N4WuNY9t/kkPKL7ldwmxaWwx6mm0tTqkMVhN9Fie/uj
-	 BT0HH0tIg3Ed6WVT+gccOVJXrnJZ0WfDMi4shXDvYqf6zMfchmzOFq02qt5E7Je0rw8te
-	 WtIW+XSiwRvSzW4p+pIw9tQC9k/EXiTaHIpY6d7naiOPJ/XWAJt+GnQW/SLILkWk2vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955426;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797960195;
+	b=keJeOApbpJqBX/Y3iQAqCZcIjwiAmoFZgBwnA3lDE9WYcJ8LZRT1Gbu2qlDtgSm141eD
+	 SaCU+xMTgSdZ0a/T5kDg1LZ8gtWVHpIwWVmm7ytWhesNKlu+7tTO6tBfUsMabAPENuNVf
+	 LXMSkAyK4ey4DhXyKeOYJor3cPQ3BP1hdaa4wHMrMHg3uhIN/Gpn3uAYY4wsP4k3D/Ylz
+	 xZ4PjbF3Kr5ae6kl0KIPu9R3yjrsMIWZqCcfuA2BogrMmXrrGiEmyzx1umHY0HoVHyzJu
+	 Sb7pYt1lDBbKlONLdSYBeczDuOCvw3V9JCi4NPGXryQ8odzo/1LnH5ibvz7fLTsEfmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960195;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Subject:To:Cc:References:From:Organization:Message-ID:Date:
+	 X-Mailer:MIME-Version:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-	b=VDiF89nyur8AydAfQv+6Kh3WnXe90HGzNuAORB8+fzdw/IBl9NkNhqpDBD/cVeBp0Fvi
-	 MC7yBYUzdNpDqYu5mUtlf/H9j0ptgamCIbBQJpNMzdbbEpDZ3OImjxVfrYAdGN+Pl7YN9
-	 HI3NxisZ0lHjgdf0HENUtrOQyjLoeqUFfu923blnE5LLY3eo7w5hH8eTneahLSOSYaYlv
-	 ujcS+8FFKiiO3f4DhLzpHeLv/dw35lxGNdLce0DgJqY+FCZbu65FWHXtXi/mju5Gwlz0G
-	 Glvz4K6NYddLnnl0vP2Xw0zHoR9IFEZBwaP0TCeaYFk3EB+53aBdyRqtlLN8l4sKo4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnO35hrx;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=tm7EOpjFeo3g1s8MYWeInxLDoATWgyIU3TdQ9PXvgHA=;
+	b=Ms+74vKfEkIr5Xbov2bTxOfpMDXyFZ+U6KFBCXxXs/xTIZDCTsOqUpTGlogid73TuJw/
+	 sbMMXM33p4iKGUs5PdnSdylQv1k72A5WaWNc/FaSoSnuermafQlDw+9ptRiGig3gNs4P6
+	 Qt5Z1zUSar22izPAgHuBNJBbiYtNW8C0pVUIJgda2r25S4cgfmEs84IeblXcj9jMv//eN
+	 esZRx1Y+zXEiiwMxiWcnSo2WQFUTuAkOWqeJ6ypChok3E29PSezyeOXj5oh1ravJLwK5q
+	 C42n0kS9rdvtOoJ3YFis/Fl5wbKMZRfXRv1PKolm0DGhNmM7OpmtZ0UY9wgOR30JvNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xenosoft.de;
+	spf=none smtp.mailfrom=xenosoft.de;
+	dkim=pass header.d=xenosoft.de header.i=@xenosoft.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XNz7CS9j;
+	dkim=pass header.d=xenosoft.de header.i=@xenosoft.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=lC93uUya;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.84])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B987606A31A
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 16:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B987606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD42606A336
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 17:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDD42606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xenosoft.de
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=xenosoft.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnO35hrx
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56077e73778so8385481cf.2
-        for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 08:03:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955425; x=1798560225; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-        b=fnO35hrx1WFfJ80atbQmsRB7T2RMkdIAVILVddDOMm3993alyZMb3A4bkq7+ITXYue
-         1EQktddqlPx3bGlHHhWhst0YcvWzlE9H6fKwTH4N8ycn3brKnc+70XTMVj3mq2c+8YNV
-         CJpRtzTXFFb7fmHPbF/86WPzz1ydANfGAJx2L1cZLWCTdFQGF1zY1aXSqeC6vwZmowlC
-         eeSgu4oT77rkaI5jkhWtx50Gx+6oJG5KEiGdlXwNWNuZm8/NjyNLaKelMBeaS4+FIwqZ
-         9KzeQ7FPfenpvfNMZupWPfHQgXesN9unI1amZdhdAkLiPZVU7+2xggCOWuxlDpf5X0zt
-         9k+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955425; x=1798560225;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
-        b=qOJxZgMpeyjewS1oMd/bOkuFiFE1SBzgvLyoU4fqgx2zjPeZrdEQvFevQz47w/J/K+
-         VoV6IB/y5ieTyF2L1SQ3bpSsJP3P5IuTZf11DCqHDXSzi5rUhohPTqbIBH8FKUXQsbks
-         IB3n4Tq5NEFlmd+fv1bDS0IFhqE+PzhJq7rFCc8kEDLDNtPROTbMc1ctGPhrIhTGPiBO
-         Bqv4N3Xyx5e4Y10D8pKZE84n6ZH54VsFoncJMxPh9zCGVHqhQqyk9NWwRSVMPsQ/oU34
-         L4gNDPNeVYgF7oUpiCOiuuAfQdjV1+D08LQ15rTjpUXR58xVBtVdGQnBpfYL8O+fdocu
-         i8Ew==
-X-Forwarded-Encrypted: i=1; AL+hErH8AggjwSJDX6LoLjKHN8wkTHXNX8NydjKcBvYoISOAQwSfzrFVGywF6WdXKrBHuNvl5Z8LWF/GJspIFA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG+Emh9sa4Wyh3BluiVx7gw7uzNrC/tugtGMMJyMZbM7UtKkOZd
-	rnE7tcycrcq0wzhNMsBUBxSW0HrkQpnMuy4zDoUpNKwEitcqbK5C5cwI
-X-Gm-Gg: AZFdTZdMJXsQkq45+1YTo4TZCnWH1kV8yV8NxgMEvNygsrMKeWpyty0ZTwEFxcTFcAM
-	EC3XUicrvU8pVVJGtjeJVYI1Xs1y74HAOr26VXmhFi0Xyh5bGA3HJvzDidCsnlPcm/z0HKwp1SL
-	RdlS7cG0/cLMhaBpOf2QdgQCCh5IJV0a5kxobqPoj+4elRS5wP2WQ7Zh+m3TKBFyo6nE05lG4Yv
-	RUK5b1AzOKAhN/lcJfDOXtjgg+kxqQMvpGYe6HDWINBRCDjKZZ2DJXkbY0AuFxy8nT0OdGifu8l
-	6W4Bq7zMD9ynYXIEeuLFOWWrc/KSkQ4sBKLyuc7xAEjYaIttLNvsouKRHqU1+L278NLg/vEoBNW
-	22KSnqxuBKwejYXehSG/y029qUj2g8ZhmuG7+ghs7dEz9KT4TKUoziyGJKiMsfL3MU0TQYFg9T3
-	7KlabJvY4Buzc1wbgcv3y/LpnkzJ7BFaLIlrjiwtfOYlPuD5r10GVdZ99ZJujre/+gImnEFWMbb
-	JiTnUL8H3NvJy2P29wmPaKEd4ddsyim2AHbfZODfnPypGcFx6Xb+YhfiddkQx74nWcw6enmiMVp
-	indpk5kr+unghsS3wlJgxrsRLFuw0gSMDzjjH2m1eF6oCraHIV9+zr0GlaTZa4xpxjzIosU=
-X-Received: by 2002:a05:622a:560d:b0:560:39fe:bbf9 with SMTP id d75a77b69052e-5608f3c0780mr38375501cf.7.1797955424934;
-        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
-Received: from tofu.taila6b446.ts.net ([128.210.0.165])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607be11020sm63094291cf.10.2026.12.22.08.03.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
-From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-To: dakr@kernel.org
-Cc: rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	stable@vger.kernel.org,
-	abdiel.janulgue@gmail.com,
-	daniel.almeida@collabora.com,
-	robin.murphy@arm.com,
-	a.hindborg@kernel.org,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	lyude.paul@maintainer.cc,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Subject: [PATCH v2] rust: dma: remove DataDirection::None
-Date: Tue, 22 Dec 2026 11:02:54 -0500
-Message-ID: <20261222160254.2340035-1-georgeandrout13@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=xenosoft.de header.i=@xenosoft.de header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XNz7CS9j;
+	dkim=pass header.d=xenosoft.de header.i=@xenosoft.de header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=lC93uUya
+ARC-Seal: i=1; a=rsa-sha256; t=1797960125; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=JcypIgusQdqbKO8uO57vSiXnjs8Zuaaw3haITa2uSxFTQWx9uv/dNq5RCE2jQVU2DO
+    2SyBiOvkvUFDOI/4WunZGuqTNuB3o6xOF+xkUY4gSTfu8l0W1XM7+jF2LR0qjXFn9tGE
+    w6MAHqxbVuB56yOxW8E2a3/+m5bfTXyMTlXqwesXHkVSxGuQ41GksBR9x1GFuXAuFqi6
+    ScuoOoLbPlPulDjZ2fKfJepO5uKB5okx4vXdViyfy+jl2pWvHNPv05Tw3TVdBXR+gRto
+    rhvW59aQkP7hL3Pd+Ofzj1FkgiD/u0JVFDaLuvUtJ6rd4AMKifSPLAfQDNea4nFKZlnQ
+    6YRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797960125;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:Date:Message-ID:From:References:Cc:To:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=tm7EOpjFeo3g1s8MYWeInxLDoATWgyIU3TdQ9PXvgHA=;
+    b=YBvS5XtLfyn5qqm9HYfOB9WvvOLr1/cZf6qVO5hjA8OzbZoO5z2f8XJ7CiVZH4BtJx
+    7wx6J9XVzPK43Y6CQrbdw4sPFPWPelaot4Wkn6U4uhEtwwzHHCDQpLi/XImbkNz98eGL
+    +Tx5UHPdwHSqtSv2pbApj8sL3vDeIlIKiSVWm9qzux0RpFrG9jLH/qC4ovmNW4PxlC0R
+    uaHLwR9qib9nrwJrfjMr8vEF4UIaGsUUKVf84jR+GvhgjzITbq7yIVkQhxxf4V+YH4XU
+    7Tax+LW050M+U6SsvAwKi0XpbiCI6SKxxSdB1gHecQTA2n0bnBydUIp33IqQAY5F9NHh
+    miLQ==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797960125;
+    s=strato-dkim-0002; d=xenosoft.de;
+    h=In-Reply-To:Date:Message-ID:From:References:Cc:To:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=tm7EOpjFeo3g1s8MYWeInxLDoATWgyIU3TdQ9PXvgHA=;
+    b=XNz7CS9jymaYRWKBpotDZgKP5UE0q1/CE6ZIsdf0Q9L5/PXBuMrVqBEtC3qnKwYgOR
+    XynpGch63EfzAn9/KAKH2OwsXg9S+9Ypz89qKT+NIR5lPh77lA3Xas8v0HgNHIfDhb9c
+    BcsF75LuKH70IAdxCTt9Ft0HjYGSgWHhuvYuEO18ZSdwdDvqkz4IAMhsQp4tNSb9C8X2
+    v0wpnvubi64ecc0wCLK55gUXHyQQQfkahtCDdj9aajBGpHmYbFppBCs4BBkDTgzoGGSF
+    sg47hlDiGwKVfMfjTet0/Ef8AmbOjQ58A6W8AlIgASZGnmzjDzmE4zVUVKvdkfvCdAVv
+    +xpQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797960125;
+    s=strato-dkim-0003; d=xenosoft.de;
+    h=In-Reply-To:Date:Message-ID:From:References:Cc:To:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=tm7EOpjFeo3g1s8MYWeInxLDoATWgyIU3TdQ9PXvgHA=;
+    b=lC93uUya+5d3yAnPVMXrQ5tVwJYUpABQa/uBn1T7qbAtZw4kK5vwk5NPSmLxcLN4KC
+    4cdMkGuel1WbMv1SW5CQ==
+X-RZG-AUTH: ":L2QefEenb+UdBJSdRCXu93KJ1bmSGnhMdmOod1DhGN0rBVhd9dFr4thIFiqT9BURIS+l7B7g"
+Received: from void-ppc.a-eon.tld
+    by smtp.strato.de (RZmta 55.6.3 DYNA|AUTH)
+    with ESMTPSA id e825d92BMHM3SLE
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 22 Dec 2026 18:22:03 +0100 (CET)
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Erhard Furtner <erhard_f@mailbox.org>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Matt Turner <mattst88@gmail.com>,
+ Anatolij Gustschin <agust@denx.de>, oss@buserror.net,
+ Geoff Levand <geoff@infradead.org>, glaubitz@physik.fu-berlin.de,
+ chris.packham@alliedtelesis.co.nz, joakim.tjernlund@infinera.com
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org,
+ dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev,
+ mingo@kernel.org, peterz@infradead.org, tglx@kernel.org,
+ sudeep.holla@kernel.org, christophe.leroy@csgroup.eu,
+ kprateek.nayak@amd.com, srikar@linux.ibm.com, tim.c.chen@linux.intel.com,
+ yu.c.chen@intel.com, ritesh.list@gmail.com, jhladky@redhat.com,
+ blum@kernel.org, venkat88@linux.ibm.com, samir@linux.ibm.com,
+ "R.T.Dickinson" <rtd2@xtra.co.nz>, mad skateman <madskateman@gmail.com>,
+ Damien Stewart <hypexed@yahoo.com.au>, Christian Zigotzky <info@xenosoft.de>
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <CAEdQ38H8Uup076EdfXWiwi_KzSVFgwcQWpKUvjNZpn3G=F0OuA@mail.gmail.com>
+ <b5e03a92-9da1-4f45-8e94-05549879a920@linux.ibm.com>
+ <6b2e84f1-bda4-4e20-9cee-47eefb16f025@mailbox.org>
+ <6e71dd95-fe47-479f-844c-f51cfc35ae2a@linux.ibm.com>
+ <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+From: Christian Zigotzky <chzigotzky@xenosoft.de>
+Organization: A-EON Open Source
+Message-ID: <ad446914-9ada-d053-f54b-6e88bec43740@xenosoft.de>
+Date: Tue, 22 Dec 2026 18:22:03 +0100
+X-Mailer: Warpzilla/35.0.3
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -111,53 +121,44 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <05c13b2a-32f7-4534-8c50-4157af441880@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-DMA_NONE is intended for debugging purposes and is not a valid
-direction for DMA mapping or synchronization operations. Passing it
-to these operations triggers a BUG_ON().
+Tested on an AmigaOne X5000/40 (P5040/e5500):
 
-Remove DataDirection::None to prevent this at compile time. Users
-requiring a placeholder can use Option<DataDirection> instead.
-
-Fixes: 05aa6fb1c21d ("rust: scatterlist: Add abstraction for sg_table")
-Cc: stable@vger.kernel.org
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
----
-Changes in v2:
-- Remove DataDirection::None instead of rejecting it at runtime,
-  following feedback from Alexandre Courbot.
-- Link to v1: https://lore.kernel.org/r/20261219194138.1281692-1-georgeandrout13@gmail.com
----
- rust/kernel/dma.rs | 7 -------
- 1 file changed, 7 deletions(-)
-
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3427bc..19d05f667758 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -322,12 +322,6 @@ pub enum DataDirection {
-     /// The device will write data into the buffer for the CPU to read.
-     /// The cache for the corresponding memory region is invalidated before CPU access.
-     FromDevice = Self::const_cast(bindings::dma_data_direction::DMA_FROM_DEVICE),
--
--    /// The DMA mapping is not for data transfer.
--    ///
--    /// This is primarily for debugging purposes. With this direction, the DMA mapping API
--    /// will not perform any cache coherency operations.
--    None = Self::const_cast(bindings::dma_data_direction::DMA_NONE),
- }
- 
- impl DataDirection {
-@@ -361,7 +355,6 @@ fn from(direction: DataDirection) -> Self {
-             DataDirection::Bidirectional => Self::DMA_BIDIRECTIONAL,
-             DataDirection::ToDevice => Self::DMA_TO_DEVICE,
-             DataDirection::FromDevice => Self::DMA_FROM_DEVICE,
--            DataDirection::None => Self::DMA_NONE,
-         }
-     }
- }
--- 
-2.47.3
-
+Architecture:                ppc64
+   CPU op-mode(s):            32-bit, 64-bit
+   Byte Order:                Big Endian
+CPU(s):                      4
+   On-line CPU(s) list:       0-3
+Model name:                  e5500
+   Model:                     1.2 (pvr 8024 0012)
+   Thread(s) per core:        1
+   Core(s) per socket:        4
+   Socket(s):                 1
+Caches (sum of all):
+   L1d:                       128 KiB (4 instances)
+   L1i:                       128 KiB (4 instances)
+   L2:                        2 MiB (4 instances)
+   L3:                        2 MiB (1 instance)
+Vulnerabilities:
+   Gather data sampling:      Not affected
+   Ghostwrite:                Not affected
+   Indirect target selection: Not affected
+   Itlb multihit:             Not affected
+   L1tf:                      Not affected
+   Mds:                       Not affected
+   Meltdown:                  Not affected
+   Mmio stale data:           Not affected
+   Old microcode:             Not affected
+   Reg file data sampling:    Not affected
+   Retbleed:                  Not affected
+   Spec rstack overflow:      Not affected
+   Spec store bypass:         Not affected
+   Spectre v1:                Mitigation; __user pointer sanitization
+   Spectre v2:                Mitigation; Branch predictor state flush
+   Srbds:                     Not affected
+   Tsa:                       Not affected
+   Tsx async abort:           Not affected
+   Vmscape:                   Not affected
