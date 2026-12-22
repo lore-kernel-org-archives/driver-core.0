@@ -1,83 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971327;
-	b=PKoMov3SbiUyBZ3dfh0TUfp8C1kRaDtzc+U0S9133oGtL/22s1voZ8MkHja7HZMKD8at
-	 a7kwAjQ+fJH2MbEewMHI4hRGOAtiL0TxXpndknhWaOz6aQxejBBKm+KUoFHP9QJCGWVOv
-	 MyCH/HYA85BwAXWjxpLowmux6zD9ewbNTwIKgnJAFpdzBin7yPQOaOD9eVUMI6Ie8Z+9H
-	 H4RCWFnHWADxdQpiFls4z5UDnKuRSSVoH9MP6XaBrUzEM/VjXf7El3HjxR5ySqlyPaixO
-	 PX2f5jpsd50pfjJgSqtl5yc3QIFgmISv+MDHMsDi/oM9AQ4aNa9hkKu17Nsl1oQKMUA==
+	t=1797972330;
+	b=iPu6wut57bcIOo+mnV53fwRQEC1ZlPb1WUhMKQmaBkr+N7UkhGOu4bScTe0igLHlhmSG
+	 QRZSkaJygRp7HCPscAs66iQ5w41Mm0wskFdOGMhBE+rNcK40MeNFbi+I+0XjO0wJLeVB+
+	 lDkYXr3lC2vqShrEE6OHF2ddD7/CscG+fthbPMcZi/6rD9Q6x7ecqtJmcNFSrzo40Qvu1
+	 INw4TiO3sp0RvpRKPeuj58bxNoHOghF746r7jQ0JR/AQsjo9pF8lh7f945FZwrwmKPFGJ
+	 dr0YByxrkKcTfqme/rqKS8sJokstd0elSIFVxLgY5E6hjygR9slwe92ci/RyRCS5t+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971327;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=fEGVf4dn0nk//bfjO1I6qUftSqh89MDfzVieTy910xU=;
-	b=X1i7YjjDv31mqRs25qpdndCEmOsf8HwOz1Wcc0T5XNk4muM6xzAZpkHu7sxKYZfmq07t
-	 gSSwyfM79Q9DsuBUSiHlasIdtq+8ovC/VKBKYQaOf014zclV1Vf3xCo+RqnhhiEooTO/W
-	 +T88Dh/5ickx2f2+oLT5zJ9vKXmyK2vMKe0YAniHelLbF7QfjhwwiH1hjbW/Mxgq+vUsX
-	 c6khZATOke7fsxQP9Ar7xhIoENuJFgEZH9JGYaENXhElbG62zu3PbSxHcBARiaNxbo3hz
-	 cIpONjnuVwunwWJb9dT6UhyAKTaWz0r3X4mo9BU0DQVFhtmsVp2MDXyg/W+jEYdvKBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972330;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RVgWt7J++GrQuQc7MFx1NWwCUwy1fFh/VCXDMnO3SK0=;
+	b=qzBanRIbruRcJi4wMIXgICxlsds4hF0SwPRBcIiG/EQlT2UWq5T7H278fCRnPlSNDYm6
+	 Z8OQuVXS9Her7XqG+khY2nZ2W8ODhutXR1/IqcGNWSeKKAUb5bqnfqLMWsvnjhpZi1fGH
+	 V68k7vVp6llBYzLF/nwVeS9PhuR6airnUMPmuk93SVSYQn/nBYtZvZJk0/MUNkw/P9H7h
+	 XkfT7Cju5/DLIHEHtirN/nnhkQd99/rAJ18J+42Y7ATYfAUGGEy6U53Q6ggP6rNdEicSG
+	 3i98WsiHDQuLKhQcCSS5JHQdgp8ybEgDYqn+BERX3qDMH5rYCEP8y/FDmFF3isPU78A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="oEQXf/cg";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0X4Y1M6;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE4A606A336
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 20:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE4A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D812F606A333
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 20:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D812F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oEQXf/cg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0X4Y1M6
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94c91e29ebaso132276785a.0
+        for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 12:45:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797971326; x=1829507326;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fEGVf4dn0nk//bfjO1I6qUftSqh89MDfzVieTy910xU=;
-  b=oEQXf/cgGNZPEjGaNRA3ERY0e4Ky/4pseocpYiufWwrMG228+3te9kRv
-   av2oOBppDKgHbDHzPaxtusAzqCTtFTfrOViJmbxpF1qYu5bi8+w1cyaFw
-   oN8roox84/lRxk9dXWWJydkFmZgqycoj4B1x6x3MyhcpoSjAs68LInkf8
-   Y6ZcBeR7f412oOXOQ/J3VpKyXc19Auoqvr8HD6E6LpqRlyro56wVZbwAh
-   Max6mQEbue74xs8UyXieC9MtBmCEz9pVA8R7XXtniixtH43xqdoEZ+pN/
-   MAje1I5exv08j5dPfoAcpQitNfg06fvyC+QJZzWvD3lAyTvyvp0OY0igj
-   g==;
-X-CSE-ConnectionGUID: YEZnBCgASiiAflrXbLfL9A==
-X-CSE-MsgGUID: hWhjdnFURlSqCaANMKs1Ag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7049481"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7049481"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:28:45 -0800
-X-CSE-ConnectionGUID: f6Wyyf8oTyym7BDyyMLSkg==
-X-CSE-MsgGUID: tD3EXO0iRu6RBBS9YtlEMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19214351"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.118])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:28:42 -0800
-Date: Tue, 22 Dec 2026 22:28:40 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: development@redaril.me
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <ayrdeIHpYq38XTc2@ashevche-desk.local>
-References: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
- <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
+        d=gmail.com; s=20260707; t=1797972329; x=1798577129; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RVgWt7J++GrQuQc7MFx1NWwCUwy1fFh/VCXDMnO3SK0=;
+        b=G0X4Y1M6dHuwdxnd/jNtFHICbxS+w6xROnM2fRi1Hv05XhrpQi7F88Go9BuzeO7HVU
+         9K910Nc/eJidXduIJEYjdvyoRJdOX3wP+nWe6QcZTD3+M9aCC8jESw83/FjhqAE+xG85
+         gCvOzp5x5b7zD0qs5ReCneGmHZ+beDg2Y9+UbgV/HEWxUDjztme0WTzPVYhSlk48ITDM
+         uLCJLucBZZL8/HW9SZ5GM9Pe3k980AT20vz8reMAFZsoMWLOSIQ3qUpHbn4sa9YI8FY7
+         S87jzCi6/XEzc0NXJQHso6D0OetDayO/gDZxBzsUW1GRUOI7F0rHpqbzW8ITacNOtbr9
+         xTcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797972329; x=1798577129;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RVgWt7J++GrQuQc7MFx1NWwCUwy1fFh/VCXDMnO3SK0=;
+        b=22QBPOyQG44K89P9OG57gd4uRO4bHGgF/vPo+zHiHmz4g2zf/QXR+3KTPKzMcS5Bba
+         2ONfLfw3bINvNXyOjnO2tDgw+gC7V9MwE0c0/FIJtzfJZgb1vv9ldQOtnpqZRQv73X0H
+         HEggfNp3foVHvpW1eKiPr4wK0lYKt1vcS0tzU55dUM2NNLgHMb3Yi26XxDNjwu/Q5Swc
+         H3wc2zzw2zNNKSAN0wHtG7VJI8wZx5yxjHQ3mMzO78zrcW632jaT1zqOZTmFXB0hFLjv
+         vzkG/hA6PPe0SiBmd+InfQKV2f/W/ywWIJFM2+ZCRNf3U9nuiOjfHULBTNDtg0Ddayb+
+         gpHg==
+X-Forwarded-Encrypted: i=1; AL+hErENGQy3GX77aokfZcD9a4wK4k7VIiSR23R9gTgpYUBNPfN6zwIs0issPQowyR4l0NLJzPZoYsmBSEUmcg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFQ+5TEUfaXxTHTMD+tUK1MAjpDs+Fk6oGuJ25RPWR0Ha96kk6y
+	OizzkDAK0GBZgrokN0qh2vbCOogRwSWbpfSavvO7w0Mj3+Vj2g5ULjgo
+X-Gm-Gg: AZFdTZeXOGn4FvtIXfK4S72me8sHlMzZFwpikYm2PiwWTP7LnBVhxxFQc2rzif2Dsge
+	7EWj8xdDK4dSahLEwjq6XYU0K6u0KhPhIQxlW+zan5z8hHxk3lzUhCYrIQPIYnvIj3B5rWYUHGQ
+	C7at265ZONCUa/nVUsZIWxmkcOtXIc3Pth2Usak3daT7TrvwACKOxTQYOL2XbBUgYY9fyxLVxBS
+	FMaf47HWsFohDH/PbiOpHXXE2M80hgz4khDIGH14eqFP52ulxZRt9ZOAq25ssuRSg5gj5v1sVDy
+	EkPWQh6d3L/B40MK8+6pGU1tKZ2ib/2RHW0aH9g+hNnJ1rq0WtIK5h10URc/2N1K0ywHPpTjjHA
+	3sDoGj0Vrx9oqdcW8k+8nrta1pp25v4etMP6JXnWjA7uJZfLAzTfwYTKlOJmjckSXl81Z/Ieybf
+	2GUA3E1xiYOfKnkzy2AIU0f6KheGZJ076yS8Zqn31jho5Q3SwNUuxdD+LVVknbTwRqAP/Y8Oapc
+	bvM+KUFt94baDI/+94EMz+1BGkPpkHPftGOo6qZm7pY/Z1E9HDQlRzc94r0nBuu6GU0vfkogtfU
+	wKnQCd1RPoww6hcVBp9UiJsjru9DGcE52nPw5uZ6qmXDnRLQZueFqSU3hRyTAM7oQuhmV3s=
+X-Received: by 2002:a05:620a:4d82:b0:94b:3ed7:1ffa with SMTP id af79cd13be357-9562c1f055amr417337685a.51.1797972328700;
+        Tue, 22 Dec 2026 12:45:28 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951def4cffasm900330385a.8.2026.12.22.12.45.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:45:28 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: dakr@kernel.org,
+	aliceryhl@google.com,
+	daniel.almeida@collabora.com,
+	ojeda@kernel.org
+Cc: boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	georgeandrout13@gmail.com
+Subject: [PATCH v2] rust: io: restrict resource request flags
+Date: Tue, 22 Dec 2026 15:44:45 -0500
+Message-ID: <20261222204515.1711593-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -87,54 +108,95 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 10:30:53PM +0100, Fabio Forni via B4 Relay wrote:
-> 
-> device_get_match_data() retrieves driver data through the device's
-> fwnode. However, software nodes don't implement
-> fwnode->device_get_match_data(), so for a platform device that is
-> dynamically instantiated, device_get_match_data() is of no use.
-> platform_get_device_id() can be used instead, but this doesn't make the
-> driver code abstract enough.
-> 
-> Add the platform_get_match_data() helper, so that driver data can be
-> retrieved from platform_device's fwnode *or* device_id as a fallback.
-> Similar helpers exist for other subsystems, like
-> spi_get_device_match_data() and i2c_get_match_data().
+Resource::request_region() passes arbitrary resource flags to
+__request_region(). This allows safe Rust code to incorrectly mark
+non-RAM resources as System RAM.
 
-FWIW, this also makes sense for existing code that may be simplified
-when this lands mainline.
+Consequently, memremap() can return an invalid direct-map address.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Please, update documentation (see below).
+Introduce a dedicated RequestFlags type using impl_flags! that only
+allows IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE. This prevents
+callers from overriding the resource type at compile time.
 
-...
+Update ExclusiveIoMem::ioremap() to request the region without
+additional flags, since the resource type is inherited from the
+parent.
 
-> +/**
-> + * platform_get_match_data - get match data from fwnode or device ID
-> + * @pdev: platform device to get data of
-> + *
-> + * Get match data from fwnode if available, otherwise get match data
-> + * from pdev's platform_device_id->driver_data. driver_data is
-> + * cast into a void* pointer.
+Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+Changes in v2:
+- Introduce a dedicated RequestFlags type using impl_flags! instead
+  of masking resource flags at runtime, following feedback from
+  Onur Özkan and Alexandre Courbot.
+- Update ExclusiveIoMem::ioremap() to pass RequestFlags::empty(),
+  since the resource type is inherited from the parent.
+- Link to v1: https://lore.kernel.org/r/20261222063310.614883-1-georgeandrout13@gmail.com
+---
+ rust/kernel/io/mem.rs      |  2 +-
+ rust/kernel/io/resource.rs | 20 +++++++++++++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-void* pointer --> constant void * pointer
-
-> + * Return: match data, or NULL if no match data is available.
-
-You also need to explain that if driver_data is 0, the call will return NULL
-and hence this kind of driver_data values can't be distinguished from data not
-found cases.
-
-> + */
-
+diff --git a/rust/kernel/io/mem.rs b/rust/kernel/io/mem.rs
+index 32a919099dcd..7214050221d9 100644
+--- a/rust/kernel/io/mem.rs
++++ b/rust/kernel/io/mem.rs
+@@ -201,7 +201,7 @@ fn ioremap(dev: &'a Device<Bound>, resource: &Resource) -> Result<Self> {
+                 start,
+                 size,
+                 name.to_cstring()?,
+-                io::resource::Flags::IORESOURCE_MEM,
++                io::resource::RequestFlags::empty(),
+             )
+             .ok_or(EBUSY)?;
+ 
+diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
+index 29771355cfce..eddb6ad2c80c 100644
+--- a/rust/kernel/io/resource.rs
++++ b/rust/kernel/io/resource.rs
+@@ -98,12 +98,14 @@ impl Resource {
+     /// Exclusive access will be given and the region will be marked as busy.
+     /// Further calls to [`Self::request_region`] will return [`None`] if
+     /// the region, or a part of it, is already in use.
++    ///
++    /// The resource type is inherited from the parent.
+     pub fn request_region(
+         &self,
+         start: PhysAddr,
+         size: ResourceSize,
+         name: CString,
+-        flags: Flags,
++        flags: RequestFlags,
+     ) -> Option<Region> {
+         // SAFETY:
+         // - Safe as per the invariant of `Resource`.
+@@ -176,6 +178,22 @@ unsafe impl Send for Resource {}
+ // to which are safe to be used from any thread.
+ unsafe impl Sync for Resource {}
+ 
++crate::impl_flags!(
++    /// Flags for requesting a resource region.
++    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
++    pub struct RequestFlags(u32);
++
++    /// Modifiers for requesting a resource region.
++    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
++    pub enum RequestFlag {
++        /// Resource is software muxed.
++        Muxed = bindings::IORESOURCE_MUXED,
++
++        /// Resource is exclusive.
++        Exclusive = bindings::IORESOURCE_EXCLUSIVE,
++    }
++);
++
+ /// Resource flags as stored in the C `struct resource::flags` field.
+ ///
+ /// They can be combined with the operators `|`, `&`, and `!`.
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.47.3
 
