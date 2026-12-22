@@ -1,45 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952548;
-	b=A7w9r2lPTA9t57erZWr/xlhi8djqFM29bMF6hjEWjGeV80xN1wrodheLb9ibZVVRDLya
-	 NV7q0lrv9dj9LTExVHE+yHudV2WMRLXlMCoJvtLOSUhMDrziIO+C6Q/CFdctCozYmrTqS
-	 xM2aUucocwSuuFU77Kqqh1HJIXE1mmAH1MVRB+LDEteCAgs6qn6Hk+05MKzX+Ftvi5689
-	 TDGaufWuM17Uzj2kSfB/OUfZsAE6eApESGSAW2NIB/vGqUtg3aV4OtuPVq2AQ8V6DKCDA
-	 9is73s904md9o87fz3KdR9OFSllWVLGaiW8nAZW3A/jvfT2a6jn5dTf72+Hv7ikILMg==
+	t=1797955426;
+	b=YcRzCqmHJ417wNaICv+mHyZLkPB5o09tNgaJ1ZXCVKX7wkJqetPI5AkB95A34tcgzUvd
+	 Ep/e38wLzgl+7G6QeWDhuN7ymwtEUqhQ2CozYwt2+HQf2g04Xz+FQuCowHC+6zETdiOqc
+	 lOvCfCXF+6ZJ5I1apbWM/Qc6w1N4WuNY9t/kkPKL7ldwmxaWwx6mm0tTqkMVhN9Fie/uj
+	 BT0HH0tIg3Ed6WVT+gccOVJXrnJZ0WfDMi4shXDvYqf6zMfchmzOFq02qt5E7Je0rw8te
+	 WtIW+XSiwRvSzW4p+pIw9tQC9k/EXiTaHIpY6d7naiOPJ/XWAJt+GnQW/SLILkWk2vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952548;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=jd/pNa9g/lwymUNSZzPLymm5+daDfsY5gOEED+D3bDo=;
-	b=0tSs1mLGruD8pR6S6HtKYEnRUtrwjYyV05dHj/haw2mpQZ+6yeaV0R05jqwRCUsT3a/o
-	 pSKog0bxgR3U6vuehBwMl051c86JiT6l33uRExplAzjKcYAu8SqeM0JgA3JQtmyJD/DMQ
-	 FKnFkkf+rEJQRYDCzYfoltIfrrSAotsdAEPEp1yG+u2NL49RQurm1e/j8Y6ICHiVn268g
-	 53pspWG1fJwxObaOQzgxHGf8RHq5ITBUJXr3DT3B/gYG8kOJomEds//jjlbA6+zGJ4QuS
-	 APlWei1c7KjtVFhdEmwgGYQl/z5fluGasj6CoNRzGhFt1E3uet2Ez9pbUaDlLE59gRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955426;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
+	b=VDiF89nyur8AydAfQv+6Kh3WnXe90HGzNuAORB8+fzdw/IBl9NkNhqpDBD/cVeBp0Fvi
+	 MC7yBYUzdNpDqYu5mUtlf/H9j0ptgamCIbBQJpNMzdbbEpDZ3OImjxVfrYAdGN+Pl7YN9
+	 HI3NxisZ0lHjgdf0HENUtrOQyjLoeqUFfu923blnE5LLY3eo7w5hH8eTneahLSOSYaYlv
+	 ujcS+8FFKiiO3f4DhLzpHeLv/dw35lxGNdLce0DgJqY+FCZbu65FWHXtXi/mju5Gwlz0G
+	 Glvz4K6NYddLnnl0vP2Xw0zHoR9IFEZBwaP0TCeaYFk3EB+53aBdyRqtlLN8l4sKo4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfa1L3WR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnO35hrx;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440D5606A685;
-	Tue, 22 Dec 2026 15:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B987606A31A
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 16:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B987606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfa1L3WR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F7F1F000D9;
-	Tue, 22 Dec 2026 15:15:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952548;
-	bh=jd/pNa9g/lwymUNSZzPLymm5+daDfsY5gOEED+D3bDo=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=Pfa1L3WRMU71XLFr/+Up7dWRNb0YtEl6oxomdtofYoXrjFwo+JZV30+2R58L+/+rd
-	 87v0PFBj47IIBy3zmwYqgWYo1WMAM/CPHluHEVqqSp8iraMGV+5RuGs6e9eoEFtbHK
-	 Zt8XsRKcr5qRdGFOjELOOEF5eMuiJDYMMT5iiCBYTeM10UN1f1hS1YoroXMnfm3u0O
-	 yXgsmQNNAHdTNttjKvXlBIkH7OzzjLjCcamdLjWAuzCvuJ9SdcM0eueXaAiKLyC1Bd
-	 r2Wn6Py2jSooGQsl0Rbm56Cw3ICF0RmkvNtVcVe9RnqYHcEkom2OU4oHNjrvy1R+Kh
-	 8bgc2KG0EmkDA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fnO35hrx
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56077e73778so8385481cf.2
+        for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 08:03:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797955425; x=1798560225; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
+        b=fnO35hrx1WFfJ80atbQmsRB7T2RMkdIAVILVddDOMm3993alyZMb3A4bkq7+ITXYue
+         1EQktddqlPx3bGlHHhWhst0YcvWzlE9H6fKwTH4N8ycn3brKnc+70XTMVj3mq2c+8YNV
+         CJpRtzTXFFb7fmHPbF/86WPzz1ydANfGAJx2L1cZLWCTdFQGF1zY1aXSqeC6vwZmowlC
+         eeSgu4oT77rkaI5jkhWtx50Gx+6oJG5KEiGdlXwNWNuZm8/NjyNLaKelMBeaS4+FIwqZ
+         9KzeQ7FPfenpvfNMZupWPfHQgXesN9unI1amZdhdAkLiPZVU7+2xggCOWuxlDpf5X0zt
+         9k+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797955425; x=1798560225;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SasAAR81pL1n5A9SgI+UXg4Rwg8WeBncQxnrx+e+Veo=;
+        b=qOJxZgMpeyjewS1oMd/bOkuFiFE1SBzgvLyoU4fqgx2zjPeZrdEQvFevQz47w/J/K+
+         VoV6IB/y5ieTyF2L1SQ3bpSsJP3P5IuTZf11DCqHDXSzi5rUhohPTqbIBH8FKUXQsbks
+         IB3n4Tq5NEFlmd+fv1bDS0IFhqE+PzhJq7rFCc8kEDLDNtPROTbMc1ctGPhrIhTGPiBO
+         Bqv4N3Xyx5e4Y10D8pKZE84n6ZH54VsFoncJMxPh9zCGVHqhQqyk9NWwRSVMPsQ/oU34
+         L4gNDPNeVYgF7oUpiCOiuuAfQdjV1+D08LQ15rTjpUXR58xVBtVdGQnBpfYL8O+fdocu
+         i8Ew==
+X-Forwarded-Encrypted: i=1; AL+hErH8AggjwSJDX6LoLjKHN8wkTHXNX8NydjKcBvYoISOAQwSfzrFVGywF6WdXKrBHuNvl5Z8LWF/GJspIFA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG+Emh9sa4Wyh3BluiVx7gw7uzNrC/tugtGMMJyMZbM7UtKkOZd
+	rnE7tcycrcq0wzhNMsBUBxSW0HrkQpnMuy4zDoUpNKwEitcqbK5C5cwI
+X-Gm-Gg: AZFdTZdMJXsQkq45+1YTo4TZCnWH1kV8yV8NxgMEvNygsrMKeWpyty0ZTwEFxcTFcAM
+	EC3XUicrvU8pVVJGtjeJVYI1Xs1y74HAOr26VXmhFi0Xyh5bGA3HJvzDidCsnlPcm/z0HKwp1SL
+	RdlS7cG0/cLMhaBpOf2QdgQCCh5IJV0a5kxobqPoj+4elRS5wP2WQ7Zh+m3TKBFyo6nE05lG4Yv
+	RUK5b1AzOKAhN/lcJfDOXtjgg+kxqQMvpGYe6HDWINBRCDjKZZ2DJXkbY0AuFxy8nT0OdGifu8l
+	6W4Bq7zMD9ynYXIEeuLFOWWrc/KSkQ4sBKLyuc7xAEjYaIttLNvsouKRHqU1+L278NLg/vEoBNW
+	22KSnqxuBKwejYXehSG/y029qUj2g8ZhmuG7+ghs7dEz9KT4TKUoziyGJKiMsfL3MU0TQYFg9T3
+	7KlabJvY4Buzc1wbgcv3y/LpnkzJ7BFaLIlrjiwtfOYlPuD5r10GVdZ99ZJujre/+gImnEFWMbb
+	JiTnUL8H3NvJy2P29wmPaKEd4ddsyim2AHbfZODfnPypGcFx6Xb+YhfiddkQx74nWcw6enmiMVp
+	indpk5kr+unghsS3wlJgxrsRLFuw0gSMDzjjH2m1eF6oCraHIV9+zr0GlaTZa4xpxjzIosU=
+X-Received: by 2002:a05:622a:560d:b0:560:39fe:bbf9 with SMTP id d75a77b69052e-5608f3c0780mr38375501cf.7.1797955424934;
+        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
+Received: from tofu.taila6b446.ts.net ([128.210.0.165])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607be11020sm63094291cf.10.2026.12.22.08.03.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:03:44 -0800 (PST)
+From: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+To: dakr@kernel.org
+Cc: rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	stable@vger.kernel.org,
+	abdiel.janulgue@gmail.com,
+	daniel.almeida@collabora.com,
+	robin.murphy@arm.com,
+	a.hindborg@kernel.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	lyude.paul@maintainer.cc,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: [PATCH v2] rust: dma: remove DataDirection::None
+Date: Tue, 22 Dec 2026 11:02:54 -0500
+Message-ID: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -48,94 +110,54 @@ List-Subscribe: <mailto:driver-core+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:15:40 +0100
-Message-Id: <DNRCZELD9B9J.2H8HQVATL3Q1Z@kernel.org>
-Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Georgi Djakov" <djakov@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Russell
- King" <linux@armlinux.org.uk>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Johan Hovold" <johan@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
- =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, "Krzysztof
- Kozlowski" <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>,
- "Alim Akhtar" <alim.akhtar@samsung.com>, "Hans de Goede"
- <johannes.goede@oss.qualcomm.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Saravana Kannan" <saravanak@kernel.org>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <linux-arm-msm@vger.kernel.org>,
- <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>
-To: "Brian Masney" <bmasney@redhat.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon Dec 7, 2026 at 2:49 AM CET, Brian Masney wrote:
-> +/**
-> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
- devices
-> + * @dev: device whose consumers have all probed
-> + *
-> + * A single device node can be a provider for several kinds of resources=
- at
-> + * once (clocks, interconnects, power domains, ...), but the driver core=
- only
-> + * allows a single sync_state callback per device.  Rather than have eac=
-h
-> + * framework install its own (mutually exclusive) callback, the clk, icc=
- and
-> + * genpd subsystems all install this one shared callback via
-> + * dev_set_drv_sync_state().  Because they install the same function poi=
-nter,
-> + * there is no collision, and every relevant framework gets a chance to =
-run its
-> + * sync_state handling once all consumers of @dev have probed.
-> + */
-> +void dev_shared_sync_state(struct device *dev)
-> +{
-> +#if IS_ENABLED(CONFIG_COMMON_CLK)
-> +	clk_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_INTERCONNECT)
-> +	icc_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
-> +	genpd_sync_state(dev);
-> +#endif
-> +}
-> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+DMA_NONE is intended for debugging purposes and is not a valid
+direction for DMA mapping or synchronization operations. Passing it
+to these operations triggers a BUG_ON().
 
-With this dev_set_drv_sync_state() gains more users, can we please properly
-document the requirements of dev_set_drv_sync_state()?
+Remove DataDirection::None to prevent this at compile time. Users
+requiring a placeholder can use Option<DataDirection> instead.
 
-The function is expected to be called in a context where the caller can
-guarantee that the device remains bound to the driver, such that dev->drive=
-r is
-guaranteed to remain valid.
+Fixes: 05aa6fb1c21d ("rust: scatterlist: Add abstraction for sg_table")
+Cc: stable@vger.kernel.org
+Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+---
+Changes in v2:
+- Remove DataDirection::None instead of rejecting it at runtime,
+  following feedback from Alexandre Courbot.
+- Link to v1: https://lore.kernel.org/r/20261219194138.1281692-1-georgeandrout13@gmail.com
+---
+ rust/kernel/dma.rs | 7 -------
+ 1 file changed, 7 deletions(-)
 
->  struct kobject *virtual_device_parent(void)
->  {
->  	static struct kobject *virtual_dir =3D NULL;
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 429e39f647cf..6303c99763ba 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
-ice *dev,
->  	return 0;
->  }
-> =20
-> +void dev_shared_sync_state(struct device *dev);
+diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+index 580e1c3427bc..19d05f667758 100644
+--- a/rust/kernel/dma.rs
++++ b/rust/kernel/dma.rs
+@@ -322,12 +322,6 @@ pub enum DataDirection {
+     /// The device will write data into the buffer for the CPU to read.
+     /// The cache for the corresponding memory region is invalidated before CPU access.
+     FromDevice = Self::const_cast(bindings::dma_data_direction::DMA_FROM_DEVICE),
+-
+-    /// The DMA mapping is not for data transfer.
+-    ///
+-    /// This is primarily for debugging purposes. With this direction, the DMA mapping API
+-    /// will not perform any cache coherency operations.
+-    None = Self::const_cast(bindings::dma_data_direction::DMA_NONE),
+ }
+ 
+ impl DataDirection {
+@@ -361,7 +355,6 @@ fn from(direction: DataDirection) -> Self {
+             DataDirection::Bidirectional => Self::DMA_BIDIRECTIONAL,
+             DataDirection::ToDevice => Self::DMA_TO_DEVICE,
+             DataDirection::FromDevice => Self::DMA_FROM_DEVICE,
+-            DataDirection::None => Self::DMA_NONE,
+         }
+     }
+ }
+-- 
+2.47.3
 
-NIT: Since this is commonly installed by subsystems through
-dev_set_drv_sync_state(), we could consider a separate helper for this.
