@@ -1,78 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.89
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797948651;
-	b=ufjPJTtNP57WB48nuddd6ItStnuTkEK5uQje+7tSx51YTVkxBrqf08/czx1bZ31PDorT
-	 2ImDB0J468MFRrtRsxYIQbuSe2nMWh6w6rj158/wjRNyNqYt0pXxYyrW1JYAVwJbAJtK2
-	 a4ax094UJDfSJAzlVl2Vw33ZqWMfUokI5wrXoo3MLJdIu79vHDMUwYCOByWvyvnY8+y6o
-	 bUALAulvyELwez9R6TLQAEtQWdnkb7n9+JQ6/TF9XQsNuhHt58F1sPVWHTFv3J9tW/NPl
-	 lV5CYrq83Z4i2RapWBuVJpZUoSvehzRRn1mL5ZON6l6qMnvb6jqPdBbe2L2VCumUFaA==
+	t=1797948979;
+	b=EzzYyWt1GJPhrMUbbxvxNhpmvp9AE7tNe3IRYGOGQGOMNyZkaflsEjVfzBu6qNYCT9PG
+	 lW4dCm0m6Djk1LlsWffJV5hywzNjOgmKe8RIeP86Rn+GYKGtQMkfzsYF3dFKaiFlx/OYY
+	 rR0inK3YoJwqAByX1RyaBlGyLjmCm+G/TWaEwf7XynztznHVlwI9/kPz6Qdy0wwy5sJYX
+	 z1+7hIYFB3qNOhiQ5qTqBLreNGK+cPQ3tEDoyHH+PBoWR6/tqku3FsTKLoC9ypibaLal6
+	 NrXQ+Pwrtd8RL7RNk9hZXCnu+SEFza61a3y+uYgNZT5IyUZ3NJpMsSH6SadJcxjmx6w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948651;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4AeCg82bq8gLXpHBEgXrNupveZLbBpZrWLZZV2oIqio=;
-	b=zJjYS8R/GXEhMq5xIxUtXs2B+x7546i0o0x4bB4xCclwmszRVJ2HWiPehOWaD4Kppc6c
-	 0sZWkpuzZ1llVKWVhvd3y0esyw94KFsri7MbcmEsNHBtNaAoGB6/Zm6vJxaeO1kzPWTDo
-	 EeWfX/q+3/CLzgyhNeNKpRjsupQoi5+I4lrej6gGz5gA7c+2E9STZNUlwzrJPGJe+J4DF
-	 wblNhKS26xze20H1yusq8ueyz7swwhpA98gk/a+E1SSb1of51l2VtQt2y6GCiW8kndkSL
-	 /rvqv/NnB84jmF9QugQIWqrfinl7qzNpiOCu1XoCkm78QNJ6q+LCRQunxLWVBLReiHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948979;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+	b=qMt73fZFmRY1i+0E7UsayTwvxRqouTeMELjg6wH/3P3R+UMnXbOnxoKkmlmASFlkYHmG
+	 DdtY9lRbDn5oW5Ng1PYMHSivqOelc1Pl8N43nCblYVIhltSU1AiOI0rYKp5YhDpCG1c9U
+	 d4WVI0eKRKCmJbmMl43mXuwDOY5bdTEwdgvKcML7N0ZW7a/2SUHXh0NCIAN3me24I8lRI
+	 RN3TimUHTN2d1mVPypEn9Yd15ul6UqxjwbjPPLn9vN5DPKt8SUYGRjdtvUrtmr2XSPr20
+	 m51eT2aa5D0Gzc78EiFOU0qQy2lcvlIciist1o0kwLikDonCtdaLEWuLO96vdGpEw7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTK8MFjh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=nWP2tL+G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.196.89
+Received: from LO3P265CU004.outbound.protection.outlook.com (mail-uksouthazon11020089.outbound.protection.outlook.com [52.101.196.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE91C606A687;
-	Tue, 22 Dec 2026 14:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67BC606A31A;
+	Tue, 22 Dec 2026 14:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTK8MFjh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797948651;
-	b=q7t2+/wB+iJVifMekAyxDx0bPit7ocRhiIGiBsUsffTDXUcLHqZYu2aN32q+UOAzWVuM
-	 m0HhuOWayJ5NYtIq/sqb+jjOo3hEG8NCYK5ioacl8GQrb0iJFds2z1CtSOiTfhn9K04GR
-	 bGN/Y93MuNtghZkqw1fdC0bxJk17C9xPdHC1Xd7N6L11nebAYxr6FdNkawpQIWfaifUgP
-	 FFgTFvld4sc3EVHh5BRWqVtkBCiWcTfNTV1PTexhsM8mW9kKvkzk8DIhCy5NK3C/V4Pr/
-	 NUXa4acW31vsLHYiXkpixToCovgaOUCmUJvI7YPA+gfzA0aQlO5buV0YYVJ4SXmyLZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797948651;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4AeCg82bq8gLXpHBEgXrNupveZLbBpZrWLZZV2oIqio=;
-	b=fRalzlKMsYvRO19sTOY2P/rtlRmYkEUwqfta2t1kvJ2JyXIPJL6It/Zu9JIWcZH0nQ31
-	 krjszL6dYd5ovL4DN8V+D7mYkNfpOhkAkvPChvcVmJ2geTkFfiWk8o4cNGqg3aZxWP5d0
-	 vVASC07b55VSr5S3boDCajqBvfzV0hC19hm2m7xBYklZWRn9H7PrHqgTk5g9QnBBHxUtN
-	 v0OnRUa5YjoF7aSec3fy0bmEU1+W9mUV4KFHzjLSfHIS3IK7T1XQUUE8dithxOrnWX6QA
-	 6h3kmt7oeTerHFHqjPe6kGK0sL0q5iOPWZ0Qrd57iM0etosqYE8dPZTfUCQWwQyox8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E70981F000DD;
-	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797948651;
-	bh=4AeCg82bq8gLXpHBEgXrNupveZLbBpZrWLZZV2oIqio=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JTK8MFjhuyeEQv5ovERWjOjUmjJN+Ly1YV8PuT94IBfVpBD1xdIlYfcSieZRfDILr
-	 k6MgaYnX3WSZR6ivUXeWQJUbAgyusqQ8JO1JHuBfDopBaMwbq1mNfqEPPJ/j+27gIt
-	 d+P8x+ZiMx4HzTRYgA3GoH+hmj5HuSef4idgiBdoTzhtqJKO06KOgFJLh3NZd4t97k
-	 ijzz0sMgyr75YOjbblKXBs+EJLt0e2/20tR52AubDK/h5wW1Jvm6DU1O35L6x74a17
-	 PCxFx/XTGGo81Q3lzy5zocGCuBKQWNvwPlNSr0iEb5Lz/ACSOqc5DfRnnzkUrmeTxb
-	 kF7wUWQ5SaZ3Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 726305683A;
-	Tue, 22 Dec 2026 14:10:50 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Tue, 22 Dec 2026 16:10:43 +0200
-Subject: [PATCH 3/3] regmap: kunit: Test the cache after failed raw writes
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=nWP2tL+G
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jHxzDTa1hUc+OZMIkql5E0kELR4+Noq9aZoEibuQIUGQ2PGzMHxXDcU7lJNIMo/BBu9JbxnXVS3XmgzsC/UlZRmyN3ykSqECMv0Xpan69/2D8oHBD5zlngxq2N0K8x7mVS23aAKGTYEgV/s4+eNXr1V/7Yb8nIuwo57yEM6mmZWGFlrMDyK5pPM7H6mmf9vlOx/gVz6j/tIzNWiRXDYZaC/BO4Fln3yrPg4qYj+n77xjpkO0orUC1B6UEQxvo+fgUvwWs8Fkjhm2oO/TF1903uyNbyuJNTgh5MMiXAUqqMDRZA6Vtc/Sq/VXbrrGUH5DLK1yBZj2dSY0jc61KsDhiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+ b=CmN03ixiPH8ug5bS6FjAq1Ne5CK622fkp6mEeIgz441QIJuDtTyb0dmIF5aVLLKHeWzGAiCtr2UnQBi5KF/Svu3H3o3Q36Iuq1LylG4XUsOQ76uWHXi7j+CIn0hx1b6U3CxIAE/4im1RKwVMeTs+SJ77D3lzJn9ejGJnImMg8HoD0cFPSlnt3x4j7C5T7FHymvzqJ7vivXMgzl0SKyOBqScPxPM4F8sJ0vBDcFUQbW/RN4PydRqmLGnsMJusz2kCu1XXGhViSmIIWodOWrLz+5+9CKe+feHQV5d95wNaO82sJGkR0ga68A58FFNiEyNAYa4tFgwT3raKacU86uXuow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Zva/T//FatGp2qzbOUVZa2V4PBPI6v5rbU3JVI6gd00=;
+ b=nWP2tL+Gh36QYIpAs0o5SL/t1HVPjhCIRQ2o33sMMdGcJqI8tUpGRFt2/2DeEiiga96n3mM84b1wEqIIsNsdk9u54R0CRlOFF/cwA5LoBXJLyfC9XbrTPV0pztD3MOurcYTrvzyJLjoF8Gbguveh1WiMWiqGITOwdOcxdS3vbK4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB7964.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:212::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
+ 2026 14:16:14 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
+ 14:16:14 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 14:16:13 +0000
+Message-Id: <DNRBPVN5RORY.3R2KXWAZKQY2B@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Gary Guo" <gary@garyguo.net>
+Cc: "Miguel Ojeda" <ojeda@kernel.org>, <a.hindborg@kernel.org>,
+ <abdiel.janulgue@gmail.com>, <airlied@gmail.com>, <aliceryhl@google.com>,
+ <apopple@nvidia.com>, <bjorn3_gh@protonmail.com>, <boqun@kernel.org>,
+ <dakr@kernel.org>, <daniel.almeida@collabora.com>,
+ <driver-core@lists.linux.dev>, <ecourtney@nvidia.com>,
+ <jhubbard@nvidia.com>, <linux-kernel@vger.kernel.org>, <lossin@kernel.org>,
+ <nova-gpu@lists.linux.dev>, <robin.murphy@arm.com>,
+ <rust-for-linux@vger.kernel.org>, <simona@ffwll.ch>, <tamird@kernel.org>,
+ <tmgross@umich.edu>, <ttabi@nvidia.com>, <work@onurozkan.dev>,
+ <zhiw@nvidia.com>, "Joshua Liebow-Feeser" <joshlf@google.com>, "Jack Wrenn"
+ <jswrenn@google.com>
+Subject: Re: [PATCH 3/8] gpu: nova-core: enable
+ zerocopy_derive_union_into_bytes
+X-Mailer: aerc 0.22.0
+References: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
+ <20261221145024.26126-1-ojeda@kernel.org>
+ <DNQYBGNXYNY4.5K4A4QSHVWN9@nvidia.com>
+ <DNRAGQ51MB8G.4A3PG926LPXA@garyguo.net>
+ <DNRAW1FPG8RW.1SYLBU3XEJI7Z@nvidia.com>
+In-Reply-To: <DNRAW1FPG8RW.1SYLBU3XEJI7Z@nvidia.com>
+X-ClientProxiedBy: LO6P265CA0011.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:339::17) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -82,290 +110,94 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-regmap-drop-failed-write-v1-3-7a0782c6d469@ahmedabdelfattah.dev>
-References: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
-In-Reply-To: <20261222-regmap-drop-failed-write-v1-0-7a0782c6d469@ahmedabdelfattah.dev>
-To: Mark Brown <broonie@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797948649; l=9378;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=uBhRPg2YPZLnRlGHEMwB/WBO4T5DGQqMA6rXmou/RGs=;
- b=HTqeJrt7Wty1C1mEEtsMqkBq53/wYxeJncqo66CRX6fhsqfaPdLwhsjsywlsuS3MWwUYndaZF
- uYT0BBiqSEWDEAffOxdQ4LsRTZ3cmRz9d/irW9aXdYZERxwqmCVn5Wg
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7964:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f28ee16-4649-4ca5-e68d-08df60362303
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|10070799003|366016|22082099003|18002099003|10067099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261026121527099003|6133799003|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	dSDwYgHYvtl136UgEuz6OysGrf1ixS7Xwb4WtNr8Ty+snEFdrRpogTfnGCRrgS96iniOX6aCMm/QZdVqXnJbvcRqy2A61D2FTsTlh7kAnhipbMzGA93jQO3MrnCZ0da5OprwHuaP52QdFi/ODEyVE9lBF+CiPRKTPRa2mFLIgkAvpytT/7VGMv6j23chaNujHUJl6T7Qh3HWa3tT8YqgV8cNki8Q1/Y632zf82PTuFCP4nmWGMnaC3fQmJV3HU2MIJ5ncew85U2oMqAFoOePXCorIPdABNZyqSRmmZ70WM83rpgsNvvnIi9odrkh4CkVM2SVE5m/dw+tDc7vvexT40IPLWy+rMKdfBOdp8fc2bFwxVWQ9PI7n8mdsxQvFg7wro3wD599eeYkyLbe65vQoRPFMcn6WZGxBUIQAJYAR9IT/uOYz78p32v+562kKGCmDkqEqzON3eE/GGClQ0E1iar75DIcJHkunpLNn6bdNL3afHtINhCoHRUYUSLwI5Ki37Lj8/WaZJaU0TW65yDUlojvq4GiA5V4DAE2re+nNdd9K2QDxIqFRZYlxANLhh5CiooeFwZAC8M+Oo3ABgY+acx63Z0ZfJ9I9pRGob5HCJ09vGBkXrBjpesRiM5xGWiM9Sk12uf4gs5ThuIQKZ0Nul/qDC1tRFzDCJmHxDTaJcM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(10070799003)(366016)(22082099003)(18002099003)(10067099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026121527099003)(6133799003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YjloL09RMExaTFdJRFJTNXJ6alV6bHVqVE9tQTVzYmtaY2FnS3psdytHWGlK?=
+ =?utf-8?B?dTlrUldaeVErWFBFZFlqL2dCTEt4YXBYMUsrbHNiMlRqUjZoN3FOTHlkbWU0?=
+ =?utf-8?B?SnVnd0RmZk5lbDdGSW5rRkx3ejIwUzZpdVQ2NlFMVDAzY2FmR01rS01hMXhS?=
+ =?utf-8?B?OEVwL2ZIazQ2dnNmU0IwdkNnNVpVdHRWb203TUZNTHRvV3cvK1lldTM1clFE?=
+ =?utf-8?B?ZUpSUGNwdjJHZDlsME13Qzl6dE5uSlBUTHlQOXgwSFNocC9jaGdJTjZuSUpO?=
+ =?utf-8?B?eGpjOC9rQXNUV3phUU9mdC8wa1dlSlNNYVd0N2cvcENvL1RKQUswOVFneFh4?=
+ =?utf-8?B?bWpSOW1DejE3ekVwKzRJU0k0eVZoSFgyWThFUENuMjN1RDFMNzdtTzQ4Nmdj?=
+ =?utf-8?B?UmxOempZaEpvaDlXQW9mOHVXb0NhbE1xYTl0SXZRNng5Slhud2xlbUFidzhE?=
+ =?utf-8?B?cEJZKys0eisrVjdhMEdMQzI3aXF1bnJrVGhLcFlNMTNncHFHUHp0cHhiZmZW?=
+ =?utf-8?B?S1BsazQzZVdDUm9yVlBsKzRYZlBUakU3d3FuRm1wMTFlZTdSM3VobjduQnFE?=
+ =?utf-8?B?OFlmb3MrbHlPRmh2bTFXOUFCSG5Ea3oxcTJOUjAvOU5INTlTZTdtcUhJUlRD?=
+ =?utf-8?B?bkZVRTE1Y3JYcGxvVDl1ZHpqdkVqeE1MYXd2NzArZ0U4NEhXMExhdnhjV1dW?=
+ =?utf-8?B?T3ZibEYzcGp4MXFtVklxTHFvYVdUYXJoZ1I0WEhuZXI5YmprY2dSUitJTDR2?=
+ =?utf-8?B?WktVVnN2TUJWMzFKTnhMWlBEL0J4NlJ0cUxhYjg5OEh3c0pCZ2FJVk94bW5E?=
+ =?utf-8?B?TWJSSEV0cEVsKzRuaTdaaUZvY3h0Q1YyMnE1Z2N0amV1L0FmRkgyRS8zWStS?=
+ =?utf-8?B?SjJTakR4MTVLMEZZN1VyejhFSjdDbWRhNlRoa2QwcmJRbUh5bTIwUDRTMlFZ?=
+ =?utf-8?B?cGh5eUNPM3RERnpFemc4Z21iNVVBbDRiYTlsWEcrb3RXZXRIQkdZdEw3aGFN?=
+ =?utf-8?B?ei95ZXVxa3BSdnFxa1VkWE9YUnJGYUw2Uis3TUR3T0FCM1Q4dlJhbERva2ZX?=
+ =?utf-8?B?Qzc2NWRXMWFFRFFKZVkrU2NOWG5HL3F5OTRiTkVlblZoMnlaWlBnTnVlVTM1?=
+ =?utf-8?B?WGdQQ3BnQ0VsSGVweGNjRUNWWlFVTkZ2MmM5dmJiN3FteEpPNjZsOHlLS0Zp?=
+ =?utf-8?B?cExQcGFUUlduZ3pwdkMrbjE4OWYwWm81OEdiNlVmNHJXd3puTDdlZ2p1YkU0?=
+ =?utf-8?B?eHovbjZkdTdaMXJQY0RYN3BLcjhaeTROcXphUGRnUlhFQzRzZXlUMk9aR3d1?=
+ =?utf-8?B?WjlCczlGM3ovS2ZzRFpZdUN4dWJ3MmE3SytyZXY0TVY5dmpQY2JpVTRmM2du?=
+ =?utf-8?B?Y3FTTXNrM0FnV2paWTJ3WVNGWklQZk9UdVRUcU5KRXNGMXRwOGcyWllkblha?=
+ =?utf-8?B?RXVZSVNoQzk4K3pCb3lIL2hLOVN2V2NINzFqa0RoWjA2Z0xhK3orTHlQamlm?=
+ =?utf-8?B?dC9qbUFmRHNuV1VydXZVWUVTaFJESURVQ2x1eUJwSE5ONUJVVENmVFUwd29w?=
+ =?utf-8?B?NU9mTnNzVkVWTjh2Qy8yV2d5YjhaZWo2WElJQnkxQVc5aXJkdlMxS3d5eEwv?=
+ =?utf-8?B?cWJEU1gzOFRoOFlVdXVCbXlqaC8vd2ZnelA3bWhGUW1QeG5iVEdLd0syd3hH?=
+ =?utf-8?B?ZStRRFROaEd4NDlzNnFYTm9LR0lIZTFJVkhpdzZXQm1pZDRIdUJ3SzlDWk9V?=
+ =?utf-8?B?NjJZSVN4ZjMvdXVaS3ExY2VFbE51aGt6L2JjU0ZndHJveUptaDJzQnNYUDh5?=
+ =?utf-8?B?YTY5QkoxWjQ1ckJFOGJuMXd4dmxtL2hQSHUxc1dGa3ozRkp5TGdoM3BDWnlr?=
+ =?utf-8?B?MFVFdnJvMEpITEw2dGE5UGwya0VmWXlhRjNpRlVBSCtIbHBienRLT2tEaGpI?=
+ =?utf-8?B?V3R0MXdhOWZ5WFdQaDVJSjg4UW41c0pkMU84TlV4K3NMaUtLM0dQaG4zN2VK?=
+ =?utf-8?B?SER4Y2krR0Q4eEdlU3JseXlhV0NZM2hrQlZXdHBMcFQrZG0xSnNzR2dHSURI?=
+ =?utf-8?B?OC9tcjg5UXh0WkJvVm5vWXllUXFidE15TTE1VXg2eC9QUk5pN0FnZ3Eyb3Vy?=
+ =?utf-8?B?VTZmaXk0REUxd2lodTlMcTJQWFIvQThzRlVLNVZYdU16Vmk1eGpvcjJpL21V?=
+ =?utf-8?B?R0thU2cxeXNtL2ZiZlI5YUpCWjFNVzlUdnZYRmZLc0loNUFLcHcvWmtQRmNh?=
+ =?utf-8?B?V3Bhelk3NW1IeVh1ZUU5MVhQenFsMnBJd0Q0YXUvT1JqdHdZZUhqZ0hwUDh1?=
+ =?utf-8?B?UjFrWU93aVBHSmJTdEw4YjFuMzZmTE1IaWtTQ1ptdE14NnhSd0F4dz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f28ee16-4649-4ca5-e68d-08df60362303
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:16:14.4671
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NBzWGpUxia4+qb52jEfxfbnju2cQxYSpwSCEtESp/WAgngk4bOyecwFfKPf+e7WJ907CpqsZI7eFH6XvJaCBWw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7964
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+On Tue Dec 22, 2026 at 1:37 PM GMT, Alexandre Courbot wrote:
+> On Tue Dec 22, 2026 at 10:17 PM JST, Gary Guo wrote:
+>>
+>> I'm hesistant against global enablement. It's quite possible that the AP=
+I
+>> surface will change (perhaps by requiring a `#[zerocopy(unsafe(IntoBytes=
+))]` or
+>> something in the future as a way to promise that the safety invariant of=
+ the
+>> type to the library, so we should at least have an easy way of auditing =
+which
+>> code depends on this feature.
+>
+> Is a nova-core only enablement ok with you for now? I'd like to move to
+> zerocopy before we merge the vGPU code, and the next features will also
+> feature new messages that will need to use either it or the legacy
+> transmute module.
 
-Teach the raw RAM regmap to fail writes to a given register and to refuse
-gather writes, like most I2C adapters do. Use this to check that a failed
-raw write drops exactly the registers that did not reach the device:
+I think targeted enablement is fine, I do think it's better to have the mac=
+ro
+checking for implicit padding than just unsafely asserting via manual
+implementation.
 
-- raw_write_error does single and block writes, with and without gather
-  writes;
+It's ultimately Miguel's call, though.
 
-- raw_ranges_write_error does the same for paged registers. It fails a
-  write in the window, each part of a write that crosses into the next
-  page, and the page selection.
-
-REGCACHE_FLAT is left out, it cannot drop registers.
-
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
----
- drivers/base/regmap/internal.h       |   5 ++
- drivers/base/regmap/regmap-kunit.c   | 134 +++++++++++++++++++++++++++++++++++
- drivers/base/regmap/regmap-raw-ram.c |  25 +++++--
- 3 files changed, 158 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/base/regmap/internal.h b/drivers/base/regmap/internal.h
-index 6a7efb10127b..7e377ddc787e 100644
---- a/drivers/base/regmap/internal.h
-+++ b/drivers/base/regmap/internal.h
-@@ -340,6 +340,11 @@ struct regmap_ram_data {
- 	bool *written;
- 	enum regmap_endian reg_endian;
- 	bool (*noinc_reg)(struct regmap_ram_data *data, unsigned int reg);
-+
-+	/* Raw access only */
-+	bool no_gather;			/* Refuse gather writes */
-+	int write_err;			/* Fail writes that start at... */
-+	unsigned int write_err_reg;	/* ...this register */
- };
- 
- /*
-diff --git a/drivers/base/regmap/regmap-kunit.c b/drivers/base/regmap/regmap-kunit.c
-index 03fce20730a6..27d27df46ebb 100644
---- a/drivers/base/regmap/regmap-kunit.c
-+++ b/drivers/base/regmap/regmap-kunit.c
-@@ -1865,6 +1865,17 @@ static const struct regmap_test_param raw_cache_types_list[] = {
- 
- KUNIT_ARRAY_PARAM(raw_test_cache_types, raw_cache_types_list, param_to_desc);
- 
-+static const struct regmap_test_param raw_sparse_cache_types_list[] = {
-+	{ .cache = REGCACHE_FLAT_S, .val_endian = REGMAP_ENDIAN_LITTLE },
-+	{ .cache = REGCACHE_FLAT_S, .val_endian = REGMAP_ENDIAN_BIG },
-+	{ .cache = REGCACHE_RBTREE, .val_endian = REGMAP_ENDIAN_LITTLE },
-+	{ .cache = REGCACHE_RBTREE, .val_endian = REGMAP_ENDIAN_BIG },
-+	{ .cache = REGCACHE_MAPLE,  .val_endian = REGMAP_ENDIAN_LITTLE },
-+	{ .cache = REGCACHE_MAPLE,  .val_endian = REGMAP_ENDIAN_BIG },
-+};
-+
-+KUNIT_ARRAY_PARAM(raw_test_sparse_cache_types, raw_sparse_cache_types_list, param_to_desc);
-+
- static const struct regmap_config raw_regmap_config = {
- 	.max_register = BLOCK_TEST_SIZE,
- 
-@@ -2168,6 +2179,55 @@ static void raw_noinc_write(struct kunit *test)
- 	KUNIT_ASSERT_EQ(test, val_test, val);
- }
- 
-+static void raw_write_error(struct kunit *test)
-+{
-+	struct regmap *map;
-+	struct regmap_config config;
-+	struct regmap_ram_data *data;
-+	u16 *hw_buf;
-+	u16 val[3];
-+	unsigned int rval;
-+	int count, i;
-+
-+	config = raw_regmap_config;
-+
-+	map = gen_raw_regmap(test, &config, &data);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
-+	if (IS_ERR(map))
-+		return;
-+
-+	hw_buf = (u16 *)data->vals;
-+	data->write_err_reg = 2;
-+
-+	/* Go through single and block writes, with and without gather */
-+	for (count = 1; count <= ARRAY_SIZE(val); count++) {
-+		for (i = 0; i < 2; i++) {
-+			int reg;
-+
-+			data->no_gather = i;
-+			get_changed_bytes(&hw_buf[2], val, count * sizeof(u16));
-+
-+			data->write_err = -EIO;
-+			KUNIT_EXPECT_EQ(test, -EIO,
-+					regmap_raw_write(map, 2, val,
-+							 count * sizeof(u16)));
-+			data->write_err = 0;
-+
-+			/*
-+			 * We should read back the old values, and only the
-+			 * registers of the failed write should hit the device.
-+			 */
-+			for (reg = 0; reg <= config.max_register; reg++) {
-+				data->read[reg] = false;
-+				KUNIT_EXPECT_EQ(test, 0, regmap_read(map, reg, &rval));
-+				KUNIT_EXPECT_EQ(test, config.reg_defaults[reg].def, rval);
-+				KUNIT_EXPECT_EQ(test, data->read[reg],
-+						reg >= 2 && reg < 2 + count);
-+			}
-+		}
-+	}
-+}
-+
- static void raw_sync(struct kunit *test)
- {
- 	struct regmap *map;
-@@ -2313,6 +2373,78 @@ struct test_init_limits_data {
- 	size_t read_sizes[TEST_INIT_LIMITS_REGS];
- };
- 
-+/* Check whether reads of a block in test_range come from the device */
-+static void expect_range_uncached(struct kunit *test, struct regmap *map,
-+				  struct regmap_ram_data *data,
-+				  unsigned int offset, unsigned int count,
-+				  bool uncached)
-+{
-+	unsigned int hw_reg, val;
-+	unsigned int i;
-+
-+	for (i = offset; i < offset + count; i++) {
-+		hw_reg = test_range.window_start + i % test_range.window_len;
-+
-+		data->read[hw_reg] = false;
-+		KUNIT_EXPECT_EQ(test, 0, regmap_read(map, test_range.range_min + i, &val));
-+		KUNIT_EXPECT_EQ(test, data->read[hw_reg], uncached);
-+	}
-+}
-+
-+static void raw_ranges_write_error(struct kunit *test)
-+{
-+	struct regmap *map;
-+	struct regmap_config config;
-+	struct regmap_ram_data *data;
-+	u16 val[4];
-+
-+	config = raw_regmap_config;
-+	config.volatile_reg = test_range_window_volatile;
-+	config.ranges = &test_range;
-+	config.num_ranges = 1;
-+	config.max_register = test_range.range_max;
-+
-+	map = gen_raw_regmap(test, &config, &data);
-+	KUNIT_ASSERT_FALSE(test, IS_ERR(map));
-+	if (IS_ERR(map))
-+		return;
-+
-+	get_random_bytes(val, sizeof(val));
-+	data->write_err = -EIO;
-+
-+	/* Fail a write in the window */
-+	data->write_err_reg = test_range.window_start + 2;
-+	KUNIT_EXPECT_EQ(test, -EIO, regmap_raw_write(map, test_range.range_min + 2,
-+						     val, sizeof(val)));
-+	expect_range_uncached(test, map, data, 0, 2, false);
-+	expect_range_uncached(test, map, data, 2, 4, true);
-+	expect_range_uncached(test, map, data, 6, 2, false);
-+
-+	/* Fail the first part of a write that crosses into the next page */
-+	data->write_err_reg = test_range.window_start + 8;
-+	KUNIT_EXPECT_EQ(test, -EIO, regmap_raw_write(map, test_range.range_min + 8,
-+						     val, sizeof(val)));
-+	expect_range_uncached(test, map, data, 8, 4, true);
-+	expect_range_uncached(test, map, data, 12, 2, false);
-+
-+	/* Fail only the second part, the first one did reach the device */
-+	data->write_err_reg = test_range.window_start;
-+	KUNIT_EXPECT_EQ(test, -EIO, regmap_raw_write(map, test_range.range_min + 8,
-+						     val, sizeof(val)));
-+	expect_range_uncached(test, map, data, 8, 2, false);
-+	expect_range_uncached(test, map, data, 10, 2, true);
-+	expect_range_uncached(test, map, data, 12, 2, false);
-+
-+	/* Fail to select the page */
-+	data->write_err_reg = test_range.selector_reg;
-+	KUNIT_EXPECT_EQ(test, -EIO, regmap_raw_write(map, test_range.range_min + 2,
-+						     val, sizeof(val)));
-+	data->write_err = 0;
-+	expect_range_uncached(test, map, data, 0, 2, false);
-+	expect_range_uncached(test, map, data, 2, 4, true);
-+	expect_range_uncached(test, map, data, 6, 2, false);
-+}
-+
- static void test_init_limits_bus_init_limits(void *context,
- 					     const struct regmap_config *config,
- 					     size_t *max_raw_read,
-@@ -2438,8 +2570,10 @@ static struct kunit_case regmap_test_cases[] = {
- 	KUNIT_CASE_PARAM(raw_write_wider_than_val_bits, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_write, raw_test_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_noinc_write, raw_test_types_gen_params),
-+	KUNIT_CASE_PARAM(raw_write_error, raw_test_sparse_cache_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_sync, raw_test_cache_types_gen_params),
- 	KUNIT_CASE_PARAM(raw_ranges, raw_test_cache_types_gen_params),
-+	KUNIT_CASE_PARAM(raw_ranges_write_error, raw_test_sparse_cache_types_gen_params),
- 	KUNIT_CASE(test_init_limits),
- 	{}
- };
-diff --git a/drivers/base/regmap/regmap-raw-ram.c b/drivers/base/regmap/regmap-raw-ram.c
-index c63c464549f9..7cfac5b8b767 100644
---- a/drivers/base/regmap/regmap-raw-ram.c
-+++ b/drivers/base/regmap/regmap-raw-ram.c
-@@ -29,11 +29,10 @@ static unsigned int decode_reg(struct regmap_ram_data *data, const void *reg)
- 	return decode - data->base_reg;
- }
- 
--static int regmap_raw_ram_gather_write(void *context,
--				       const void *reg, size_t reg_len,
--				       const void *val, size_t val_len)
-+static int regmap_raw_ram_do_write(struct regmap_ram_data *data,
-+				   const void *reg, size_t reg_len,
-+				   const void *val, size_t val_len)
- {
--	struct regmap_ram_data *data = context;
- 	unsigned int r;
- 	u16 *our_buf = (u16 *)data->vals;
- 	int i;
-@@ -44,6 +43,9 @@ static int regmap_raw_ram_gather_write(void *context,
- 		return -EINVAL;
- 
- 	r = decode_reg(data, reg);
-+	if (data->write_err && r == data->write_err_reg)
-+		return data->write_err;
-+
- 	if (data->noinc_reg && data->noinc_reg(data, r)) {
- 		memcpy(&our_buf[r], val + val_len - 2, 2);
- 		data->written[r] = true;
-@@ -57,10 +59,21 @@ static int regmap_raw_ram_gather_write(void *context,
- 	return 0;
- }
- 
-+static int regmap_raw_ram_gather_write(void *context,
-+				       const void *reg, size_t reg_len,
-+				       const void *val, size_t val_len)
-+{
-+	struct regmap_ram_data *data = context;
-+
-+	if (data->no_gather)
-+		return -ENOTSUPP;
-+
-+	return regmap_raw_ram_do_write(data, reg, reg_len, val, val_len);
-+}
-+
- static int regmap_raw_ram_write(void *context, const void *data, size_t count)
- {
--	return regmap_raw_ram_gather_write(context, data, 2,
--					   data + 2, count - 2);
-+	return regmap_raw_ram_do_write(context, data, 2, data + 2, count - 2);
- }
- 
- static int regmap_raw_ram_read(void *context,
-
--- 
-2.55.0
-
-
+Best,
+Gary
