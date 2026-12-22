@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934658;
-	b=PRTjsoJHn7lQa5sA8JyFK/MCaKlOlvn8HhuNHFAPnWOHatpM3D+Ip8Ajc3rcTu8uqGKR
-	 Gr6cTy0wRMsg9wzPDciITDwVoDMHkpU52cn5GsxRMTLWni0Fd5ifXYF3kNio9YP3i850p
-	 FJPaCDpPptzYeSCYp4A+BSXl6QUPAn+zoyPoR1bHe+ppTln+rJSDoZviQZLa4l/GwNfZf
-	 E0HmQBjpqrx/4NMi0iaUwT/1EUTAX1xCK7adZE+NHZcrDvKBj6m86UyIAAU/pbovQrvLo
-	 aVOUHyjRnAnElr+M/yE05X+GfEmhquDGFvaGY8QWwXUsl6N/frJkg9kTHyyhEnRyO3w==
+	t=1797935691;
+	b=xxZIqF3iRK848ZY4wDJZmbUuOZOunOVJY4DRpAcpcPXGB/Bse5tJiXjbCl6LcZ3N527n
+	 qK9WPlIAL2spcNil/31o0Nd2D1sMoH/WGomshKwzKyOOiEEH0lRHWGN3HU9O02XwSm0i4
+	 DW0uE39xZeyqbC8J1fcc/XU3L1JoveIZGWmKxxaEwUJf9yNW64hII+FWChszjzBcuWwPA
+	 CMPkuAgmV5p6KE5GVc/aQjC8w1gl6weY1WatkNVHVehze7j6O+qi4n7GWoI8G8F7gakCt
+	 KQWaTawwv6T1lLc74jhGhS+H/vnhmF1iAvei+GHP9oDnIP5j76pvunll4bECNggqKag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934658;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=H0GfGVGFMQaJFGqEPQvWbC76ne3vf0G0cgLVeGbxOrM=;
-	b=McnhZA5ADsUwA7bDm0NNUXbOp+SH/q6P+uXhT1fm1IyxyMx2BqoRDVpmFm/0ePRqPd30
-	 FzBVnIjQp0gZ7JDhF78vH9cejhiTclJFEUwxysOnNXLt3SMrzcMqCNXUcziHfLUdQl9Li
-	 Xlvv2bVxhbOZnOoGX+DQCoD/tYS6dSe5w7m1L4pzO8aQQifpv2Rv6nk0+fx7tXVO628Lg
-	 /Nwa5oG8/hb2yWb1qHEiZUbDfZlL18rNLaDK9ro3WKlFHnsB6xcT+VAU3O4l1cAg1Cz8K
-	 MkzeKtIVZzFmwTcJlEAUHhxeEzb8dBcHHxWhgShjaByqrFHpFs0dm3Pe/4uxa8WjwZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935691;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 DKIM-Signature;
+	bh=b5+EvxC/v/s9vyF1wjqSFWvhx97ssO/PICqvnds/Zto=;
+	b=N7NmQwGdjCRsliEn6sZ6rvcMeSaALL3LRJMOnqNvIZCXkvoIC3WEfSGk3Q4BlNbNT7Ap
+	 QexzsykbSxYNQk0C1ndMd0ZzGsKU64Yzf23zjxrvk13c6V4tEEPnwu5SJRzzdOvgBsE8G
+	 FPAQv/nIl1+0wkp8qOQileCnXKm9wZISa+lBxLdNw6rhzYi9/225GMRwsBkbtNvpd1QKy
+	 +h3BKBqlb+vPV0PMD4/nWLexNJNMWF9YrYZIbCa3TlGebL5E/x0UkEybXJvy2u/TNvzYE
+	 komB4gW47MAKAVKJGlcED1T5b4rxhxjOzRwRZ0PgiQxQ2MNZljsW10YGIe9cN4T5OtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onurozkan.dev;
-	spf=pass smtp.mailfrom=onurozkan.dev;
-	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b="SB8/3umG";
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=c5X+CXN4;
+	arc=none smtp.remote-ip=217.74.67.75
+Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04EF606A333
-	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04EF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729AA606A333
+	for <driver-core@lists.linux.dev>; Tue, 22 Dec 2026 10:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729AA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=SB8/3umG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
-	s=protonmail2; t=1797934655; x=1798193855;
-	bh=H0GfGVGFMQaJFGqEPQvWbC76ne3vf0G0cgLVeGbxOrM=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=SB8/3umGB7/3cwh7Ez2SX4fIRHrEnNlc/CGiUOD0GcXkYrHRYQ5x5mrwetPOp0oJ7
-	 +PNSUZ1zRwMxNBAaMxU1SoOY8hY2uRGnC0EvukkTXx4sJJ92vDN5xvifltSKJ+NB3d
-	 qAhcoQAwSd+u3gOkaEYjJowODmsSn/cBoIlYtOQYyrus3llYSuvfxov7WnCc2XMd8o
-	 15ixmyYzfTMYoLHVsMIMiX3SNnBvZt+jE+xGY33gL/tG5djIiw6mL3EWtIiULBep/Q
-	 VAo8oDWpfnqbzRkGJclycYHnMPVdRCWjJsvv/IachJcOKFy11B8KDy0KrhfXNmUYYL
-	 Sd0zebJuUgbyA==
-X-Pm-Submission-Id: 4jtrfL2tGlz2SchF
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Cc: dakr@kernel.org,
-	aliceryhl@google.com,
-	daniel.almeida@collabora.com,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	tmgross@umich.edu,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	driver-core@lists.linux.dev,
-	rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH] rust: io: restrict resource request flags
-Date: Tue, 22 Dec 2026 13:17:24 +0300
-Message-ID: <20261222101729.161665-1-work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261222063310.614883-1-georgeandrout13@gmail.com>
-References: <20261222063310.614883-1-georgeandrout13@gmail.com>
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=c5X+CXN4
+Received: from nr200 (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 22 Dec 2026 11:34:40 +0100 (CET)
+Date: Tue, 22 Dec 2026 11:34:38 +0100
+From: Slawomir Stepien <sst@poczta.fm>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org, driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] driver core: bind an already claimed device even if
+ drivers_autoprobe is 0
+Message-ID: <aypSPporLQRNYe0D@nr200>
+References: <20261220083029.57763-1-vineet789thakran@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -76,72 +58,47 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220083029.57763-1-vineet789thakran@gmail.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797935682; bh=b5+EvxC/v/s9vyF1wjqSFWvhx97ssO/PICqvnds/Zto=;
+	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	b=c5X+CXN4BjQRg0IMjCi4GPVL5NXGks+C45oywN4qMCgMjM6qVusWKEbypASN2CBA1
+	 ClwRq3z8tvDi4Xm6s2doDAiNtDiLIxViLQyhECXcLDcxB2Qsbml7j+yJDvi3yaaiIM
+	 awG70G5FZpDOScAGrTxqzHvRWD8x2UuSdP65M3Uw=
 
-On Tue, 22 Dec 2026 01:33:10 -0500=0D
-Georgios Androutsopoulos <georgeandrout13@gmail.com> wrote:=0D
-=0D
-> Resource::request_region() passes arbitrary resource flags to=0D
-> __request_region(). This allows safe Rust code to incorrectly mark=0D
-> non-RAM resources as System RAM.=0D
-> =0D
-> Consequently, memremap() can return an invalid direct-map address.=0D
-> =0D
-> Mask out flags other than IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE=0D
-> to prevent callers from overriding the resource type.=0D
-> =0D
-> Fixes: 493fc33ec252 ("rust: io: add resource abstraction")=0D
-> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>=0D
-> ---=0D
->  rust/kernel/io/resource.rs | 8 +++++++-=0D
->  1 file changed, 7 insertions(+), 1 deletion(-)=0D
-> =0D
-> diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs=0D
-> index 29771355cfce..78ead20bb06a 100644=0D
-> --- a/rust/kernel/io/resource.rs=0D
-> +++ b/rust/kernel/io/resource.rs=0D
-> @@ -98,6 +98,9 @@ impl Resource {=0D
->      /// Exclusive access will be given and the region will be marked as =
-busy.=0D
->      /// Further calls to [`Self::request_region`] will return [`None`] i=
-f=0D
->      /// the region, or a part of it, is already in use.=0D
-> +    ///=0D
-> +    /// Only `IORESOURCE_MUXED` and `IORESOURCE_EXCLUSIVE` are used.=0D
-> +    /// All other flags are ignored, and the resource type is inherited =
-from the parent.=0D
->      pub fn request_region(=0D
->          &self,=0D
->          start: PhysAddr,=0D
-> @@ -105,6 +108,9 @@ pub fn request_region(=0D
->          name: CString,=0D
->          flags: Flags,=0D
->      ) -> Option<Region> {=0D
-> +        let flags =3D flags.0=0D
-> +            & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSI=
-VE) as c_ulong;=0D
-=0D
-Can you use Flags instead of the raw bindings here? I think you would just =
-need=0D
-to add Flags::IORESOURCE_EXCLUSIVE.=0D
-=0D
-- Onur=0D
-=0D
-> +=0D
->          // SAFETY:=0D
->          // - Safe as per the invariant of `Resource`.=0D
->          // - `__request_region` will store a reference to the name, but =
-that is=0D
-> @@ -116,7 +122,7 @@ pub fn request_region(=0D
->                  start,=0D
->                  size.into_raw(),=0D
->                  name.as_char_ptr(),=0D
-> -                flags.0 as c_int,=0D
-> +                flags as c_int,=0D
->              )=0D
->          };=0D
->  =0D
-> -- =0D
-> 2.47.3=0D
-> =0D
+Hi!
+
+On gru 20, 2026 08:30, Vineet Thakran wrote:
+>  (...)
+>  void device_initial_probe(struct device *dev)
+>  {
+>  	struct subsys_private *sp = bus_to_subsys(dev->bus);
+> +	unsigned int flags = DEVICE_ATTACH_ASYNC;
+>  	int ret;
+>  
+>  	if (!sp)
+>  		return;
+>  
+> -	if (sp->drivers_autoprobe) {
+> -		ret = __device_attach(dev, true);
+> -		if (ret == 2)
+> -			__device_attach(dev, false);
+> -	}
+> +	if (!sp->drivers_autoprobe)
+> +		flags |= DEVICE_ATTACH_BOUND_ONLY;
+> +
+> +	ret = __device_attach(dev, flags);
+> +	if (ret == 2)
+> +		__device_attach(dev, flags & ~DEVICE_ATTACH_ASYNC);
+
+The sybot AI's PATCH for this issue (https://lore.kernel.org/all/b73ae1ce-daa0-46ac-a67d-300916f56d9e@mail.kernel.org/)
+used sp->no_drivers (introduced by Rafael's 57c59c0bda8b) here, so the whole ACPI bus is skipped. I
+guess it is worth considering? Not sure how big "gain" would be anyway...
+
+>  	subsys_put(sp);
+>  }
+
+-- 
+Slawomir Stepien
