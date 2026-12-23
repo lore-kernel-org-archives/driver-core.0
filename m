@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046860;
-	b=H7elIZnf7GX4iavKp4PM0p2aZZ49Gu8trVnPzQg0j32hEmvCebv0Pwz/WaIO3BEbOtXQ
-	 8cLUhe+oFkPWfeB/O2HHmKy1vblplks9r0OpATN8mOHwm0nfeVYAi+4rAJVP7It27AeTx
-	 NZIaM3ZcYH1T6rri0ha9/RqHcVM39j1qiOrrWvBkgXP1b/lq0Vmt6Gocv+8eIxMhHdwVn
-	 FITFDXVpty6D2MQ1Wjig5rdPMLNChroBmCtnt+QGuvI1CD8s34SxOu3p7kzkd+QtMgu3W
-	 bwD04w6wAF9nXGH9SKb40ui6Ul18kat8RUPKYHLb3UgT5xEIFZwCc5grbtn/3YEeeYg==
+	t=1798047063;
+	b=FsImQaEeNaT2SFSIZ6w0gAeHwYAaWDQqJahpacMpIptGEXvsk0jch8hpGnh54atXxS8O
+	 kmOisdT7VHkNW93EiMBGI3VQmwkmnQt6IL185iXGkATpVSUTytBtGJdO4un514VIk38LB
+	 V/tkb3I2RapIgaweTeN422J10YDe5O9Avxh1SOTj3HR7e7DBBVqa6E/2Pe4vGc7GEPhLH
+	 iC9fbmJsRglgEJudgWKMQpI2GC2LB64v6XbEYVoLhD/fBzlj9vVXvlb+UMvBVPMx/+wmN
+	 yfEN4NIhZGMckFCly5Ol7g0HgYemSbVbEM8m1BJbIRTf9+iNiFXLWmd2QANhRyNgIaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046860;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cQJ4zzHZD5EJhRSrhOZRNwRKmyOhfbcyGg8/ckXW9nI=;
-	b=X8ZFYWWJS+KCAxNWV0v0T0ykXxPseACtejYl6jfzZrHT55wK1eJQoYe6XQf2IcsTceMv
-	 6sN1X5JfkcwQUc9zA+3p9P3teDUeaceOq1fFxWs1u5EfRj5cLRxayapygq7T+H5zF3ayn
-	 tP5NUURKTC7u/RbHlW+Wp3RmkNdEZuoP+amJYWfkZXnmi+ExHOpwuY8Z6ypiiDnRH+xKs
-	 uhbuAQDE9B4LwMunOAFzWJgDd60rIxL18WV9fqpEQXYGADNqn2YnkSqlKGBqvYIpBidjd
-	 snIpKnCHVWtZaD1qg+2SJ/U6sj1ztG9arR3zt0cme+l9nyKCQ7zdb1UYc7vyY/1gVMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047063;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=FE+mmyMhCUjHyEhz2iP8PEgwIQVTkBEYbn94qxrFwv0=;
+	b=fg/Zc/uLT5bJ+KRM2u+Q2WH/+rxiCPYQgtTQ3TUI3KaVhTkXNUH2eUJpzKYwN/aRA3CS
+	 CIjatCjYP8JNbxMcAerta6ta5+Lv1OYwButpBYXndpqovHk7dWi3yAeUWyQDpOsn2BFCL
+	 IsP/eI1/QTmpkwqCTpl8oWnvDUZxR2o0Te8yj1I1iV4JuYxWLqD8H45KXaQ9gY7DVO10j
+	 WcfAzC0bQG3gvgrN279wCKwROzcx/iuNUiHqfsOqk2KemuginNp5YXoScidfdq1H/VYu9
+	 Ir0maNTL/+Vle1jNmQY72RZy3FWhfofFn9xtwQQrqKmdHGQUzodf1DczhOAgXSBfYTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=L8596QXf;
-	arc=none smtp.remote-ip=203.205.221.149
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/P1u0wu";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96155606A337
-	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 17:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96155606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2E7606A333
+	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 17:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC2E7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=L8596QXf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798046857;
-	bh=cQJ4zzHZD5EJhRSrhOZRNwRKmyOhfbcyGg8/ckXW9nI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L8596QXfZUO5DBd0XmN3ifHi/4+QLsRV8FJKUK+7nQh8XjA7EJyabfD7wG5Ceuohb
-	 TWa+Lha45cD/NUnmq6rGLCY49zQrtpYSbjFLgBoO6eWyqsYjj+7aF9/uQgzGU3to98
-	 K8ell6GOjSAnDaBI24wseSDpSUcINtY57BDFhaNI=
-Received: from localhost ([122.4.67.128])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 6E385660; Thu, 24 Dec 2026 01:27:35 +0800
-X-QQ-mid: xmsmtpt1798046855tuna0k5ln
-Message-ID: <tencent_7D993BFDE6DB5DA4B3F2C40C8E2E85CB6009@qq.com>
-X-QQ-XMAILINFO: OUycJhUUya+/27z8336zCWT+HMPY74vUbmFEXRBTTp3xSAEIg/gG/VCcl+NAqY
-	 0pmXZG85yDZAHjDo/aR2UkTWBPUwwLVq0Sfd2oexG+yg0z0j75xkiywXznqntSfqf543F3Pky12S
-	 fto9lyP3B4yYy641L0omdfk2IXWOTmbec3svG+WU1d+3eBoF3HyxGjXTXQY2HnM2MK1Ebt77xDSO
-	 q9qvzvfIJtajkF0wURwwQjFG/u689UqnMPoOjWOkisD2+/xG2FJ37rAMT2Me53j6BwgSkq+PEpkX
-	 kGRiDz/FJCKBHGHhhM3EDivGF6UXIhD2t2VDMKZDVeqHcPZJxQ8DnUCkNXxKTkzqdZ6GK7vGhYoa
-	 mRqZ6HM/A3pkFa6Mj20djg+trvGwKpbkReLXbug65u630xYh2Xzgg0s9CCuqlRDcbdKWqdGJs4Wa
-	 HY91UsPtWocK1xcp548zLHlML2ZohCL3l06w4Q4nT3+VbxJZCnl3uKa+Lx57e4tPCsQtP3k0jVS1
-	 TtDscabzjfSVHBo83YBKJXI3fawkvbHW+rQiRQEgJ/mP1txGwQ8hsyL9cBKXFMu0D6yT2YWeHCGS
-	 GiwhYaSuup+LKdt9TVnimiXbWZbTr0w0ixkWNpd99v9X+KUjTyi0MDwRf5D6UqpIkd3XPdMaSvmX
-	 Y2Biq/4Rve2Jz6vmK/ovJ34XxZDRDwMh5MoB7B5mlpwAYLvQKiffrCKb858WrpkYgzbz11bzRLtw
-	 WqDuqSfjmuTdsA0cdSUWVWDFzkmIY3c2jBh+xBHPF2NpaldwwjKenbV+SyUs1UU1kRjUjfj3iAJV
-	 +MGt24+/gHi41i8A1e0JVyBB9pkqW1HfR1uoxx/kIbSyLEwlsujcM8XFbyCuEBpSeNbZwXURRHao
-	 OhMLjrm8gpb6M+FyNfs7d5OEX4IjNUocKdCnGEsbNnBddmVZFWt2YpxdIIFkwkzNcBsa0hNuLD0y
-	 y6nTuwFTetil1I6GknbT+WyJw4b8WeVao1b/68agN2Fquxvn9OIB0EwQ3zMgKi8QfkQfdmYwKVkq
-	 HXdeQSUFVXqN1qewQ7DS3F/RhrqfVC+2Eb7F1zlcvjXmtcgKTwhAidfYSeXVQ8gcy8qssaNukZ61
-	 idbYqG
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-Sender: pnut@vip.qq.com
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Ruiqi Liu <Pnut@vip.qq.com>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] driver core: distinguish skipped SYNC_STATE_ONLY links from errors
-Date: Thu, 24 Dec 2026 01:27:28 +0800
-X-OQ-MSGID: <20261223172728.38575-3-Pnut@vip.qq.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223172728.38575-1-Pnut@vip.qq.com>
-References: <20261223172728.38575-1-Pnut@vip.qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/P1u0wu
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so19645735e9.0
+        for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 09:31:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798047061; x=1798651861; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FE+mmyMhCUjHyEhz2iP8PEgwIQVTkBEYbn94qxrFwv0=;
+        b=p/P1u0wuv2JT7eCNjk+y0wLzWzcYHKkbWwdeJ4aWMJM8RMFnn4QNxnWJOFu4Gzxg+R
+         g0XtBv6EDZLdsMqCoTs9zYPrBCT61Zl9ruQaBvaT/IkZ6gEiYtv2WJgw46uyz9RJ6+gP
+         pJ2WSgHErUEPQvE0UU+UAJsgRSabXqkjFkt6/Vt7ADcwWIRSum6wzMcf8QQF5CqizxIP
+         LYvDN2tTdtb1I9m51wpwzlzryoTb9Kzdb8npejgeQ6SUcJTi6zOJeah9w2lfioz+fgFE
+         rZUCpo76p4GAHuFDf4J24e08cDQGb8fQJH+SuTVE1K25UNX0lRRoShEeyh4hUWsjw2D+
+         /b3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798047061; x=1798651861;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FE+mmyMhCUjHyEhz2iP8PEgwIQVTkBEYbn94qxrFwv0=;
+        b=hsfy03bWVF3hht6PGn26QExx44YdBLNMGv/+MVQRhAS7DSF9JULz9srgG0ua1Bngp0
+         3p5pXb0l+tDydHDeWwQhZK2Za7xAVK0Ow2wnI7AFyTjPgn71oA6x5lD90GNVi3lRGe4E
+         1y/rLDft1TsKv4lHdW2v0xrdGTw0uwlFrrcFJS3p7j2IHNVTKwsgQHIECs4mVsu/HpiU
+         wUgifYoMoX7jAOLsuTnpFQ2HZEmSZQwn3uxqaPhsfMOov5CvdxGTFN18uwl1Q8ooUT8y
+         9yladyPfk3nHvn7YUCAf38ogKM9yIBQNUhf17dOHxkipdiL3AT4mwllB43VrkpE4OaHi
+         hvdA==
+X-Forwarded-Encrypted: i=1; AL+hErE5RApyMYhrCveacJAmNL3WYg6WdQ/7IHGKeTBHpOH0lJ0PDW/dYB9d88VCHpE9Xaj3oXOeobe6fYxkvQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHXcfN2NlHIdriA+/IU38W4jPKx0pjpG6P1XSCaoI+OSvezU0qf
+	koLlBMGQl6YGapfslEwhdYH/30cHp+Aj5Lbbf77hxHTvewQglaVuw2ks
+X-Gm-Gg: AZFdTZcDjdRlTIjvZFY3b/XJVmZfZTsW5ipgAccW5w96jYAmP8HIbupaSBM30Q4erOx
+	mU9cHw8ttTXLAX2p2rRdIU2/xp2RZTCFceT6ZxylGeSv9Nw0wxgunF/c7KyOqvBJdeQzQ++vBaF
+	TvGuyaWtglXHreEtJsuRLAhoXvx/MB0wTBhlnSTRohcyakifOhJeAUccEkT6e4Uk9KHOFlwBEdU
+	vKBhF9lQbhsq6xsZYEd5zQhLdmnXCFiHiHjmcWgiPjpZx1gPia0Z9/5sh1ZbJGddCZhG02Ua6mJ
+	qves3Bmbs5d5Vrwv2DBa2fW3z0S01QXoOGNX5Tig6f3rCvrMPZMNduaPWhouMPWqc7+1hLi/mj3
+	Ly8PMnDTi+7B4a/NpDDMJavVMIIfD8ajY6FRq//htVFfSI+ESWU7D6DJAKoqd/iPdxP59CjxFc0
+	Cd0Eu8Y3uM7rvTtb56fy/tcyCJbkS18dVSgjGlGzeKnbhRu8oA7E46Yfh4weTxLTNwmRBRgJhKb
+	ip1peL4zxwtC2bgCWaFFsWXLIjVABgTSnJIt2qBaopYWRfeRus5eeWMze8F2ezg4bzzYsglJPB7
+	qGPHrPipNgv+2riNizIjLuBvxQtc7RqLqS6lpl34j83BoOa8aDo0NXqjjMRY3RnqsXRsVKBjQOQ
+	rxbT/U2iUT9wDq8FlZ2U=
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr93894005e9.23.1798047060953;
+        Wed, 23 Dec 2026 09:31:00 -0800 (PST)
+Received: from C422HJQPQG-Fractile ([104.30.175.209])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm295046675e9.7.2026.12.23.09.31.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:31:00 -0800 (PST)
+Date: Wed, 23 Dec 2026 17:30:58 +0000
+From: "Vishal Moola (Fractile)" <vishal.moola@gmail.com>
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Georgios Androutsopoulos <georgeandrout13@gmail.com>, dakr@kernel.org,
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+	stable@vger.kernel.org, abdiel.janulgue@gmail.com,
+	daniel.almeida@collabora.com, robin.murphy@arm.com,
+	a.hindborg@kernel.org, ojeda@kernel.org, boqun@kernel.org,
+	gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+	aliceryhl@google.com, tmgross@umich.edu, tamird@kernel.org,
+	work@onurozkan.dev, lyude.paul@maintainer.cc
+Subject: Re: [PATCH v2] rust: dma: remove DataDirection::None
+Message-ID: <aywFUjxoz87AZjb5@C422HJQPQG-Fractile>
+References: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+ <ayvMbA37ppH-llJz@C422HJQPQG-Fractile>
+ <DNS6BPPJAF85.271YGMPLB06BS@nvidia.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -86,360 +105,65 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNS6BPPJAF85.271YGMPLB06BS@nvidia.com>
 
-device_link_add() intentionally skips creating DL_FLAG_SYNC_STATE_ONLY
-links when consumer->links.status is neither DL_DEV_NO_DRIVER nor
-DL_DEV_PROBING, because sync_state() links have no effect once the
-consumer has already probed.
+On Wed, Dec 23, 2026 at 11:15:17PM +0900, Alexandre Courbot wrote:
+> On Wed Dec 23, 2026 at 10:28 PM JST, Vishal Moola (Fractile) wrote:
+> > On Tue, Dec 22, 2026 at 11:02:54AM -0500, Georgios Androutsopoulos wrote:
+> >> DMA_NONE is intended for debugging purposes and is not a valid
+> >> direction for DMA mapping or synchronization operations. Passing it
+> >> to these operations triggers a BUG_ON().
+> >> 
+> >> Remove DataDirection::None to prevent this at compile time. Users
+> >> requiring a placeholder can use Option<DataDirection> instead.
+> >> 
+> >> Fixes: 05aa6fb1c21d ("rust: scatterlist: Add abstraction for sg_table")
+> >> Cc: stable@vger.kernel.org
+> >> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+> >> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+> >> ---
+> >> Changes in v2:
+> >> - Remove DataDirection::None instead of rejecting it at runtime,
+> >>   following feedback from Alexandre Courbot.
+> >> - Link to v1: https://lore.kernel.org/r/20261219194138.1281692-1-georgeandrout13@gmail.com
+> >> ---
+> >>  rust/kernel/dma.rs | 7 -------
+> >>  1 file changed, 7 deletions(-)
+> >> 
+> >> diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+> >> index 580e1c3427bc..19d05f667758 100644
+> >> --- a/rust/kernel/dma.rs
+> >> +++ b/rust/kernel/dma.rs
+> >> @@ -322,12 +322,6 @@ pub enum DataDirection {
+> >>      /// The device will write data into the buffer for the CPU to read.
+> >>      /// The cache for the corresponding memory region is invalidated before CPU access.
+> >>      FromDevice = Self::const_cast(bindings::dma_data_direction::DMA_FROM_DEVICE),
+> >> -
+> >> -    /// The DMA mapping is not for data transfer.
+> >> -    ///
+> >> -    /// This is primarily for debugging purposes. With this direction, the DMA mapping API
+> >> -    /// will not perform any cache coherency operations.
+> >> -    None = Self::const_cast(bindings::dma_data_direction::DMA_NONE),
+> >>  }
+> >
+> > Thoughs on leaving a comment in the file explaining why DMA_NONE is left
+> > out? The enum's doc says it corresponds to the C enum dma_data_direction,
+> > so its not obvious. Maybe something like:
+> >
+> >    /// DMA data direction.
+> >    ///
+> >    /// Corresponds to the C [`enum dma_data_direction`].
+> >   +///
+> >   +/// `DMA_NONE` is omitted. It represents an unset direction, which can be done in
+> >   +/// Rust using Option<DataDirection>
+> >    ///
+> >    /// [`enum dma_data_direction`]: srctree/include/linux/dma-direction.h
+> 
+> Not needed IMHO. `DMA_NONE` is C band-aid, that is not needed is Rust,
+> and thus not worth a mention.
 
-However, device_link_add() returns NULL both for this intentional skip
-and for genuine creation failures (invalid flags, pm_runtime_get_sync()
-failure, !device_pm_initialized(supplier), reverse dependencies,
--ENOMEM, and device_register() failure).  As a result,
-fw_devlink_create_devlink() cannot tell the two cases apart: when
-fw_devlink tries to create proxy SYNC_STATE_ONLY links (0x180,
-DL_FLAG_INFERRED | DL_FLAG_SYNC_STATE_ONLY) on an already-bound parent
-device (such as an early-bound power-domain controller whose non-device
-child nodes reference later suppliers), it logs spurious "Failed to
-create device link (0x180)" errors at KERN_ERR and returns -EINVAL.
+Yeah makes sense. It's only for debugging anyways, so:
 
-Factor the implementation into a static helper __device_link_add() that
-returns:
-- a valid struct device_link * on success,
-- NULL only for the intentional SYNC_STATE_ONLY skip (evaluated under
-  device_links_write_lock(), avoiding any lockless status race), and
-- ERR_PTR(-errno) on creation errors or invalid flags.
-
-Update the "out:" runtime PM cleanup check to IS_ERR_OR_NULL(link).
-Keep the exported device_link_add() API and behavior unchanged by
-returning NULL on IS_ERR(link).  Update fw_devlink_create_devlink() to
-call __device_link_add(), preserving dev_err() and -EINVAL for all
-IS_ERR() failures while logging dev_dbg() ("Skipped device link ...")
-and returning 0 when the link is intentionally skipped.  Update the
-kernel-doc comment on fw_devlink_create_devlink() accordingly.
-
-Child fwnode_link edges are intentionally left untouched because async
-buses (such as SDIO and USB) can register child devices after parent
-binding and still rely on those edges.
-
-Testing:
-- Physical Cool Pi CM5 GenBook (RK3588), 6-boot controlled HIL on
-  Linux 7.3.10-edge with Rockchip patchset + Rocket NPU and lid DT
-  overlays (zero test-fixture code deployed):
-  * Boot 1 (unpatched) and Boot 2 (Patch 1 only): 3 Failed (0x180)
-    errors per boot (2x power-domain@8 -> 2-0042, 1x power-domain@12
-    -> spi2.0).
-  * Boot 3 (Patches 1+2 with log_buf_len=4M core.dyndbg=+p): 0 Failed
-    errors and exact 3-for-3 Skipped device link (0x180) dev_dbg hits
-    (2x power-domain@8 -> 2-0042 at 1.520174 s and 1.631861 s;
-    1x power-domain@12 -> spi2.0 at 1.620178 s).
-  * Boots 4-5 (Patches 1+2, clean warm reboots without dyndbg): 0
-    Failed errors, 0 Skipped output, all 3 Rocket NPU cores
-    (1179210309) + /dev/accel/accel0 + vdd_npu_s0 (700 mV, users=2)
-    healthy, devices_deferred empty, 0 Oops/BUG/panic.
-  * Boot 6 (restore stock 7.3.10-edge-rockchip64 without Rocket
-    overlay): stock 1x power-domain@12 -> spi2.0 Failed (0x180)
-    reappears, confirming reversible causality.
-- Offline ARM64 QEMU KUnit (40 independent QEMU boots / 41 archived
-  console logs, PROVE_LOCKING + DEBUG_LIST + SLUB_DEBUG_ON, -smp 2,
-  local-only fixture NOT included here): 24-run matrix drops all 4
-  proxy phases from 1,1,1,1 Failed (0x180) to 0,0,0,0 while keeping
-  genuine errors (!device_pm_initialized 0x180, unregistered supplier,
-  reverse dependency 0x120/0x124, strict NULL public API); 3 dyndbg
-  runs confirm 1 Skipped (0x180) per proxy phase and Failed on no_pm;
-  3 PM refcount probe runs confirm balanced 1->1; 6-suite built-in
-  drivers/base/test passes 24/0/0 (prod only) and 30/0/0 (with local
-  fixture); =m module build + live QEMU init_module load passes 12/0/0
-  with byte-identical Module.symvers (no new exported symbols); 5
-  mode-mismatch checks, 1 abort/re-register check, and kernel-doc
-  -none -Werror all pass.  (SLUB_DEBUG_ON was used, not KASAN.)
-
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Developed and verified with Antigravity CLI (Gemini Neon) and
-  independently reviewed/audited with OpenAI Codex (gpt-6.3-astra)
-  plus offline ARM64 QEMU KUnit and physical RK3588 HIL testing.
-
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
- drivers/base/core.c | 184 +++++++++++++++++++++++++++++++---------------------
- 1 file changed, 109 insertions(+), 75 deletions(-)
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 4670353..ec7f2f5 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -744,69 +744,18 @@ postcore_initcall(devlink_class_init);
- #define DL_ADD_VALID_FLAGS (DL_MANAGED_LINK_FLAGS | DL_FLAG_STATELESS | \
- 			    DL_FLAG_PM_RUNTIME | DL_FLAG_RPM_ACTIVE)
- 
--/**
-- * device_link_add - Create a link between two devices.
-- * @consumer: Consumer end of the link.
-- * @supplier: Supplier end of the link.
-- * @flags: Link flags.
-- *
-- * Return: On success, a device_link struct will be returned.
-- *         On error or invalid flag settings, NULL will be returned.
-- *
-- * The caller is responsible for the proper synchronization of the link creation
-- * with runtime PM.  First, setting the DL_FLAG_PM_RUNTIME flag will cause the
-- * runtime PM framework to take the link into account.  Second, if the
-- * DL_FLAG_RPM_ACTIVE flag is set in addition to it, the supplier devices will
-- * be forced into the active meta state and reference-counted upon the creation
-- * of the link.  If DL_FLAG_PM_RUNTIME is not set, DL_FLAG_RPM_ACTIVE will be
-- * ignored.
-- *
-- * If DL_FLAG_STATELESS is set in @flags, the caller of this function is
-- * expected to release the link returned by it directly with the help of either
-- * device_link_del() or device_link_remove().
-- *
-- * If that flag is not set, however, the caller of this function is handing the
-- * management of the link over to the driver core entirely and its return value
-- * can only be used to check whether or not the link is present.  In that case,
-- * the DL_FLAG_AUTOREMOVE_CONSUMER and DL_FLAG_AUTOREMOVE_SUPPLIER device link
-- * flags can be used to indicate to the driver core when the link can be safely
-- * deleted.  Namely, setting one of them in @flags indicates to the driver core
-- * that the link is not going to be used (by the given caller of this function)
-- * after unbinding the consumer or supplier driver, respectively, from its
-- * device, so the link can be deleted at that point.  If none of them is set,
-- * the link will be maintained until one of the devices pointed to by it (either
-- * the consumer or the supplier) is unregistered.
-- *
-- * Also, if DL_FLAG_STATELESS, DL_FLAG_AUTOREMOVE_CONSUMER and
-- * DL_FLAG_AUTOREMOVE_SUPPLIER are not set in @flags (that is, a persistent
-- * managed device link is being added), the DL_FLAG_AUTOPROBE_CONSUMER flag can
-- * be used to request the driver core to automatically probe for a consumer
-- * driver after successfully binding a driver to the supplier device.
-- *
-- * The combination of DL_FLAG_STATELESS and one of DL_FLAG_AUTOREMOVE_CONSUMER,
-- * DL_FLAG_AUTOREMOVE_SUPPLIER, or DL_FLAG_AUTOPROBE_CONSUMER set in @flags at
-- * the same time is invalid and will cause NULL to be returned upfront.
-- * However, if a device link between the given @consumer and @supplier pair
-- * exists already when this function is called for them, the existing link will
-- * be returned regardless of its current type and status (the link's flags may
-- * be modified then).  The caller of this function is then expected to treat
-- * the link as though it has just been created, so (in particular) if
-- * DL_FLAG_STATELESS was passed in @flags, the link needs to be released
-- * explicitly when not needed any more (as stated above).
-- *
-- * A side effect of the link creation is re-ordering of dpm_list and the
-- * devices_kset list by moving the consumer device and all devices depending
-- * on it to the ends of these lists (that does not happen to devices that have
-- * not been registered when this function is called).
-+/*
-+ * Internal helper for device_link_add().
-  *
-- * The supplier device is required to be registered when this function is called
-- * and NULL will be returned if that is not the case.  The consumer device need
-- * not be registered, however.
-+ * Returns a valid device_link pointer on success, NULL when a SYNC_STATE_ONLY
-+ * link is intentionally skipped because @consumer is no longer unprobed or
-+ * probing, or ERR_PTR(-errno) on creation errors or invalid flags.
-  */
--struct device_link *device_link_add(struct device *consumer,
--				    struct device *supplier, u32 flags)
-+static struct device_link *__device_link_add(struct device *consumer,
-+					     struct device *supplier, u32 flags)
- {
- 	struct device_link *link;
-+	int ret;
- 
- 	if (!consumer || !supplier || consumer == supplier ||
- 	    flags & ~DL_ADD_VALID_FLAGS ||
-@@ -814,19 +763,20 @@ struct device_link *device_link_add(struct device *consumer,
- 	    (flags & DL_FLAG_AUTOPROBE_CONSUMER &&
- 	     flags & (DL_FLAG_AUTOREMOVE_CONSUMER |
- 		      DL_FLAG_AUTOREMOVE_SUPPLIER)))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	if (!(flags & DL_FLAG_STATELESS))
- 		flags |= DL_FLAG_MANAGED;
- 
- 	if (flags & DL_FLAG_SYNC_STATE_ONLY &&
- 	    !device_link_flag_is_sync_state_only(flags))
--		return NULL;
-+		return ERR_PTR(-EINVAL);
- 
- 	if (flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) {
--		if (pm_runtime_get_sync(supplier) < 0) {
-+		ret = pm_runtime_get_sync(supplier);
-+		if (ret < 0) {
- 			pm_runtime_put_noidle(supplier);
--			return NULL;
-+			return ERR_PTR(ret);
- 		}
- 	}
- 
-@@ -836,20 +786,21 @@ struct device_link *device_link_add(struct device *consumer,
- 	/*
- 	 * If the supplier has not been fully registered yet or there is a
- 	 * reverse (non-SYNC_STATE_ONLY) dependency between the consumer and
--	 * the supplier already in the graph, return NULL. If the link is a
-+	 * the supplier already in the graph, return an error. If the link is a
- 	 * SYNC_STATE_ONLY link, we don't check for reverse dependencies
- 	 * because it only affects sync_state() callbacks.
- 	 */
- 	if (!device_pm_initialized(supplier)
- 	    || (!(flags & DL_FLAG_SYNC_STATE_ONLY) &&
- 		  device_is_dependent(consumer, supplier))) {
--		link = NULL;
-+		link = ERR_PTR(-EINVAL);
- 		goto out;
- 	}
- 
- 	/*
- 	 * SYNC_STATE_ONLY links are useless once a consumer device has probed.
--	 * So, only create it if the consumer hasn't probed yet.
-+	 * So, only create it if the consumer hasn't probed yet, and return NULL
-+	 * to distinguish this intentional skip from creation errors.
- 	 */
- 	if (flags & DL_FLAG_SYNC_STATE_ONLY &&
- 	    consumer->links.status != DL_DEV_NO_DRIVER &&
-@@ -924,8 +875,10 @@ struct device_link *device_link_add(struct device *consumer,
- 	}
- 
- 	link = kzalloc_obj(*link);
--	if (!link)
-+	if (!link) {
-+		link = ERR_PTR(-ENOMEM);
- 		goto out;
-+	}
- 
- 	refcount_set(&link->rpm_active, 1);
- 
-@@ -943,9 +896,10 @@ struct device_link *device_link_add(struct device *consumer,
- 	dev_set_name(&link->link_dev, "%s:%s--%s:%s",
- 		     dev_bus_name(supplier), dev_name(supplier),
- 		     dev_bus_name(consumer), dev_name(consumer));
--	if (device_register(&link->link_dev)) {
-+	ret = device_register(&link->link_dev);
-+	if (ret) {
- 		put_device(&link->link_dev);
--		link = NULL;
-+		link = ERR_PTR(ret);
- 		goto out;
- 	}
- 
-@@ -996,11 +950,80 @@ out:
- 	device_pm_unlock();
- 	device_links_write_unlock();
- 
--	if ((flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) && !link)
-+	if ((flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) &&
-+	    IS_ERR_OR_NULL(link))
- 		pm_runtime_put(supplier);
- 
- 	return link;
- }
-+
-+/**
-+ * device_link_add - Create a link between two devices.
-+ * @consumer: Consumer end of the link.
-+ * @supplier: Supplier end of the link.
-+ * @flags: Link flags.
-+ *
-+ * Return: On success, a device_link struct will be returned.
-+ *         On error or invalid flag settings, NULL will be returned.
-+ *
-+ * The caller is responsible for the proper synchronization of the link creation
-+ * with runtime PM.  First, setting the DL_FLAG_PM_RUNTIME flag will cause the
-+ * runtime PM framework to take the link into account.  Second, if the
-+ * DL_FLAG_RPM_ACTIVE flag is set in addition to it, the supplier devices will
-+ * be forced into the active meta state and reference-counted upon the creation
-+ * of the link.  If DL_FLAG_PM_RUNTIME is not set, DL_FLAG_RPM_ACTIVE will be
-+ * ignored.
-+ *
-+ * If DL_FLAG_STATELESS is set in @flags, the caller of this function is
-+ * expected to release the link returned by it directly with the help of either
-+ * device_link_del() or device_link_remove().
-+ *
-+ * If that flag is not set, however, the caller of this function is handing the
-+ * management of the link over to the driver core entirely and its return value
-+ * can only be used to check whether or not the link is present.  In that case,
-+ * the DL_FLAG_AUTOREMOVE_CONSUMER and DL_FLAG_AUTOREMOVE_SUPPLIER device link
-+ * flags can be used to indicate to the driver core when the link can be safely
-+ * deleted.  Namely, setting one of them in @flags indicates to the driver core
-+ * that the link is not going to be used (by the given caller of this function)
-+ * after unbinding the consumer or supplier driver, respectively, from its
-+ * device, so the link can be deleted at that point.  If none of them is set,
-+ * the link will be maintained until one of the devices pointed to by it (either
-+ * the consumer or the supplier) is unregistered.
-+ *
-+ * Also, if DL_FLAG_STATELESS, DL_FLAG_AUTOREMOVE_CONSUMER and
-+ * DL_FLAG_AUTOREMOVE_SUPPLIER are not set in @flags (that is, a persistent
-+ * managed device link is being added), the DL_FLAG_AUTOPROBE_CONSUMER flag can
-+ * be used to request the driver core to automatically probe for a consumer
-+ * driver after successfully binding a driver to the supplier device.
-+ *
-+ * The combination of DL_FLAG_STATELESS and one of DL_FLAG_AUTOREMOVE_CONSUMER,
-+ * DL_FLAG_AUTOREMOVE_SUPPLIER, or DL_FLAG_AUTOPROBE_CONSUMER set in @flags at
-+ * the same time is invalid and will cause NULL to be returned upfront.
-+ * However, if a device link between the given @consumer and @supplier pair
-+ * exists already when this function is called for them, the existing link will
-+ * be returned regardless of its current type and status (the link's flags may
-+ * be modified then).  The caller of this function is then expected to treat
-+ * the link as though it has just been created, so (in particular) if
-+ * DL_FLAG_STATELESS was passed in @flags, the link needs to be released
-+ * explicitly when not needed any more (as stated above).
-+ *
-+ * A side effect of the link creation is re-ordering of dpm_list and the
-+ * devices_kset list by moving the consumer device and all devices depending
-+ * on it to the ends of these lists (that does not happen to devices that have
-+ * not been registered when this function is called).
-+ *
-+ * The supplier device is required to be registered when this function is called
-+ * and NULL will be returned if that is not the case.  The consumer device need
-+ * not be registered, however.
-+ */
-+struct device_link *device_link_add(struct device *consumer,
-+				    struct device *supplier, u32 flags)
-+{
-+	struct device_link *link;
-+
-+	link = __device_link_add(consumer, supplier, flags);
-+	return IS_ERR(link) ? NULL : link;
-+}
- EXPORT_SYMBOL_GPL(device_link_add);
- 
- static void __device_link_del(struct kref *kref)
-@@ -2168,7 +2191,8 @@ out:
-  * device link from the consumer to a missing supplier.
-  *
-  * Returns,
-- * 0 on successfully creating a device link
-+ * 0 on successfully creating a device link, or when a SYNC_STATE_ONLY device
-+ *   link is intentionally skipped because @con has already probed
-  * -EINVAL if the device link cannot be created as expected
-  * -EAGAIN if the device link cannot be created right now, but it may be
-  *  possible to do that in the future
-@@ -2240,10 +2264,20 @@ static int fw_devlink_create_devlink(struct device *con,
- 			goto out;
- 		}
- 
--		if (con != sup_dev && !device_link_add(con, sup_dev, flags)) {
--			dev_err(con, "Failed to create device link (0x%x) with supplier %s for %pfwf\n",
--				flags, dev_name(sup_dev), link->consumer);
--			ret = -EINVAL;
-+		if (con != sup_dev) {
-+			struct device_link *dev_link;
-+
-+			dev_link = __device_link_add(con, sup_dev, flags);
-+			if (IS_ERR(dev_link)) {
-+				dev_err(con, "Failed to create device link (0x%x) with supplier %s for %pfwf\n",
-+					flags, dev_name(sup_dev),
-+					link->consumer);
-+				ret = -EINVAL;
-+			} else if (!dev_link) {
-+				dev_dbg(con, "Skipped device link (0x%x) with supplier %s for %pfwf\n",
-+					flags, dev_name(sup_dev),
-+					link->consumer);
-+			}
- 		}
- 
- 		goto out;
--- 
-2.47.0
-
+Reviewed-by: Vishal Moola (Fractile) <vishal.moola@gmail.com>
