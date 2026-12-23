@@ -1,85 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798001842;
-	b=eCRdW9aeJEqvV8sp1IecKDVZS8iKQnLMJ4r94zwS/ZqwgQdRz0UXSIQsven0OjBf/1Am
-	 X9qaBZIqoTS+vfHITtPlC9/Y6JQytmZ4/4q24Y0UCDp8E4jE4f+zOXETsgl/5vdptqGbZ
-	 zkh9Ey0RRVIEbqFkfhwrMXohQD/oI4xWB1hgEiStrXuRKwxXKYTzZUUFy1Jm3CWD9RUMJ
-	 tLzfPius9YBpOTxUcb76tYnIKABZgurU8nLy8WrS/h9GkdRESINAZDzsp6YZGtIM9+OFJ
-	 DGrW3vonTVFzAqokdnLRLZ38erFzoXFJpgd6ri8aBWyHdycGb7rUOiTBDLZ5FP1pSOw==
+	t=1798010762;
+	b=N5KpZJxrPbMSgrWQNy/stSGNzyDPImwIECJRtG49DR8fu81OEFk0jDv1gAik/pRid2tw
+	 1QIND4GO7bV5DCfuOeVUITH8BYc5Wp+AL8zJh1vk0YtmUDlgdwZXsBgxmjZ0wra+cLe/T
+	 RQ2ateiYWH2+A/G8K1L6rKI3/lXjJdMgc6RBuDqeIZBDOS3ZQSiWMSZqfYsDSaFquobgq
+	 zvLxUH9YRa096+Hi2RIBMi4aOaKjI28dSvwFDSCdeM0PjCqGQOEAnXtnVPs7UZP2cY13K
+	 TAbcEpDhG8vrWB6TIAEPvHcZikKKA5fYjTlGS5jpVHkBEjdWRixGD0BWvWa+gwZogfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001842;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+22e8rMOOR0K5b9gsWsF0gADHm81mua8Ga5/UlQ8YN8=;
-	b=Gxz3ccUZPfyCIB00pgSBeWZgwErOzAVFpaeutL9aM9zsERkOE0KmyDf4ZDbu3sSZvqyL
-	 nRH01Z2dsGws5xiTcJkClt3p9HV623tQwBZj03aw2F4G7VtISDht6aCy3UuZA/Njxig1f
-	 GqAS8KnriBs2tQJAs1UdQx7B4kiyBoF56420RHEIQCjHFYsrTLw/DZPwZt0o8kvhSOkkc
-	 E2c9aaQzauTBQC0YVQAjT8xTMdwhqThVHhTi2gpxpvROQrBgZbkL67V3FeO9SzTPwLiNr
-	 tjxAefXxsSC9tZH+iUPa8MSvgFd6HiUY/JEZVHIt+LoPBwy/UyparnKMxQ4ruZbm3iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010762;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=THUHZ3Ad0o4z06QS+0FAiCqH9q6ksD+FCZ0zpuSx4ss=;
+	b=Y3usCQwJdr30guXwZTa1wWQdsXZOlc3L9tADBysKEUzJOh1Uf5zFf6411bNyFjF2O/N0
+	 3hH6ePM0+hrBoCzOSkGL3nuxV4kxSPnR7K1WOdaLp5CXEzcIqfm5YaqWtxWgGMl7MWMdh
+	 K9dc6AgoZa3R14cx+NCKxSx3YEqF7p3YEXbCtmI+I+muogV/iFvX9lEo72AAYMIKnL7IH
+	 T99PhRIPFzP1oArUIBwWwArDYa1KWL279UnjVInAzXlUB4h1AdWFWtQ0ZrGSaXkEROQ/J
+	 bbML9b3ugpU9PQKagEmeQN9WoaCLVeBN2u2EF4vZgSKvGkRtAEajH/Qyb0DmOo9S6gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="nXSMB/LR";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448C5606A33F;
-	Wed, 23 Dec 2026 04:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448C5606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1AE606A31A
+	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 07:26:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B1AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SudVSqAY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798001843; x=1829537843;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+6u2AoAtCiryqBgyUZGOevzWpx4uGaep0dueKUX+nsg=;
-  b=SudVSqAYRhHfNFeQqRWSEsVGIdBHhYnumdX/mO4qVbnsdS3N97v50Mui
-   KmlwOKjhrFiD45OeG2pGjAqQhPWqFB6yXmAs/xuM5rv7orbsKv6qahIBY
-   jQNBZ6kvZ3odszurtebGyIhb5Zxm35clMJNQqOIkktbbE3wnS9toUfjb8
-   qJgWZY3emubM4hkQZdwiMI71+k8SAvjk6YW0iSuYTQjvVDnn3vZghAg3G
-   OU61/qHOSt8/zVnXRgt0NWtBduIXV8EhyPBqOFWuWddxMy2uDzM4yTgE0
-   /AV6ZJSW6LpwaHwwl79x7Cs27BF/Gss1KCJXS1t6iwhIOyEMdH+9ocoGP
-   w==;
-X-CSE-ConnectionGUID: ItCcDJNLTA2vpeQMnu97Hw==
-X-CSE-MsgGUID: +7c+e/OPRTyBdz7gLn+Hqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1871711"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="1871711"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:57:22 -0800
-X-CSE-ConnectionGUID: rDl36RitReWJilFKl6z64g==
-X-CSE-MsgGUID: RPzMOJRUTkarVdi5QpN5Yw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="15860552"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 22 Dec 2026 20:57:17 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgEPZ-000000005Vp-3QZT;
-	Wed, 23 Dec 2026 04:57:13 +0000
-Date: Wed, 23 Dec 2026 12:56:52 +0800
-From: kernel test robot <lkp@intel.com>
-To: Georgios Androutsopoulos <georgeandrout13@gmail.com>, dakr@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
-	stable@vger.kernel.org, abdiel.janulgue@gmail.com,
-	daniel.almeida@collabora.com, robin.murphy@arm.com,
-	a.hindborg@kernel.org, ojeda@kernel.org, boqun@kernel.org,
-	gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
-	aliceryhl@google.com, tmgross@umich.edu, tamird@kernel.org,
-	acourbot@nvidia.com, work@onurozkan.dev, lyude.paul@maintainer.cc,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Subject: Re: [PATCH v2] rust: dma: remove DataDirection::None
-Message-ID: <20261223124723.rMASdPER-lkp@intel.com>
-References: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nXSMB/LR
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41IQF2511577;
+	Wed, 23 Dec 2026 07:25:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=THUHZ3
+	Ad0o4z06QS+0FAiCqH9q6ksD+FCZ0zpuSx4ss=; b=nXSMB/LRq+pvnFwa4EQNsD
+	7CSyYItl/Bkmh80ygzvCv9APNjIlYLoHxvfAqV9OfAFuHa9Bsp+b0ydCz+MBd9sx
+	poiWAQGpvneGi/muCMDDSqJtIpdzW1UVxvLfDgoyZcDn9C+AbSHFxRWDw7Snu3sY
+	Y9V6EhB4pdF5TVHKKLtsd3ViNert7frO6eppMzRRDAZpGq34nxVAwHQgBYLJTxUu
+	hrIaa5TPHmdhR92r4/yKNBJzrV5UJ4rTqay4U5WXmZP8FntxvcGQcN+LySBP6AU0
+	JxloYsynzjuG0gV+DHRwB2ixs8u2x9nS9u5Xi6vjlOPKpyNOmG91ccy4MuMud7Fg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5992e-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 07:25:41 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN44Lfv3258214;
+	Wed, 23 Dec 2026 07:25:41 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jqs19k06h-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 07:25:40 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BN7Pasq40567112
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 07:25:36 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8154A20043;
+	Wed, 23 Dec 2026 07:25:36 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3C2CA20040;
+	Wed, 23 Dec 2026 07:25:21 +0000 (GMT)
+Received: from [9.124.210.231] (unknown [9.124.210.231])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 23 Dec 2026 07:25:20 +0000 (GMT)
+Message-ID: <ec4fe72a-b4b9-40af-91d2-f730d19c539a@linux.ibm.com>
+Date: Wed, 23 Dec 2026 12:55:20 +0530
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -89,49 +86,126 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222160254.2340035-1-georgeandrout13@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 5/9] cacheinfo: Add firmware topology replacement
+ helpers
+To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org
+Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
+        venkat88@linux.ibm.com, samir@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+ <20261214104354.200832-6-sshegde@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261214104354.200832-6-sshegde@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX7k9uydRrUXRK
+ SOlE1vc53Du3EdXMRyy58d6YjbquWgE+/bHDL2mRTsA/ucSDYeIhMAWdLQRvGfLL7HgZhVxT11s
+ m1B5MQtupOme8m3TLmIZdQZORCI0JoE=
+X-Proofpoint-GUID: l0GNAMAouSGBehyTszFr-EOPpZct6Ot2
+X-Proofpoint-ORIG-GUID: rndMdsfT8lfJ609ySsL-28p_8cbvXbbr
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2b7776 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=gDC_5k1qQXfl9PWfP8wA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfXwXRbsBCvFW8a
+ Ciw8a2+FT8H0O42WfJ4hGiiBe80PdDjazUwx16pctkK6TSRWBhjR8v3BTArz5iR9cMhyJemDr2e
+ 9bmuC2syzhcldRbVsN5sHHr/8RK+sj6bh42kGIEOc52zaVmP28ewxKoxV/irt9IXH+rFpTyQQRz
+ LODlFEY/iAZwJJxM1AWkLEw5rC82RNgyQGgEnOCbfdM2uoEGVu+Sk1xNl5oooFeG8Gxm9Pzo7NC
+ EBzyp8tesoNuXnzL+qADuQL4e/WJ4kLUswBOZsH7I1juvBp8ClIOPKfLurF3ujr8Q2l9YC8vtvC
+ 0A8OnTA2hr8IvVPLH8PYoNrN4Bl6B8FTPWC6KQsdHrbPNlrIdII+U9AEJuwC+hdKM1YIDgIhkKZ
+ VvVsyX2h1TLbTalTh65aygACpwy4yHjVKlB9uWxvPhbFTOkP3Rfjr7X2TQJiCOgVpEUQZC14pb4
+ ApgY73Tg4xE3bM2LPGA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230025
 
-Hi Georgios,
+Sashiko Review.
 
-kernel test robot noticed the following build errors:
+> +void cacheinfo_teardown_all(void)
+> +{
+> +	unsigned int cpu;
+> +
+> +	lockdep_assert_cpus_held();
+> +
+> +	/*
+> +	 * Remove the sysfs entries for online CPUs first.
+> +	 * CPU may remain online.
+> +	 */
+> +	for_each_online_cpu(cpu)
+> +		cacheinfo_cpu_pre_down(cpu);
+> +
+> +	/* Offline CPUs may retain leaves while it was online. */
+> +	for_each_possible_cpu(cpu)
+> +		cacheinfo_reset_cpu(cpu);
+> +
+> +	/* Clear all derived state after resetting all the cache info. */
+> +	for_each_online_cpu(cpu)
+> +		setup_pcp_cacheinfo(cpu);
+> +
+> +	sched_update_llc_bytes(cpu_online_mask);
+> +}
 
-[auto build test ERROR on linux-review/Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137]
+Review:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Georgios-Androutsopoulos/rust-dma-remove-DataDirection-None/20261222-110254
-base:   https://github.com/intel-lab-lkp/linux Georgios-Androutsopoulos/rust-scatterlist-reject-DataDirection-None/20261219-144137
-patch link:    https://lore.kernel.org/r/20261222160254.2340035-1-georgeandrout13%40gmail.com
-patch subject: [PATCH v2] rust: dma: remove DataDirection::None
-config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223124723.rMASdPER-lkp@intel.com/reproduce)
+Can cacheinfo_reset_cpu() cause a use-after-free when freeing ci->info_list
+under the shared cpus_read_lock()?
+Previously ci->info_list was only mutated in CPU hotplug callbacks under the
+exclusive CPU hotplug write lock and was never freed, so readers across the
+kernel dereference it under cpus_read_lock().  With cacheinfo_teardown_all()
+requiring only cpus_read_lock(), it can race with cpuset scheduler domain
+rebuilds while CPUs remain online:
+CPU0                              CPU1
+cacheinfo_teardown_all()          rebuild_sched_domains()
+   /* holds cpus_read_lock() */      cpus_read_lock()
+                                     ... -> alloc_sd_llc()
+                                       get_effective_llc_bytes()
+                                         ci = get_cpu_cacheinfo_llc(cpu)
+   cacheinfo_reset_cpu(cpu)
+     ci->num_leaves = 0
+     kfree(ci->info_list)
+                                         cpumask_weight(&ci->shared_cpu_map)
+                                           <-- use-after-free
+In last_level_cache_is_valid(), re-reading cache_leaves(cpu) after it is
+zeroed can also underflow cache_leaves(cpu) - 1 to UINT_MAX and index out of
+bounds.
+Note also that the commit message states all info_list accessors run in
+hotplug routines except sched_ext, which is not the case:
+rebuild_sched_domains() and readers such as fs/resctrl access ci->info_list
+outside hotplug under cpus_read_lock().  Destructive info_list reclamation
+needs exclusive synchronization or RCU-protected freeing paired with
+synchronized readers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223124723.rMASdPER-lkp@intel.com/
 
-All errors (new ones prefixed by >>):
+Response:
 
->> error[E0599]: no variant, associated function, or constant named `None` found for enum `DataDirection` in the current scope
-   --> rust/kernel/scatterlist.rs:208:39
-   |
-   208 |         if dir == dma::DataDirection::None {
-   |                                       ^^^^ variant, associated function, or constant not found in `DataDirection`
-   |
-   ::: rust/kernel/dma.rs:307:1
-   |
-   307 | pub enum DataDirection {
-   | ---------------------- variant, associated function, or constant `None` not found for this enum
-   |
-   help: there is a method `ne` with a similar name
-   --> /opt/cross/rustc-1.96.0-bindgen-0.72.1/rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:263:5
-   |
-   263 |     fn ne(&self, other: &Rhs) -> bool {
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Yes, it is potential UAF.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Currently, the destructive cacheinfo helpers are used only by PowerPC
+LPM, so the race requires LPM and a concurrent scheduler domain rebuild
+to overlap. While the window is narrow, the race is valid.
+
+Addressing this requires refactoring into cacheinfo_cpu_pre_down_common
+wrapper apis not do llc and pcp update and hold the sched_domains_mutex_lock
+across and do the updates once after that. But that is a major refactoring.
+
+I would prefer to investigate it separately after the conversion,
+depending on the use cases, rather than expand this series further.
+
+
+Also, there were ofdt concerns around. But those usecases are also very rare
+since PowerVM DLPAR does not use ofdt method anymore. I am deferring that too.
