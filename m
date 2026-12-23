@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014369;
-	b=aCM1NyAPD+a7AxKAP0ClVG00GAYzgO9o8xAXPkWEQFD5X+r1QLfqWU1a46Y41Oflpxgm
-	 XBmxdqUeo+igARYmkaBC5BuDqS7YPvHG2jXJjiw8kQ797045hOwN9uYfpUFldxl4GJ7Mj
-	 UDwKOgJBk2jTFaWEOKRgMKRR4+bLRVZ/X8yGB/Zr+v7Jy5HH5oh7UaG+fC5R5+WtICS5c
-	 ZWnrmBE/3sRz2hp8gJ+f7N1x69Gqnv2X/c/+y7uTElo3+GO7g/p2ArdKUKo1lU4cjfYrw
-	 ePMHJWrzIsiUerjjCma+LQ8RKpiuX2RDnfsuIW4oN57iscBQAMHeQj1cM9vB6p0Cbxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1BJasgAUs/tJ3SNra8kp1qN7FAzeXHFi6obk7uA5YBg=;
-	b=tnrUne3CxMvTMsi7FolScDaxTxAkxWS1Bqhg6f4nMrJUXSU3fz/qVdwOkaKBIy94f9hg
-	 fJXyN1IHh0Rwwz5cFNeycICzH9J8dwP2pHNI1iw3mHGwSKpoGaLu/f5X5iI6K7Z8amnji
-	 hBN5oX4wCDD/ipoGDtJc7wV9fYxOl/7XanfpmQHnBY4aSEVAFVikguztZ46/OqkY1jX8l
-	 Z+MbunTBrOw7l/V7880i9Q7SdXTF2dASKkDfFhUsrSSO5fmhy42bhFsEvuLtp1YiIlgB6
-	 uCkXLTSb7O4e+eNt+R/LCVVXFYyHse3/D3CEVgHGqrjyH3qSZB68Qa/gdOT1iCnwvAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=UdcDVC5Q;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798028156;
+	b=L1anjPTCT4owDmPSZ2ddQKXRsiaXwyCnGLoQmwDWuJHbqleIsnyo3Zqr1zk7cg5ET87z
+	 2VEg8JAj1NUd3K6yA17ho3Cm7pdhMMa6uagW3HrEq8tlhirAWaIEpGh5RWB9RtfUmCru0
+	 RM4GXcd9QvdWBjmUB5Bpt0s2PVHOqQ9xbfi8mHbtRFIr2yOZQNt5NLsuNYf9iiE1AohK0
+	 gT4pWHBf3ImbrtM/ysBEQfVD5On7ERC7AaIKJAOa1E4meAsR2+4FayxuDloJ68rVrO3bA
+	 EmSYW1tS4cNSyvufV2naL+QEtJ/VWKm1f5WKGp2ZwR/j3mdd6D0X9flbXtYlnLvtGtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028156;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8exMC/ZLIbJFRm65gAQGnzGcFEKAXbzzdOPieYCmLOY=;
+	b=QUiCSq6xJ6jOwD+pleMDaBaiKIvXADckGYNbvFW5puIKenM6k9syWFFB5CPZGSa4lBWn
+	 RKGVcKkUXF8w79eOllrGn9jAPIBG5qapVGrS32McWt7iKt2F35P7D2Iyy7QtMEJgt2t51
+	 fBec35678/W7fAM2NC4pYe/YI4syFILB7KghPbp0c1UkCE28X8/AgZSMPQ57r+U/0p/C+
+	 IdZEAX4urLh5s+kpG09CpZsJk8kxU8fnccEV8IXuSrJrHXHTo0vSPnIsd6/wiKtHACNWL
+	 HaElZUaw9fi92Iibvm95eAgLPFx7PLhhj2tDOnWHHMcQ9KXeElk3E62DrI6sk2B1W4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N0l0Wid7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.53
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011053.outbound.protection.outlook.com [40.93.194.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206DB606A334
-	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 08:26:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206DB606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C77606A333
+	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 12:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C77606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=UdcDVC5Q
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adaf3b69aso1726327eec.0
-        for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 00:26:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1798014368; x=1798619168; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1BJasgAUs/tJ3SNra8kp1qN7FAzeXHFi6obk7uA5YBg=;
-        b=UdcDVC5QVKeFTYcAsEQtL9mHGYolHkQbEOIZn0zh/M/tj0x82lq4Ru5iDBI+FpSydg
-         PeWwcs82eZbN+c9GV5EUmZQryC7RxoFTRVZuOrEFdXWHBMdz3+kP8T91aYAaQt0gegri
-         WbecGGbk/g5fQCUl6L2vVIDlfXLQszh6v04St6T0aCsLOmEBrHkQIXQS/h061P6M3cHG
-         VJkNlPXGHR6QahqAutYRTwVKSWJVQITOomrYc0MM+zEr3XxO0nlD8x1RClhyia8MW8xE
-         8sVElGXgIJ3Faq/t03fEuyZt/SG57d3up6wTGYgMniT3d/2hFRhwovkxYLa6hzrkfm4y
-         EgFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014368; x=1798619168;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1BJasgAUs/tJ3SNra8kp1qN7FAzeXHFi6obk7uA5YBg=;
-        b=DdWMi5a7KLM71A3Bx2vlmY/w8lUB8jkDYir7od7E5SRY+Lv5Q1vzE/5dvtiGXaFQBX
-         LNQ9KaB6fcZYrX06+6P6ViyZxyXH5QeyG6lhi9xiA4+hvvrXu51Yg9Tnuu/EIB4CDD4v
-         ZPmke9aIunWAUuIQHKfQj/Kz8SqMU2zNaEE2iH7wpwzNEKad8YrOSlTA2tMhDv5LMmk/
-         l6K8HWH6L1NfyVuG3Df3n6yKDDAASSpaQSvgZoPFqvrT07grCfw/weyT6ZzwyiQpNlhk
-         MAU0Be5pZvRdsoE90MKrZ6zv5xDmBKJ4r+82PP3DN0CpAtpYrcVfPlmp3qwPsRsuJq9G
-         C7bA==
-X-Forwarded-Encrypted: i=1; AL+hErEdUzS9ahPOrizSGOuXWZX/SHySGOxgW6+gp1DLFYs5C4sVnwbtoQv5+yVLZSbrKsgCimfqQEp8oGL9Sg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFGKKHsa3rxsw0/txGmYJGWantlyWy3ZF72WRhtWBOgP0uHAP7l
-	A43+bEKD+6wenYIdxy0O77x590/FEhOt5VCP16R5IKbaBe/5iXM6vsbG7cE3qQ5H+5k=
-X-Gm-Gg: AZFdTZd14oyelSwxpF3OZYT8FxZZtmTSCEuVexIJ5qwI4MeSeCooL2VWkuOabneJMXz
-	VyGmbdgjKJ6rU5Junb0sabDuYgJPk/17dTBOnghVMkSOEoWJ0UoR3QD5bGgG5U2keKIcpHTFRwR
-	pENbr29DUkauyiGY2UFjJbmlFRrNVa8MbMg4OizvxKtWIyneW6jgrmyme0QH/sdvuN4LjsfxsFx
-	e3LnJNltpYBXejMUNbi0RphBsdTSIcCqVT0QAGIjb5ZxQhxIJeU87ceOoolRRLLdwsVaT2hK/tK
-	T9oqLZ2f1sYfoUEUc1XW+nHw+hLBEryKWvicOBx+gPtf4x6u9+BGxL9pTBemNHXlOCVoWS6vjuv
-	ZQNxJ8EEnQlfkoce98P7VFZB8eW4RI0V4uhFY6YZdMSxYuFFChc9FAWytb/BIlBJDsa0JulvQx1
-	dtZqrHVqcRpft/TKKo3EGIH9XP6ZYs7sitdgXC3Y2Xt3qJIbiYL29sDkucS+RQdqroCmcVhqxwI
-	C9ZeJk5jzS0XC8v9PVd8IFDd4xzJlJBa08ZsFNTsUkhOOWMBcWe5J0zMUlmu8QJkED8Rsuf3grJ
-	u5tn68ikKWTVWP4A0RTJwxlkx/rKl2Rt+lxkwIwLQNuP47nwP0xRmI0NC9VOHezW0iOpCvfT/WH
-	LSni4tBi3qiTTMxapeCH9uUodAP7cMxuiw12JdMqiCE8An3NVFUCRqVKLViBmw/SCCWkm80iGEQ
-	2WKV1yqm+1AAm7
-X-Received: by 2002:a05:7300:372c:b0:38d:74:dbb6 with SMTP id 5a478bee46e88-38d0074de74mr5490203eec.20.1798014367786;
-        Wed, 23 Dec 2026 00:26:07 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-d2d-2239-8c34-6647.sta.dodo.net.au. [2403:4800:34cf:9200:d2d:2239:8c34:6647])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm42800310eec.13.2026.12.23.00.26.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 00:26:07 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
-	stable@vger.kernel.org
-Subject: [PATCH] driver core: Don't reorder deferred devices while probing is blocked
-Date: Wed, 23 Dec 2026 19:25:58 +1100
-Message-ID: <20261223082558.39991-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N0l0Wid7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BidXl5y/k76uZS0klbj/313rKZcExFUj9xAaap7uKQWbbVk7q5/UMA02i7WtXMD3/0Lxis7sLuc9Y+3DyPi4wX8n8Z0O3CAxkp7uxOGrthQf9U5GRQ0C+LtbPCv6gkUyApTxJhSBMhvN/cxsvVr5y5FSZeLL4G/MoJRonjGTsir9dZNi4avWipjDvtSwIAi1jY19Dpusj3VO2C4XknccpI3lfXb+6EfVIzHHUPfZOCkZOGOkBVc0vd0U+y/Tj+1QWG/aoSslMzV5WpDfPd5WTllR5QqaeG3xLyer5jdPiBtciBKxT6YQIjFccg+ijZKbxtOzvzimg+G1ieb3g2J8YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8exMC/ZLIbJFRm65gAQGnzGcFEKAXbzzdOPieYCmLOY=;
+ b=WZenGZi3KsCdSFXJCEd6BH6OyC5u2X1Frdga2t5jKz2RVnCctevI95120XItscZLKMPxuVdWWS4Qi6mcIYdfpikIfQdRjYc2P+hHFjn71N7/uVa2Q0tPYupRz9VyvhzN3grFRcdpfS9gEwyM0ziCcAAKdhmhK8OiGY3IM6kB6xRKSuI8yt64rYdyBHd/Cf/AeJNx1Hs+dYxRPrWvswsV9aQnvqkxwYFkOEKqBoqDE1Txj/ojHbvcKwwaVvPywD3LtB+TfAZkzdE7438WcCNeCECfF6AOLzeMXhFQ96v1R4OVfPIRVC+AdZrc8kpUzT9C0WjsWtiz9GYp/oDpUrt+eg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8exMC/ZLIbJFRm65gAQGnzGcFEKAXbzzdOPieYCmLOY=;
+ b=N0l0Wid7hseLS9QYzbRAv5HE2lx+OU5QcjbLqCUVBNbYnFwdk3lKsHSYBc+WDzWmao8EcrG8exgBxsfSCWbtxlmfRfaJGxeAbizgLEN5IqI9w50xzsdkws2CKHYU8Fl5JWXSB0vkG17a0+TKihzl0LOBaTUZoGu6wqyyzXBopsaKPVFkQwztEgumALhmcUKlhC0R8TT3dGcC48SRLCBdLffwS2X7cBwCyD43+0tiL5yH44IkGeMf0MMjObWne0KHV/dYU6XgYLLtFYssz+nHPZgx5mey8mwNYTq9st4XSAga82cgokQtVY5S5XoWacmnuBrBJGRnIVSsJ+nC8FXnWA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by PH7PR12MB7355.namprd12.prod.outlook.com (2603:10b6:510:20e::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 12:15:52 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 12:15:51 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 21:15:44 +0900
+Message-Id: <DNS3S6HXOLH4.SK20OF4SPSN2@nvidia.com>
+Cc: <dakr@kernel.org>, <aliceryhl@google.com>,
+ <daniel.almeida@collabora.com>, <ojeda@kernel.org>, <boqun@kernel.org>,
+ <gary@garyguo.net>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <tmgross@umich.edu>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <driver-core@lists.linux.dev>,
+ <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH v2] rust: io: restrict resource request flags
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>
+References: <20261222204515.1711593-1-georgeandrout13@gmail.com>
+In-Reply-To: <20261222204515.1711593-1-georgeandrout13@gmail.com>
+X-ClientProxiedBy: TY0PR03CA0014.apcprd03.prod.outlook.com
+ (2603:1096:400:97::13) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -104,111 +100,138 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|PH7PR12MB7355:EE_
+X-MS-Office365-Filtering-Correlation-Id: 545c3e4c-47c6-40d4-d4bc-08df60ee7c44
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|10070799003|23010399003|261028144727099003|261009223027099003|3023799007|10067099003|56012099006|22082099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261021135927099003|261026140227099003|11063799006|6133799003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	WOFVEjkZ5eLwbBLPOYrbT8YXnIlHk40fV3YXgWoAdEGGjU+islQ83MtF7fS2EpN+VBRuXEvj11DZ0zJrK+Rm8SpPxjOEPEhMW6pwLgxrXpxEBex4AMCnFtp7rh6EI+cth5e6qSTiYLxTygRvM1ZkT/6GVcZe71lbk1rgwzgrk3T3W4t5pm83ZBlM5evz2ln8oToiwBpRXL4qmVhsR3ge4TIzMpRxZjxWLCErckS9JWX3v+HMXNkPYQxMR63xMFNG5cL7dDPP+VwpwStdm5dqSV8Qp2ybY/3oqEpqg4xVJTpp+S7J0O1x4s7Z8uXxiwEjlUgwPb/XeOLEe9I1dW4Vo402H5j2kc2M/4dZKxh/YsMB8a8+Yjrxe6LzHMxdvzC+cPYwWAeP2OFIhifFDgWZ2T6c3MVGPLLJC28Z3aejO+23pdevHNKn7B9sjzXKmOvesz29Z+SimEio0cECfyRbmy2zTCXXpg4J14fgcUtKie5pXRZDUu1f2p0lvoKEj1KUnYUfaXy68ImZDUzyTZ/LFUzaIRKD4IbEPAKnuM1rEfptksyCpQ8BcA0qnLqhSfq3N4SwgLeFq1ycCJPphK9f3EhMr3jxPqbf0rRxXIaiTu93R7gfKkp9NevI6PfGIHdMpOuIt6BoYHbGBY/ZUKy0Fzt0Wvc76E8RU6lRe4cjXNw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(10070799003)(23010399003)(261028144727099003)(261009223027099003)(3023799007)(10067099003)(56012099006)(22082099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021135927099003)(261026140227099003)(11063799006)(6133799003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VU9NZ3JYazE3OVUveU53NHdkRk51bXJoSHFFeGlrSTFISnZnL2IrRzVKUWlW?=
+ =?utf-8?B?S3pTNGdiSE8rbExpN0N3aXljYVRKaWRXcjNaTXdkMHFNbGtqSVRRVGJXajNS?=
+ =?utf-8?B?M3BrZWtGT1ZZeDRDcTVEb20wNEx2VVdtTXJJQWVIZDNIOG8yRlZEUzR0clk2?=
+ =?utf-8?B?cStoOC9LMC9UZXQxakdpZnJZT216OXNpRnFINXA1WG9ibHBET0dkWHI1OGEz?=
+ =?utf-8?B?eWRMbHVEQ2RjamlKU1BJdUNRNDQwc2xiL0hScFpUd1k1ZzFlSkVKRFdsbENC?=
+ =?utf-8?B?Q0xpdWE0Y3llcVZzODBSWVNmb0owZXYrUWVSUG1UOEk4cHRXL0Y2S21xR3Qx?=
+ =?utf-8?B?dFZnWGRqSVMxYnUrNmJ4M3lad0VSR3k4d0d2RS9xWld4NktVUVorekpNdElp?=
+ =?utf-8?B?U25LWnZxam5nKzRTN1dDeUYxVlhYTWpTNkVOTVRHV0FEVkFBYlladTB2eVBh?=
+ =?utf-8?B?aEt2SWVCM1RiRi9ETk0xOVlDZXBZVk8vSHZUdWZqeUVMVzl4ODlKS01COFJW?=
+ =?utf-8?B?cXU0WWxydm9HbzBIT2VaZFVET29HRzZoMHlETVlGUGpBclArdWZSSDI4akpQ?=
+ =?utf-8?B?Y3BiUWhhTHYramVGVFBkbm0yRWcxQjhpemsvbmVSYlRmL2ZGNnFMcGxoczRX?=
+ =?utf-8?B?VDA2NFpDTGtzOXk5YzhsL2pFcWVPc1lUcEd6RXg4R1hVM0lIa2hqYkhobHBG?=
+ =?utf-8?B?Y3Jac2lLVVowM2JObVRHRUpKV1E2bnF3dkdyN3lyRnpOLzZGVWZQUXlIbEZC?=
+ =?utf-8?B?NzI4bkg3bHA1VXZUZmRuRXMwQmEvL2phT0w3ZXNFREM5UC9xTzlhN1dZclkw?=
+ =?utf-8?B?VVlBUmZSbXp2UEtJTVNBMTFqb3hlY0xnaWhKRDA4cGt2R09BelY5d3hwMG1E?=
+ =?utf-8?B?Y2RkWGg0OXZMeWNrOEtPeGVibkFvSTBlbUdlTkwvTHhScklWYlVYbTRrQXBJ?=
+ =?utf-8?B?OG1VQ1NYLzNyUU82QjJ3V0RYZ0ZndWZjRXllS3o3WVdrYXVYZnAvZUdsYlA1?=
+ =?utf-8?B?aG83TXA3RXFzNGJJMWhkekQwQ2puYWhPMUduNlBDWG0rN1UyajU4c0tBSHFi?=
+ =?utf-8?B?NTNDZlpEMWRmQk1NS0VoVXlvN01STzkwNVdTS203L1pGZlpGTTZTeVFkUy92?=
+ =?utf-8?B?aWtFOUxJSTJycnBiVmh2RGhKdzNKOUxnTlZxOUtQMDZLdXdxYnJJOGlydVFZ?=
+ =?utf-8?B?RDZXOVk0VVp2dXNNRTB1czd0T0FsNHc2V25Vc1JqajVMYXlwUWlGcEY2ZFYv?=
+ =?utf-8?B?cnA3aTU1OGpWWEVvZnBlTHFrbHBjQTBSTkpCZVdCMkJMRyt0dU5CeDBmak1Z?=
+ =?utf-8?B?M1B1dDVpWVVWL1BaTjFXNTBYVUtHdmdwVWZJRittZXhacUhRTDB2Y0ozNkE1?=
+ =?utf-8?B?anNBTHovRWNkUXBXVFZ3cFAvZnBqNmpuZVdPUTNFTWJMOG9BQ1g5aU9GSFVG?=
+ =?utf-8?B?aVhkdWJOSUQ4dnMxa0kvTW9YVFhwak1IdXVqYlpZUXl0YmJhcTJPMHAvSnBr?=
+ =?utf-8?B?bE1NdXJWSnQwTWJPNHpMYzltUzJXZ0tLMXg4amFlU0ZCUEFkRzNTR3Vja3BP?=
+ =?utf-8?B?N0RBdWIxQjJjaEFnV0xhZUk5Qnh6WW1FbXJtakIwbllzdFYwVXJjY3dHclNO?=
+ =?utf-8?B?Sm1mcVQzY2VnMzBCOXlpTDBlZkdYZVB0NUs0eDFMaGtKeWlXeTJhU1hrVmVu?=
+ =?utf-8?B?am5VNzl2MTJwcG9kMzRlb1l1d3FSTlhPcVdwWWZCNnUwVXc4SjJNSDlVRU9i?=
+ =?utf-8?B?bU54bmxFV3hPTlNUQUNnTVAyVzR2dGJmR1g3OGdPR1hoaVUya1NPamhRNGQ3?=
+ =?utf-8?B?bXAxc3JHRE92aGhzTnpCVDloVWlaMkhGU0t1TWVhVGRXUlVPTHV6ZnJDelpJ?=
+ =?utf-8?B?dWVRam1TQTJ0d0JLR2l4d3JSWXp3a3JGeXhCQVQ4N2JnN3ErVXZrb2FEeUJt?=
+ =?utf-8?B?OWxScXJxazk0VTI3STZhbmk3cEZVdTQ0VlBFZHltQnIxVFZJeVBjaHduVGpM?=
+ =?utf-8?B?cGRxVUJWTmp1MW85T1lVNHphcHJEWFI0VEpGbGFHR25DSHBtNkkwck9uRVph?=
+ =?utf-8?B?OVNsdzQ0ejJtMUw4ampPTCtqUUVDZzBHYWgrMzFBWWxpa2hRYThnVXFSRVZC?=
+ =?utf-8?B?ZkdlOXd1elA1aVRlVzJ1U0NXQnFrNVNOaG10djN5M1Z1dkFEUk96U0JoVjVV?=
+ =?utf-8?B?ODYvM240ai9ETGtpc3c2VDlYck0wTEZVbVk3ZWNvZUEwcW9DSDdma1ZLZHdX?=
+ =?utf-8?B?R3kyS2hRWmgvMTVYZFJtMGppTDFoUnpmQlllb29naHI1T2FEbnJpR09INHM3?=
+ =?utf-8?B?TTE1Um5xUXVRZ1VNTktwVnZsYlRmR01FSTh0elYxNlRrUWQ4a0ZWa2VFOFJG?=
+ =?utf-8?Q?akDwD6lRZ5FXEGgxvehNHVceHonkl/VFpYKIJRSaWoXEw?=
+X-MS-Exchange-AntiSpam-MessageData-1: T5bPjzljLmnZ2w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 545c3e4c-47c6-40d4-d4bc-08df60ee7c44
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:15:51.6665
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VBMkMiZEiD/KKWrA7xLDD0UBhGnA8oNqocUAFKJIYke6Ml7+IuzXihmowB+9MVu+JsCkfjf2pVN25hYqCeCd8g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7355
 
-deferred_probe_work_func() moves every device it retries to the end of
-dpm_list with device_pm_move_to_tail(), together with its children and
-consumers, before it calls the probe. During a system sleep transition
-probing is blocked, so the probe only returns -EPROBE_DEFER again, but
-the move has been done by then.
+On Wed Dec 23, 2026 at 5:44 AM JST, Georgios Androutsopoulos wrote:
+> Resource::request_region() passes arbitrary resource flags to
+> __request_region(). This allows safe Rust code to incorrectly mark
+> non-RAM resources as System RAM.
+>
+> Consequently, memremap() can return an invalid direct-map address.
+>
+> Introduce a dedicated RequestFlags type using impl_flags! that only
+> allows IORESOURCE_MUXED and IORESOURCE_EXCLUSIVE. This prevents
+> callers from overriding the resource type at compile time.
+>
+> Update ExclusiveIoMem::ioremap() to request the region without
+> additional flags, since the resource type is inherited from the
+> parent.
+>
+> Fixes: 493fc33ec252 ("rust: io: add resource abstraction")
+> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
 
-At that point the devices are not on dpm_list: the PM core has them on
-dpm_prepared_list, dpm_suspended_list, dpm_late_early_list or
-dpm_noirq_list, depending on how far the transition has got.
-device_pm_move_last() takes them off that list. The resume phases and
-dpm_complete() walk those lists, so the moved devices get neither their
-resume callbacks nor ->complete(), stay marked as prepared and
-suspended, and keep the runtime PM reference taken in device_prepare().
-Nothing reports it.
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
 
-The work can run in the middle of a transition because
-deferred_probe_timeout_work_func() triggers it from a timer. With
-CONFIG_MODULES the default is for it to expire 10 seconds after the
-last driver was registered.
+That's nice, and actually I think we can use this as a base to further
+split `Flags` into its constituents. I might submit a few patches on top
+of this one.
 
-With v7.4 in QEMU (powernv9, where the six PCI root ports stay on the
-deferred list waiting for a supplier), suspending the devices about 9
-seconds after boot with pm_test set to "devices", a pm_test_delay of 15
-and initcall_debug:
+One nit below.
 
-  PM: suspend entry (s2idle)
-  PM: suspend debug: Waiting for 15 second(s).
-  probe of 0000:00:00.0 with driver shpchp returned -517 after 17 usecs
-  [and the other five]
-  pci 0000:00:00.0: deferred probe pending: (reason unknown)
-  [and the other five]
-  PM: suspend exit
+> diff --git a/rust/kernel/io/resource.rs b/rust/kernel/io/resource.rs
+> index 29771355cfce..eddb6ad2c80c 100644
+> --- a/rust/kernel/io/resource.rs
+> +++ b/rust/kernel/io/resource.rs
+> @@ -98,12 +98,14 @@ impl Resource {
+>      /// Exclusive access will be given and the region will be marked as =
+busy.
+>      /// Further calls to [`Self::request_region`] will return [`None`] i=
+f
+>      /// the region, or a part of it, is already in use.
+> +    ///
+> +    /// The resource type is inherited from the parent.
+>      pub fn request_region(
+>          &self,
+>          start: PhysAddr,
+>          size: ResourceSize,
+>          name: CString,
+> -        flags: Flags,
+> +        flags: RequestFlags,
+>      ) -> Option<Region> {
+>          // SAFETY:
+>          // - Safe as per the invariant of `Resource`.
+> @@ -176,6 +178,22 @@ unsafe impl Send for Resource {}
+>  // to which are safe to be used from any thread.
+>  unsafe impl Sync for Resource {}
+> =20
+> +crate::impl_flags!(
+> +    /// Flags for requesting a resource region.
+> +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+> +    pub struct RequestFlags(u32);
+> +
+> +    /// Modifiers for requesting a resource region.
+> +    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+> +    pub enum RequestFlag {
+> +        /// Resource is software muxed.
+> +        Muxed =3D bindings::IORESOURCE_MUXED,
+> +
+> +        /// Resource is exclusive.
 
-15 devices are then not resumed: the root ports, the NVMe controller,
-the network card and the xHCI controller behind them, and the USB and
-SCSI devices below that. With deferred_probe_timeout=1, which makes the
-timer expire before the suspend, all of them are. Afterwards the NVMe
-driver has no interrupts requested, reads from the NVMe and USB disks
-hang, the network card does not answer, and a power-off hangs in the
-shutdown of the NVMe controller. With this patch all 15 are resumed and
-work.
-
-I found this with hibernation, in out-of-tree work for PowerNV: there
-the timer expired between the restore of the image and
-dpm_resume_noirq(), and 53 of the 378 devices on dpm_noirq_list were
-gone from it.
-
-Stop processing the list while probing is blocked. The devices stay on
-deferred_probe_active_list, and device_unblock_probing() triggers the
-work again once the transition is over. device_block_probing() waits
-for the work with wait_for_device_probe() after setting
-defer_all_probes, which is what really_probe() already relies on when
-it tests the flag.
-
-If the timer expires during a transition, the "deferred probe pending"
-warnings are no longer printed at all: the timer work moves every
-deferred device to the active list before it prints them, they now stay
-there until the transition is over, and the timer does not run again.
-The rest of that work, fw_devlink_drivers_done() and
-fw_devlink_probing_done(), still runs in the middle of the transition
-as before. Keeping that work out of a transition altogether would be a
-separate change.
-
-device_link_add() and device_move() can reorder dpm_list too. They are
-not reached from a blocked probe and are not changed here.
-
-The reordering was added by the commit below. The flag tested here came
-later, with commit 013c074f8642 ("PM / sleep: prohibit devices probing
-during suspend/hibernation").
-
-Fixes: 8153584e3fdf ("driver core: Move deferred devices to the end of dpm_list before probing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Trung Lê <8@tle.id.au>
----
- drivers/base/dd.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 52123251965d..868fb663a997 100644
---- a/drivers/base/dd.c
-+++ b/drivers/base/dd.c
-@@ -98,6 +98,18 @@ static void deferred_probe_work_func(struct work_struct *work)
- 	 */
- 	mutex_lock(&deferred_probe_mutex);
- 	while (!list_empty(&deferred_probe_active_list)) {
-+		/*
-+		 * While probing is blocked for a system sleep transition, a
-+		 * probe would only be deferred again, and moving the device to
-+		 * the end of dpm_list would take it, its children and its
-+		 * consumers off the list the PM core has them on at that
-+		 * point, so that they would not be resumed. Leave the devices
-+		 * on the active list: device_unblock_probing() triggers this
-+		 * work again.
-+		 */
-+		if (defer_all_probes)
-+			break;
-+
- 		private = list_first_entry(&deferred_probe_active_list,
- 					typeof(*dev->p), deferred_probe);
- 		dev = private->device;
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.56.1
-
+Let's copy the C comment verbatim ("Userland may not map this
+resource"), because the comment for `request_region` says "Exclusive
+access will be given" so this is quite ambiguous.
