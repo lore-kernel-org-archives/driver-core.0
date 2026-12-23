@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798035329;
-	b=1l7fA96DO/gVC0LBjySDxTzWnG7lJblix5aLiCFTqATV4r07xbKjnbpCoP+tAVx0VOS8
-	 YdSUwWII3tT96Z4ESn2iIKUlLf9QdgUYg1kHy7N1SvB/QUHIPTE59VLGYipijjg3z0xls
-	 X/kvIas878oK7HhWa+CAkzaYdYga1EsqSWkN98ppOQTk4LK2Dowyl1byg6Stloso7srv7
-	 Q5ohSTNXT5S0U1JPmGGgpZOgMc4kAlWb6bQpel/npQjiPrunnACUUR8qQEkjYi7+kP/3v
-	 9xXpDA0ZEY6IypwfvQqi2Ddc1SOv2MXyNbNImHf8M0cSC8FzMNv2NUgowrSg8fdGUtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035329;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7ZdJABjt+JMNGgTOPmMOfrV6a1YBrRW2XKHt9CefmaE=;
-	b=C6qTPE2N5r4KSgH7XtEGIO8cEv66iiNMy1VDSIPMC5SyFtYwKPqk9NYngTttFBsVIrNf
-	 K/l4Mvkq8teryOwWb/50u7UOzEA+W4stU2xQ79c/XtZv5E4wnyA6mbqzQUOUsPF0oOsun
-	 iT24x0ECF8zuGAYcVyHvRJIxcRhZsXZTPx+TubU6hANZ3/ZXkD1bzJ28BZMJaDx0gdNQc
-	 a4uj5oTCxDGrJrce3biuTS1YU+yTxcNXQ6MIG46vvTxGcwYnzlt4Y5rppEzR4Mg73wtfN
-	 xJ6dzdbHCm6WYb3UKC1I4Wp8Zl3Z7fGBXQ4ia4uOQibosp1B+LvLW8XUGs6BtisTGrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kiouwy7g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.12
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013012.outbound.protection.outlook.com [40.107.201.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8DB606A336
-	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 14:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8DB606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798035518;
+	b=GFHzh8Ka0BJRmGg2KfUIah1D2PF3j+8uxL/A8p2bTzmWreOaPp7xGyL6dalVN2QPZIYC
+	 FKP+GbT1F1ag8iB+ybYSBw6FjJ49sJmrITyEB60wtLRuDjvY3w78fyS6jrUmoha9UHVbq
+	 MpF8r5KVRUiK/lnFBEpV8hfTfhZ5kTvSL3fd5qrxcEp/wV7fzlpfMGeTm28uWC3iW27iq
+	 61L3+J56jMYNYkJGwFmCL5P7F8jZ+bghbhC8L5iqGNheR2acPMR9c5ZwAM6Or0aOi/T+U
+	 776c8E5aAMNj8Zbdw2tzcwSO1YvF0NHFxKTrxltU8spxABMjnQTqP/ZsM56NwbU7ntQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035518;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2j+AA4tq6e52OoE72VRv2Ym1XQySi0iB74NKcUVB51s=;
+	b=s0Z7ID07iYUYLokGW6XJl4Zf9+xFP4f76ybdbwqxN2LFfR3x4LaRIIxbQTjAck6wt1zi
+	 qHajgRuwt2EyHlpMdZjB7zIqzU3mp2qQ8j8xyvvnQVrpLsleaWWEiZ9dW9SKqNivott2M
+	 f/mz0H6gqgLitYje8Na9xJd7GHCViZL7Tlf/1lmbupa/vb6m+2xknXLK6JBFHU7oDnkQQ
+	 P5Px3x/gqGh2U/iOxuuAt7OMh8M9FHOZSWAR+6rOXa1uBrzD7zhHm21meXDpoN+YO1t/0
+	 ohG+eG9lCPB74VOrVsC9CVbQ12lZdWluuG43DzUWZzeCTSeqTM8BXLdj1VmAPnLjThw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BACF9606A333
+	for <driver-core@lists.linux.dev>; Wed, 23 Dec 2026 14:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BACF9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kiouwy7g
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U8i2jHQDRRcYXbiumfTnJFHPWkpp38BvTcuul6x4BKMOkpf/Gb7prhw205S5KiFhlgavEJr+YagSYEqY4fXa3b8wJfczgQWJWiJUEMZuadXEuRXaSFNchAeCvwnIhMeMuLueA5/hGHZKFsYTq++AvxeM2rHOdn5CXcX9y8nbg04W6Ki2utrGwok8vTpOQkG5mjGCcbaU6YJqibcp9H5AcmlhKmuGObWA3lICXf+r2/spMUtzaaIIBQfX8PB9LK15dyC+3zMERrrVnGB1pFtWJHpq7RL/rh7N71ZThM0WInwPpvmWy6VrRr9ARe3NNfMBGXVyC9ZGwFV0oHZdV2X6KQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7ZdJABjt+JMNGgTOPmMOfrV6a1YBrRW2XKHt9CefmaE=;
- b=ewpKaFJBEk64iEwrlMbWnNaqjRAanaku85U8fvYPF09dqCPOpW0DgOtkUBq2QkjnpY0BYXH0DszO4jhUDpAUT5R2ZH/05ZYfS7kSR14wc+zVy5nAp4oGzghN6+dwGjHemNjEgWEWuwVuKYS0T1kZq7strtR1EIFfDJ5oqMTxs1HYjzWcq9qFqIheghuQZpJt+E/Csk/rqBDamkHyMM9jW1fYuBmoSbzISSZFV/umOBKK1SwhHZDPFvOzQu+dE1OZ4hNv0pr9nAbduTKyVcGmpH9zqzwrALTh29KngHTxaYhbxYbJlAzdwfKhI6CEfrn1HydLfB0DvVkioDq4Zdvhhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7ZdJABjt+JMNGgTOPmMOfrV6a1YBrRW2XKHt9CefmaE=;
- b=kiouwy7g687X0ujeU6wK7F4q7clZPhJ6ba/2z91Am0s7S5lZq2szam7+ghtlFgBlo35JovCKKNKkZY87wXziiQ42h5x1F8I5FctsmBnl6uXYy2Uwx1tpf2DlAXqNLh/j9LzMs5L4NAedrbWOCtMF7nVKEpBKT3fgBxJJKBdDnm4v+Y8ZXG5YepCyI/36WteGP/nvRrgGgHRv1gyIz310EI34CYXn/nh0RyPaqs/GpaKZ8q2b55LwbGNkQGfEtpsei5Mkcg3xws2FbtpDHQ1SnQiryJ6RJGYOxmsdN5cpSoMGSqGZ+Sb+PdC0251goIwqXmowru7rnSfzn+M4P1FJ0A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CY8PR12MB7588.namprd12.prod.outlook.com (2603:10b6:930:9b::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 14:15:22 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 14:15:21 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 23:15:17 +0900
-Message-Id: <DNS6BPPJAF85.271YGMPLB06BS@nvidia.com>
-Cc: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>,
- <dakr@kernel.org>, <rust-for-linux@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <stable@vger.kernel.org>,
- <abdiel.janulgue@gmail.com>, <daniel.almeida@collabora.com>,
- <robin.murphy@arm.com>, <a.hindborg@kernel.org>, <ojeda@kernel.org>,
- <boqun@kernel.org>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <tamird@kernel.org>, <work@onurozkan.dev>, <lyude.paul@maintainer.cc>
-Subject: Re: [PATCH v2] rust: dma: remove DataDirection::None
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Vishal Moola (Fractile)" <vishal.moola@gmail.com>
-References: <20261222160254.2340035-1-georgeandrout13@gmail.com>
- <ayvMbA37ppH-llJz@C422HJQPQG-Fractile>
-In-Reply-To: <ayvMbA37ppH-llJz@C422HJQPQG-Fractile>
-X-ClientProxiedBy: TPYP295CA0049.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:8::13) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCE911477;
+	Wed, 23 Dec 2026 06:18:32 -0800 (PST)
+Received: from [10.57.4.8] (unknown [10.57.4.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE0533FA21;
+	Wed, 23 Dec 2026 06:18:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798035515; bh=itUBqKrysKeEVw3f65U8qD2JRUSTP9PRxQqZ9rniN+g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=crZWbH6q58cjYweKgQJyjuYydI5GGHrH7yU4HC1xo84KSXtD2Hkzwp44FZfx+2yDH
+	 duRl7UqRGNslUaHK3oxlVOjtyolbvELgc2pXA1xm95YfBbWbjaq6y0EKHtQgh4AK7X
+	 jv21Hq7YzU4WDl1fJBifTuuslnnTKHbVg/roxFAg=
+Message-ID: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
+Date: Wed, 23 Dec 2026 14:18:29 +0000
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -102,125 +53,118 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CY8PR12MB7588:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3df6ea81-a827-46c3-d83c-08df60ff2e01
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|4143699003|56012099006|6133799003|22082099003|18002099003|261021123027099003|261026140227099003|261028144727099003|261022105027099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Hzk9i2Pta+H01BHIuTn1vq3IT0fyo8ni0o/j5ev10pyc6kUsiVQ6s458zYQqO67WDTZJj8OuO+7q2NMPmroH2y1yi99kkhMRMb4pGtaBbjxjXMj0eoffbaxaS2BvfXYBH1iTShfyf0BA73a478gGbQ6aAMTqnlviyY8MoBMWAXSmi/2VBU2Acxc+q5MnJw45j5hImUN6KOz9SCbk56ljMPFvsuRfn8BE7dg6q80RnO4nTyaRKyaz71SHZs75CE3XMIJhOsk2xuj3yHNEIaDnNc9YRRYuMTC+zbXmF+w6b+O6+PlbPfE5xB880mapyFQB7ta58C7SdjdZ+Df/3uMBZN0qadWk5vXdjIYV1OWYpmmSVApV241UXPxg16g9aDOLH5yVv+GTNIkgDTpIUGWxlZWxC758Lll9N8n7+06rc03YJkRcbZekI5PVtLh9OjUJMmXvGdx0fVfjCoLCgCaWL83AB/tcD+cNFAvLUjFRzFhjiH20Nkxe0Pom/cCCiO//G1a7t0TJgvGv23TzBZueE2D2zCfQfG1MLO0thojihEhRtOoRmAQCx2hVUM2aHOYp4saSXfMtUUP2l5/rrMZbD25T/d8SUEb/neGMfFgiEbGzTV3l27oYo8REeiS8Q1nCt3s9POaZ0N6GL64uAZGYOWVM1Y+SL0xpRqJbafNizq8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(6133799003)(22082099003)(18002099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cjVDcTBWK0N0b0IvM3NMK2NudFZUQ0EvaXlWZU1PbmRGVU9DalRUVVJNLzZL?=
- =?utf-8?B?aVBBcERtVzFraHdjQS9FYmtBTUxwdWZETXBPUTVUazRsWjVmTll1eElxR2lp?=
- =?utf-8?B?TktBeWFzV0dTeDAxeXpCRk90cVZuYkVLT2p3Z1VPTkNrZy9SZFdrU2hwQ2lK?=
- =?utf-8?B?RXMwMHBHNnphMlhrcVdINlFJOGpyTGczU0dvdmxUWVlSV2RmcUlrU1NIMUNR?=
- =?utf-8?B?UTZ4TlBueWlFRnpIYWVCTFBHekVnS1krYXpGMkZiSFg3ZlM2M0EwWlExQXhG?=
- =?utf-8?B?YmhmZS9HT3hyN2J0Y1NuWU1YQWFxRDZ4ZE1KTmphSW1NazBzREhFVzBTczVo?=
- =?utf-8?B?YnJ1K3BzL2E4OVRVUDRNU0pXc0czUmRaZWgzOFhWenBiT2F6bEtobVpnQ1R1?=
- =?utf-8?B?WmFpVnhZaHFFMW1rNkdWQVREd0FtbmkrTGttWThtdVErbFFzcDkvOU83K0tT?=
- =?utf-8?B?WFdNTjhsd0h3dWhMTWpOcEp5RFhaV2Y4bGowSGczM1IvVi9pbllqSXNKeGlI?=
- =?utf-8?B?VklwQlJ4U0JkYUJnTWpEUjU1bHJUaXg3YWdYRUoydGlQZGxSVU05RlExZFRm?=
- =?utf-8?B?MkM4TXYzQ1Y2ejllVUU2Z2pvdU9MTFhPQjhmc1RrZkpXQ21aeG5wOTZWMU5n?=
- =?utf-8?B?YkNQaWVraVM2VE1KakhzdWY2Nmx4ZTh2M0ZHN2w3L3RlSElMQXRZVTJwaXEy?=
- =?utf-8?B?OWxDWXE2aS9OWjVzaGU1VXZNWklzZEtabWpGbC9DSWNBNFZJNElYcXNnQUdy?=
- =?utf-8?B?V3RFektGeUxyblZXUUY2NGZXalpVMG1WQUJaSHd0WTNxSnZKS0dLMUQrdEEx?=
- =?utf-8?B?b3daU3M4dTZZcFMzeVc0M05QMS9zK2x2b1RjMlpmQWxBaFNIVGlScTJTcTE1?=
- =?utf-8?B?eUlIWks0WE8xaC8zSW9sMEdXQmUyQzlFV3NrOHMrWFZxamY2NWYvTkEvUGFn?=
- =?utf-8?B?d01zZ2haQjV4WitrTVUzaFlRYWZRc0RVUUlOMTNPY0hrYVJ1N2Z0eHhpZk1j?=
- =?utf-8?B?MVBMaWNQamVEWXZEUkwzQnJFcitKRmFTT1RyQ29TKzlJaDR4TXY0ZVJkbnY5?=
- =?utf-8?B?Uk1Oc3dMQTlGNE9KZVByVFpycnAzYjY4VE9uTG83RE9RWkNCZGNTODZSOHA2?=
- =?utf-8?B?WGpPeVphZmQwSldxMzF0N3M0c21XWHc4cElNUnlpWEZhRzFzZWFlL0FuS3lt?=
- =?utf-8?B?MW5sR0puaE5aQzJ6N0tlQnoxYy84eWNZb1lWak54L0lSWTJIeE1QRVJoTjBJ?=
- =?utf-8?B?NnV1cDBmMmg3aWdoZlcrSzVnSVJZdFdlOEtYd3dQd0s1QzMwTGlKSElwcmhK?=
- =?utf-8?B?MlV1bmx0Q3ZuUC9Yb1h6emtGU0Y4Wk96MURDQVJIa2c4czV3clZQZ3pTcitX?=
- =?utf-8?B?NlBxN29aa3NJenEyS3ViM0x0dVQwYlhIUlVkZ0UyNG1XL2xCQlhBcmJ2U29n?=
- =?utf-8?B?Tmp5RGQ0N0JDOXhrR3ZOTmlyNlc2V2pmQWFPamlqZEtJcEN3RUZSRnBiZm84?=
- =?utf-8?B?SXJaSTQ5SEVFWHRDRWhOVkIvVTNoZlVLZjBoVm53THJNVVhHYlk2YUhNRitr?=
- =?utf-8?B?ck0vRm5hVy90YkpRT3JpM3EvcGNDQ3ZleldTRDRveG9FSkQvakdMUEM2T2lH?=
- =?utf-8?B?bVlhcnB1eXVXSEdRYkVheFF1anFUZCthR01BbzJXRlJsWlhIY0VzeTdBZ1VL?=
- =?utf-8?B?bWlJR2VxV2FSOGVwUXN4ZnQzRTU1UUp5UHJtVjdZeFJsWnY5R3VYK3o5RHJ2?=
- =?utf-8?B?MnF4Z3g3R2dudGczOSt1elQrZ25wamRQcnh6eGU3V3NCQmJrSFM0eHZvdi9Y?=
- =?utf-8?B?Y251Q1dSdm5FSEo3OVdZVDZpSkYrbkM4Qmk0UDZkUzk5dmRjclpiWFhlVkd2?=
- =?utf-8?B?VWJqQmpJN0xmb2tGMjhGTS81U0EvUGw5dkFOeEhHR2oxYTN5cUhEOFRiSWRa?=
- =?utf-8?B?YVBWTzRmajV5Y2hVWXZKa2pqSU9nZGVBelN2OGxyVDlscG1MUngvWVRQbS9M?=
- =?utf-8?B?bmZ2d2ZvLzVXUGludlB6Rjg3bHBqVGZtRk9jSENTZlU0ay9OU2p4ODRZQnU0?=
- =?utf-8?B?KzJ0VkVhRnJaQVp6bWE3ek4wZE15T3NSZ1V4N1h2eVlnVUZvSExZSzZuVUc5?=
- =?utf-8?B?dzlKLzdCNlZBKzVrZWpYekRCRmNuS1QrV1dIeGdNaWM0VTVFTmMrWU9UQnpU?=
- =?utf-8?B?NVdkYzdoVzB6bWhmbFFSQm9vL3pGSFBZNXF4c3FWMHJFQXN3TitKbDlWN1lz?=
- =?utf-8?B?b3lQclkveG5XRHJTdFhhcmd4WjFLYzU2dW9KZG1tUXRZVmNSWWhjemplSzd1?=
- =?utf-8?B?RTc5USt1ajYwT0JLclUvcXJZb2xTUGw5Y1FWNkNWZStKc0tabldMZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3df6ea81-a827-46c3-d83c-08df60ff2e01
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 14:15:21.8168
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rvVoL8+jjcuE875Ec/CwbhorpaSm+gvdQvvl2Hdj19Yxz8T0vQYZvEMTOxzFcxQkzLKVnw7wTD/ngO6ic4VU4Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7588
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
+ freq on boost disable
+To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+ Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
+ <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 23, 2026 at 10:28 PM JST, Vishal Moola (Fractile) wrote:
-> On Tue, Dec 22, 2026 at 11:02:54AM -0500, Georgios Androutsopoulos wrote:
->> DMA_NONE is intended for debugging purposes and is not a valid
->> direction for DMA mapping or synchronization operations. Passing it
->> to these operations triggers a BUG_ON().
->>=20
->> Remove DataDirection::None to prevent this at compile time. Users
->> requiring a placeholder can use Option<DataDirection> instead.
->>=20
->> Fixes: 05aa6fb1c21d ("rust: scatterlist: Add abstraction for sg_table")
->> Cc: stable@vger.kernel.org
->> Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
->> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
->> ---
->> Changes in v2:
->> - Remove DataDirection::None instead of rejecting it at runtime,
->>   following feedback from Alexandre Courbot.
->> - Link to v1: https://lore.kernel.org/r/20261219194138.1281692-1-georgea=
-ndrout13@gmail.com
->> ---
->>  rust/kernel/dma.rs | 7 -------
->>  1 file changed, 7 deletions(-)
->>=20
->> diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
->> index 580e1c3427bc..19d05f667758 100644
->> --- a/rust/kernel/dma.rs
->> +++ b/rust/kernel/dma.rs
->> @@ -322,12 +322,6 @@ pub enum DataDirection {
->>      /// The device will write data into the buffer for the CPU to read.
->>      /// The cache for the corresponding memory region is invalidated be=
-fore CPU access.
->>      FromDevice =3D Self::const_cast(bindings::dma_data_direction::DMA_F=
-ROM_DEVICE),
->> -
->> -    /// The DMA mapping is not for data transfer.
->> -    ///
->> -    /// This is primarily for debugging purposes. With this direction, =
-the DMA mapping API
->> -    /// will not perform any cache coherency operations.
->> -    None =3D Self::const_cast(bindings::dma_data_direction::DMA_NONE),
->>  }
->
-> Thoughs on leaving a comment in the file explaining why DMA_NONE is left
-> out? The enum's doc says it corresponds to the C enum dma_data_direction,
-> so its not obvious. Maybe something like:
->
->    /// DMA data direction.
->    ///
->    /// Corresponds to the C [`enum dma_data_direction`].
->   +///
->   +/// `DMA_NONE` is omitted. It represents an unset direction, which can=
- be done in
->   +/// Rust using Option<DataDirection>
->    ///
->    /// [`enum dma_data_direction`]: srctree/include/linux/dma-direction.h
+On 12/18/26 12:38, Ananthu C V wrote:
+> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
+> max boost is known") introduced a guard for cpuinfo max updates to only
+> increase, to preserve driver-set values above the freq table maximum.
+> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
+> init") dropped the 'policy->max = max_freq' assignment from
+> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
+> path for cpuinfo max and consequently policy max to be updated, causing
+> both values to be stuck at boost frequency even when boost is disabled.
+> 
+> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
+> use it when changing the software boost state. This allows
+> cpuinfo.max_freq to decrease to the highest non-boost table frequency
+> when boost is disabled. Keep the existing guard during frequency table
+> validation to preserve driver-provided maximum frequencies.
+> 
+> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
 
-Not needed IMHO. `DMA_NONE` is C band-aid, that is not needed is Rust,
-and thus not worth a mention.
+AFAICS the stale QoS request should already make this
+Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+
+(Testing this with boost disabled after enabling it, policy->max
+falls to 3916800 kHz but the request stays at 4185600 kHz.)
+
+> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
+> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> ---
+>  drivers/cpufreq/cpufreq.c    | 2 +-
+>  drivers/cpufreq/freq_table.c | 6 +++---
+>  include/linux/cpufreq.h      | 2 +-
+>  3 files changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 48b2ccaa8c0b..994888e16708 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
+>  	if (!policy->freq_table)
+>  		return -ENXIO;
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
+>  	if (ret)
+>  		pr_err("%s: Policy frequency update failed\n", __func__);
+>  
+> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
+> index ea994647abc8..2650fa98c263 100644
+> --- a/drivers/cpufreq/freq_table.c
+> +++ b/drivers/cpufreq/freq_table.c
+> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
+>  	return false;
+>  }
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
+>  {
+>  	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
+>  	unsigned int min_freq = ~0;
+> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+>  	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
+>  	 * it as is.
+>  	 */
+> -	if (policy->cpuinfo.max_freq < max_freq)
+> +	if (forced || policy->cpuinfo.max_freq < max_freq)
+>  		policy->cpuinfo.max_freq = max_freq;
+>  
+>  	if (min_freq == ~0)
+> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+>  		return 0;
+>  	}
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> index be1eaa43aeb0..17beab6eac69 100644
+> --- a/include/linux/cpufreq.h
+> +++ b/include/linux/cpufreq.h
+> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
+>  		else
+>  
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
+>  
+>  int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
+>  
+> 
+
