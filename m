@@ -1,49 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115000;
-	b=Sv2KYcshqxjx/0vCADpLuDnHI2Ky2bd7qj+btTq6QEs8XbdXRh9Fz1EFKuBFVuXX8a/Y
-	 YLXNqPIrg7LpjQ4/7PK1BBBLLUOieS7ZeXDKDAQLtkVEsBOAR8rjrkpqbw/wiCDLu7He7
-	 vHRkmjUz02MzRSv/AykyEeXohH8xg7HCvP36rj9WppXzOAwYYWWJiSSiyY9gtzVEQSEbt
-	 nj0MGloCmGCbYwbsJFB1x24+ojnlNNuBr1SaLz3V1oYDsejg6Hw0Ok0Y5r0B5bsi++I4O
-	 C3n2dpuNItkiUchY8r31VDOUBuxZWpagydRZtvtZ8znwR4ziEkFQalkK+2nM+XkeRxQ==
+	t=1798116548;
+	b=lP9srRcQdjptHwuuFMbAhqQ9HBdEYuuQSYa+MlLAAXfOar1TF4LwewVWd++ZYmdH6pRP
+	 rQrjkDg/9YKIJR3MvPiDASyQdx6GVEPcrGiq64EHSFKeVxgs3pLdhW5lMDTkVfb/g0Qwr
+	 aG6fO7JRNny/irVaQ21cqyRVNUVGE8ebMLoslG2BE7AUvEO+IDyGDzGOXwTAWq+k57HXM
+	 BwHi36aZS4LUVhDlUf43H3qG/dz4mFSZ0zM6tox/VrDC6uOUwT4KVn+8pmmOPm0siOCOF
+	 hxSHcimDEy/5F/g5cDxk+iyDaPuFCd3cUOVHt+joqBIc4n1QR1109lh0iRhhwWtqlEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115000;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cU+FJcZ5aXfrq47XDW7pGPHf4235lytGZ/dx7u8/UsQ=;
-	b=PGp9qcOh4MIuLXiwEmBbskggV0hjNbjGQ9MjnbG993qCZzwcXaLUyi3oHUurYVoWnjqU
-	 ip4BBVpq/sz1dTAXBYq3EAioXjYxuR6Quoz7JEUI9x2eHoKu24InILmcZK0trD+KRK4QJ
-	 brlbqVawcmGlTtOm+iQoirjypVbpTsRcqXqgtPZix/n/EQeASEhDuw7I2JPcIZZDs1Wpr
-	 aLxZUP44iU2lGGC0PMfIShVIG7q4KOLK4uQiHJDwYjSPhbRP+wH8lDRF74eIpCKXfdene
-	 /yCZrNd9B9G8u0QRBMdpMlMO+FTNZNyi+ma8TFkWDK6+yRSKgjEJ7Edv0/aMYRzfuVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116548;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=+i1TZt7EfInWinhokM1n9o+rgxTZxLAKr8fgD7UGKro=;
+	b=cTliD6N0wI5e5ESSqU6aLVctM/V5g5z33HiQjRWkUyX48CHUtLALH37mB9EOc5vI5daX
+	 sM3iR3oAfMqWnyLyuydwo7s36c25IbsBaoWUe27h2hkAkc3SMsbFLWNat+K/AiL7oJzbE
+	 PD2HZuDVDA7WiEhKj0RZWBYCIATwefImLtu9RSRb97oUFYrXNzIwn/Z/eALgO/JKaE42k
+	 BNdrtqYBrK5B9+1zJR27SjVJaf1NlPRbFn+VkhusiWhXjZiFjjdmLkLqWWtrmrGkJMcAg
+	 LpCcsGUiObN+ZIJk1PuvTz5waVRZgL/6LdfPuJwsUaJ4FtMf/awRQJKvFgN5Lp2JQgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qORx+aqf;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2315606A31F
-	for <driver-core@lists.linux.dev>; Thu, 24 Dec 2026 12:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2315606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUbpNS78;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0997606A31A;
+	Thu, 24 Dec 2026 12:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qORx+aqf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 581321476;
-	Thu, 24 Dec 2026 04:23:16 -0800 (PST)
-Received: from [10.57.1.142] (unknown [10.57.1.142])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0C2663F85F;
-	Thu, 24 Dec 2026 04:23:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798114999; bh=wb1IjclrcKIadhXwlaMpiZnE+pXGxTVI3cbbFfbO5iQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=qORx+aqfRxvr8cd8Aux3oEu9Z+/wHp0e1HlVLE25B+evroNARVd+jkJRViq8Qt6DR
-	 wqQvjv4XVMaUCfDp6UHpq+EU34uyAiFxFj6+hjNBuBsNogAYGDorh90mF5/ouw1B6G
-	 jL4Xvd2WWVK8wgOVAjKcdMzmt6pp2govyGfqsAqg=
-Message-ID: <691adfc7-8ef2-43a3-bdd5-faae826f6aa6@arm.com>
-Date: Thu, 24 Dec 2026 12:23:12 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUbpNS78
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6901F000D9;
+	Thu, 24 Dec 2026 12:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798116548;
+	bh=+i1TZt7EfInWinhokM1n9o+rgxTZxLAKr8fgD7UGKro=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=XUbpNS78bHr88XLZueYGlnGf/PnQ+NRICMQD9jUB6gHOkxgxMpzSGCTNbo1e803vA
+	 kHmjUiponDMndZPJfNCLdqeJXXYkc3ac+d5sLqpPHDNbQ0ZPWyJmTG5qbm4cEl4Ptj
+	 XTwa6r8HtmNgVYLhwCfN/cEst7vV4cYM+eGPWh4Yaqd0Y3z+lOWoZVeHfra48MZzT2
+	 M8CEq+i9pplRUar9qjWOW+oCVEKhErMNeddxCYaF+KFAI5wPa5/jExkkqS5dyHkL9y
+	 zZOchiRCxkms3UwkYv7Bp439VUYiMJoZDwpjfmwaPDAPlnmkyMIDKBD5rdp0YUOfD/
+	 9tWghrsMqSlfQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 023D73C5139D;
+	Thu, 24 Dec 2026 12:49:05 +0000 (GMT)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -53,125 +52,45 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
- normalization
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
- <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/2] component: release match data on add failure
+From: Mark Brown <broonie@kernel.org>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org, 
+ Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, dri-devel@lists.freedesktop.org, 
+ driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261206024833.37825-2-zhiqizhangg@gmail.com>
+References: <20261206024833.37825-1-zhiqizhangg@gmail.com>
+ <20261206024833.37825-2-zhiqizhangg@gmail.com>
+Date: Thu, 24 Dec 2026 12:49:00 +0000
+Message-Id: <179811654063.962067.7740418254421464829.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=610; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=A3uWtRx/DH1D/UQYGpc5Rw2cry9Pbw6EmbDSvAhsvv4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1Rfb6FkwJnXm26+gfDecQ4Z2RzxK+t3ZG5c3eUz55R
+ ekhQYFJHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiI+TtGhlYGu1k8EiutAsWu
+ +6/4mGExca7u1s05q0WuqHtur1Z6do+R4eXcee8Pbp9rVxO7q+hxw8+jbt/nL95y9luB4NLfSXM
+ iFnMDAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 12/24/26 09:03, Ananthu C V wrote:
-> On DT systems, CPU capacities are normalized again once all cpufreq
-> policies have supplied their frequency references. Policies initialized
-> before this final normalization have already computed their cpufreq
-> pressure using the previous CPU capacities. Normalizing the capacities
-> does not refresh that pressure, so the scheduler can continue to see a
-> capacity reduction calculated with stale values until policy limits are
-> updated.
-> 
-> This matters when a policy's maximum frequency is below its frequency
-> reference, for example when the reference includes boost frequencies but
-> boost is disabled. The resulting nonzero pressure depends on the CPU
-> capacity and must be recomputed after normalization.
-> 
-> Update cpufreq pressure for all active CPUs after CPU capacity
-> normalization so that it reflects the final normalized capacities.
-> 
-> Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-> ---
->  drivers/base/arch_topology.c |  7 +++++++
->  drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
->  include/linux/cpufreq.h      |  1 +
->  3 files changed, 32 insertions(+)
-> 
-> diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-> index dd5bd1b73c43..d88f00943ebd 100644
-> --- a/drivers/base/arch_topology.c
-> +++ b/drivers/base/arch_topology.c
-> @@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
->  	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
->  					 CPUFREQ_POLICY_NOTIFIER);
->  	free_cpumask_var(cpus_to_visit);
-> +
-> +	/*
-> +	 * The cpufreq pressure of all policies but the last one has been
-> +	 * computed before topology_normalize_cpu_scale(), so update it now
-> +	 * that cpu_scale is final.
-> +	 */
-> +	cpufreq_refresh_pressure_all();
->  }
->  
->  #else
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 994888e16708..fd565b7b8fef 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
->  		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
->  }
->  
-> +/**
-> + * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
-> + *
-> + * To be called when arch_scale_cpu_capacity() has changed while the limits of
-> + * the policies have not.
-> + */
-> +void cpufreq_refresh_pressure_all(void)
-> +{
-> +	unsigned int cpu;
-> +
-> +	for_each_possible_cpu(cpu) {
-> +		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
-> +			cpufreq_cpu_get(cpu);
-> +
-> +		if (!policy)
-> +			continue;
-> +
-> +		guard(cpufreq_policy_write)(policy);
-> +
-> +		if (!policy_is_inactive(policy))
-> +			cpufreq_update_pressure(policy);
+> component_match_add_release() transfers ownership of compare_data to the
+> component core so the release callback can drop it when the match list is
+> destroyed.
 
-Nit:
-Doing this more than once for the same policy is redundant, right?
+> Release the compare data on add failure and make
+> component_master_add_with_match() return the stored error when it receives
+> an ERR_PTR match list.
 
-> +	}
-> +}
-> +
->  /**
->   * cpufreq_set_policy - Modify cpufreq policy parameters.
->   * @policy: Policy object to modify.
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index 67629bcab646..62b446daaa3d 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
->  void refresh_frequency_limits(struct cpufreq_policy *policy);
->  void cpufreq_update_policy(unsigned int cpu);
->  void cpufreq_update_limits(unsigned int cpu);
-> +void cpufreq_refresh_pressure_all(void);
->  bool have_governor_per_policy(void);
->  bool cpufreq_supports_freq_invariance(void);
->  struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
-> 
+It loos like people working on a bunch of the existing drivers (pm4125,
+wcd937x and wcd939x at least) noticed this issue already and added
+handling in the drivers.  If we add this without updating them then
+we'll cause double poots there.
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+-- 
+Mark Brown <broonie@kernel.org>
