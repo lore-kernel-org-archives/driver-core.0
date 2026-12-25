@@ -1,77 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197979;
-	b=ctbz4gUKFM0Hvycz9n9g6cs9wDE0ABUzBle4lMu5CGLgpvRaMhG8eUZzKp8Jg5qztJGB
-	 eZrPdJCcbuNuW4wtKiqnj+dnK5py9Ai5J2zgF75SLvk/CHNNfIbMQL7slszWDELEznKRX
-	 d4vZSiOnmPBnb4ponNyf/PPYm0Sw+/JPrxlPQiQIgICmO85xVS83X41Wgb6xU6rkPIaz+
-	 CUWblWymfq1fJYfKmg9/cIyUm6crJY0cZY6BF8PoSLD1R0fNDwIgrezeilE1q3RqkMN+V
-	 yxyIHQ7lyANZo3jNg4af8gpN0TeKmh1VmKZ07mdCjz4GVBE0WKurw6xkc6G4H3bwptA==
+	t=1798207492;
+	b=smix9hvElRtMVoqlFe+DebPy+6g/uXZxJwPAoMS2bbywty8ICgPT2ZpSbzfqz3rVtLEs
+	 N+BV7IF+6u/LTXncorvblkbk5/77QWXY22suEL+XEonLsHGgpyT+AP9vxwSa+5VC7YliE
+	 JICs0qPJ2UjT52kBU+eg1EuNaX0tY1W9wudlOMdO7LxBRG+e96PicUSF5sC+FCmJ9oEeG
+	 Cx2PLb3BBcNex3p1mIELWdxsrgluUwfo/LekvCKGrN4UoPJRQ1Q5hQ0uvCfkL5RZDomzc
+	 mvodPJXBaBAu9tVWOoqt8+0/6EhuWQJIqDhxUdtrxEGZ2NITLqISzj6oM9IIjmv2LDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197979;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=nlvJMCg23lkGedsM+H9rCyII72/w//tDKqyRL/Y/fh0=;
-	b=olI5g6gT2mUbFj2HCG5/QXsdMoDcitOuMXqdKjTkfvFr+XQG8qOhhHwsnfdrz+JHesWx
-	 G62UpAldPpXx6o8FGwxAjniyN6pxCwVLplBEln50+7MvDAm+Htz+OJ06C/DuprX3O4jGn
-	 Pityp91AO5SHxjpPNS6D4XC0YI8LZq7PvgNZMpI1b90ERR28n8+t0IhDcG4vK4l0Qs9Dg
-	 M3+7X1yheX6sTaO79hnVg976z0mQeUrEdljE8O4WyPOpOi0Vpfhz1BtjzMX79IHnqQWl/
-	 ArIo4mn3BBcYPPLaJNC9coXg4MGl9FqI+EjuOrTMGpENoNAYSWSFd3oFmk1MUJLjdXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207492;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NU2/pmoOjfIr3nrrCSbHCZ+zny3G/pTLYbiX0CEz2ts=;
+	b=1qFldZ5nbI/uqZHyLfsB+9BJj/W77bBXKc1rM2YJLe7pXYs7wmTI7KxAMo07hZB5UnHf
+	 E8cDVBHwVCOe79chHOOP0oZ3+LM3CwLQHxghKqd5mLXBYeQ2JLGt3MEtQg1mKlHvYrmdl
+	 Wr4x8Nm1mr9pUVWjjkEDq+Uic/zvN/C4nVwLiSTVXtJE1UwabPLCzPKPX60NCCiHiuKvb
+	 UGx2CsnPsBfBRUT9QVGlJf+W6VntGJZM2bh1/iMAwPsnSIUUYGiGnfUXLDcvm+SA4PfOq
+	 mW4APTfFGOdzbDRmGoi6W2lz+akRnzWVate2LuBRs7qZV554HNDleou2aUkHOK/2K1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YHqv7MBb;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jkbnp6jH;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C165C606A31F
-	for <driver-core@lists.linux.dev>; Fri, 25 Dec 2026 11:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C165C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBD1606A31F;
+	Fri, 25 Dec 2026 14:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBD1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=YHqv7MBb
-Received: from epcas1p1.samsung.com (unknown [182.195.41.45])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261225112609epoutp0106001708ed2a1e6f317850168ed6e25d~0e4a6rvc02335523355epoutp01Q
-	for <driver-core@lists.linux.dev>; Fri, 25 Dec 2026 11:26:09 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261225112609epoutp0106001708ed2a1e6f317850168ed6e25d~0e4a6rvc02335523355epoutp01Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798197969;
-	bh=nlvJMCg23lkGedsM+H9rCyII72/w//tDKqyRL/Y/fh0=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=YHqv7MBbVBN0dDSZb4inV3/EdotRgp624GaEeNL3EbmfgtE9vA4LfGPgktLx/c7nZ
-	 WYjqNI8G1MYxeU5cR8eRA8HeugSw4q6WEk2esPSNhpi9tDic98IhB/Hbyu8AsqVE2t
-	 dQijeLvcbl/tohBUgpmgeo32DAtrPjh4Od1LfAtw=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
-	epcas1p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261225112609epcas1p24796fdca6445ee92ffd06066cdfdfc89~0e4aakpI-1915819158epcas1p2y;
-	Fri, 25 Dec 2026 11:26:09 +0000 (GMT)
-Received: from epcas1p2.samsung.com (unknown [182.195.38.115]) by
-	epsnrtp01.localdomain (Postfix) with ESMTP id 4jwk290R4nz6B9m4; Fri, 25 Dec
-	2026 11:26:09 +0000 (GMT)
-Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
-	epcas1p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0~0e4ZgJUpD2442124421epcas1p4f;
-	Fri, 25 Dec 2026 11:26:08 +0000 (GMT)
-Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
-	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261225112608epsmtip2a03101e0ff571560e1eaafb8690cf899~0e4Zckpm71978019780epsmtip23;
-	Fri, 25 Dec 2026 11:26:08 +0000 (GMT)
-From: Sangmoon Kim <sangmoon.kim@samsung.com>
-To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-	johan@kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, hk416.an@samsung.com,
-	soohyung75.lee@samsung.com, sashiko-bot@kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
-Subject: [PATCH v2] driver core: add device_shutdown tracepoints
-Date: Fri, 25 Dec 2026 20:25:38 +0900
-Message-ID: <20261225112601.1718045-1-sangmoon.kim@samsung.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jkbnp6jH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798207491; x=1829743491;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KXOAevzdZh140lO0C9ETYX0/5lqUc/0rPpsLaTMtJl4=;
+  b=jkbnp6jHKJQBnkww3LAcwjNMGj6DzSoGRdvFe/TIPZtrcjNDuSEmIrOT
+   nM9jfHdZrQrGSu7wGypAc0gPgBMXu/1xwx+YqRBog3DaokcUlDjUgyLaE
+   TGyg56uJds4tE5o3MFJeh5HU4CQ/kojOPOrPrr4pbhmDMV8YKa91cvhkW
+   812jLqhmW/yniU2igb8uo9AqzPk3IMSHMZfpwxpjXV8D6SqznolLslZX/
+   zUZB1cdkTVfRQmwKV1VsC7vZUsLzyYW+T3f0hQ2R7Dip2BGHlBxWCWmw/
+   aJnZs75ephy4SUqmmSJ3f5SjjhdVU+fF/2WWKe/2qEiSGZ/0fGt9jSTZU
+   g==;
+X-CSE-ConnectionGUID: jho0VGH1REivYGbv7l4w8w==
+X-CSE-MsgGUID: GdCL5vGrRrOc4X26/1wZ1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="2031299"
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="2031299"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 06:04:50 -0800
+X-CSE-ConnectionGUID: wsVokP3vRY+2OrzDZzcBrg==
+X-CSE-MsgGUID: Z+FnVoIeTgK8OlnIuKG/oQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="11311218"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 25 Dec 2026 06:04:47 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xh5uW-000000002QN-2ML7;
+	Fri, 25 Dec 2026 14:04:44 +0000
+Date: Fri, 25 Dec 2026 15:04:28 +0100
+From: kernel test robot <lkp@intel.com>
+To: Georgios Androutsopoulos <georgeandrout13@gmail.com>, dakr@kernel.org,
+	aliceryhl@google.com, daniel.almeida@collabora.com,
+	ojeda@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, boqun@kernel.org, gary@garyguo.net,
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+	tmgross@umich.edu, tamird@kernel.org, acourbot@nvidia.com,
+	work@onurozkan.dev, driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Subject: Re: [PATCH] rust: io: restrict resource request flags
+Message-ID: <20261225145806.wfCgRymT-lkp@intel.com>
+References: <20261222063310.614883-1-georgeandrout13@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -81,139 +88,83 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 101P
-cpgsPolicy: CPGSC10-712,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0
-References: <CGME20261225112608epcas1p4df039744480a9d8bdc3b8f82d77240f0@epcas1p4.samsung.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222063310.614883-1-georgeandrout13@gmail.com>
 
-Add device_shutdown_start/end tracepoints so that a hang during
-device_shutdown() can be attributed to the device whose shutdown did
-not complete: the last start event without a matching end event
-identifies the device, its driver and its parent.
+Hi Georgios,
 
-The shutdown phase currently has no ftrace coverage: pm_print_times
-and the existing device_pm_callback_start/end events only cover the
-suspend/resume callbacks. These events mirror device_pm_callback_start/end
-and are consumed the same way: live tracing, or post-mortem analysis
-of a persistent ring buffer (reserve_mem / trace_instance) after a
-soft reset.
+kernel test robot noticed the following build errors:
 
-For example, attributing a shutdown hang from a persistent buffer
-after a watchdog reset:
+[auto build test ERROR on driver-core/driver-core-testing]
+[also build test ERROR on driver-core/driver-core-next driver-core/driver-core-linus linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
-  device_shutdown_end:   gpio-keys gpio-14
-  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
+url:    https://github.com/intel-lab-lkp/linux/commits/Georgios-Androutsopoulos/rust-io-restrict-resource-request-flags/20261222-013310
+base:   driver-core/driver-core-testing
+patch link:    https://lore.kernel.org/r/20261222063310.614883-1-georgeandrout13%40gmail.com
+patch subject: [PATCH] rust: io: restrict resource request flags
+config: x86_64-rhel-9.9-rust (https://download.01.org/0day-ci/archive/20261225/20261225145806.wfCgRymT-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225145806.wfCgRymT-lkp@intel.com/reproduce)
 
-Here foo-dev has a start event but no matching end, so the shutdown
-hung there.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225145806.wfCgRymT-lkp@intel.com/
 
-Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
----
-Changes in v2:
-- Move the tracepoints inside the device_lock(dev) critical section
-  so that dev_driver_string() is evaluated under the same lock as the
-  shutdown callback dispatch.
-- Pass the parent pointer that device_shutdown() already pins with
-  get_device() to device_shutdown_start, instead of re-reading
-  dev->parent.
+All errors (new ones prefixed by >>):
 
-Review feedback: https://lore.kernel.org/all/sashiko-outbox-284173@kernel.org/
-v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
+   PATH=/opt/cross/clang-23/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+   INFO PATH=/opt/cross/rustc-1.96.0-bindgen-0.72.1/cargo/bin:/opt/cross/clang-23/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+   /usr/bin/timeout -k 100 12h /usr/bin/make KCFLAGS=\ -fno-crash-diagnostics\ -Wno-error=return-type\ -Wreturn-type\ -funsigned-char\ -Wundef\ -falign-functions=64 W=1 --keep-going LLVM=1 -j32 -C source O=/kbuild/obj/consumer/x86_64-rhel-9.9-rust ARCH=x86_64 SHELL=/bin/bash rustfmtcheck 
+   make: Entering directory '/kbuild/src'
+   make[1]: Entering directory '/kbuild/obj/consumer/x86_64-rhel-9.9-rust'
+>> Diff in rust/kernel/io/resource.rs:108:
+            name: CString,
+            flags: Flags,
+        ) -> Option<Region> {
+   -        let flags = flags.0
+   -            & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+   +        let flags =
+   +            flags.0 & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+    
+            // SAFETY:
+            // - Safe as per the invariant of `Resource`.
+>> Diff in rust/kernel/io/resource.rs:108:
+            name: CString,
+            flags: Flags,
+        ) -> Option<Region> {
+   -        let flags = flags.0
+   -            & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+   +        let flags =
+   +            flags.0 & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+    
+            // SAFETY:
+            // - Safe as per the invariant of `Resource`.
+>> Diff in rust/kernel/io/resource.rs:108:
+            name: CString,
+            flags: Flags,
+        ) -> Option<Region> {
+   -        let flags = flags.0
+   -            & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+   +        let flags =
+   +            flags.0 & (bindings::IORESOURCE_MUXED | bindings::IORESOURCE_EXCLUSIVE) as c_ulong;
+    
+            // SAFETY:
+            // - Safe as per the invariant of `Resource`.
+   make[2]: *** [Makefile:2053: rustfmt] Error 123
+   make[2]: Target 'rustfmtcheck' not remade because of errors.
+   make[1]: Leaving directory '/kbuild/obj/consumer/x86_64-rhel-9.9-rust'
+   make[1]: *** [Makefile:248: __sub-make] Error 2
+   make[1]: Target 'rustfmtcheck' not remade because of errors.
+   make: *** [Makefile:248: __sub-make] Error 2
+   make: Target 'rustfmtcheck' not remade because of errors.
+   make: Leaving directory '/kbuild/src'
 
- drivers/base/core.c          |  6 ++++++
- include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 48 insertions(+)
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d..2cfbfd354 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -33,6 +33,8 @@
- #include <linux/swiotlb.h>
- #include <linux/sysfs.h>
- 
-+#include <trace/events/power.h>
-+
- #include "base.h"
- #include "physical_location.h"
- #include "power/power.h"
-@@ -4912,6 +4914,8 @@ void device_shutdown(void)
- 			device_lock(parent);
- 		device_lock(dev);
- 
-+		trace_device_shutdown_start(dev, parent);
-+
- 		/* Don't allow any more runtime suspends */
- 		pm_runtime_get_noresume(dev);
- 		pm_runtime_barrier(dev);
-@@ -4931,6 +4935,8 @@ void device_shutdown(void)
- 			dev->driver->shutdown(dev);
- 		}
- 
-+		trace_device_shutdown_end(dev);
-+
- 		device_unlock(dev);
- 		if (parent)
- 			device_unlock(parent);
-diff --git a/include/trace/events/power.h b/include/trace/events/power.h
-index 4d17eb307..cc69a7367 100644
---- a/include/trace/events/power.h
-+++ b/include/trace/events/power.h
-@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
- );
- #endif
- 
-+TRACE_EVENT(device_shutdown_start,
-+
-+	TP_PROTO(struct device *dev, struct device *parent),
-+
-+	TP_ARGS(dev, parent),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+		__string(parent, parent ? dev_name(parent) : "none")
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+		__assign_str(parent);
-+	),
-+
-+	TP_printk("%s %s, parent: %s",
-+		__get_str(driver), __get_str(device), __get_str(parent))
-+);
-+
-+TRACE_EVENT(device_shutdown_end,
-+
-+	TP_PROTO(struct device *dev),
-+
-+	TP_ARGS(dev),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+	),
-+
-+	TP_printk("%s %s",
-+		__get_str(driver), __get_str(device))
-+);
-+
- TRACE_EVENT(suspend_resume,
- 
- 	TP_PROTO(const char *action, int val, bool start),
 -- 
-2.55.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
