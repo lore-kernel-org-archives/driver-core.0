@@ -1,112 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273942;
-	b=TApd+PbP+xvLnOr6pxn+V/9RfbYr0L+g7G9FGGO8z7TwQrOqroAx1Wj6OFMog4NRCuK2
-	 xs4/wfczTdEYlzaOW1ydFnpr7lLkqB4306fov+v0tVG0EJH1WKiC+Iq3hhUcEw/pnBvDi
-	 CxrIpedzVAzpZrPlxaAUIHL/4bZ6e/frjAnJfvYu5x0QkqaXU4qMXljxMxilW9bIdUgU2
-	 My8dfZbOKGnOxhAonWyOf81/464N2mafY/PGOt5aXb/lvVqrDvNTDSox0f8c507U0Idft
-	 ob0qG041nToHDiYnrRKO44lXCTfndvtQ/qHKTqkiRG7PbYmFPeGygXPJIUZ6/esTkYQ==
+	t=1798287527;
+	b=i+zlowlv5QSW49UG+X65supuXszGAkxm2MFWJvbmgU2ZyHTTVBa5vkYWDRsx7XaaD+MU
+	 x0ZV3LKjFpoEuGF4g5TLUNDCZtm6s/yTwZd9kFF+VEzKzclGctUlqvaL7O7hD3DW6TDuc
+	 4NdeFfLBuWLKNNLVdUl9qHOj63iDdpnfvNuifCpguaRL9duqGEc7s6q+p31/3JFl9KWZ4
+	 qLWxszI5zVRdanFJvi2WRHuH8gEXl1yiYbNUcTT8tHDVXLhnb6Q8lTAwnEBQZbdYLS9tR
+	 3f75AZ18lSER1vrCwI2u9c5ypPZr3qEhlZBBf9C27S60hfxOZdLQxTLm48Mlg/x9vQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273942;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eLBIcBdDMa9OvEqFdCD5r7Iu74bqpCXvDWW1SWAjKAk=;
-	b=Obygo1bAJDrBJBmDELO/GNPUAvn/N2qI4JpVM84o1x/yUN5T8E5ZVNaGJvg1apdp8HGZ
-	 KTmObX/zGZXFJpdmMjOpVMh4SZGBBUO8mv4JE8+c0/r9s54Au/8oJgoIphZQm8TeR5Zlc
-	 DHDu1+mB4LOF+wHGuDh+DsZ4gsvtnQHXWJUXJ7FochVfpoYWuoaJWIPF9t+WzqvnvFLoA
-	 ehnPF/SNXCaIhuXbz0ZCsSj0XKXs7oA4GKt83qVxhy0cDWYQq2rOzm9yd/UpgFQV3xGe1
-	 R1vpv3yTa3Jb2YCyckFPjg8OCF7W1BVRTZkmQJF/jkG36gIfl8hGyCGrmUjYTUGXz1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287527;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=HYA/brmzV3tz6UcDDxMyt1tKc9dnncrrnHVhBV2djlU=;
+	b=yKcQta9icB1/lW6TmWcK2mai1ejidc4P3yAVCqKqPy7nIBbeccCRjmXG7JO0M/5cPuDg
+	 u6jU+CrlJc30sQGmwGH0pNCscBBgEy+uen9Q+ZbrAJq/CZXTlk5FmGuRwvmVhXnH8B6DV
+	 /IWBg1A1VDd8+Xzgz6bd2vFm68OYc/aANeTR1TGZG4viieZgyB8xP1PUWAIQnxM0/0Hxh
+	 7mVvlfHwRUDc2oUjTyhOjtn1WQFOcUatxkV9lgOSsm+AXVeI74EHJX4LLvRk0lz9tig3e
+	 mdk/XM9dsCxHmxUNOnNmyuuExjN6xVwI1d7HNhBJXz8xHUUAXA5RwY7Dju2miJ6LGOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FupNJrY8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dFwlg3yf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sn8PSFkr;
+	arc=none smtp.remote-ip=203.254.224.33
+Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2717606A31F
-	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 08:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2717606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8F7606A320
+	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 12:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8F7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FupNJrY8;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dFwlg3yf
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ7a5Ri2915660
-	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 08:32:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eLBIcBdDMa9OvEqFdCD5r7Iu74bqpCXvDWW1SWAjKAk=; b=FupNJrY8U2GHdZ1n
-	F5jsilp5iQhWfS8998wzdo7HnWthuIZ9O0dof6YweQzotXS4/q9OKPKqpWulQDjM
-	F4/QgvHsJ0/0JP3rTacZvs9nvdCBZjjXK5yvGevq6SEG4gsuE7vpi0v4o7/vGnfq
-	RgiA8uCdqYHAxPOBhpEv24jV2HJD4rr5YpMKZUh7NhqgGN8lz0YDkjErMHUaKm2C
-	XItDFx2WbWFUfIjsB61HASqPaxQ57+JolIy3Hgxl/JDV+7Cklh/XsCFzCuyI+j7P
-	vHK1mAwrKDkKAfKZb1Nz3i82y3hLE36kUGQ9IUED+YICQ7itfERbu7sAgn3aSkiN
-	WZLHOw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6rjr9by-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 08:32:20 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f2b36c3b16so124646b3a.1
-        for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 00:32:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798273940; x=1798878740; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eLBIcBdDMa9OvEqFdCD5r7Iu74bqpCXvDWW1SWAjKAk=;
-        b=dFwlg3yfHuz2LPyiyB7qAW349JusIi3HHcMvqkfoSpj+xywhNf1qMTsdN7NyCYSJK2
-         qeG8N27wPIWRVjiI/ltI3t9JPHtl41zxz8WW8KOpGatBQHEoj7Q9Pjz7dCUPqTyqqUg7
-         J82nBRp8LMuq1apW94ra3YOpAcv4/PgrSooBbJhs4c54l+mB4rujNd/lyQ5BMCkTSzxb
-         Oh6rRO0snH20mOjFTW23s5Ukev3WhARTyhHuvwJRvIEK++Cz7rDHMLMZ11DAe9ydG0C4
-         QPnBKnsBSE9Fnn2cZNeHwK4ou3QU3HCt0vX1O1lAmD61UM0VM9fNBYIPhzkcO3Pcd4XT
-         gSOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273940; x=1798878740;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eLBIcBdDMa9OvEqFdCD5r7Iu74bqpCXvDWW1SWAjKAk=;
-        b=UmwOSrydvv9TkZV052vz90Z89ADaPBWYBgUWY/Z2h2OVsolfypo6tlqJKwGgU4+tqn
-         NStmuWXC21lKn6HXcc5i6e8DCKfom9mBGdYBouQBBM+r9NeXuFYI7l3WOhdg2jmxyk80
-         pXqaibQgNLE7j70VL3EuNyCh+iUCtCyoah7XpgqCV2t9GZjGnezU5r5F7iJHgVSlHMOa
-         TJRUloCaQzbm4j9Hi/qwNlPBeUZzSQENHXXcDKng3II7CRhXTZA7sOvrwngomW7qhBIe
-         h1uD9oVqUFaAYajjPurmsqhStWkqkFyjcyfCh5zHrFzpfGmtDpRTXT6lP8MgYYkzJZtN
-         ETIA==
-X-Forwarded-Encrypted: i=1; AL+hErG7XF4wqVbdHHaQb/1YZst9jX5uV2s0lNnrficbqbJtk2Tp52uXiHr+sUeRoatyYLtUFUqs0pLpcd5vmA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGRvfR7zOqxS/WtfJq5wFVD40ac2BDCWLIcgcguvyN7Q6cR7rsY
-	AMBPgigbe/ia3rEWEBZW3/tb1QTbbxWL157BrY1gwaIkin8oPWtoJz9vWcFoy0ghdC0inL8GeuS
-	WwiOT19LjytUQGOuThWvDBb7rnhd8qgepdrLdiJlB7ob8qEHC5azZXi5XZJ6kpRDnAw==
-X-Gm-Gg: AZFdTZeONaTrkW/2x8buwgJGqA/3ZFCeLOte9LtsPfg8DJclN995Nq7VfEzIMQ6eZDd
-	fLT61+mxvv5u1gwO0vU4SgnfQ6t/ChFe9ENVITzjeCK6uU7/9dE9G0zk2y3I6OxWC/atdZKDkh+
-	1pYdTXqqSlA4YhW44xJA2TmB9VZsNM/SlJZTyet4he3Z7CeMjpguCs5+zDa6dPIK0rw0/zf8nrV
-	Yk6Jb9akbHBmm7tYE9Kps1nAmXKDLom1+O+gEZde838JKkL+d8g6vadR+vaFk/RV1GrSKrmGvh/
-	g0eaSBiYVSYPYttfmEcx0TyxVGa59rglOdqO01WXx8R4jbZOHrTbXZpSf1/mUFRuYg4wNATMe/Z
-	hmu16O87IXyOG9bJZcjqJhpIj/RwFtav9Jua8xZUv2I3NJouNV/ggV04quLSScRV2/N6x4664Fz
-	WxuKb5U/MvM5tZjVXvPu1NxB3Mk3xpR53S6x7osYVV+5b6A/gbXw3D
-X-Received: by 2002:a17:90b:3f4c:b0:3bb:aa61:3bf7 with SMTP id 98e67ed59e1d1-3bbbb486d31mr10405655a91.19.1798273939970;
-        Sat, 26 Dec 2026 00:32:19 -0800 (PST)
-X-Received: by 2002:a17:90b:3f4c:b0:3bb:aa61:3bf7 with SMTP id 98e67ed59e1d1-3bbbb486d31mr10405619a91.19.1798273939417;
-        Sat, 26 Dec 2026 00:32:19 -0800 (PST)
-Received: from [10.133.33.5] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm30634140a91.14.2026.12.26.00.32.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 00:32:19 -0800 (PST)
-Message-ID: <e620be77-9cd8-42a3-8dbc-10071ca12863@oss.qualcomm.com>
-Date: Sat, 26 Dec 2026 16:32:12 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sn8PSFkr
+Received: from epcas1p4.samsung.com (unknown [182.195.41.48])
+	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261226121836epoutp03565f1de5f276aaba244c52b5f2d8e3aa~0zPf5Pi8z3166631666epoutp03w
+	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 12:18:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261226121836epoutp03565f1de5f276aaba244c52b5f2d8e3aa~0zPf5Pi8z3166631666epoutp03w
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798287516;
+	bh=HYA/brmzV3tz6UcDDxMyt1tKc9dnncrrnHVhBV2djlU=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=sn8PSFkrMCpMgG/kdvmWbsY/ujJhb+Rv1/vywd28pbh76lT6of3IFJsHIBpxm+P8c
+	 jdQfwNcBZ8C05qgLYT77Ej66zSmpWyh+Sx07Cuz8n5fkvEOR3xHxPjPJYvj5MHZLVl
+	 prThrIx/AVJLOOkLalFq6bq3keRS0k9FsJTa4gxY=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas1p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261226121835epcas1p412a0c10d20693a310289fc7e98fefede~0zPemTCgZ1381913819epcas1p4f;
+	Sat, 26 Dec 2026 12:18:35 +0000 (GMT)
+Received: from epcas1p3.samsung.com (unknown [182.195.38.190]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jxM8C0JN2z6B9m5; Sat, 26 Dec
+	2026 12:18:35 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas1p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60~0zPd-L62D3274132741epcas1p3u;
+	Sat, 26 Dec 2026 12:18:34 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261226121834epsmtip1742a399fdb1d034659e69830eccdc5df~0zPd7bkq31967019670epsmtip1Z;
+	Sat, 26 Dec 2026 12:18:34 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, hk416.an@samsung.com,
+	soohyung75.lee@samsung.com, sashiko-bot@kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH v3] driver core: add device_shutdown tracepoints
+Date: Sat, 26 Dec 2026 21:18:02 +0900
+Message-ID: <20261226121806.2713670-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -116,155 +81,140 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] cpufreq: fix policy max not returning to non-boost
- freq on boost disable
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Pierre Gondois <pierre.gondois@arm.com>,
-        Jie Zhan <zhanjie9@hisilicon.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        Oleg Keri <okerixx@gmail.com>,
-        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
- <20261224-schedutil-boost-frequency-handling-v6-1-25e79e59ffb1@oss.qualcomm.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-1-25e79e59ffb1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAzMyBTYWx0ZWRfX9rs7vUcKTaL+
- gopNk6BvsJ9HUv4LGPyH/BaOYdD0brbVVLJ74JAIQsIke/W+gckojx3LjUlHqosysYogH9WYeCO
- 28JOgEWsBv9cUvwY/hs/i1UnWLbWwwU=
-X-Proofpoint-ORIG-GUID: KlhJgYlK552PCzR1sxLPzKMCfw60co_i
-X-Proofpoint-GUID: KlhJgYlK552PCzR1sxLPzKMCfw60co_i
-X-Authority-Analysis: v=2.4 cv=DYGCOftW c=1 sm=1 tr=0 ts=6b2f7b94 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=OhutUxDV9k2Bnvn5i8QA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAzMyBTYWx0ZWRfXxk4/f2cQy+Xk
- PkjaZG6b56WIoWExyz+0dYU/M9QN2t3E0POzkGe1yq4k+vwQ1rDLZtk20w5o3NSgB6H8FWA/r3O
- MfZBW//vIuxlUjuTv/qPpdQ0xcIk9vccHw/dyN+2sReC5yrsM5hLMoDUbIHESL4tBpgIZ8M3AF6
- kfXSoew4ZVAJomOFYBYO/2/mj4psvqb2Sgs4MS5xJfJhIFR4cDGNTUXrDqJPrSG5Ph9BUPFlvOD
- sOUxqAf99wRSIMqjH0F8vg9FHx2xVlDWveBwuCZzz/WUuLCwvSPSzYiNezZS5KohyHMybc8d6Gr
- vIl21KCaq2wUXNmynct3GOTlBJJ388ySuIiUE4YEJa78YZYNFrcUFJm3OW0JTy+hCblkVGqYMvS
- dIrQBtPRiuN01BTDE9TmssBRTncFdUDVSW/ymnzFWEzOko5i/jlWne06R2jEvUVB5h/f86woQF9
- MFTtyMYF6o6RgXYFUsA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-26_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
- phishscore=0 adultscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260033
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60
+References: <CGME20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60@epcas1p3.samsung.com>
 
-On 12/24/2026 5:03 PM, Ananthu C V wrote:
-> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
-> max boost is known") made the frequency table scan only raise
-> cpuinfo.max_freq to preserve driver-provided max above the table
-> maximum. Commit 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> then switched software boost toggles to use cpuinfo.max_freq instead
-> of policy->max for the QoS limit. As a result, disabling boost after
-> enabling it leaves the QoS limit at the boost frequency.
-> 
-> The table scan still lowered policy->max directly, so an immediate
-> read of scaling_max_freq could show the non-boost maximum. A
-> subsequent policy update could overwrite that value because the boost
-> QoS request still allowed the boost frequency. Commit db80ad776cd2
-> ("cpufreq: Remove driver default policy->min/max init") removed that
-> direct assignment, making the stale limit visible immediately.
-> 
-> Add a forced update argument to cpufreq_frequency_table_cpuinfo()
-> and use it when toggling software boost so cpuinfo.max_freq and the
-> boost QoS limit can fall to the highest non-boost table frequency.
-> Keep the existing guard during table validation to preserve
-> driver-provided maximum frequencies.
-> 
-> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-> ---
->   drivers/cpufreq/cpufreq.c    | 2 +-
->   drivers/cpufreq/freq_table.c | 6 +++---
->   include/linux/cpufreq.h      | 2 +-
->   3 files changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 48b2ccaa8c0b..994888e16708 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
->   	if (!policy->freq_table)
->   		return -ENXIO;
->   
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
->   	if (ret)
->   		pr_err("%s: Policy frequency update failed\n", __func__);
->   
-> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-> index ea994647abc8..2650fa98c263 100644
-> --- a/drivers/cpufreq/freq_table.c
-> +++ b/drivers/cpufreq/freq_table.c
-> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
->   	return false;
->   }
->   
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
->   {
->   	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
->   	unsigned int min_freq = ~0;
-> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
->   	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
->   	 * it as is.
->   	 */
-> -	if (policy->cpuinfo.max_freq < max_freq)
-> +	if (forced || policy->cpuinfo.max_freq < max_freq)
->   		policy->cpuinfo.max_freq = max_freq;
->   
->   	if (min_freq == ~0)
-> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
->   		return 0;
->   	}
->   
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
->   	if (ret)
->   		return ret;
->   
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index be1eaa43aeb0..17beab6eac69 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
->   		else
->   
->   
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
->   
->   int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
->   
-> 
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
+
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+---
+Changes in v3:
+- Mark the parent argument of device_shutdown_start as nullable for
+  BPF, as device_shutdown() passes NULL for root devices.
+
+Changes in v2:
+- Move the tracepoints inside the device_lock(dev) critical section.
+- Pass the pinned parent pointer to device_shutdown_start instead
+  of re-reading dev->parent.
+
+v2: https://lore.kernel.org/all/20261225112601.1718045-1-sangmoon.kim@samsung.com/
+v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
+
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..2cfbfd354 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4912,6 +4914,8 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
++		trace_device_shutdown_start(dev, parent);
++
+ 		/* Don't allow any more runtime suspends */
+ 		pm_runtime_get_noresume(dev);
+ 		pm_runtime_barrier(dev);
+@@ -4931,6 +4935,8 @@ void device_shutdown(void)
+ 			dev->driver->shutdown(dev);
+ 		}
+ 
++		trace_device_shutdown_end(dev);
++
+ 		device_unlock(dev);
+ 		if (parent)
+ 			device_unlock(parent);
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..0d7191281 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
+ #endif
+ 
++TRACE_EVENT(device_shutdown_start,
++
++	TP_PROTO(struct device *dev, struct device *parent__nullable),
++
++	TP_ARGS(dev, parent__nullable),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, parent__nullable ? dev_name(parent__nullable) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
+ 
+ 	TP_PROTO(const char *action, int val, bool start),
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.55.0
+
