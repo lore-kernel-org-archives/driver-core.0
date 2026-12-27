@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383273;
-	b=jZeuidaMTlJ2kmT8mr6S2Ynatmp0D406+vWLnMCSEqRJkG9oTv3qhygmejZlKnUrcSv6
-	 8QN0Bfxg4Cn5hShlbJFhFM/je5G1GfoUQayZWCDv37riHQpMeHtEivdC9m2NsswrJgtAw
-	 4zvlLkal9ZIKM8dDp47iiWkuYET/aTR9ByXHlfdklXQiJxtaeTViUbUZdYM39mFlWGd7Q
-	 3h1mGheynFjUOAdnFRuvugpqNJ7vO+TNAYRh6eLztSbNZAS8utO3Em/1ZxFyUVU1zHaJk
-	 O3JFN7Z9lK2TF8DVogEYZOid0+RWl3r5dK/MkY7tR+/elhaIyOnYmEM3Z4MHxkNvR6g==
+	t=1798383275;
+	b=aWDeZJDC7KWY7XXxL3nWyxRUpnig43jMKR78uyp/7ENvAz0umoOTzdwJTO80PbXu00a+
+	 JpS4cujMlZZZMLHh0bWKCjgRuAU+La+czTvG6QB4a57bUC0LTQ199Bo3P7YvuS/FfZLVo
+	 7xlrHzRiBIIogrctJY/zH9lou7iygq5kSoScDdzdQdfq2WnhCr547D2/95BNZwE+Sj39S
+	 wuW+DnvMBxkv8y3OXQ9yXLbs4sKgFqDZ8sRQTEFM/ES0iOpN7zRAMIjiEKnY8OS9PQq23
+	 tJNyJ/Da6jgU29aYPoD852UkErX1b+daR53IVw+2TkjPsuUEqp8jRDm+RbnZqR+d7dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t2e1scG5JYPqLPKFOVIoYs1S5eK2/A932RpGRvXVVvs=;
-	b=A8oumg0HsxHqkXuQYjm4UXEv3/W8KGuiC/BiqclTujLKgrSFtjVTjcYPZMx0H8VM0N6j
-	 Z2qNlIo999Pjk2P0S5LeILWzK+6481D5m0PJr/jUbRhO5xPM7FdfiLlZIDP47NeZHo0N4
-	 QMcI04a9MmU1O1JhlPCXCvPcumB5/1O9o7omVAZXhTaX6YYqzT8YakciTsWo8GrE3YIbs
-	 nsY9gpewEUlOy3d41lxp4JfZjQfEgcvcJQB1lsCJnBWlVupk1rlS3XP8SG+yZnGSoxQzV
-	 4JTMEN0zUufqc50JKo/ujbY9kjSqK9MDDBPJOQqjEvNN9wUTAeB9bM+uPTFUN6qgc6Q==
+	bh=8WPamS0poMMGQiTYuP3DWhZmpW/AiMRkl8vGek0DVx8=;
+	b=A7RhlZv9Q3oplQbNucZCSkukh+wn2jMn80YB9Y6y5BhLplRR8zjKKqiCu8yctJpFIkwl
+	 nnT13E6gNChbDEfbiSAjUfrlNIw46iutPKPK2yMtUBS0I4w2TKzxVCdHHDXAW+WzlUkC9
+	 0PMVBz5lGnGdOAnbUqr7VWikE8pL34skuHIAF60sruhIn7N1Pq1hkbK+hFWXYSu0AXDq5
+	 5Pl3DRoHo0Ep6Dv7m3Ll43bEtNyOduMV8a4kagcHDFZxA1U1snFqOGLkK/mmyeSnU1YE/
+	 hOCgMxRDKJsWhedFsuenRu3+fCtFi6Q/LBAutjLI1Z+znXNAU2rkWfGhK+1mQj6tPnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nxsncH29;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEaEuUFw;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463CA606A329
-	for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 14:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 463CA606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381FE606A32C
+	for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 14:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381FE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nxsncH29
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9525216ba0bso615294385a.1
-        for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 06:54:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEaEuUFw
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9545d18b1bdso508580485a.0
+        for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 06:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383272; x=1798988072; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798383273; x=1798988073; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t2e1scG5JYPqLPKFOVIoYs1S5eK2/A932RpGRvXVVvs=;
-        b=nxsncH29NbsqcU26l1oTCTjlBNXAl5PVsgCIU77K6uW9rOzZ246lL/dL6aLxaHjbHa
-         fT7KuYMCmDgRvqyRmoBO0C45bWtsAAhavTqlcJHCUWkyg5pdv+NG/A88u7W1QcqRzYVd
-         3UN4+CWzgOhXsjLkgksvwV3eDSFFRbMEBni8zH4Oy1uNLwMJC6W14hJ0oH8Ugt3H0Y7P
-         f2OnIYxmD2qZx7oeV/7cN8872ZwOOq+fzbEetBnkCdLX9rAHDfF3OsIYvilacGtG49qa
-         juvV/h1BGleG4pePWtntZVYbEOaU6cXjIQXjf+upgoBcXELIMeqish5YJB/+5GGKGGyC
-         uY0g==
+        bh=8WPamS0poMMGQiTYuP3DWhZmpW/AiMRkl8vGek0DVx8=;
+        b=lEaEuUFwl3/YTnrWmSf1lu79CtuEjZ/ZeasgWNpvPMS7BQKr+Gg4yUq4+iMYxoeXxQ
+         H1E2ZVcJRq3jD6Gwf031HY6cwVlSmmgk1Sq4v4KtedZ2tARilRMF4PyICqHzEiVAzTxs
+         jeVTQGSrRHGMVr8pmdIsOOZJav5VgrY/XdP8XgQrbd0yMtUSnxdxORbdbQvsM0YqNEYF
+         6h30j/AnzGqxHjRPpXeQz1jxtOZI+O5BJojlPzpHplqw8HTA0gDt0aXYDwxmrQ9RqB+C
+         +HIis4IZKaR073VKZl23zsMcRx9KKXqP5mGFKzJM0vohYT2yZaY/gMy4rr2KS8RvxPUs
+         orlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383272; x=1798988072;
+        d=1e100.net; s=20260707; t=1798383273; x=1798988073;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t2e1scG5JYPqLPKFOVIoYs1S5eK2/A932RpGRvXVVvs=;
-        b=oFTKmVINdbIn2hUIU/Ph0nCpfDMPGhyilgzcvvUQCdYTHpsuGpJ4fTxGs0L6JUrxdr
-         ObnUd6ENkG+XUcgbOeb+f+FfnNHzQc78+xjm3/j7KlLS+DVdX3UqyUUc2RQLUACxgGzk
-         3jlgKYkqMp9WtJR16LOMVQ3V6wLXnLrUW/4ZiczpMiMIqKHy5Asvie5xNoIblJG3/Ckg
-         hdO355EyDWfGm0fsOfWD6XOaeLnu51sQxGpy2oijCWnPdGf48xI6lTMGyxqXhCaYaB5M
-         3+toS+lNqgKMckb3XpENgocX0fR3KfWoMmxl6DvTlQABfsghzJOGD86wNpdqx3Q4vWqG
-         yzCg==
-X-Forwarded-Encrypted: i=1; AL+hErE7Vx4AyKZk0cFxKpLcm45ObaAamc1dnPX1DGbV7/UOuLfTD3Q0BFk1IvyjswbJR0Nrmk/ca/oeuhsDTw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGCvANeWtad7AkwotBGSCClBK2V5hPmJxpi8Nsa/eViIAyZ+uix
-	gfIetkn7uM3BEIVBvOJG5qprRtQl4xFhRom0NnR6orCstA4bXo7VekVl
-X-Gm-Gg: AZFdTZd4KUEAw9hz061IsKmtYxvB6W8Gbc5gOqMmTvrMG3+FNbbXQ81knTRwZ22vspZ
-	9JK3QEuKmiOiqlSWLpQGtJzOz9Q36+wxvhAV3PO8ZRT9JO9rqKt64CqdqGhi48PXBeK/FAblIMJ
-	2OdE1QYPj9hIxvMshcVi+pXHmNQpn9K2Rp5bMFQ2bXF/9NI2eARu2j8PvHssBdTCNKbRXbwLTJO
-	g9rtxwAjANPharxNOPGGXj0SDev2OiO3ZnrMdh7SK5sF6gP/67EDoBhb/hH5/H/7jIsu874ZGuf
-	XWYEP1+aw5u9OMBESpADTz565Vc1rhqqbrocwLDVr6stB5SJMgXA0bHeEGpGgEg/xuP35922DFH
-	Z1KZrjd7P45KptGnsk7gQoQszXHbow5Ey3jlLGcs9e5xaOkHwtSsXheSbyuEOijfs2wn9OjwQBP
-	eap3M+meb82UW4gQUAgU+bmh1n9Yg+8DFtPnr02Cl+ZOcjW3Ut8r3x160h0CTYF012ySs527Or2
-	uvCqdH/t21DfQAUtOkrdpal5teMEsdwMSIb5MGPsyN9E3TYirA2GYrQK3nDlwvijTq8UQLALDz3
-	RQWD9aadF7n20fU0LMggVWbR301xKUp6D82xPA7f9/DmfejqhxoGqEDuYwEOVTv/BpP+vvcd2Jg
-	hsftmMu/Qapw7LYgxzdkhU1vGuUyM8Lt620sgDOi9f8yLNvu9vEKCGcXUtnLIUs0dArUEAeUA
-X-Received: by 2002:a05:620a:4495:b0:94c:978e:6771 with SMTP id af79cd13be357-955a2ef33f4mr3291938185a.41.1798383272258;
-        Sun, 27 Dec 2026 06:54:32 -0800 (PST)
+        bh=8WPamS0poMMGQiTYuP3DWhZmpW/AiMRkl8vGek0DVx8=;
+        b=sU1PuO7n6xRVTLRx1mDIb1XPvGUJPZTKuoFzK9wNRilUBIo6GpEXoZDnsl6Uj/gYux
+         XX2fLx+PobkQ6vf7HwttLOh7KdLX1ErMhl5ODeru4Bpo+ZjEKauqxb75r/xUG1/5VtCO
+         CZ9gmjS33K+vPhALq+lVZG/jXFyUn2bq7j91S0NLZFkuD4q4CBKC8C3kmFKqEgCtvThY
+         VVKzCBRgZ1Mn464TGj5mc3ys8//EVRUkr751hbNFuUpe6K/PJKwoZsFR/tmMv4KFZhaw
+         2M48k+cxpmlmvomjkBoX/Tdq7DBLC/yeWRnxdb2i5d3jS3H/jLkK9YtpZyViG8BPeDnT
+         jzkw==
+X-Forwarded-Encrypted: i=1; AL+hErHd9sMKaqpPMnfADPhXvMgwHyW3k8ofUF9sdKka+rVYxwUETSJmh21B0eh8kmkT9FdzsOFSxGX81GGZoA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHId8NEY540mHJXHQIwaOs9RGcqP6o+qwtzjtRqhwJnlXJeUNa8
+	cIRiUMb9b7/iq+MBtagNN0nHbvOCk7S5QRNHezjyq4lTBRnfGLbi++Mi
+X-Gm-Gg: AZFdTZd6JJHnjh17PPWDxnfFxuABY0eR1V3j6RuvX3ffTkQ/Uqz4ENq5lpqu8NSn3MW
+	JqBzSs1d7vAxSUzFy4N0q0bShlcy+5Zca0QUJKyQj/M48NxH7eDpdZt99+2bb1dEdNenk2hAAoI
+	crDDhsyl76CBYK2mzzRHOFdJ6YZAcM1Vp7yOsfDOXAXcXRkzjV1h3kAoj1hH0+x6o7CWuOLJqvM
+	KCyZ83fqXiMZz4/p02Bc6ph0u05dKz6eGnq254k/sSmzsjUnBSM7nr9Nl4dF4b+8Invy30lZl9+
+	06a9rMaOcjLCWG7/HHwlWknYs9OxtDmFgTcjO1HdPJcoBVGLw57Hjz1GjRD8DurwKfYCCAGrzwg
+	czd/TGyIdD/ezKN8I3WI588P6+2ypPf7Vuc4r0keANraeivJPruIxM6qNCCjQNZf6yDjUSVDtWE
+	LRHtXyUbjPQQ7f7okSls7LgPIJeEOgEK4AzeM8UY4pC+ZvgVJDzsJF4DdqXePhU/lmuM4KIISw/
+	VK//+1W01JzJwBbBTGmr+caJoc2y2YQjr1AGTgochwe40Pqm2IhOYuC1tEFCtyrgqEmDw8U6vEo
+	W//1mcZyNq/Rfl2+HvozBh6WmB/yiI2GY/jSCS9aS7sR7Uocbqi5X+Lurbxlqu3NRaafxdLznLw
+	6vNWcAxlHfC7U8WJBiNcg8Zt8kS5GlR9xQ4N6zuuV1CQNmUZ0iFs=
+X-Received: by 2002:a05:620a:1714:b0:94c:98ae:1422 with SMTP id af79cd13be357-9562a6c6034mr3116381985a.14.1798383273144;
+        Sun, 27 Dec 2026 06:54:33 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9526c2bca86sm1892317285a.14.2026.12.27.06.54.31
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9526c2bca86sm1892317285a.14.2026.12.27.06.54.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:54:31 -0800 (PST)
+        Sun, 27 Dec 2026 06:54:32 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>,
@@ -92,9 +92,9 @@ Cc: Johan Hovold <johan@kernel.org>,
 	selinux@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [RFC PATCH 1/4] kernfs: add lazy directories
-Date: Sun, 27 Dec 2026 09:54:26 -0500
-Message-ID: <20261227145429.71634-2-zhangfeionline@gmail.com>
+Subject: [RFC PATCH 2/4] sysfs: add lazy private binary files
+Date: Sun, 27 Dec 2026 09:54:27 -0500
+Message-ID: <20261227145429.71634-3-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261227145429.71634-1-zhangfeionline@gmail.com>
 References: <20261227145429.71634-1-zhangfeionline@gmail.com>
@@ -109,231 +109,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Every file in kernfs has a kernfs_node, 136 bytes plus its name and its
-slot in the IDR, from the moment it is created, used or not. Most files
-in sysfs never are: after booting Debian 13 on arm64 with the
-devicetree of a phone, none of the 17659 files of its properties had
-been looked up, and only the directory of the root node, with 7 of
-them, had been listed.
+Let an object have private binary files that are created only when
+they are used, with the lazy directories of kernfs.
 
-Let the owner of a directory create its files when they are needed.
-kernfs_enable_lazy_dir() marks a directory. For a name that is not
-found there, kernfs_iop_lookup() calls the new
-kernfs_syscall_ops.lazy_lookup() and looks again. Before the directory
-is listed, kernfs_fop_readdir() calls .lazy_populate(). Both create
-files with the usual functions, and are called with an active reference
-on the directory and without kernfs_rwsem. Files that were created
-stay.
+An object type that sets priv_bin_ops->lookup() and ->populate() gets a
+lazy directory. lookup() is called for a name that is not there,
+populate() before the directory is listed. They call
+sysfs_create_lazy_priv_bin_file() for the file, or for all the files,
+that the object has, and sysfs creates what is missing. It does so with
+the credentials of the kernel: with SELinux the label of a new node can
+depend on the task that creates it, and it must not depend on who looks
+first. A file that is created after its directory was given a label of
+its own gets its label from that, like any new kernfs_node.
 
-When the owner gets a file that it did not have before, it calls
-kernfs_invalidate_lazy_dir(), which bumps the revision of the directory
-so that the negative dentries go. For the same reason a dentry gets the
-revision from before lazy_lookup() was called: a negative dentry is
-stale then if the directory was invalidated during the call.
-kernfs_set_rev() has no user left.
+The owner reports with sysfs_update_priv_bin_file() that a file was
+added, removed or changed. sysfs drops the failed lookups of the name,
+and replaces the file if it had been created.
 
-Directories without the mark see no change. KERNFS_LAZY_DIR takes the
-last free bit of kernfs_node.flags.
+sysfs holds one mutex around the callbacks and the report. The owner
+changes its data first and reports afterwards, so a file that was
+created from the old data is always removed by the report, and the
+owner needs no lock of its own in the callbacks. sysfs_remove_dir()
+clears kobj->sd before it waits for the callbacks, which
+sysfs_create_lazy_priv_bin_file() copes with.
 
-With the property files of the devicetree made lazy through sysfs, the
-tree of an SM8550 phone takes 2712 KiB less after boot.
+A lookup that fails for lack of memory returns -ENOMEM and leaves no
+negative dentry.
 
 Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
 ---
- fs/kernfs/dir.c             | 89 ++++++++++++++++++++++++++++++++++++-
- fs/kernfs/kernfs-internal.h |  6 ---
- include/linux/kernfs.h      | 10 +++++
- 3 files changed, 98 insertions(+), 7 deletions(-)
+ fs/sysfs/dir.c        |   3 ++
+ fs/sysfs/file.c       | 111 ++++++++++++++++++++++++++++++++++++++++++
+ fs/sysfs/mount.c      |   3 +-
+ fs/sysfs/sysfs.h      |   2 +
+ include/linux/sysfs.h |  36 ++++++++++++++
+ 5 files changed, 154 insertions(+), 1 deletion(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 53b508b19..ebfd7e154 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1240,6 +1240,69 @@ const struct dentry_operations kernfs_dops = {
- 	.d_revalidate	= kernfs_dop_revalidate,
- };
- 
-+/**
-+ * kernfs_invalidate_lazy_dir - make the negative dentries of a directory stale
-+ * @kn: the directory
-+ *
-+ * To be called when &kernfs_syscall_ops.lazy_lookup would create a file for a
-+ * name that it has been asked for in vain before.
-+ */
-+void kernfs_invalidate_lazy_dir(struct kernfs_node *kn)
-+{
-+	struct kernfs_root *root = kernfs_root(kn);
-+
-+	down_write(&root->kernfs_rwsem);
-+	kernfs_inc_rev(kn);
-+	up_write(&root->kernfs_rwsem);
-+}
-+
-+/**
-+ * kernfs_enable_lazy_dir - make a directory a lazy one
-+ * @kn: the directory
-+ *
-+ * From now on &kernfs_syscall_ops.lazy_lookup is asked for the names that are
-+ * not found in @kn, and &kernfs_syscall_ops.lazy_populate is called before
-+ * @kn is listed. Both are called with an active reference on @kn and without
-+ * kernfs locks, and create the files with the usual functions. An error fails
-+ * the lookup or the listing; that there is no such file is not an error.
-+ */
-+void kernfs_enable_lazy_dir(struct kernfs_node *kn)
-+{
-+	struct kernfs_root *root = kernfs_root(kn);
-+
-+	down_write(&root->kernfs_rwsem);
-+	WRITE_ONCE(kn->flags, kn->flags | KERNFS_LAZY_DIR);
-+	kernfs_inc_rev(kn);
-+	up_write(&root->kernfs_rwsem);
-+}
-+
-+static int kernfs_lazy_lookup(struct kernfs_node *parent, const char *name)
-+{
-+	struct kernfs_syscall_ops *scops = kernfs_root(parent)->syscall_ops;
-+	int ret;
-+
-+	/* a directory that is being removed has no files to create */
-+	if (!scops || !scops->lazy_lookup || !kernfs_get_active(parent))
-+		return 0;
-+
-+	ret = scops->lazy_lookup(parent, name);
-+	kernfs_put_active(parent);
-+	return ret;
-+}
-+
-+static int kernfs_lazy_populate(struct kernfs_node *parent)
-+{
-+	struct kernfs_syscall_ops *scops = kernfs_root(parent)->syscall_ops;
-+	int ret;
-+
-+	if (!scops || !scops->lazy_populate || !kernfs_get_active(parent))
-+		return 0;
-+
-+	ret = scops->lazy_populate(parent);
-+	kernfs_put_active(parent);
-+	return ret;
-+}
-+
- static struct dentry *kernfs_iop_lookup(struct inode *dir,
- 					struct dentry *dentry,
- 					unsigned int flags)
-@@ -1249,6 +1312,7 @@ static struct dentry *kernfs_iop_lookup(struct inode *dir,
- 	struct kernfs_root *root;
- 	struct inode *inode = NULL, *new;
- 	const struct ns_common *ns = NULL;
-+	unsigned long rev;
- 
- 	/* allocate outside kernfs_rwsem, see kernfs_get_inode_locked() */
- 	new = new_inode(dir->i_sb);
-@@ -1259,6 +1323,19 @@ static struct dentry *kernfs_iop_lookup(struct inode *dir,
- 		ns = kernfs_info(dir->i_sb)->ns;
- 
- 	kn = kernfs_find_ns(parent, dentry->d_name.name, ns);
-+	rev = READ_ONCE(parent->dir.rev);
-+	if (!kn && (parent->flags & KERNFS_LAZY_DIR)) {
-+		int ret;
-+
-+		up_read(&root->kernfs_rwsem);
-+		ret = kernfs_lazy_lookup(parent, dentry->d_name.name);
-+		if (ret) {
-+			iput(new);
-+			return ERR_PTR(ret);
-+		}
-+		down_read(&root->kernfs_rwsem);
-+		kn = kernfs_find_ns(parent, dentry->d_name.name, ns);
-+	}
- 	/* attach dentry and inode */
- 	if (kn) {
- 		/* Inactive nodes are invisible to the VFS so don't
-@@ -1281,9 +1358,11 @@ static struct dentry *kernfs_iop_lookup(struct inode *dir,
- 	 * The negative dentry can be created in kernfs_iop_lookup()
- 	 * or transforms from positive dentry in dentry_unlink_inode()
- 	 * called from vfs_rmdir().
-+	 * It gets the revision from before a lazy lookup, so that it is
-+	 * stale if the directory was invalidated during that.
- 	 */
- 	if (!IS_ERR(inode))
--		kernfs_set_rev(parent, dentry);
-+		WRITE_ONCE(dentry->d_time, rev);
- 	up_read(&root->kernfs_rwsem);
- 	iput(new);
- 
-@@ -2078,6 +2157,14 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- 			return -ENOMEM;
+diff --git a/fs/sysfs/dir.c b/fs/sysfs/dir.c
+index ffdcd4153..f8a5e0eee 100644
+--- a/fs/sysfs/dir.c
++++ b/fs/sysfs/dir.c
+@@ -65,6 +65,9 @@ int sysfs_create_dir_ns(struct kobject *kobj, const struct ns_common *ns)
  	}
  
-+	if ((READ_ONCE(parent->flags) & KERNFS_LAZY_DIR) &&
-+	    ctx->pos < INT_MAX) {
-+		int ret = kernfs_lazy_populate(parent);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
- 	root = kernfs_root(parent);
- 	down_read(&root->kernfs_rwsem);
- 
-diff --git a/fs/kernfs/kernfs-internal.h b/fs/kernfs/kernfs-internal.h
-index 9bba1fc8a..03075b96b 100644
---- a/fs/kernfs/kernfs-internal.h
-+++ b/fs/kernfs/kernfs-internal.h
-@@ -152,12 +152,6 @@ static inline struct kernfs_node *kernfs_dentry_node(struct dentry *dentry)
- 	return d_inode(dentry)->i_private;
+ 	kobj->sd = kn;
++	if (kobj->ktype && kobj->ktype->priv_bin_ops &&
++	    kobj->ktype->priv_bin_ops->lookup)
++		kernfs_enable_lazy_dir(kn);
+ 	return 0;
  }
  
--static inline void kernfs_set_rev(struct kernfs_node *parent,
--				  struct dentry *dentry)
--{
--	WRITE_ONCE(dentry->d_time, READ_ONCE(parent->dir.rev));
--}
--
- static inline void kernfs_inc_rev(struct kernfs_node *parent)
+diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+index 6cc50b039..634893489 100644
+--- a/fs/sysfs/file.c
++++ b/fs/sysfs/file.c
+@@ -9,6 +9,7 @@
+  * Please see Documentation/filesystems/sysfs.rst for more information.
+  */
+ 
++#include <linux/cred.h>
+ #include <linux/module.h>
+ #include <linux/kobject.h>
+ #include <linux/slab.h>
+@@ -727,6 +728,116 @@ int sysfs_remove_priv_bin_file(struct kobject *kobj, const char *name,
+ 	return ret;
+ }
+ 
++/* serializes the creation of lazy files with sysfs_update_priv_bin_file() */
++static DEFINE_MUTEX(sysfs_lazy_mutex);
++
++/**
++ * sysfs_create_lazy_priv_bin_file - create a lazy file of an object
++ * @kobj: object
++ * @name: name of the file
++ * @mode: mode of the file, of which only the read bits are used
++ * @size: size of the file, 0 if it is not known; reads are not bounded then
++ * @priv: what &sysfs_priv_bin_ops.read gets to identify the file
++ *
++ * Only for &sysfs_priv_bin_ops.lookup and &sysfs_priv_bin_ops.populate. The
++ * file is created, unless @kobj has something called @name already.
++ *
++ * Return: 0 if @kobj has something called @name now, a negative error code
++ * otherwise, -ENOENT if @kobj is being removed from sysfs.
++ */
++int sysfs_create_lazy_priv_bin_file(struct kobject *kobj, const char *name,
++				    umode_t mode, size_t size, void *priv)
++{
++	static struct lock_class_key key;
++	struct kernfs_node *parent, *kn;
++	kuid_t uid;
++	kgid_t gid;
++
++	lockdep_assert_held(&sysfs_lazy_mutex);
++
++	/*
++	 * sysfs_remove_dir() clears this before it removes the directory,
++	 * which waits for our caller. So the directory itself stays.
++	 */
++	parent = READ_ONCE(kobj->sd);
++	if (!parent)
++		return -ENOENT;
++
++	/* &sysfs_priv_bin_ops.populate describes the files that exist, too */
++	kn = kernfs_find_and_get(parent, name);
++	if (kn) {
++		kernfs_put(kn);
++		return 0;
++	}
++
++	kobject_get_ownership(kobj, &uid, &gid);
++	/* what is created must not depend on who looks first */
++	scoped_with_kernel_creds()
++		kn = __kernfs_create_file(parent, name, mode & 0444, uid, gid,
++					  size, &sysfs_priv_bin_kfops_ro, priv,
++					  NULL, &key);
++	/* something else of that name was created meanwhile */
++	if (kn == ERR_PTR(-EEXIST))
++		return 0;
++	return PTR_ERR_OR_ZERO(kn);
++}
++
++/**
++ * sysfs_update_priv_bin_file - update a lazy file of an object
++ * @kobj: object
++ * @name: name of the file
++ *
++ * To be called after a lazy file has been added to @kobj, removed from it, or
++ * is to be created with other arguments. A file that was not created yet is
++ * left to the next lookup. A file that exists is removed, and created again
++ * from what &sysfs_priv_bin_ops.lookup describes now. The caller must make
++ * sure that @kobj is not removed from sysfs at the same time.
++ */
++void sysfs_update_priv_bin_file(struct kobject *kobj, const char *name)
++{
++	struct kernfs_node *kn;
++
++	mutex_lock(&sysfs_lazy_mutex);
++	kn = kernfs_find_and_get(kobj->sd, name);
++	if (kn) {
++		if (sysfs_is_priv_bin_file(kn)) {
++			kernfs_remove(kn);
++			/* if this fails, the next lookup creates the file */
++			kobj->ktype->priv_bin_ops->lookup(kobj, name);
++		}
++		kernfs_put(kn);
++	}
++	kernfs_invalidate_lazy_dir(kobj->sd);
++	mutex_unlock(&sysfs_lazy_mutex);
++}
++
++static int sysfs_lazy_lookup(struct kernfs_node *parent, const char *name)
++{
++	struct kobject *kobj = parent->priv;
++	int ret;
++
++	mutex_lock(&sysfs_lazy_mutex);
++	ret = kobj->ktype->priv_bin_ops->lookup(kobj, name);
++	mutex_unlock(&sysfs_lazy_mutex);
++	return ret;
++}
++
++static int sysfs_lazy_populate(struct kernfs_node *parent)
++{
++	struct kobject *kobj = parent->priv;
++	int ret;
++
++	mutex_lock(&sysfs_lazy_mutex);
++	ret = kobj->ktype->priv_bin_ops->populate(kobj);
++	mutex_unlock(&sysfs_lazy_mutex);
++	return ret;
++}
++
++struct kernfs_syscall_ops sysfs_syscall_ops = {
++	.lazy_lookup	= sysfs_lazy_lookup,
++	.lazy_populate	= sysfs_lazy_populate,
++};
++
+ static int internal_change_owner(struct kernfs_node *kn, kuid_t kuid,
+ 				 kgid_t kgid)
  {
- 	lockdep_assert_held_write(&parent->dir.root->kernfs_rwsem);
-diff --git a/include/linux/kernfs.h b/include/linux/kernfs.h
-index 2a7d69991..24b5b701f 100644
---- a/include/linux/kernfs.h
-+++ b/include/linux/kernfs.h
-@@ -118,6 +118,7 @@ enum kernfs_node_flag {
- 	KERNFS_EMPTY_DIR	= 0x1000,
- 	KERNFS_HAS_RELEASE	= 0x2000,
- 	KERNFS_REMOVING		= 0x4000,
-+	KERNFS_LAZY_DIR		= 0x8000,
+diff --git a/fs/sysfs/mount.c b/fs/sysfs/mount.c
+index 88c10823f..588a3df64 100644
+--- a/fs/sysfs/mount.c
++++ b/fs/sysfs/mount.c
+@@ -86,7 +86,8 @@ int __init sysfs_init(void)
+ {
+ 	int err;
+ 
+-	sysfs_root = kernfs_create_root(NULL, KERNFS_ROOT_EXTRA_OPEN_PERM_CHECK,
++	sysfs_root = kernfs_create_root(&sysfs_syscall_ops,
++					KERNFS_ROOT_EXTRA_OPEN_PERM_CHECK,
+ 					NULL);
+ 	if (IS_ERR(sysfs_root))
+ 		return PTR_ERR(sysfs_root);
+diff --git a/fs/sysfs/sysfs.h b/fs/sysfs/sysfs.h
+index f4583dcaf..80d33265b 100644
+--- a/fs/sysfs/sysfs.h
++++ b/fs/sysfs/sysfs.h
+@@ -27,6 +27,8 @@ void sysfs_warn_dup(struct kernfs_node *parent, const char *name);
+ /*
+  * file.c
+  */
++extern struct kernfs_syscall_ops sysfs_syscall_ops;
++
+ int sysfs_add_file_mode_ns(struct kernfs_node *parent,
+ 		const struct attribute *attr, umode_t amode, kuid_t uid,
+ 		kgid_t gid, const struct ns_common *ns);
+diff --git a/include/linux/sysfs.h b/include/linux/sysfs.h
+index b18918cda..b7a495a85 100644
+--- a/include/linux/sysfs.h
++++ b/include/linux/sysfs.h
+@@ -355,10 +355,30 @@ struct bin_attribute {
+  * for objects with so many files that an attribute for each of them is a
+  * burden. All such files of an object are served by its
+  * &kobj_type.priv_bin_ops.
++ *
++ * With @lookup, the object also has lazy files: private binary files that are
++ * created only once they are used. They take no memory until then, and stay
++ * from then on.
++ *
++ * @lookup: optional; @name is looked up in the directory of the object and is
++ *	    not there: call sysfs_create_lazy_priv_bin_file() if it is a lazy
++ *	    file
++ * @populate: needed with @lookup; the directory of the object is about to be
++ *	      listed: call sysfs_create_lazy_priv_bin_file() for all the lazy
++ *	      files
++ *
++ * Both return 0, or the error of sysfs_create_lazy_priv_bin_file(), which
++ * fails the lookup or the listing.
++ *
++ * @lookup and @populate are called with a mutex of sysfs held, which
++ * sysfs_update_priv_bin_file() takes as well. So a file that they describe
++ * is created before a later change of it is processed.
+  */
+ struct sysfs_priv_bin_ops {
+ 	ssize_t (*read)(struct kobject *kobj, void *priv, char *buf,
+ 			loff_t off, size_t count);
++	int (*lookup)(struct kobject *kobj, const char *name);
++	int (*populate)(struct kobject *kobj);
  };
  
- /* @flags for kernfs_create_root() */
-@@ -253,6 +254,9 @@ struct kernfs_syscall_ops {
- 		      const char *new_name);
- 	int (*show_path)(struct seq_file *sf, struct kernfs_node *kn,
- 			 struct kernfs_root *root);
+ /* macros to create static binary attributes easier */
+@@ -459,6 +479,9 @@ int __must_check sysfs_create_priv_bin_file(struct kobject *kobj,
+ 					    size_t size, void *priv);
+ int sysfs_remove_priv_bin_file(struct kobject *kobj, const char *name,
+ 			       const void *priv);
++int sysfs_create_lazy_priv_bin_file(struct kobject *kobj, const char *name,
++				    umode_t mode, size_t size, void *priv);
++void sysfs_update_priv_bin_file(struct kobject *kobj, const char *name);
+ 
+ int __must_check sysfs_create_link(struct kobject *kobj, struct kobject *target,
+ 				   const char *name);
+@@ -639,6 +662,19 @@ static inline int sysfs_remove_priv_bin_file(struct kobject *kobj,
+ 	return 0;
+ }
+ 
++static inline int sysfs_create_lazy_priv_bin_file(struct kobject *kobj,
++						  const char *name,
++						  umode_t mode, size_t size,
++						  void *priv)
++{
++	return 0;
++}
 +
-+	int (*lazy_lookup)(struct kernfs_node *parent, const char *name);
-+	int (*lazy_populate)(struct kernfs_node *parent);
- };
- 
- struct kernfs_node *kernfs_root_to_node(struct kernfs_root *root);
-@@ -459,6 +463,8 @@ struct kernfs_node *kernfs_create_link(struct kernfs_node *parent,
- void kernfs_activate(struct kernfs_node *kn);
- void kernfs_show(struct kernfs_node *kn, bool show);
- void kernfs_remove(struct kernfs_node *kn);
-+void kernfs_enable_lazy_dir(struct kernfs_node *kn);
-+void kernfs_invalidate_lazy_dir(struct kernfs_node *kn);
- void kernfs_break_active_protection(struct kernfs_node *kn);
- void kernfs_unbreak_active_protection(struct kernfs_node *kn);
- bool kernfs_remove_self(struct kernfs_node *kn);
-@@ -563,6 +569,10 @@ static inline void kernfs_activate(struct kernfs_node *kn) { }
- 
- static inline void kernfs_remove(struct kernfs_node *kn) { }
- 
-+static inline void kernfs_enable_lazy_dir(struct kernfs_node *kn) { }
++static inline void sysfs_update_priv_bin_file(struct kobject *kobj,
++					      const char *name)
++{
++}
 +
-+static inline void kernfs_invalidate_lazy_dir(struct kernfs_node *kn) { }
-+
- static inline bool kernfs_remove_self(struct kernfs_node *kn)
- { return false; }
- 
+ static inline int sysfs_create_link(struct kobject *kobj,
+ 				    struct kobject *target, const char *name)
+ {
 -- 
 2.47.3
 
