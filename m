@@ -1,155 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.128
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798327961;
-	b=Jg2oNU9we3zXjgsYKv0WhJ62D3hCuR4gzhUEDydlUjDROI38wPVX7ErClrACD/mUMpYZ
-	 dFkRlxQkhPRf//hDF52ZCJsYFH//THYYenGbKvZQ7TpgSIFfmh+9FQ42ztOaO+gNteVDn
-	 YK6JYr+TzP3YXFfBjjXMnjoxrRrv/s7ko0zvmh3wrI60eGK99eYXnm1jxoTc1DB3YxZR2
-	 sPmHbBqYJordqnGLtA58AFcU/XP/AP2sGJk+9BBnyhWGeYU6oHAdVk/7/3WJPFVHm/UID
-	 feQPWsvvr7yuNSsdt9mAgyFV0RF7BkUQI7izlW16WZ3mL3uvf+rh8JNivYU0+pzcERg==
+	t=1798343761;
+	b=XeBvxYqLVAhd/+LBokDxeEE2G0yDCJAuSoDMdqwijeG2Dicl+FSTSzYM+b8hs/Rzz/vs
+	 LKLP/8JdUs/3Tbl4XmC5QYkgvhg7slQLitXmxqANuBJbKM0x6eB7VTV3j+lVs14zIQOW/
+	 ESi33W6pbTGH2JkWepC2Dnf8r5S/fdKl841Z0BODKiSbO7F7DW67EvS55E40Fv0KEQpZw
+	 /42d6JxTSVFplU26a3kAEzFirer5PE7ziaNYbrHWLAbZ1aXXn4gqwWcmH7F+AsSjnVGyb
+	 6XyaOardvKYKVhAYLM0NubeWiuYSyo22V321fUsv84NCdi68fUPuVqSYN/IhNyinqmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798327961;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BfXww8JFb8GDbqsR/OEhBdx06sv96julbnfj54qa5hM=;
-	b=njJVgojrfNViwogIQRW4DxC984iKG0OJ/QnidvG9N6hJRqLmcZ6fLu7pkcw6TXiSRKfo
-	 qw5ncl255d+8Ci2eSgK/8GQ6xbgq5+qR5ltGH6MDnsstrLQq2j+E3Tqtv3cg3ppajxczv
-	 QxCdZNWGAQ3y0ECddR7hlV/UGFQNgRneRfsmIdFcsPr4SjszxR6lC/oPTu/WFLkJPfEAf
-	 H526aEAPZQOYfB7qsAtMQ7vxTZqmyHWIBTCuHrAc9g0Z0Tx3YPkDqY2wXaad6R3hbYONh
-	 WXt1dzzmoEHpEvj7nEfPa4veKAoFFx/URjoANgKXYn0KA7ywl2t2pu1zD4Bf4TccDPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=fk4IQiLYpBOdPg+H3YvXd6vrUJDaLs7XghOd3C8+pW919LCx6rOYGcFDmMD1P28cug+v
+	 Xc1z5+dZSC8UhB49vjBhRFMmqh/uVcDmkloUFqEbERPYWBE1LFldT9WkAIplC5jS+ikhn
+	 7C3uJcR0Ib2wZT6PtXT7vnfCuFbO8tzw0Ks7N6lasm7iHghjFrPu1jFwxX9pMV8OVnecK
+	 3yIjLb/gA91hmdCTXKVfn2fePJ6yG4P8/JJGHG2ObBhYIUpzS6SWCAdkdR2zACfFamqOj
+	 Gy6OTrh9kwgq9SyucRER+QjIHJ62y9BOja1G7NN31IQHtEaZA6dAECQaFuwStxDtCoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vt.edu;
-	spf=pass smtp.mailfrom=vt.edu;
-	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=gqrCVpy2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.128
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11020128.outbound.protection.outlook.com [52.101.56.128])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB842606A31F
-	for <driver-core@lists.linux.dev>; Sat, 26 Dec 2026 23:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB842606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBB1606A320;
+	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=gqrCVpy2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BYPPDkatXo5bv5EAXxqTNhxvG9JC9EsHlfOQxiA1vnUWBZEFip4tDVf7cgHGkviK1+GkpvswdOBXM6l79hDcWuoBLoBYm41zk8Swsr0CchtHeNZNpgtu59dJ1/hsa+kJgpN9NwdCbSO9xilnPxPxaLurbi3JjP6mlKOjvPjYV4lEWwHoFEMMQoycxuKfctD3Zgx5/toEHfqwyaHl+mzibLXoGaqz8hMbtyEtIiVIAXty9e30qoso8wT4g9jMUI48K5hg1e4NuYywHUUnZbLR43yfZ3DUzMwwEG7dX5O2eC62Avi0P/HFS6gfccgvLTBMGQ7jUsd3H+dLpZIpt0GypQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=BfXww8JFb8GDbqsR/OEhBdx06sv96julbnfj54qa5hM=;
- b=nC+QElTiFJn1TEyqSMa1LnoyyyWFjSqdMdPHqW4yng4We4eJta8TgDt+b61HqJWXvnCBlXapR+5Yj9coZqNPmwiDjUFhwGIbkzwNZunHHxwGUX77VPX7BgSncyiXN5/1c/YiyuNdnKXGWSEtrZxKrC+JpoeufeK5IlscCm8XfD9EjuttC66vvEw2R/W+Nni48CknEEocmXZttZC5eykkhrREOy940DkZwHrzVDR7+v/BxVxclxDS3vHDOjJ1+jp8o+oVP7lYt4B/R+IhPwGcbUsNPjI7HhxEE7VvHNkN3xW2NumHRstgUsiROqNvkk/AK6nPSGnaifUBTT1Plq3/3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
- header.d=vt.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BfXww8JFb8GDbqsR/OEhBdx06sv96julbnfj54qa5hM=;
- b=gqrCVpy24vxsWIhZEX80VjuELao3/4nKIazT6skuIGFLUdI0dLwWlwn2i/v4lVhmaWGW55Ep95CE5SqXFO/+SbWsiae0sK1apiPxwXUvwFv1D2jM0KQHUmrLX08hInOWCVtzVNqNn+PTZfp/uN5cAffM0+x1fMdLA1uxzDozJr8=
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com (2603:10b6:303:e3::20)
- by SA0PR05MB8900.namprd05.prod.outlook.com (2603:10b6:806:152::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sat, 26 Dec
- 2026 23:32:35 +0000
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01]) by CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01%7]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
- 23:32:35 +0000
-From: "Jeon, Juha" <jjuha@vt.edu>
-To: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"rafael@kernel.org" <rafael@kernel.org>, "dakr@kernel.org" <dakr@kernel.org>,
-	"johan@kernel.org" <johan@kernel.org>
-CC: "andriy.shevchenko@linux.intel.com" <andriy.shevchenko@linux.intel.com>,
-	"djrscally@gmail.com" <djrscally@gmail.com>,
-	"heikki.krogerus@linux.intel.com" <heikki.krogerus@linux.intel.com>,
-	"sakari.ailus@linux.intel.com" <sakari.ailus@linux.intel.com>,
-	"brgl@kernel.org" <brgl@kernel.org>, "dmitry.torokhov@gmail.com"
-	<dmitry.torokhov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
-	<boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
-	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
-	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Daniel Almeida
-	<daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>, =?iso-8859-1?Q?Onur_=D6zkan?=
-	<work@onurozkan.dev>, "driver-core@lists.linux.dev"
-	<driver-core@lists.linux.dev>, "linux-acpi@vger.kernel.org"
-	<linux-acpi@vger.kernel.org>, "rust-for-linux@vger.kernel.org"
-	<rust-for-linux@vger.kernel.org>
-Subject: rust: device: use-after-free through the reference from
- Device::fwnode()
-Thread-Topic: rust: device: use-after-free through the reference from
- Device::fwnode()
-Thread-Index: AQHdlZErW+PoVcTVY0G+vxx5MQ2Zzg==
-Date: Sat, 26 Dec 2026 23:32:35 +0000
-Message-ID:
- <CO1PR05MB8380D09A2FFCCCB7A39ECA1DDE24A@CO1PR05MB8380.namprd05.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vt.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR05MB8380:EE_|SA0PR05MB8900:EE_
-x-ms-office365-filtering-correlation-id: 9fb18c7f-c86c-42e6-2b74-08df63a8859c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|376014|7416014|261223233116899003|786006|366016|23010399003|1800799024|5023799004|11063799006|56012099006|261009223027099003|6133799003|38070700021|18002099003|261026121527099003|261026140227099003|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info:
- 0AC+7h2mM2QdZQVAIjJbH/VlE5JvRS41lfNzMKRc8z4uA+XC1Te9xfjcIPwadCD9azUYi42hy8IWDj+GX9UZ/fkkvOYdYZS6qWE23woKIFpPX6zdPEuFj/NjKyM9upB4/3hvqJZn+qcBf4q02dsglPdowTukmpi03hkTuYmg/wHIV0gWwntsO4EbO0p6Kpp9GMoWN/FTIRJpJnScKcedzk8Y/6hmMkWnYkCvJa/2NfeD8xPbjHTgSeh5N3kPJNhm09de0an+NqGgmGwseBG7m1qJzABppKb2/flGhf5flGEFFSqQnworunZ+u+XF2b4GqiFCwpFWu99jC/DMTh51DE/dO+87GCkSbv2YVSxZkzq2bJbf8l+8wIigyEzZZnoGVyH0imeNEQs3RNF7NMjLPLPpCAXjmhBbxEmPJvojIkFysiz13ez2DRFhYC+NX+94+XlE1blYDxRXCRy9I88Y/GLmZdb4XfN6YaUgehnBkbhcTqowkNCJT1hCGoI9YPlp48NJQn7/mELDfzy5MvSfqlCYyGMWToMPjSiUIpg7KcAKqKSDVhu76TuLQiJ92Ld9QBbYedE+RcGLdlRMOa/t/pgWV8eUnI2j0PD1Tjml54+0Qketynal3lBhOHZbYBgxQZUf0tEQM0rksenbXcfDEBDJY3O6MgSdoeM8AtS50X4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR05MB8380.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(261223233116899003)(786006)(366016)(23010399003)(1800799024)(5023799004)(11063799006)(56012099006)(261009223027099003)(6133799003)(38070700021)(18002099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?ds8bYOLWKm15ocalGANcH1ahOhl5D5eIIXm9tM0v+jxj/QYUCJZ+ZT2DEZ?=
- =?iso-8859-1?Q?81+u0Z5T2F0w5UX8N6TYDH+y1g5/C0xqSowvaBDCkb9trjQRckld8ReSBh?=
- =?iso-8859-1?Q?7I5HQdSplRizZv4yhsv7XHDfkx0+lOJwRFcUKNkgqY/vtW+Sz4rAuIJoy7?=
- =?iso-8859-1?Q?GWIKvsPl4vbXJ/9+jhcCjgFkxl2jynA7Snh1UP9fw1golQ499qugtzhj3L?=
- =?iso-8859-1?Q?hpxSTIYw2hry9Qmez511z7bQgT6110i0ux9tIB241zLrr+l7k3rDE/UY9H?=
- =?iso-8859-1?Q?Cl+/nEZ1U5xfSqTFhWgEvzX/wWLPd5DKQnbh/9CYcC/teZhHLHjkX2thM1?=
- =?iso-8859-1?Q?TDM0rr8VckcSxkzec72nD30G+6ldByp93LPyVGHu1B8GyUvqhhImuWDrdP?=
- =?iso-8859-1?Q?xRC/jn2cJxsm238Khj3nMI/Dmfh2Wm11XtSudriU5R1JIN+YQ6xI20g344?=
- =?iso-8859-1?Q?wdWQbxV2FkY0JrzdjYV2TFMyFhgug0c6C8QrIAaiN4TXSE2QmVUJwec4rG?=
- =?iso-8859-1?Q?VxkHroGEVRYRdzocU7L4h6YSm9xJZB0X9yfY5SyEE+67ZVaFMgg2rK57yi?=
- =?iso-8859-1?Q?Ko3ODhY5PqqF7bu1Exn3g9YlQeXmnXk0Cnsqk5lZP8m7fUyc/9jwi+2spa?=
- =?iso-8859-1?Q?Dhj/hbJuXzqGZYbK7xScnmyOjaMN5enKAREgh8A+GugN0AP+VwNuLtcfwO?=
- =?iso-8859-1?Q?3FyP6jY8/qzqM4hV82jcPCZlgBNdwInw69i8APZhWFCtaKXJyw7uKiu+NV?=
- =?iso-8859-1?Q?tVREW6gMymGZ7asX8BzqBow2XFI+ZVjtmXix3lfEYmaCutdtkw6g2MLlYI?=
- =?iso-8859-1?Q?1tYcY+iEgsteWVqnjOqIP9Lby7Q1sVWlMhTZxISO4AXdKmXaf3mKA9gQe5?=
- =?iso-8859-1?Q?9IZDhdEoQceBCl/nv/raHVKCI6QGFwRPSfGQ9pZ+DAaAWoFrJgQI5CCxz1?=
- =?iso-8859-1?Q?hnTQNt/VKwRyZ37xx91ql5cjyE3kbBCNHVT/7MvlgIiDuBrHCbyTaTGMPD?=
- =?iso-8859-1?Q?+89wR0uY7SmemgEDotjL1V7Z0tL38il4Hbsy4KuvPOV4a4V3oSuuYINyRG?=
- =?iso-8859-1?Q?vDoi6xuxhesbb2hmmQwUiUAvtfoYNHJ8uPqK2+n0xbHmbQHYv78Rk1U77J?=
- =?iso-8859-1?Q?omT91tzLW3OyLQVMtGL0dL3v/H4PUmSxtl7kzxUu+GknVkYEb1sOb7cGGM?=
- =?iso-8859-1?Q?u9QzQsLWFGXvNiT2JroCPRSp+z+UklZbv1XVV2A9SM6O4QyQ27y0M/k0RF?=
- =?iso-8859-1?Q?LML8vzAQdWk9N5hsVvheC80TsTwb5QmortMAWzbXwakUs4DOO5Ae/wvDTP?=
- =?iso-8859-1?Q?1ayRRHr6JVoDn5ExaQ9cQL+tnM/CdqQ438aGMpGFZBv8ylhoySXMv8txCD?=
- =?iso-8859-1?Q?2XTLc9a/pGgZNsLjbS9g3Gyc8a4We+VZMlnWQ/FxYaN7RWrDRqsKhliZ3s?=
- =?iso-8859-1?Q?v1jhhBtNdR+G0QrTWEmh7qChLW0KfFxU4MZR1lDhTA1/8btsK4IWWbufeo?=
- =?iso-8859-1?Q?hvBDbEAlICSaHqybgyaiGC/9UCdMuASef7GYJXaTRqkld+NxfNTSMbwppU?=
- =?iso-8859-1?Q?QVsctOJKt/cGAhNY8KJ/2KD6SX3lhuaYuKU7malwM1pMDE7HeeBXp3iC3e?=
- =?iso-8859-1?Q?lyU7y9d1Us2l6+ZTKJCuNh/dtvWmpAy69aaIHXHuUUJaYw2NkpNNx8ZZyg?=
- =?iso-8859-1?Q?mVieNIIsKanLz5GQTn3cy3RAk59wJBbouXYAcpIiy2Lm29eGU1GBgXbrgw?=
- =?iso-8859-1?Q?7wHLrTBXOuouxsaopyi8PCBvwSBPsqhbNIimiRL08xI/oU?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798343760;
+	b=D0briJVpyPJGn3x2+7XHvVaDsodOjKhxSfnu2QntfClWfYXhxvXS/jcZucg7/+5AGEbb
+	 n/RVmPeKb4C0dsLdE2CoLtjL42ySk+QoSzOr1KcdBxXQRernjndRBKBuSIvVmllZ2OnKQ
+	 lsAyC+E7pCN9OSG+CA2cWlrLqgetOGkqvg8lrY2XmxL/oWk5n7lcq60ddEjPwKEMKRA6t
+	 URt1WKFo6upJcVc3cAsJpSO+AhKG5Lu/6aNOHAv5FqKBVJhYkQVQdQfx4GxKlfGz6cfvd
+	 hSXRpho1pwRkcINt3wyhEIaRqXss7nW38kY5OAMO1MqZwdl+DHrPi6GEdbD7r4EPN/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798343760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=AqCZiP+mAfVHW/hiw6mwz7MSgB8itDzw7Cy9Pa9wba0DnpANHknuBqMis1c+Q8FZ/swW
+	 xLbp5ZtTxeLMHXTxXboHdoebfQ7GeccOVOgBbfLMKYFbzqcWnAZdJK/aNV1yyTIFRlVEs
+	 RI1tXFgVsPvGyRcb0GcvPaFKmtXStcGZWLTMLC79FRH0BOZjYqYPQpUKZaVoX/a6ImK28
+	 N1o0BbzTGBxZTOaMr3906BH0lWQuzqKGxuYtcDg0r2nYI0KyuBs0AJQsLbNl55jveB8Lu
+	 Oj00UHfTedR+iMLj82gRdHcyOPLYF+/8FtcoCAMaMJZZnmzsKC8AnpnmzJbjJ7nT6/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A71C51F000DE;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798343760;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=X43rJVTmx3xr+u7PGpb9oJ5JJGNJkDmJLbsX/Zgs77RJWX3CzeIXtuCXASVEn28fD
+	 PWZKM8Xr3FwMVOujmVKaIODP37oqMvwXRWtklT6fIDnM8TrSLRGS7gK+obamPbi73G
+	 Q06Yy8f2tMUieBXVvs62PEH1lz7yVpe68OQTmAFGg12VgsD1Uy4/DgyfuE1acfILRj
+	 dNnneolhpDW9r/bITYzO7q9P4vheVWIlIszGmBOJT5wSn4RCt/hq5smmDeKcnY9i1M
+	 b2antXDdOKvT1gzzARpW/evc1BVNOoPrzpu58Wws/qDaG/LEu6Gd7U64A6yjEdPvsw
+	 aGXb7EjHaKUoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3321957F06;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sun, 27 Dec 2026 05:55:06 +0200
+Subject: [PATCH RFC 02/48] dt-bindings: leds: leds-qcom-lpg: Allow using
+ NVMEM cells for SDAM
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -159,113 +83,167 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: vt.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR05MB8380.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9fb18c7f-c86c-42e6-2b74-08df63a8859c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 26 Dec 2026 23:32:35.6753
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3QzXykeCNRjh5UWRQzjp3aZD2VWKJZArpfC5hidYzsfUFE2X5jDUXOztI3BOX5ah
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR05MB8900
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-2-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2832;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=I/u15OLiBATCQosvxaOss6w2kmgCUPtte82dxqdy+Zw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwe0UhrFD00BV0uB/JS7La8I/c8hwdVPZxab
+ a8HfGFZAymJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHgAKCRCLPIo+Aiko
+ 1WQoCACVYprXMdFbrd/6oyrsEB8nmiKvRxnfmh+Ne5OBLJ2fwsyF/SbOsiXGzQ9wRG7BBa/ieGg
+ TQ9T+sIU2qSTqCCJ2Ff4C2IyhqM8XK/IRtpDixNhgTMn7Y3sbRgBsnjag19LepDk6Qbzntzlor6
+ QQBTsTQ7CX/1IXCb8LnuweKqu8uKXswqXLI3AHnc/GdyKal68/a7Fw1unPIw38Oi2O7LrFP4Bpx
+ oze4GQK1FWC/ME5EdW43rGgIL157QK30B6rtbjRz/gJlC3tt1oEORnXCE5auIObY237XJdtFC1E
+ XAxyW7vlC3mFE/9ZqbRFg3JZZxLkaHPI5v3y01VCnLpkUiQp
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Hi,=0A=
-=0A=
-Device::fwnode() returns a &FwNode that lives as long as the reference=0A=
-to the device. For a software node this is too long. device_del() drops=0A=
-the managed software node of the device, but a reference to the device=0A=
-can be kept after that. So, a &FwNode taken before device_del() can=0A=
-point to freed memory. Safe Rust code can get there.=0A=
-=0A=
-This was checked on mainline a79543c10b20 from Dec 24, after v7.4=0A=
-(x86_64 QEMU, KASAN). A Rust driver with no unsafe code binds to a=0A=
-platform device that a C module adds with a software node. A work item=0A=
-of the driver keeps a reference to the device and uses the node after=0A=
-the device is removed. The first report is this.=0A=
-=0A=
-  BUG: KASAN: slab-use-after-free in fwnode_property_present+0x4d/0x120=0A=
-  Read of size 8=0A=
-  Freed by task 92:=0A=
-   kfree=0A=
-   kobject_put=0A=
-   device_del=0A=
-   platform_device_unregister=0A=
-=0A=
-The test had KASAN reports in 5 of 5 boots, with 2,000 iterations per=0A=
-boot. The control takes its own reference to the node first and had=0A=
-reports in 0 of 5. The result on v7.4-rc5 was the same. The function has=0A=
-been like this since 658f23b59251 ("rust: device: Enable accessing the=0A=
-FwNode of a Device"). The swnode fixes merged for 7.5 are in that=0A=
-mainline, and device_del() still frees the managed node there. No=0A=
-in-tree driver was found that keeps the node that long. Only software=0A=
-nodes were tested.=0A=
-=0A=
-Sashiko described dangling dev->fwnode pointers after device_del() in=0A=
-its review of a gpio patch [1]. No report about the Rust function was=0A=
-found as of Dec 26.=0A=
-=0A=
-1. Returning an ARef<FwNode> is not enough=0A=
-=0A=
-The first change that was tried makes fwnode() take a reference and=0A=
-return an ARef<FwNode>, as the other functions that return a FwNode do.=0A=
-The test above has no report in 5 boots with it on v7.4-rc5. But safe=0A=
-Rust code can still read freed memory in three ways. All three had KASAN=0A=
-reports with the change.=0A=
-=0A=
-- fwnode() runs at the same time as device_del(). The node can be freed=0A=
-  between the read of the pointer and the new reference. This had=0A=
-  reports in 5 of 5 boots on v7.4-rc5 and in 4 of 5 on mainline, with 20=0A=
-  iterations per boot.=0A=
-=0A=
-- fwnode() is called for the first time after the device is removed.=0A=
-  i2c_unregister_device() drops the reference to the node, but the=0A=
-  pointer stays in the device. The test uses an i2c client that has a=0A=
-  software node as its primary node, as chtwc_int33fe.c creates them. It=0A=
-  had reports in 5 of 5 boots on mainline. fwnode() then also writes to=0A=
-  the freed node, because it takes a reference. On v7.4-rc5 the C code=0A=
-  there has a use-after-free of its own, without any fwnode() call.=0A=
-=0A=
-- The software node belongs to the C driver, as in txgbe_phy.c. The=0A=
-  reference keeps the struct swnode, but not the properties. This had=0A=
-  reports in 5 of 5 boots on mainline.=0A=
-=0A=
-2. Only a bound device could offer fwnode()=0A=
-=0A=
-If only Device<Bound> offers fwnode() and it returns an ARef<FwNode>,=0A=
-the first two ways are closed, and the tests for them do not compile=0A=
-anymore. The third way is about FwNode itself, so this does not change=0A=
-it. Three more things are left.=0A=
-=0A=
-- rcpufreq_dt calls fwnode() on a CPU device, and it has no=0A=
-  Device<Bound> for that.=0A=
-=0A=
-- The LED series [2] also calls it on a plain &Device.=0A=
-=0A=
-- C code can drop the node while the device is still bound, as dwc3-pci=0A=
-  does, and i2c_unregister_device() for a node from=0A=
-  i2c_board_info::swnode. A probe function that calls fwnode() in a loop=0A=
-  during that can get a node whose count is already zero. On mainline,=0A=
-  fwnode() then gave a refcount warning, and a KASAN report followed, in=0A=
-  10 of 30 boots with the order of dwc3-pci and in 30 of 30 with i2c, or=0A=
-  17 of 30 if the loop also reads a property. The controls had none in=0A=
-  30 boots each.=0A=
-=0A=
-Is Device<Bound> the right direction? If so, what should rcpufreq_dt=0A=
-use?=0A=
-=0A=
-The test modules have no unsafe code. The C modules that add the devices=0A=
-are test scaffolding, because no Rust API makes a software node. The=0A=
-maintainers get the first test in a separate message, and I can send all=0A=
-of them to anyone who wants to run them.=0A=
-=0A=
-Claude Opus 5.6 was used to help find the suspected bug and to write=0A=
-this report. A KASAN run confirmed the bug.=0A=
-=0A=
-[1] https://lore.kernel.org/all/sashiko-outbox-189723@kernel.org/=0A=
-[2] https://lore.kernel.org/all/20261203-rust_leds-v29-0-dc8a8ccb96d7@poste=
-o.de/=0A=
-=0A=
-Thanks,=0A=
-Juha=
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+The LPG uses the nvmem property to refer to the SDAM modules with the
+channel data and the LUT, which requires each module to be an NVMEM device.
+This is not the case for the PMICs described by a single node: they have
+one NVMEM device for all SDAM modules and the nvmem property has no way to
+select one of them.
+
+Allow describing the modules with the NVMEM cells instead.
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+index 3da0fe532e74..893081907ce5 100644
+--- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+@@ -94,6 +94,20 @@ properties:
+       - const: lpg_chan_sdam
+       - const: lut_sdam
+ 
++  nvmem-cells:
++    description:
++      The same SDAM modules as in the nvmem property, described by the cells
++      covering the whole memory of the module (128 bytes). It has to be used if
++      the PMIC provides a single NVMEM device for all of its SDAM modules.
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: lpg_chan_sdam
++      - const: lut_sdam
++
+   qcom,pbs:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: >
+@@ -165,6 +179,8 @@ allOf:
+       properties:
+         nvmem: false
+         nvmem-names: false
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+   - if:
+       properties:
+@@ -177,6 +193,10 @@ allOf:
+           maxItems: 1
+         nvmem-names:
+           maxItems: 1
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
+ 
+   - if:
+       properties:
+@@ -190,6 +210,18 @@ allOf:
+           minItems: 2
+         nvmem-names:
+           minItems: 2
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++
++  - if:
++      required:
++        - nvmem
++    then:
++      properties:
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+ examples:
+   - |
+@@ -306,3 +338,22 @@ examples:
+         label = "blue";
+       };
+     };
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led-controller {
++      compatible = "qcom,pm8350c-pwm";
++
++      #address-cells = <1>;
++      #size-cells = <0>;
++      #pwm-cells = <2>;
++
++      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
++      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++      led@1 {
++        reg = <1>;
++        color = <LED_COLOR_ID_GREEN>;
++        function = LED_FUNCTION_INDICATOR;
++      };
++    };
+
+-- 
+2.47.3
+
+
