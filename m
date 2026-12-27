@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383195;
-	b=adYAJwNEXL1XjwTV7aX75rHAuoCM26LdXS3EAtGyy6mhyP/LVRnjDQgiZrHUJTYqHLb2
-	 HPSqwc5ak3D2ZneZf2A4oBdJIWAjGEKnKthlpOa6fFfm0T1Q6uH8dMSR2yeiWM9VMuO7s
-	 6iZcUXY2Y6oMlznf0ya7EW7NIyckDYKvtOkDrMOirltAX7KlKQdBpPdEvb4b8IRQeSPpc
-	 o3qyevSqw8AXueKOd2Cu5qZ/k/KddTPWz0HGl37MSWsdpz8cZILBf2st99htZlUodwLf5
-	 /d/ufUzr3/EXkuy9wyDB8T++4aUD/OAN9K+qUaXURNkAPREuGy4J//uXDrWJAAr2kxw==
+	t=1798383273;
+	b=kjMc6AQLPfFPsYIfkvRw7yJjKRbfoNsEgV1rfEUoWCmciSErpaz/kNHYIY9WbpeJ4lAB
+	 WO+rNbdMOuq+xCH07kEuviwz1r+YJxkoXUazOKqT6jF9Tngc3ps971iHINYqR1db501Dc
+	 WdRPDoQYbh4Ti2bSM6NKQOdvdyPYsFrXEnn1E0Ws3HE/j81N8MRY3cPUXU5jsDht0uVYH
+	 y5fe9N+ezfQLd8nir0gwQsdVmOxZ+CMHrjWyttKsajS5PAk/VmRybfXxE/d/TGsHc7Z/a
+	 iZzTIl2cyGRLsqRnj3W5TAaAc/hdxaYeMGJzUcKPT+nPzGUR6P7avvnlIL4YlA07LXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383273;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-	b=mTEeMfIqkTpSSekSo8sjPSjX4kakI13KU+a9b3hn7tYx+ALvnp13U2SkTfmFE0GrttVl
-	 rufZoIInBU/RdwYru1lfji/3TCrNCPWmI9RHF2gfjwwXc4Z7fm7TdsFqJOJQidi3W6MBm
-	 gLvUDUqexqA0XBF+SuD112DsqnLOeltmphoXYBGM2J7SJIJE2WGItIHcw2ATGgFSRFCwt
-	 cdEEvh5hWQLv1wDryHSEqzy+HkgN4giv+BDRPnUP8ltyCM9Yg0LDPmyuctBXDe+VfmF5r
-	 Y3Gpz6Zfycjw27tFRMEyRSnEI1owZ8c70kOg9fGLj39eEOuWH06byOwMSlfhMIl2JAA==
+	bh=B79TT4ra4RGI5cL8ELuHdK0mjppCc+BlQZtdwp1ZiYU=;
+	b=XHzu5TMU2bgZG4fMXqxwKvIMouS6zax+dnmwBo/W/gNis0n11mHlhHaqkdfOuFNebbh9
+	 sOAlpJS5SVgPERz8U9+w392PYnDlBSS9SS8OJclPQNsO/EJVPmwbIU5hp0hd69Q8Lq17T
+	 ngKIQRouHCLorbV/I71ZZYKHU0C4II0C3ERruYoDK+c9IGfaO+ZY7zhuOrvPoAFf87/cb
+	 l4hRQLs/NqOjxXjMQ1VW3xuRQnu7IAXmaCbkPj74mrj/8h0zDQNoSGdi8B5+dBTRMudUG
+	 qcw0n9xDQ7TRgEFTca5zBnK2J42dx+rnqjZkAOn3fqA5yC9X7xU7RT2sN5nQAHaLwPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImAq0K7g;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUfB7z8z;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2C2606A31F
-	for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 14:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C2C2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CBA606A320
+	for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 14:54:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CBA606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImAq0K7g
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-952863b7614so720614685a.2
-        for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 06:53:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bUfB7z8z
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-95157d59e0cso515737385a.2
+        for <driver-core@lists.linux.dev>; Sun, 27 Dec 2026 06:54:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383194; x=1798987994; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798383271; x=1798988071; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-        b=ImAq0K7gshIEMsvWjxzehcvvycxU8WiWf4GvAGPpPHY4II8tU7PHQ1wM7EssQA6jgg
-         II3Jih7NLI3osKDqUauifScsTTXARK+6dkP1MmGHRtvZ4z077krMpHDof6v1hK433yPW
-         JRi0Z2R2KOWZ87ZxyEwNwMbSoMvdpFtbDsY0VpgwH17ZqrI5rntcbafU4Xp3N8vU7iOX
-         3jHxOxwZZuU5gPAquM5LQa4cbPMoN+I7xHlCpLSlv/ba+Y8bTniHRJGTIpXWjq0Z5t0m
-         kUDh1FZh4sXGzmm/zoZsZOwE8P9Fz3cei1C9lgHw9MVUqJc7JoNHj9ra8juZuJtAhI+d
-         QGvA==
+        bh=B79TT4ra4RGI5cL8ELuHdK0mjppCc+BlQZtdwp1ZiYU=;
+        b=bUfB7z8zUAy1G1jTq7xRjGzAzK/HtFEy7Uy4JuVldLlKz/BTm9Mm5bJI2t/mZuznQh
+         1aTfeEz7ON1FOSE85ezmCiK4Q6TYBgqcdRlmdAMq3T1tmIavQcrTwvqlVmNPhKi5WPlp
+         5GI9iU0w+JiG8TULDst1erOc6rDx70ZAUDhiYaeJ/ZpQhLK+OOWfrgSbpRx4gbhKw3ou
+         a5kIkTg+QSsCALRTiHO66MajejzCJIUrVmNIJUPKtwXj/RA662uZFPBAkeNJD97WwQHS
+         vYYMz5oRA/Js+Wa3Zvo6n0jGYfpXW7sl/D147ecuNnuR0eCW+D89EioLw7Ruu0rsJ6MC
+         Dtaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383194; x=1798987994;
+        d=1e100.net; s=20260707; t=1798383271; x=1798988071;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-        b=vhDqMNpppcDbZ7QRx7rpHIcjnfYlBUq9qYtda4BFyZFApUnawXIZL4zv3iwX9eFqsW
-         f4alntDxclCGu0yWixEGT8gNfJUIVt5GOc+gE85LM0V7w8RD0cKA19aF1Yu5VW4M3z5V
-         IhekvUe614VEoWtPGNw4YbuCm24eAa5Cx4Jhi45P28eAN0aJXFsMD29c1fYrVdxSLqfw
-         3fygFpW6tToXUgL4ATckyohQMe4NO8sUcIg+ZJvKu39lbvV6MVY4GYoRVhJcemG9VM3a
-         owplb0YTb3+EL/yFZiZrztb0c436N5eYHZE7Xodqq2lJReKi8+bTDNVZpgqWzsIFZSL/
-         tBIg==
-X-Forwarded-Encrypted: i=1; AL+hErFc/jwqZkYAOR/AhwmqK9u6tql6ZV7cz6CMp5ixqySIqzk2vijzjz0uZgwlvKzXRlPELIRlpISN8fZpDA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uET5aW/2sxbd/pQYA1Bvo+DCcEoIwaAXPLZ0Bxj9xgDxAip2FXJ
-	d+rm26MLrvLiQjmUr0ypdtWzj936pNuJiJjL4O89xOmAi6IsKFcNkfw5
-X-Gm-Gg: AZFdTZcLBQgMb7v0batz7jxzBy8YfzWM2mj95UGcg4mnfD2a2JtMl5OW87yYe0z+pf7
-	ZzXdqRTWH6Qh7J3rYYvOK3eCKjvN8YnRCZjJXafGIPcxWhUp7ruzUWyZPnFqYzvGmtTiFOdeZ3v
-	7l0BFCsv//ahI2zaC8RN7EU3//fhc07hFWbhbFpk0IvnBvtNfewXNIos/gMWtHHujVt4ylecjsa
-	uJQq8+8YjicVrJDEgXSMbmk7nOn7RUAvRcDP+gyoO8vxWZ+BtmxFWEQZJsGgkE0VQL2fMnQlLrN
-	9KD/xfzb7Nc32gIlX6AIC4KjHSuMa4xwRYCqINwK4m0UDXvJ6ljwIXjCwudVTWSKVumt/g4qORg
-	4MuXwwNKQFJS7EfjrQ/ZuwrRxaPGQ+sR5QiZU85fFgDh5XyWXosoZFBCWUxQbwzTDuHsSm53wCv
-	RkvCVhp2gA4/pM8romPwLWsw6d39gupYKHabK+VVzHTe8HROdskxiMfvv8fAPVI4Iua7MSdah9G
-	3fL0lrMoVWWv1LR3W4/1piHcCFXiitMHFap8Q0DsUGFvtF4EskuOSCdVIDAnl+hlXW5gblYTIWf
-	mb9VFUJHL7WL26ubREQECkvMxQiiT690pOPgBE4PtD6N6DzjqBzlG8G2r+Ia2/GMNnyBfd/962h
-	wE0Xrxlis45FH0CCiWpqKdcNb7hc3BdKjs8zt0VaTQMUCBPr98MCs
-X-Received: by 2002:a05:620a:28c7:b0:93e:dc30:6acc with SMTP id af79cd13be357-95629264375mr2980025585a.11.1798383193983;
-        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
+        bh=B79TT4ra4RGI5cL8ELuHdK0mjppCc+BlQZtdwp1ZiYU=;
+        b=EWdiik/QQkAxgPwvILSsBIR0krqSdn011BqPM33MtnSatnzixlKrNaPsNjcsd4XIqq
+         OVcWzbdnmR3JZXhuNWMmNKFCPE3rerDjETqiWz0XeYUrVRYaCJciLpuJXsRd4qsi/gs/
+         HRGb7Amm50h3v87mTC1VxB0IDT6KY2Hydm0h1ooJ4Vz+TzuncqyMfEj7Y0b7zA9PLL0a
+         xqzusetxeMHnwoPo5BXg1BInB5oSPLeGcLatSlgFy3DcoqroJfFInHzUWHzGdCpWMchg
+         R5a9N7xCwhIyDkq12lL8On1CEhEv9VKxsug952V2Qhbf5+MpL3FpexjweQZGBJaK7G2v
+         +1Jg==
+X-Forwarded-Encrypted: i=1; AL+hErEzt7Ffbok6NhE5RWtYOfnJNPq+dJbqrIjvcYNOAZBqP2AJXqJ42KkXrIe68KU3IE1IqG8tPwChA8UhFQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uF3RQPH158/B8XbhZIEwELc5GMk2/5Rxgq0s//5I5dJ57HECxfz
+	sYZCsMUY97EsiMJWvSAau6764fDlZh6anj03fh088HRQypgf5QpqNa08Td7xN2QfzzBSog==
+X-Gm-Gg: AZFdTZdG1b4bQ41huxJs7MlXzgf8B7TOUs9TJoRPYtv9CNLvtyI8D8gPnuYve5lDLGx
+	qow/1YQcCXgDsOEi1yGRWI09OMeoa2RzWaVJgk5j+zw/iyEVrtDOoxk6v8l1jh1OmMI6itt0Lmb
+	XTGinyEAi+udWc4rnyF8jmaSyAz0MAeVB5e5PQ3RsM7v/fctldTUQnCzLhVRNWCkkTrNJGVY5qK
+	xkVpmGwhase3H9tylccuUfkrRhA9vjx/8C5JppBm4Bm1X31avDbXzw8OtphbcV1hB73ns+2gfLM
+	qcug/AfvImxP0My5QGCq/tVkIwZyKb0HYmX7oFVLru21DNVBL9jB3PAQ+DymC+XE0SZCCgmAAx0
+	bvP4CoOta5fKutYjbxZFXK1Uzbza8+7iXs78U6RJSjNBqEhVf2lg3Gw2q/K/xx6s6sFkP/OLd9c
+	uF8ybmXerQPizoKPGz1OdbPt3sqwToXI2shsQp5TvoCJFG67w5ydR+eX9PsVDz7cJBywNPI/HP2
+	8hP2/7lWzo9oJgjjG+SzwAtsa6fd+tv/oq0EyPfh1jw9RLx4ZNBLEw7B9DIkf8R6rNetws5wizR
+	gMdoE3F7y5BaQGJ/N2QFN74zcEqMt2FQ2JGNJw72hqoVXf5ShByI0Z77uQmHOT/TeKD+V9/3G0j
+	UXXJgwJmv1tFgqMjo1ZYb7aQ4wTvaCO5kHeStk2GeUcIRnBE0lh4=
+X-Received: by 2002:a05:620a:2990:b0:95c:5f1f:88b4 with SMTP id af79cd13be357-95c5f1f89aemr1370033385a.76.1798383271305;
+        Sun, 27 Dec 2026 06:54:31 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-962d9807ae0sm134881685a.7.2026.12.27.06.53.13
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9526c2bca86sm1892317285a.14.2026.12.27.06.54.30
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
+        Sun, 27 Dec 2026 06:54:30 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
 	Danilo Krummrich <dakr@kernel.org>
 Cc: Johan Hovold <johan@kernel.org>,
 	devicetree@vger.kernel.org,
 	driver-core@lists.linux.dev,
+	selinux@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 0/2] of: Drop the bin_attribute from struct property
-Date: Sun, 27 Dec 2026 09:53:10 -0500
-Message-ID: <20261227145312.71222-1-zhangfeionline@gmail.com>
+Subject: [RFC PATCH 0/4] of: Create the sysfs files of properties on demand
+Date: Sun, 27 Dec 2026 09:54:25 -0500
+Message-ID: <20261227145429.71634-1-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
@@ -104,88 +106,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-struct property embeds a struct bin_attribute for the file that the
-property has in /sys/firmware/devicetree. That is 72 of the 112 bytes
-of a property on 64-bit, for every property of every node, in memory
-that is allocated at boot and never freed. The attribute says nothing
-that the property does not say itself: name, length, value.
+This is an RFC: it adds an interface to kernfs and one to sysfs, and I
+would like to know whether the direction is acceptable before going
+further with it.
 
-What stood in the way of removing it is that sysfs has no file without
-an attribute. Patch 1 adds one: a read-only binary file that is
-described by a pointer of its owner, with one read function per
-kobj_type. Patch 2 uses it for the properties and drops the
-bin_attribute, and the copy of the name of the file that was kept to
-remove it.
+Every file in sysfs has a kernfs_node from the moment it is created,
+used or not: 136 bytes, its name and its slot in the IDR. Most files
+are never used. For the devicetree it is nearly all of them: after
+booting Debian 13 with the tree of a phone, none of the 17659 files of
+properties had been looked up, and only the directory of the root
+node, with 7 of them, had been listed.
 
-Why a new kind of file in sysfs for one user: because that user has
-tens of thousands of files, where the others have a handful per object,
-and a smaller bin_attribute would still be one per file. The changelog
-of patch 1 has the alternatives that were looked at.
+This series creates the files of devicetree properties when they are
+looked up or when their directory is listed:
 
-Nothing changes for user space: names, modes, sizes and contents of the
-files are the same. Checked for the 17659 files of the fourth tree
-below, which is the one that the changelogs quote.
+Patch 1: kernfs gets lazy directories, whose owner is asked on lookup
+and before readdir to create what is missing.
+Patch 2: sysfs offers that for private binary files.
+Patch 3: the devicetree uses it.
+Patch 4: removes the non-lazy variant, which has no user left.
 
-Memory saved, measured on arm64 (QEMU virt, defconfig without modules,
-Debian 13) with the devicetree of a device hung below the one of the
-machine. It is what is reserved at boot for the unflattened tree plus
-the pages of the kmalloc-8 to kmalloc-64 caches, where the names of the
-files were, with and without the series; the same difference for a boot
-without the tree of the device is subtracted. Properties are counted as
-the kernel has them, with the name that it adds to every node:
+It is on top of "of: Drop the bin_attribute from struct property" [1],
+which is on top of "of: Fixes for the sysfs side of the devicetree" [2].
+Patch 4 removes the non-lazy functions that [1] adds. They are kept
+separate so that [1] can be merged on its own.
 
-  devicetree                         nodes  properties     saved
-  OnePlus, SM8850                     5732       38111  3492 KiB
-  Samsung Galaxy S23 Ultra (SM8550)   5340       32538  2912 KiB
-  OnePlus, SM8750                     4101       19823  1708 KiB
-  OnePlus 12R (SM8550)                3591       17351  1488 KiB
-  Google Pixel 9 (Tensor G4)          2320       16891  1460 KiB
-  Google Pixel 8 Pro (Tensor G3)      2255       16341  1408 KiB
+[1] https://lore.kernel.org/r/20261227145312.71222-1-zhangfeionline@gmail.com
+[2] https://lore.kernel.org/r/20261227145155.70808-1-zhangfeionline@gmail.com
 
-The trees are built from the sources that the vendors publish, base
-tree plus the overlay of the device. The two biggest ones needed
-MAX_FDT_SIZE raised to boot under QEMU, which doubles the size of a
-tree that it is given. Systems that boot with ACPI have no such files
-and gain nothing.
+Memory saved, this series together with the one below it, measured as
+described there, plus the pages of kernfs_node_cache and
+radix_tree_node:
 
-This depends on "of: Fixes for the sysfs side of the devicetree" [1].
-Patch 1 is for sysfs and patch 2 for the devicetree. If the new sysfs
-interface is acceptable, it may be easiest to take both through the
-devicetree tree with an Ack for patch 1. I will rebase and resend after
-v7.5-rc1 if that helps.
+  devicetree                         nodes  properties   below    with this
+  OnePlus, SM8850                     5732       38111  3492 KiB   9732 KiB
+  Samsung Galaxy S23 Ultra (SM8550)   5340       32538  2912 KiB   8168 KiB
+  OnePlus, SM8750                     4101       19823  1708 KiB   4852 KiB
+  OnePlus 12R (SM8550)                3591       17351  1488 KiB   4200 KiB
+  Google Pixel 9 (Tensor G4)          2320       16891  1460 KiB   4176 KiB
+  Google Pixel 8 Pro (Tensor G3)      2255       16341  1408 KiB   3952 KiB
 
-An RFC posted at the same time, "of: Create the sysfs files of
-properties on demand", goes further and creates the files only when
-they are looked up. This series does not depend on it.
+What I would like comments on:
 
-[1] https://lore.kernel.org/r/20261227145155.70808-1-zhangfeionline@gmail.com
+- Files that were created are not removed again when they are no longer
+  used. A system on which something walks all of
+  /sys/firmware/devicetree ends up where it is today. As far as its
+  sources tell, Android does not: the recursive restorecon of /sys in
+  ueventd skips directories without an entry in file_contexts.
 
-Tested on arm64 under QEMU:
-- each patch builds without warnings (W=1) for arm64, also without
-  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
-  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
-- the OF unittest passes (471 tests)
-- a test module (not part of this) changes properties and nodes on
-  request; a script compares what user space sees after each step with
-  the kernel without the series: no difference
-- the same module changing a node in a loop while readers list and read
-  it, with KASAN, lockdep, DEBUG_ATOMIC_SLEEP and kmemleak: 4.6 million
-  changes in 5 minutes, no reports
-- failslab: every allocation in turn failed (fail-nth) while a property
-  is added, updated and removed, also with the name taken; then 10 % of
-  all allocations of readers failed at random. Only -ENOMEM comes back,
-  no oops, no leak, and afterwards the tree in sysfs is complete.
+- sysfs serializes the callbacks and the reports of changes with one
+  global mutex, which is held over GFP_KERNEL allocations. That is
+  enough for the devicetree. It would not do for attribute groups, of
+  which the test system looked up 109 of 10208 files after boot, and
+  which are the bigger gain if this direction is right.
 
-Pengfei Zhang (2):
-  sysfs: add private binary files
-  of: Drop the bin_attribute from struct property
+- One change that user space can see: a property that is added at run
+  time to a node which has a child node of the same name used to get
+  the file "name#1" and has no file now; a message says so. dtc warns
+  about such trees (node_name_vs_property_name). Details in patch 3.
 
- drivers/of/kobj.c       |  54 +++++++++++--------
- fs/sysfs/file.c         | 112 +++++++++++++++++++++++++++++++++++++---
- include/linux/kobject.h |   1 +
- include/linux/of.h      |   3 --
- include/linux/sysfs.h   |  36 +++++++++++++
- 5 files changed, 175 insertions(+), 31 deletions(-)
+- SELinux: when a directory is given a label of its own, the files
+  that are created in it afterwards take their label from it, as new
+  kernfs_nodes do. So if only the directory of a node is relabelled,
+  its property files that were not used before follow it, where they
+  kept their label so far. If that matters, kernfs could create the
+  files of a lazy directory before it sets a security label on it. The
+  files are created with kernel credentials so that the label does not
+  depend on who looks first. With the Debian policy, in permissive
+  mode, the labels in the tree of a phone are otherwise the same with
+  and without the series. Other policies were not tested.
+
+Tested on arm64 under QEMU, with KASAN, lockdep, DEBUG_ATOMIC_SLEEP and
+kmemleak where it applies:
+- each patch builds without warnings (W=1) for arm64, powerpc and
+  sparc64; checkpatch --strict; sparse; the OF unittest passes
+- names, modes, sizes and contents of the 17659 files of a phone tree
+  are the same as without the series
+- a test module (not part of this) changing a node in a loop while
+  readers list and read it: 61 million changes in 5 minutes, no reports
+- lookups racing with the addition of a property, 3000 rounds: the
+  file is always found. Listings racing with updates: 0 and 1 of 20000
+  listings in two runs miss the property that is being updated, against
+  3000 without the series.
+- failslab: every allocation in turn failed (fail-nth) in open, stat,
+  read and getdents of files that did not exist yet, and while
+  properties and nodes are changed; then 10 % of all allocations of
+  readers at random. Only -ENOMEM comes back, the next try works, no
+  leak, and afterwards the tree in sysfs is complete.
+
+Pengfei Zhang (4):
+  kernfs: add lazy directories
+  sysfs: add lazy private binary files
+  of: Create the sysfs files of properties on demand
+  sysfs: remove the non-lazy private binary files
+
+ drivers/of/kobj.c           | 178 +++++++++++++++++++++++++-----------
+ drivers/of/of_private.h     |   3 -
+ fs/kernfs/dir.c             |  89 +++++++++++++++++-
+ fs/kernfs/kernfs-internal.h |   6 --
+ fs/sysfs/dir.c              |   2 +
+ fs/sysfs/file.c             | 119 ++++++++++++++++--------
+ fs/sysfs/mount.c            |   3 +-
+ fs/sysfs/sysfs.h            |   2 +
+ include/linux/kernfs.h      |  10 ++
+ include/linux/sysfs.h       |  38 +++++---
+ 10 files changed, 336 insertions(+), 114 deletions(-)
 
 
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
@@ -195,6 +220,8 @@ prerequisite-patch-id: cfc2630693833d1c794d9b07cd2a4eb389faa89d
 prerequisite-patch-id: 5df4a3b5026a9cb9e14cd940b9443a8ab5a54f43
 prerequisite-patch-id: 9429236fad3685406fdf44346f74bf1e76dc91c8
 prerequisite-patch-id: 90d3d333ac77dfa5a71e9f1a81da72031d7ba2cb
+prerequisite-patch-id: 4b28c2a2d35edd96bebf1411a8a939f3068d41ab
+prerequisite-patch-id: 8b229de3313095592e6c4e16527b27f5002fdfb2
 -- 
 2.47.3
 
