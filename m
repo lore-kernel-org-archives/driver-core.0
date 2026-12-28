@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798496174;
-	b=Upx8MkCiaOcHhSlJOxMB3+DTqWlkVymTAnwOk5Aq83tyifS0VLOnWtjG1gB4bTzqI+K9
-	 n5IafKOhnbydrUQbLbq0bVWgyE4pXwreM8psCQDN2veBAHSORfda2wF4oQEZY1B1HUGL9
-	 AOKZfY8FVGhY8iGipaI9sW0ShJ7jF8PJRMwJ6y9w06C94itqXOkrVrsOMTm0jOj82Om9F
-	 J3uq5y39JXrksj6uBU/Ie7tJh5VA2Hb+Vnr/Jv74SRgjzNeN1I6rifyYPzZWpBr8tH7at
-	 MYdfJLknw6kBCw6bs17Qb2MUp+aoBkCdS+UhvvqcCWo2SINfhWJt5Mj1GlgqV0lJqZA==
+	t=1798498298;
+	b=X6MSX4EjQ+bknpvsD/9mm9H8ALFJP4HR8Dl6iQIC1GekX4eFdeyi3U0flI8JVoGpfRjd
+	 QgzdpGEoG2Z6eNtP8r5hMXdKgSIjVXy60zFoJxPWqn9BqzVd41tgVy6n2qgBkqg1meM2H
+	 UMZzXRoN0cCq/mCMIfZam5UEiI7uB96eiCBThr7aLnSu9jOfeMwXhefVkcH2gmpK1sgyl
+	 3XJRsIUfLHX52FagoKcm8lIag1/+807iXSa5aKXQyXTUpuP/1fUtW3H8ZYrwlLeCettud
+	 Pmr3LFF8yd3VsrweQOlNHgr/nSoCrxTrU20K4nPpi2GceSQHRS90GVGk98vSulRbsCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498298;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,62 +24,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
-	b=uwLo3l4ggi5QowUw52hgZ/kWIZlG7TytJKh8RHdUJi2TFt9pp5HC50LMPa8pcWVktxTG
-	 7qIq2MKQIXUZmpkgS/KKCABPkwSCVq6hliPx9Xu6AyXeURukSoJsrU4b0nCJWHRC9sii7
-	 8o7U4cijf0xNjxkO4k3B7jucMiq4yTtP64YQX4DZiMMYe3CuAys9Ip9VCypq1QiYjJryQ
-	 WaI0QoRlBHk6qaQyt5mKy2G9NfSQh8WmxPcS3DLY8RMzq4vv8jPZ1/0//YWHbMAItcWGu
-	 JnkVxERW7brMSufpBBFg5bgLtc54zmEwkFKtQIDZMNYOlNfHhvWIfaW7e7ZdGE+0bPQ==
+	bh=H71XDByNuVJIYUDSb1j9KKnQug2FPhaJlOdJrLHNorA=;
+	b=5fiQSjmeipewt/FAC6cIK4e1HAIdiMH92ht7VC9JcwpmXJn4gW19SJLtr30mBio2vEJX
+	 RqAVMbO/b89bQDqNmwkNh66XhwMWkwszAunMbPFbHJO6jEVmnt5dArKQ99tNKqXUJLlzA
+	 WVtOLl/6GJxMfA3v4bi0h3ZaDuDPp0lZOgw++zDFRDfeECdwSSnJCkGr0zUBxJvCmcYPQ
+	 CmAsMi3L9M1CIVc+ihK4gRTIkR0m04lCV78FKAVdnidf+c852TpSpcy2glo4LpWCQ8zHo
+	 E9tWSh0zZHmNKHkUesNpv4Cy3FsozZ+OA5m+AtpMpSqgWpUv8I/F3HAsgL9Wmf8yP0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IgKz7oRC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.19
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010019.outbound.protection.outlook.com [52.101.56.19])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NsDRlO7O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.8
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012008.outbound.protection.outlook.com [52.101.43.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB91D606A31F
-	for <driver-core@lists.linux.dev>; Mon, 28 Dec 2026 22:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB91D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45232606A687
+	for <driver-core@lists.linux.dev>; Mon, 28 Dec 2026 22:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45232606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IgKz7oRC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NsDRlO7O
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eyA5/B0WON35+GlW9juGkqxuOu8iXEhngx9+ZkM00NYZfzOdbAXf/kS5H0hWstuFn9MR1C5r+a4N+z4NaJFJLEoKFrOG6vA+pGxQ5HYtr3aOAJld8hisDvCCvL2FKjD6bOdcAE0u9UAQ+qtddw6qPWhDrcJ/WWQzAGjOe/rjbDviKPXOLQkkdiY7Z/i+YyzyQht2jqeu+2KxVxMs1Vzgae3Rgl6+fBkajDQAeln368awxAs92LtK4QJaxzY5GMOt3WHJpJLS9mX+JERKn77I5Tel2wOVaSBRB43e76VW1C7F9aqEbxjoklizKHB5Ko4b3MaxyfdxiONwL3+TfMnIaQ==
+ b=BrGvykl60ysIPKfqiEl6IlWqT/9nzMtMulegmVJnIvexdXroPYVToPj0yybqs8zhMocrqCnl+y6v1FPvsWpbl1dCDSKBbwilKkCQHDsek0QkGOvKpxALAXJFw2jYZNADZpuwQltxxHf88YQCCAAgwzHKPxID5PaB9Km78wgMQffRN0yors0xcRkxiWogCFPSVxu5LKFB3E1KmuZRag4U9RYsrbXT67HvFpp5jZAJ5cnj/O3I9QGaEOBcR1JOkAW6rEhoKitLQ0ZTm2FJaauAE9ARNqBSrK/U0XwdiODkRnrHhfDNpt4mkoZJCd7GvR2dVzy21NUIXWNWvbXWLltDww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
- b=URbAIUU/nP9Porz8Lb9jtuoaewkZIuPC0Dn6zBBMv9tpa4CQEH2tCieaJNbfL37jDwE+SpW4AJpjbFVq9P4295g+NcGOTb/vEGytjNCVvvH1iAFnAtwvLijGEPsJ5SdWEVQdh5FlJtM7/ztp/qkzdfekgu0IlR/2c854xvUbfSJKaL5Kigkmy3KgKz++4UpuhjLkC0aRbDojHl5Vcm8n0/83hbjUY9CW1QfuMCEwFtEdLSl1GvcsnkKkhb/yMTN8vUI/ufp7/r3dpmkSvOqx4+68ZVCPrwoYGhhQLGmZDUuyYzFgemV3sXtox+oZTi+S0BSG/G13x99k+3Qv9uoShw==
+ bh=H71XDByNuVJIYUDSb1j9KKnQug2FPhaJlOdJrLHNorA=;
+ b=qwsOXQviMCyJ9mFf864XQ9y1qptQ6HeHIwu8Pc8ki48AGt/xVLZyhFgf8jVkwu/ywUpQ8zatkW+gt0nV0RKEXvpftOGpw8539lvWFfbORLxxOxoR5OtuCB2cyp20KubmgaT4sPYargOt2aUcHRA8+27nhUwuJvMaZgZVyn2nKTIRvoEJOf7vu2Fj+LoWP2NalZ17fpc4JwPkVk2/M8SZk3RQbu2WOr0cPTijfPZ7BkPMiX09CAGCGbLLrFfXJOw+mdcXIeY/9blmOen7IyRZbWdaH3fe4B9ScI444e/x+ec/GMpQzLmucBEca2/FhkOERLiAZUw7v4+1nTe9hCx/WA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MayUKjgR7CAh+EXCK8Zm9d99Z4C0YTUS+IhTZlFlHR8=;
- b=IgKz7oRCbL/MbQlIfigpCpX4t3QGyhKWyNXDoHgJQEQmcxv+iICKunpxpoaQkragkAKfljG+C7mBnwQuUuVr6hP2uOvYa5dyaSr22Zoz1B7eSOZ5eL2JWmbE292EpodhM9zyjSMgEmX8n/HtQ5KwtqrEICBECF5nqTkyyMmqmBZLoivLwEoYarRghaP8g/QP6dVVn/OeLkbaf3VSvoy2jTjAD8xiqkegsXZVz1b+CqhpcIhmfRlIpIbzoglWT1SDBVoAdaQ670upaToslnvvBks8nZ5+AFwX6ngRZ62jBxL8398GdpqiXkVZPs8vtcqk5E57T6KstqyXehce9n1FgQ==
+ bh=H71XDByNuVJIYUDSb1j9KKnQug2FPhaJlOdJrLHNorA=;
+ b=NsDRlO7OkQ3tTeQYSrMn5M256C9/CEAs4i6Izh1X8o/YwVbB0nziJQb+DEiyGY/NTFl1NnMnRuPr2onhdNulP1pDsraHRARt/lzCZ+jUyg3ot5JlawmlUIAjLopv0JVNvJKWTMAiUFWyZlP6d4ur4vtFGenx9I3FX9mn2ICmVjgIBjNAHAaByW8/yej668+fCg/Y2kaEIUmAjQud+1SenaicRVIDTHTWDSDTx5vunbUIk62Ee6cdaiBq1co0G8A2pDS+K3folK3w4+DQFDbvCOhLbNoJN+8y0JytAOmB3S3VzyhaEkB4jJicc07zETAvJ/5KDCcFkMM0GK2lnKuvDg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
- by MW4PR12MB5604.namprd12.prod.outlook.com (2603:10b6:303:18d::17) with
+ by DM4PR12MB6181.namprd12.prod.outlook.com (2603:10b6:8:a9::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 28 Dec
- 2026 22:16:08 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 22:51:29 +0000
 Received: from BL1PR12MB5705.namprd12.prod.outlook.com
  ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
  ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0755.011; Mon, 28 Dec 2026
- 22:16:07 +0000
-Date: Mon, 28 Dec 2026 17:16:06 -0500
+ 22:51:29 +0000
+Date: Mon, 28 Dec 2026 17:51:28 -0500
 From: Yury Norov <ynorov@nvidia.com>
-To: Mete Durlu <meted@linux.ibm.com>
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Juri Lelli <juri.lelli@redhat.com>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Yury Norov <yury.norov@gmail.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
@@ -93,7 +92,8 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	Johan Hovold <johan@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	K Prateek Nayak <kprateek.nayak@amd.com>,
 	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
+	Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
@@ -102,16 +102,17 @@ Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 	Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
 	linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
-Message-ID: <azLfpl7G2HcJ2Mvq@yury>
+Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling
+ immediately after CPU hotplug
+Message-ID: <azLn8ENJCuRPPp-U@yury>
 References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-2-ynorov@nvidia.com>
- <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
+ <20261215022449.1757605-6-ynorov@nvidia.com>
+ <b6c3d9e4-7976-4916-83c7-a76959319c00@linux.ibm.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
-X-ClientProxiedBy: BL1PR13CA0302.namprd13.prod.outlook.com
- (2603:10b6:208:2c1::7) To BL1PR12MB5705.namprd12.prod.outlook.com
+In-Reply-To: <b6c3d9e4-7976-4916-83c7-a76959319c00@linux.ibm.com>
+X-ClientProxiedBy: LV3P220CA0007.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:408:234::29) To BL1PR12MB5705.namprd12.prod.outlook.com
  (2603:10b6:208:384::5)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
@@ -123,157 +124,142 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|MW4PR12MB5604:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7d6600d9-1f85-44ab-ba90-08df65302bbb
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|DM4PR12MB6181:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6741912e-960c-4144-b92f-08df65351c55
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|10070799003|1800799024|366016|23010399003|261223233116899003|7416014|5023799004|4143699003|11063799006|56012099006|261009223027099003|22082099003|18002099003|261021123027099003|261026121527099003|261021121427099003|261022115727099003|261022075727099003|261021133027099003|261102123227099003|261026140227099003|261028144727099003|261026130827099003|261022113327099003|261026135527099003|261021130227099003|261022105027099003|261021135927099003|10067099003;
+	BCL:0;ARA:13230040|261223233116899003|10070799003|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|56012099006|6133799003|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261022075727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	c+tudGOuFrNTDVxPFFSmWfuGJpEsJla2qoRrHStvyyktbwmn/lfgDHi5XbahtgzYUC9877DtiN5ppVDF4Z7lfxs6ANwV6ZLtg90SjqIwaYyq+mpo3uW6HmT2b2mInhs2vOVUvYEZSriYb3fjoE1K85lsalfDqQ1eWGqpBKXMokLXsDrkZgCAAYbPuxrwfxcok7q+lP4OOV3aZ4PDBr+GfyZlEjYz4JSyiMLdenqq3IwbXyl05F0Hx505sC3f9HGxh4poymdbDO810To/jSlfSnDHW4BuKAaDlJyZKTfoqb5/tSAcSuJ+3XwugkFi6iJWbAZt+veUfwH1i01uQXPNKylJAuMP2WiOlBVk+NKY3gagQ3hEvA8Ja9sWIC4umSshQmmLHbtbI5u1fSVz3kEfm48UGMHZfMN3zDzCtSn5qifSqKZeB39D3pTCkJQxOIr58g2bmJsHjuJMW46X+Y1o4InCSkz+2JhwCkUcEebiMvv5BlyhGJlq0vj+JoYl9NZWs4DKtzrr/JCaq+g+Hn2sWF+DuoPCY8/AzJ+MBDhNfgDGdweaPJRxHmGWmNzzYJwxpjB0m3rTqtdcAvTYPrvPM3JLOjyZG1FzoYxyOIDIj70ViwhCGCAR4uJkXl3C3vrkBOtYv0igDNMQ3Zqgiqw1l2qvWYNLYGIWqY6p1rKld7E=
+	IhK5jOxq1vx9X3hetELvvJ8psp7wVpOitBjdYJhO+f7W/l8l1R7KEV2EHC1oNMos3mov1fbKp3u6xfF5e2P7oloJFGOElk2Upcnm1bUJItFqBLZFLPoBCRIHX0l9wC2SwIqQCdlbFwHoqqBstjiQPW/sEo9wdP//IEcxSW8svR34Bu/+YIlwoEacl2pd15hUzQNWxofzKR1cjMxBFOS6QTuq6ESUuZusttSdgeFrlaa+86U9dWsuXMhMV830FrFoH5CebLwc8TmBeI+QC7IFY39a0UH/IiwptweGfhvoN9GZ6iRvLUcG+P7HzBlOLNuFUlPpuN/OtGFn8ulR0sEUyz0zEnxEl2O3Ajtux7QR4aKwSyjwpLgFGdooPOPv9vPtiXto6sa3J/dC14GgeRpj5BKPXoByQQvD+y1NYNVAdFETJk7HR+k5Qo1BDGmwZtBsWobj2YW1lShwEo8WthxK2AaHR27MqHUkydZy9xKHx7xv63J9dzR5yuiM476CiVVAB73EN6Xriw1hRTIb8XVF47YikEhYnGWTjItN+d76IaXlYnSRivN6XjigpVlg6uGG6oJ7bbQltBHxot1m9teyElxJ6cjm6TABLd/YGyy8HX5GmyIVw5kmRAClzmLXzvcXjF6+Ronnw7OMiTVa2Leuf7RQBeA+ipp8i2NxvUXX3W4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(261223233116899003)(7416014)(5023799004)(4143699003)(11063799006)(56012099006)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(261026121527099003)(261021121427099003)(261022115727099003)(261022075727099003)(261021133027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026130827099003)(261022113327099003)(261026135527099003)(261021130227099003)(261022105027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(10070799003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SdUCh0yBm22TIgOrmK/EZ+44RHMkPs6eb0qKBpd2wspIVAjn9hwjRx+vZ1EJ?=
- =?us-ascii?Q?+HfBubg9EcBNBsRizSb4TWI8nKlsK11wAy9k6nU7z01ehczFRtiq1j2AZeut?=
- =?us-ascii?Q?FdwfAyPDiZGsU0QWPhLMIy9UWzCDi5Ym5InrXIJ60vI60vHG6WXyxA+uFBdb?=
- =?us-ascii?Q?G83034mn5xriFze/l2B0Lgy3vpLyqLs5OYtMqyQ+6kVmy1Vllmz++rvN8/7z?=
- =?us-ascii?Q?rFEFWvDUnCw+LwasiP/vpLELpdDGFe3TmAGMG+pwyi4syfFcImfS4LdXd46X?=
- =?us-ascii?Q?dn6OEWlZM1LhVa3HW/a2h3ESgbirvNpNe4psdZcpV5upcdBT7A3S3a78WdyZ?=
- =?us-ascii?Q?2fhuaLTY7bQEd7r9RinA1+18H0I0FdCr6b5lW4d6xJOoWhzCW8DgAFpAxoXM?=
- =?us-ascii?Q?vAaeYnwZjCwhy3q7FsIsqctlLnLsIj6VjiPl5kOfVwtwLAg2QycuxJTuKmTY?=
- =?us-ascii?Q?TzzSMloHxpxs8t8JUgEYk6GlOfqJI5s9/l1IjDHeKczpOKFfJjJACtl572Tw?=
- =?us-ascii?Q?ZF/rU+KOSjO5G1CC5R1DARMb0v6hwoPmTZnZdt8pSVKJ33Xvmus+yZmql9SL?=
- =?us-ascii?Q?jRQ7/DqMSHZzRNzZ5Qxnqd7RpsRI4avJOMm0i8il5Bs2M6xtXM0XgWG9v9xa?=
- =?us-ascii?Q?VRRFM8ygRoTMSgY6M+dIGHA0BSUZJ2AcE/8vd0dWB2/ZHaCONctTlePCKZHi?=
- =?us-ascii?Q?TezKOfLFMnh/Vp7tSse9wCzRxk2HxQYjmWBNUYISJ2kuoLSGAMCT/To7YQkR?=
- =?us-ascii?Q?UQyMTSI0JqKIysGnPxwxrBtI06KqgFiEHoppPv6mVZq4iCa7Cd1lFSRicjXD?=
- =?us-ascii?Q?eExlLtJUvO2BaBZOP/jzJuk55IRB3JBpIxrAhhEr8Qw01aDdbOCx2QWQJ+l0?=
- =?us-ascii?Q?83avDbXx86xBLXN6Vuu7rDRs2jOjARfBycE/KxlLNe6dtqMGWm7tI36HBIA/?=
- =?us-ascii?Q?QaJnDCE+MVlhWle9lh3mOlTcurMHdh23XI+aemJOCbm7IrtIdYF+cJ/5frFj?=
- =?us-ascii?Q?cNjA7g25gU99u+CXpvKGDf2c6QsZwBPaHo/bskWZo7+Nbscz/HqmauJgmiJ1?=
- =?us-ascii?Q?EEZLXtQow5fpRlgyBN9dd7jPxcwwV+/0W4EOU3lCWbRMWrJ3CCKkmWRlvzGM?=
- =?us-ascii?Q?u6sMRBAAklAGyX1PiSOtRIgNuJe8VdzD+V0w63GbOLcY7Lh99Ah11e0ctQIZ?=
- =?us-ascii?Q?gFRvr+DTGZBsQ7XJ4VY4NcYIrYbgmH+Fsw9MSx3DQc/pCJ76GnRhCBYy5uN+?=
- =?us-ascii?Q?qB+RKjv7i++D72ZJET4FzWTL+xuuibwCkvWTuw4FgBdqHJeodFoyZIqkyXth?=
- =?us-ascii?Q?044yOeiLM6TBXJQcYt1wRfk5LQW5G0dpkB5fqdI3JxmVYQCquewY3EapQABv?=
- =?us-ascii?Q?q44oqV3Iww+zx02+ttnLCJNSuxK0uqvX3uW4vVQESHXGxmWJ1BlCYPim5XB1?=
- =?us-ascii?Q?IZ4ENE7D3YW93ApEka+eUputlAJSrDzv2c3jTniKVmZPz2kOPeljodph5NaM?=
- =?us-ascii?Q?zRUTEqLu5u/OhucX6P6/yr3dayIA5XP0urEZxtJZ8c+lBCfczfq1ZZDfDTJE?=
- =?us-ascii?Q?TNqYVirzwjcTefX498n3RFqrClYMxk9Jdge9TZJB1ak3ryxTztw958DL6yeJ?=
- =?us-ascii?Q?mUWLrDjhwAswIu/q3EIdaPGHttdHPrMBjUGprqlKewCMKqcRT7MyobaWFutJ?=
- =?us-ascii?Q?wbdqlKzoIBjCe4qT0C+K/HX0XW3Pttf0Y4qQkaCKkW6TTWE7osHafGC5Hwak?=
- =?us-ascii?Q?eUx1BK02fs1TSZ3CKuoNFajkmMhNvbwglwoAw/fiYwWYH4Bj20f5?=
+	=?us-ascii?Q?iRbpwicII3ggvFdjRSWCCOlqfNNI3kW1scpYgb1Pkbj5w8ymxwBi2ptgyRG9?=
+ =?us-ascii?Q?Zx4qSvRMbhVXyI2lRd3KE5UteLQdmkKmFro6ilrOIHzQGcXTdOWflyDxIpa6?=
+ =?us-ascii?Q?U/uES9Bmm67ccLcgz/zZhCZWOhUI+jXg68FQA4zYmFHbwEflxdDvyDKeumyo?=
+ =?us-ascii?Q?u76w9LUhX8Dp4xjl/neCmp6XbsMxmlzVDs3ueqR2FEcK0AfV9ysu5FcllrOU?=
+ =?us-ascii?Q?gpns2NcZfk+5xaAPeVW96LejnyrC5DYtQSZSh2ox70mw5WODPE0ED1M5BaTp?=
+ =?us-ascii?Q?dZU1vgmGJAKgd2jDgbMU6MkgBrMOTkbSgOerX7COtr8CAb5USA4da6485mUL?=
+ =?us-ascii?Q?++DCgT+kKwNrdo1LzNx42+OgsDf3iwQFyL22to6WNtmUENmMg9WW+H/s8SYd?=
+ =?us-ascii?Q?v4NTY39lEzBdZACwEoxT0DNQJtNCIC1/1pA7d9fKMmv7MwJUo7z/9/htPoOy?=
+ =?us-ascii?Q?T7kNZPQCkWcVgkJdoAeiOIvvVKjFIKTDKOu4BkLPIC32t45/L6G5vh32YpDp?=
+ =?us-ascii?Q?6tplZPHyioEEiQwXpkedHW2Lko8oRI2KhNi5DKO/eSZ894+6tqPqbzhw+zQz?=
+ =?us-ascii?Q?cOcJRNc+H6F1IKh/m8bPiEEz3bOaEvbFyfocAAZ5Sps061wYS24Nc92y+Qjw?=
+ =?us-ascii?Q?gMN2X/R5efdimTcR7fHCSIOZonfLPGENe0LkQyODpZVToQe6bhrTi4olzbn2?=
+ =?us-ascii?Q?2WGv5Tz0RKcGoOq7YzWvk4yrEapUygR54IsMTojGB4/UvNt2/BoxAbaPjTk2?=
+ =?us-ascii?Q?ddhA2EEGYTr0HFamFhAdg1ml3KTO/Pd5Phc5PsTV3XF09/x/uUn4xhhGxAVM?=
+ =?us-ascii?Q?aP8ZUwSnQgqLR3JiN3mfqIjuo82/+dV5TX1MvQgCrmiobLk5tX1GfvCEai6P?=
+ =?us-ascii?Q?IuJuGJf84Ndy3nm3i7nVbcJq/lF/s8/FypxKE+++CVwKKlHTOLIrJQIVol88?=
+ =?us-ascii?Q?albc0bXNEucTCj2cDmooo16dVBSJPCtwlQNfMRPPnwEaJjjPDfxOfAjPCuvl?=
+ =?us-ascii?Q?j1gkmUWetVHE7TfOhOb9et0cffHxIgcGjzI+OndIXETB213aCcTjGU4qjJrE?=
+ =?us-ascii?Q?/KIhOVgeuWTIyavDuLtCG1z9RYTi7e1LcnQyVx3oEe+D8W3bbGLwTfvBHCiZ?=
+ =?us-ascii?Q?i6SrhbGuooaXHdniH4Qig+2P1mx5K0Rku8zT5v9KO7iBzINGcsPxlTX6FzRb?=
+ =?us-ascii?Q?FO0JJcqBAMlPCmcCfWYyoSDBLrhMAyvahmr6Mstrb2P/05v6LG8WCPedd6wx?=
+ =?us-ascii?Q?R7EEb/ixCSTLn0oKVvQHd/7wvUh0qUGBqMcnvTXbvzDXAnSGlIijvmTj8eQ2?=
+ =?us-ascii?Q?lKgx0WcQl2qOKUw24id/p1jZC/P6Cl0tLAMMmC2rPvs05RDXcsoYNm0hdglY?=
+ =?us-ascii?Q?FpejNRWzS1Hd2XWV769iTHkm5GgAqX04k5E+ZCIhnN0W09AuT1gBUnof+mb6?=
+ =?us-ascii?Q?lFO98pKwvsw5ymnv+RIhHD50V8dhVO8eDL4d7wULTx48FpTRKijwV7i5moEk?=
+ =?us-ascii?Q?IMeyrXuLYJcDtVSRTh0kY90DVy+H1k60H+YrvLK0VNo39PdXJeKSGw6tyPYf?=
+ =?us-ascii?Q?AdU5c7mv0dZ2tUOl3mKCqxPk3w0MxnzDJCfeB1hDGemuCY9AVs1e5VXqbZTT?=
+ =?us-ascii?Q?FuoUUoYVouY52sTUaIR9X+JtjSTu2nHfsyvJ2zOEyu5HTdoI2P8Yo1/g4IIn?=
+ =?us-ascii?Q?jxa7V8M03z3zydQhrUdBGNjZKpUbpSfg3i7xE86cE+8rTHOKsaygqJnBrI2Z?=
+ =?us-ascii?Q?V+5LW0tAraFq6aKka7FR+B4CkKb0H05walBINWZ8S0CkKiIMlx1b?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7d6600d9-1f85-44ab-ba90-08df65302bbb
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6741912e-960c-4144-b92f-08df65351c55
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 22:16:07.7786
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 22:51:29.4868
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Nx+dK+/MBNT2iunwu9McBJD+fI5gnypMQUEEbsHC+O+/puawvUlZVeTIUOmWUJWqfzwrmcZPX1c6siC7xOiF7g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5604
+X-MS-Exchange-CrossTenant-UserPrincipalName: 37OYIIDrXzJ+J2lh+xoyB5tofiMwHLjtYbrV35PRpw98HBo/ZSuhd4BshzLFME2hWqV+bY2d/b8RBsICjffSeg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6181
 
-Thanks for the thorough review. I'll reply inline, and send v3
-shortly.
-
-On Mon, Dec 28, 2026 at 09:35:42AM +0100, Mete Durlu wrote:
-> On 15/12/2026 03:24, Yury Norov wrote:
-> > The scheduler needs to restore the preferred CPU mask when CPU hotplug
-> > removes the last preferred CPU. Move the steal governor's reset helper
-> > into cpumask.h so the scheduler can use it in the following patch.
-> > 
-> > Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
-> > to restore all active CPUs as preferred.
-> > 
-> > Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> > ---
-> >   drivers/virt/steal_governor.c | 16 +++++-----------
-> >   include/linux/cpumask.h       | 13 +++++++++++++
-> >   2 files changed, 18 insertions(+), 11 deletions(-)
-> > 
-> > diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> > index 81e5089ba824..99bebd3dee8c 100644
-> > --- a/drivers/virt/steal_governor.c
-> > +++ b/drivers/virt/steal_governor.c
-> > @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
-> >   	.low_threshold	=	200,	/* 2% */
-> >   };
-> > -static void restore_preferred_to_active(void)
-> > -{
-> > -	int cpu;
-> > -
-> > -	guard(cpus_read_lock)();
-> > -	for_each_cpu(cpu, cpu_active_mask)
-> > -		set_cpu_preferred(cpu, true);
-> > -}
-> > -
-> >   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
-> >   {
-> >   	unsigned int interval;
-> > @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
-> >   	 * module restores to active if CPU hotplug breaks those assumptions.
-> >   	 */
-> >   	if (!preferred_cpus_valid()) {
-> > -		restore_preferred_to_active();
-> > +		guard(cpus_read_lock)();
-> > +
-> ^
-> Stray new line here and you remove it with patch 3.
+On Wed, Dec 16, 2026 at 07:56:18PM +0530, Shrikanth Hegde wrote:
+> Hi Yury.
 > 
-> > +		reset_preferred_cpumask();
-> >   		return;
-> >   	}
-> > @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
-> >   static void __exit steal_governor_exit(void)
-> >   {
-> >   	disable_delayed_work_sync(&sg_ctx.work);
-> > -	restore_preferred_to_active();
-> > +	guard(cpus_read_lock)();
-> > +	reset_preferred_cpumask();
-> >   	pr_info("disabled\n");
-> >   }
-> > diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
-> > index bf89bb3f30f6..b13d099474bc 100644
-> > --- a/include/linux/cpumask.h
-> > +++ b/include/linux/cpumask.h
-> > @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
-> >   #define set_cpu_preferred(cpu, preferred) do { } while (0)
-> >   #endif
-> > +/**
-> > + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
-> > + *
-> > + * Callers must serialize against CPU hotplug and other preferred cpumask
-> > + * writers.
-> > + */
-> > +static inline void reset_preferred_cpumask(void)
-> > +{
-> > +#ifdef CONFIG_PREFERRED_CPU
-> > +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
-> > +#endif
-> > +}
-> > +
-> I agree with Shrikanth here, maybe it is better to keep it as
-> a loop.
+> On 12/15/26 7:54 AM, Yury Norov wrote:
+> > CPU hotplug between samples can distort the calculated steal ratio because
+> > the governor divides accumulated steal time by the current active CPU
+> > count, even when that count changed during the sampling interval.
+> > 
+> > Checking num_active_cpus() doesn't account for cases where CPUs go online
+> > and offline such that the total number of active CPUs doesn't change. So,
+> > implement the sampling restart on hotplug event.
+> > 
+> > Drop "stopping" from the error messages. The worker returns without
+> > requeueing itself, but a later CPU hotplug event can queue it again
+> > and restart sampling.
+> > 
+> > On my VM with four or eight vCPUs, steal normally hovers around 3%.
+> > Offlining half the vCPUs repeatedly triggered the governor.
+> > 
+> > For example, assume a constant 3% steal rate on each CPU, with four active
+> > CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
+> > steal time is:
+> > 
+> >      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
+> > 
+> > The elapsed time is 1000ms. Using the final count of two active CPUs, the
+> > governor calculates:
+> > 
+> >      114ms / (2 * 1000ms) = 5.7%
+> > 
+> > This exceeds the default 5% high threshold, even though the actual steal
+> > rate stayed at 3%. Using the CPU counts over the whole interval gives:
+> > 
+> >      114ms / (4 * 900ms + 2 * 100ms) = 3%
+> > 
+> > To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
+> > host CPUs and run a competing task on each host CPU for 3.4ms every
+> > 100ms. Offline two vCPUs about 850ms into a one-second sampling
+> > interval.
+> > 
+> > The following table shows the steal ratio calculated by the original
+> > governor (Current), the ratio weighted by the time each CPU was active
+> > (True), and the first complete sample after hotplug with the fix applied:
+> > 
+> > 	Current   True   This fix
+> >    1.	   5.98   3.24       3.42
+> >    2.	   6.01   3.32       3.52
+> >    3.	   6.40   3.46       3.31
+> >    4.	   6.11   3.35       3.27
+> >    5.	   6.34   3.43       3.42
+> > 
+> > The original governor dropped one of the two remaining preferred CPUs
+> > in all five runs. With the fix applied, both remained preferred.
+> > 
+> 
+> That was temporary, on the next sampling it would restored the preferred CPUs.
+> But ya, if one continuously does the same hotplug, it can get confused.
+> 
+> though unlikely usecase, this hotplug race seems worth to fix and fix seems simple.
 
-The problem with the original 
-       for_each_cpu(cpu, cpu_active_mask)
-           set_cpu_preferred(cpu, true);
+Current logic in some scenarios makes things substantially worse
+because it switches non-preferred CPUs to the preferred state on an
+unplug event, and vise versa. I want to have _less_
 
-is that set_cpu_preferred() is an atomic operation; and a sequence of
-atomics is not atomic in whole. So, non-atomic cpumask_copy is faster
-and doesn't bring the above concern.
+Consider a scenario where I offline a non-preferred CPU after, for
+example, a minute of idling:
 
-The reset_preferred_cpumask() explicitly requires protection, thus
-a series of atomic writes is useless and trashes the interconnect for
-nothing.
- 
-> Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
-> tag, but it is not possible to directly pick it and have a compiling
-> tree as patch 2 depends on patch 1. Just a thought for backports and
-> such.
+Time, s   Preferred     Online
+0:        0-4           0-7
+30        0-1           0-7
+60        0-3           0-4     // preferred mask trashed on offline
+61        0-1           0-4
+90        0-1           0-4
+120       0-1           0-1
 
-OK, I can merge 1 and 2
+Here, at the end of 1st minute, the driver activates CPUs 2 and 3 by
+the error. On the next iteration the driver corrects its own error, but
+my daemon that monitors preferred status becomes reset by that glitch,
+and waits for extra half-minute to actually offline the unneeded CPUs.
+
+Overall, it looks cheap when used does something to CPU7, and it
+somehow affects CPU3 status.
+
+Thanks,
+Yury
