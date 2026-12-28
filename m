@@ -1,149 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798443770;
-	b=Ls52QxnrfTUeGncf9rBp/7MV5q/Mzp9Jx88irRK43S/aKVj+faZY0aCFzaHJyOZ5bqch
-	 2BvrkNR3CLcNsTNOCietEzt0HKZw9UspggPLYQ9dNwvAwrCKoUxbvoafOZIZDNULR2lJ0
-	 sReeX87FTiNmK+RPBjKNeh8eYMKs9tCc1Y+VsI1bLKrssiUxGEyyUmSlCnnl0LO3uWcGZ
-	 yhsCf6cYEpwo9Rkaik/Ez3iiyiYz36TJdMQURIiq3NIhm03TYwlyHE6NgZh9UErcZYT6R
-	 HYkXiu+p3bxDseIsgdeBI2x6d+pCvMihbNZVwsrMUE0QVXecuObX1eXDtsfe6gKcXng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443770;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lfkYNIWWeNyhIQMxiEJ8ofu5xPu5Ytmg6KXvyB0wJ18=;
-	b=wh2ykzhrPwYoRUS/IzX97X100ukcrtMGRNmSiPltd7FakstvuTp8qqnQ2NcOUntEISUT
-	 /fXlMJuaHZ9KEKQxjdUMg0gbT6pQ4ZLHbU9sxAawE3pDqHffdtzjQwxOYImO+QUk5d29g
-	 TzkuuQ+LLHtSZuKFgD+MlFrrz2q+I/uOYh69PAYDZMfoMrQxJOTbif+B0c1wZKh5rB9Qa
-	 Mx4/RRi/Vf3/pNL9U3KF3++S/Yvma6qwofdYjvdvNx1VKIIQSDMZQGmiVufW1YdRq/I/w
-	 V1kOpfwwsppDh9GiOXAb+Jw3TrxAMne6uaVVyqzrCu7F4i93u1Wle8uOS/25bJ3Jc6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WBrK2v3s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.33
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013033.outbound.protection.outlook.com [52.101.83.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798446973;
+	b=hWrj9FQ2Mi123q1p0L+D9JZKaNZnd/DkxSQnMKJJmUYbOio8ikarVQZ5BxWfHCAQntaK
+	 UWatGCVRK/3w0M8EyvXM/8QbsPcBWrBewfUWZZd2EJc371vCkuxT4OuZOZZ4YDpbHnO29
+	 CkCcNIcNAJClasnQ3uoyDVnlvVTmp9TDTECQ+ptnLzeIlL+mpXUzCOQ03iqkP0aKYEnqX
+	 A+vP7gJO0ePOMptLqLOgOnhY8obiGgBQZl0DuklfCVUvwwRvpq0wbRhFIbMnTlWP44cbw
+	 TfsPR9Vtm7GJy6RDDE5HTc5EtC5eMR9CIfylJLA5zD7gWr4XXW3Et+s9hAu6sXtmhcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446973;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=pqYDJFK6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=;
+	b=LmLMLGrtYg2M+0vpUhAx0ZER3KMmR+YolRO6dPdqabaGQoaHgQyxS8c1gxiE/phrOEqJ
+	 S9R/8/VEXw/xeV+Q08a6qNKkHKWrdSBxhBuFcZuqkHqUOaw5009PzS5pteu2bg3yk10gd
+	 dzN0GJLXnme5imRQ6miM71wsFpSqn/7QxpSlQaQJ+uuT3Hd6WqRRIA7U8OBPjv4XikgIE
+	 QUHfXm5EeMbSnjPBui9z47s4+0ZqRT6IaaZ7hkjAtlWlqcuTvQM6lj5z9SEYL0Sy+IL/G
+	 yM7C/2vb3qAkmm8zQVlph3Z5pDN1QJZfVWD5+RJP9bZsXdOeOg2rh2tz8Skd23E58Jg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C290A606A682;
-	Mon, 28 Dec 2026 07:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C290A606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE53606A31F
+	for <driver-core@lists.linux.dev>; Mon, 28 Dec 2026 08:36:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE53606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WBrK2v3s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Oie38y/FpSiL7FS7SCj8wB4lO90IXimgk1NaONNSsQtkaklX98KGSVjRdJwzBLqzEki3lrgZHLS+rOkFAJaBh4xHyF8MmtUnE6nCYvi8M0vzjaCQ1uCMtk1/I23zylkQ4QHHTwePCB3n+jaRQ0Rr+OQQhl/CFI8QV5FR72GLKYtU+xCn4B+yBYSVL8/znlDfNcKs5PKhGI5+ZoXIa6pjikU0G1UtKzR1vkRyWSbL92OUa6rA+PkG78FLJZ4Q4bH/+bWszMZjQ999aDUw6PNHZGa6PgOjeI6owNCUBZIGuY5f2pRpWnFKYPnYNcE0dPa4AbETLn9El4w7NVOf+Jw2/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lfkYNIWWeNyhIQMxiEJ8ofu5xPu5Ytmg6KXvyB0wJ18=;
- b=ZuepDTjpwj65HC0tdKhttb3DEdYCdd023DpZ9h5Pg7t9CwwSYdiaOLH20DlK9wGEmDusOwL9ZoYxtnv9Kqfx8jv2FhaVe1cRqDfyPkN1/WK9HCsg65n2/1M2NUaEmUfHBlvIanOuZB6Q0jles9yLfaIEr8370nHC8yRu/mE2FTH87MfcfrGfbooOZqznHCKcGKIH+c+3feYU0dMS1Ratcb22N6lCwADsTJagT1yjLD2yH/5OkSeBvKQKcTMVTcrgiBqWlKOVExhLaqCI7XZJpX5sHPHIa09hle/AYiLib59hqyadAv6rdic0phvETlR/V4nfFeyRtYwo/Ckb775Mjg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lfkYNIWWeNyhIQMxiEJ8ofu5xPu5Ytmg6KXvyB0wJ18=;
- b=WBrK2v3suBjC7T6BdT/o1CHgXc7ys5rdbrTbFrVGRgTI7esPgyiFiI6r306NqOSmRpfo4cLhAJlG6Bt8hIhYGO8qyUlXfn+O+2fYaa4+WHANBEi+YOb3hlniiBNPqRXxE31M76RRfNdfzRJyi88LSWjmCDSjVuewm1wv1mcXKxKon2O1wsx1U7KfGpFXpeeUdOqLkn0eQun6d9Uds2O4p6FcvGmntNE54lFxp93y1vv0isCehd3Fe80M+WBEV/ny8sUjeLAK9jQJTISrfhqGRtAgNUKqE/VFnWVsiKPR8HnUWfbi17xxG+SXxoeSLsBWr+Yqm8D0EQ4JnO8c3yJm7w==
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- (2603:10a6:20b:7da::11) by PAXPR02MB8173.eurprd04.prod.outlook.com with HTTP
- via P2P; Mon, 28 Dec 2026 07:42:46 +0000
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb%7]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 07:42:46 +0000
-From: Sherry Sun <sherry.sun@nxp.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>, "rafael@kernel.org"
-	<rafael@kernel.org>, "pavel@kernel.org" <pavel@kernel.org>, "lenb@kernel.org"
-	<lenb@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"dakr@kernel.org" <dakr@kernel.org>, "johan@kernel.org" <johan@kernel.org>,
-	"stern@rowland.harvard.edu" <stern@rowland.harvard.edu>, Bjorn Helgaas
-	<bhelgaas@google.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
-	<Frank.Li@kernel.org>, "rafael.j.wysocki@intel.com"
-	<rafael.j.wysocki@intel.com>, "linux-pm@vger.kernel.org"
-	<linux-pm@vger.kernel.org>, "driver-core@lists.linux.dev"
-	<driver-core@lists.linux.dev>
-Subject: RE: [PATCH] PM: runtime: Disable stale wake IRQs after system resume
-Thread-Topic: [PATCH] PM: runtime: Disable stale wake IRQs after system resume
-Thread-Index: AQHdlBlNSrEqj21SY0OsCn9M/AXGnLdtD82AgAT9itA=
-Date: Mon, 28 Dec 2026 07:42:46 +0000
-Message-ID:
- <AMBPR04MB484752D38FDF51AF8BCBE117DF9222A@AMBPR04MB484752.eurprd04.prod.outlook.com>
-References: <20261225-pm_runtime_wake-v1-1-01f9c6351e7f@nxp.com>
- <sashiko-outbox-287859@kernel.org>
-In-Reply-To: <sashiko-outbox-287859@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|PAXPR02MB8173:EE_
-x-ms-publictraffictype: Email
-client-request-id: 4e448e51-bb7a-42d5-82bf-ad30e23cc650
-request-id: 175b53b4-5a56-4878-adf5-08df64b62a1c
-x-ms-office365-filtering-correlation-id: 175b53b4-5a56-4878-adf5-08df64b62a1c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|261223233116899003|23010399003|366016|376014|1800799024|7416014|19092799006|11063799006|4143699003|5023799004|56012099006|6133799003|38070700021|18002099003|22082099003|261021121427099003|261028144727099003|261102123227099003|921020|261022075727099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|10067099003;
-x-microsoft-antispam-message-info:
- a1SqNEmjl0li3Ql5Ym4o2lq5eNwT1J1vuEPNLoCnImKBVj7Y5SEhyt0kr3UkbuEYQ/DdqVKmiI4rUQbWrwTskn04t/rmC1tso69NJ9ye284iv2as/AfWdkB8r4I6bczkjR9XsthnBBHr+HQySk8Xhr1Ny4216yLD0v9gSzxjvzC9vdCD+Ao+K5Q2uuAImQkfOzrIHbJrMIsDFm/tG7VxqQe41QkdpsaHbvo14gGS7MHV5SMGrPhfFZluqyGxIHyYjlFEiNtH/0iSWDgM21L+UhW/eNwBJYrSfaYZiI5dKeVFkAYbsIZ+/KVWXfcNVA9thT6EkIjnskomTarOStixUEH/aV53LBqWstE0bZaHMQvAMWjPI+J/1zAy4oE7pNgl7pCbzg6tDW28QZ72bIsGaTxmMMKACMIEH0LSiCGeMPfZk/jTICk+tQj77zIwGA/NWjLYrbCXV3Qxsw3PzbwJbAx5OVdv2lNdMpNQtj0qs2K7YK9UF7O2aeF5U+bGCQ8ylnpLpNpDTB58+63UJbrTwLRIOAXYCI4kiYF/0byHlPubsMU0/s7VpMcBRwtUIWmHVoQx16pAKri0BEx1ugoasHcdh6EPFJjpBf8IYICWZKlb0pyP5uKml7OedtUUDQ7qfEprG0GJiDQadU0eDodt+G1Cv4KTNenRbyF29zrj1uQc0/A70QPlN6OS6uTkVPcq8fT4S0XdtxUU6QOth7SSLtsGZShCZGWi9Yp80zDzKyzEkMj6ieGkCq76Ux7Mraut
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(376014)(1800799024)(7416014)(19092799006)(11063799006)(4143699003)(5023799004)(56012099006)(6133799003)(38070700021)(18002099003)(22082099003)(261021121427099003)(261028144727099003)(261102123227099003)(921020)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?2t3OQdOooqbbNULML/mMCXdllniJNnY2gPhEYMpVeFmHo2f1KcuWGQU7GcPy?=
- =?us-ascii?Q?AOPBd9H8PLame3Adz7Qq/UVZS7Qg1NpS0/b1WocuxmUDzEFqwceSrNRSxmUm?=
- =?us-ascii?Q?eGd/6g70qMxn2n48hY1Yyky3M2xsX1iW3r87mCkVs0uS+XLGubXDtLXKKqTY?=
- =?us-ascii?Q?IUkz5jMfYJfd47vWLWofxVfdP/6NdKAU/4DoCvqgxrXN0EUxb9eK+zy7hpHU?=
- =?us-ascii?Q?26DJGtxlT/aXgGq4nJSkpmIlI4nEQUtjtiuy7o7enc5BseM9wIAp9gve/Lav?=
- =?us-ascii?Q?bKHnUrCvapQT3/PmwxCl1wu9R09kmI7fABPVBcRsSss2lVBBb9YBLoBPNye7?=
- =?us-ascii?Q?izhoMoCA+u8OLGK5ipjf8ctKMrlqXHJYycZINpVuoLYgkSbHMLqmMOqvT2DA?=
- =?us-ascii?Q?UCKhmKO+yc+6E0iHFi3XkgI73jJ5/RFoQyIR2gHkK4UO5RjTv5NqmZPpV4om?=
- =?us-ascii?Q?qlMi4mTDsbKzb+uwwXIOnPzgPjdp5NcD4emKe+ZAJMOG/gxWDDjay4qoXStW?=
- =?us-ascii?Q?E97C1okLykjAEgrrmQGodN+320e1pbittrT26mtAb6OjvrHTz1lxgl1FRLyW?=
- =?us-ascii?Q?VXN9f57AR/gwkaEYWw8kXKe3e0LwfjPI0CEP5H10jnIPRqDuy37OhSD/uhzI?=
- =?us-ascii?Q?3eRE8vIAAXievEWaOnJZqdxQ/+YbKSNRvE3EPuKzo+tXCjrW+VAeicQiXyj7?=
- =?us-ascii?Q?rac8T4EWHBC/TLfe15ZFr3RoPUi9pcMcyKt+Ofh6DaGyPVa5sR1pLth7x/zP?=
- =?us-ascii?Q?LnC9j/sYTKnRwTUcI+Ob4RZkTbz/KYbcgPXI3DY7nw9kYaCz5dzyscIll3WU?=
- =?us-ascii?Q?/TGAqYAcWlMQHfztxFnOVCDAQQAQki/PO9fxlN/BCI5ZkM1fJ6akccTmJm48?=
- =?us-ascii?Q?vvExxjpTrcc1s2/u4wA2QuDB2w8PUZDKJ2d90t0PF65Kcy2UXqX4YBTrm4ly?=
- =?us-ascii?Q?dEUbT8CMP01qK1xh+EgxHgW40WZ77f4KPD5YLVIxTBBZ2xGIj5zKguogqQkn?=
- =?us-ascii?Q?3jY9FzNkSSRsD/YeDA9XMeJJd0TbB9yMpNBVRZive/L/7Lt9D9FmgfXIdQyL?=
- =?us-ascii?Q?zSP2aMoD3+bOujCI1O0GF5fpwB8remn2/m32K4At1oIB2ZoT8IymUbexAlZo?=
- =?us-ascii?Q?Jb3nFMn3uat8NtS561fZlyARgXkqORro3j+SLxnkb6sl7wW598hhNjG+YVRu?=
- =?us-ascii?Q?2rr0jGeKUdbyHEVIliuk/CKy8bRu3/Z5Pi6IR6G98cRmlMw1AByHX+Z8XUbO?=
- =?us-ascii?Q?nvzOGcRW8xqX/vWtK5yrOP9hv1DVkM+TiSCO1oxZCvb6Ojypy2Sa5dL2Rew6?=
- =?us-ascii?Q?5Q7Agx37FvEuskklr2POZzsC8JXyclg49u3Ka6EeynQrNi2Hi5mS3CVBS5bO?=
- =?us-ascii?Q?DhpoiWNfLpEs0HcC4PaqtZsVgTKHPGO5s76CXqc3Im7tZld8GP9xQyfZBwLt?=
- =?us-ascii?Q?qTGegI5C3j7jGEh8M3/duzvvZAxvxu3nt5ija5qRDgbd0wzbyhVxqDZbemOc?=
- =?us-ascii?Q?cPJmkdIOgz/7lFCXrmbSVcdm9Uf1cWvnDKcl8hRKurU1NBPWRuMNNOFbiVV+?=
- =?us-ascii?Q?v7ergZOatVSbHkyXJC1u9oUe7rfWmTJMd4ElvJYs8YPHA7FA/3zt1cF91ugM?=
- =?us-ascii?Q?4n18V+zXERiD1GgJHjZNRhGsCHnVvLnjPpt1nHlQTjcJsyjIcCpUm8rpvxId?=
- =?us-ascii?Q?b0RBgCloqtO4dGran4UMoU+kNLwyXOmt7IYiG9rhY+58jOf0?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80FUB351607;
+	Mon, 28 Dec 2026 08:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pqYDJF
+	K6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=; b=QWdPsrs5H/WdnAhCT72v9C
+	9Leh/g3d2eMJ+CcP2nwv6X9dSySw1ANpyGLnvS0u3Bg1aPTJJ3B2r+r89/Q0ICz+
+	GLaF5rvJ648hVnSHcRjQw0I/qfh2/vmmJsGV0DSpjfFo7QMBdLecD6iNrNODCmAt
+	XmJXIT1Df41E9Wp91GiAWqOR0qydMZ0z2uusfg6sSl3g30eursytQGRk27nL0aPc
+	SKHqihMTbq/JOb30QZ+BZjZKazqw1/XScECAoA+b3LNTMFcIkiRlbSCtETU2tEkA
+	4lM25nMdv6dFKsQEmPeGFVxCYi9t1ReGeV1qssQTa6v+bES2qcWHWXz+mBwtP9Xw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57unvfq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:53 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oFPi400939;
+	Mon, 28 Dec 2026 08:35:52 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w3xnk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 28 Dec 2026 08:35:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8ZoWt26804772
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 28 Dec 2026 08:35:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AD71D5805B;
+	Mon, 28 Dec 2026 08:35:50 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B2A6058059;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Received: from [9.68.17.252] (unknown [9.68.17.252])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
+Message-ID: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
+Date: Mon, 28 Dec 2026 09:35:42 +0100
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -153,104 +85,159 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 175b53b4-5a56-4878-adf5-08df64b62a1c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 07:42:46.2211
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: XNMZJ8J1HreEZ5HmOXP2dz/SB0vJ0FMsHIVrEU6DeFHVyl9Wm28ZVsMl7VhhekIvMrC7aJnWZPY+7tOsxdIyYA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR02MB8173
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
+To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
+References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Language: en-US
+From: Mete Durlu <meted@linux.ibm.com>
+In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: uaX4UmR7It0Gm7m-Wsoz5AsaAZhwoU13
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX5Ai010lYKKlW
+ jiiXrl7jRst9P0OVj7/wzbabrQGxE1fw0rD4zKpYMAyu+LLchq3VY7h+p0Gbg8GLy6jWIh5TUz0
+ cAgWvJNFkRcKBt/mluG981plSJSuMSk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfXw2z8qydk3m/K
+ boLpIlC0kNROf7Kk9rrYwWPkVHlR7bP/xezBg6KP8vKIFcRxJoiXHGC2A2fgygiSKrX1ytumFRh
+ UUyjH/tXRPpq6ZX16FKZMv7n1wUqRO7pp6g0TTxf3+LUTNjjNtqXdPS7n+Gxdz7vYhISimlj2Jj
+ 2k9f3pr5MyWHGDF1Rp/u1QV5gmjd1YFMGg9vcstsbL9MNkVyVza5w/dUZqtBzaGdrjrcDhRpFzf
+ RewmT3yXjWuZ70unLcYdRpaDLPtDVnjcpf7xU1fdWqeBKCqq9J3MZeU5mQLBhI+mkV2Mb1odN1H
+ cspEXlF25iwQde2cz5b1ChUN0+McelZp4weRixyP6+eHopw6xW3UuH4srxgc63Um1i30u0pw206
+ zBwKEWDYJiB8kvUol3faF43A3fIUSf9kDvKLN79IWV92/7AwLuyebBYx8X03BFd71QIj+JkGZKu
+ pHswPVpGUAnIkj5RcLQ==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b321f69 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
+ a=i5b0B0EseE9bn2p6R5MA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: RN5UhHyUvkFF8CmgXhuFp26KODkXoaL7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
 
-> Subject: Re: [PATCH] PM: runtime: Disable stale wake IRQs after system
-> resume
->=20
-> Thank you for your contribution! Sashiko AI review found 1 potential issu=
-e to
-> consider:
-> - [High] PM: runtime: sleep in atomic via disable_irq_nosync() in
->   pm_runtime_enable()
-> --
->=20
-> commit e5b0b264b30d72be1b6f68b750d2a0479dd595bb
-> Author: Sherry Sun <sherry.sun@nxp.com>
->=20
-> PM: runtime: Disable stale wake IRQs after system resume
->=20
-> This commit disables a device's dedicated wake IRQ in pm_runtime_enable()
-> when the device transitioned from RPM_SUSPENDED to RPM_ACTIVE while
-> runtime PM was disabled, and updates dev_pm_disable_wake_irq_check() to
-> gate disable_irq_nosync() on WAKE_IRQ_DEDICATED_ENABLED.
->=20
-> > diff --git a/drivers/base/power/runtime.c
-> > b/drivers/base/power/runtime.c index 344e0c4372808..a4cb1b4145e6c
-> > 100644
-> > --- a/drivers/base/power/runtime.c
-> > +++ b/drivers/base/power/runtime.c
-> > @@ -1651,6 +1651,15 @@ void pm_runtime_enable(struct device *dev)
-> >  		dev_warn(dev, "Attempt to enable runtime PM when it is
-> blocked\n");
-> >  		dump_stack();
-> >  	}
-> > +
-> > +	/*
-> > +	 * A status change while runtime PM was disabled may have bypassed
-> > +	 * the wake IRQ disable in rpm_resume().
-> > +	 */
-> > +	if (dev->power.last_status =3D=3D RPM_SUSPENDED &&
-> > +	    dev->power.runtime_status =3D=3D RPM_ACTIVE)
-> > +		dev_pm_disable_wake_irq_check(dev, false);
->=20
-> [Severity: High]
-> Can calling dev_pm_disable_wake_irq_check() here sleep while holding
-> dev->power.lock?
->=20
-> pm_runtime_enable() holds dev->power.lock via spin_lock_irqsave().  When
-> WAKE_IRQ_DEDICATED_ENABLED is set, dev_pm_disable_wake_irq_check()
-> calls
-> disable_irq_nosync() -> __irq_get_desc_lock(), which invokes
-> chip_bus_lock() and chip_bus_sync_unlock().
->=20
-> For slow-bus IRQ chips, those callbacks sleep.  For example, imx95-phyfle=
-x-
-> libra-rdk.dts wires PCIe Root Port wake-gpios to a gpio-pca953x I2C expan=
-der
-> whose irq_bus_lock() takes a mutex, triggering a scheduling-while-atomic =
-bug
-> during system resume.
->=20
-> Dropping dev->power.lock around the call on its own would also race with
-> dev_pm_clear_wake_irq() freeing wirq or concurrent runtime PM transitions
-> once disable_depth reaches zero.
+On 15/12/2026 03:24, Yury Norov wrote:
+> The scheduler needs to restore the preferred CPU mask when CPU hotplug
+> removes the last preferred CPU. Move the steal governor's reset helper
+> into cpumask.h so the scheduler can use it in the following patch.
+> 
+> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
+> to restore all active CPUs as preferred.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
+>   drivers/virt/steal_governor.c | 16 +++++-----------
+>   include/linux/cpumask.h       | 13 +++++++++++++
+>   2 files changed, 18 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+> index 81e5089ba824..99bebd3dee8c 100644
+> --- a/drivers/virt/steal_governor.c
+> +++ b/drivers/virt/steal_governor.c
+> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
+>   	.low_threshold	=	200,	/* 2% */
+>   };
+>   
+> -static void restore_preferred_to_active(void)
+> -{
+> -	int cpu;
+> -
+> -	guard(cpus_read_lock)();
+> -	for_each_cpu(cpu, cpu_active_mask)
+> -		set_cpu_preferred(cpu, true);
+> -}
+> -
+>   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
+>   {
+>   	unsigned int interval;
+> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
+>   	 * module restores to active if CPU hotplug breaks those assumptions.
+>   	 */
+>   	if (!preferred_cpus_valid()) {
+> -		restore_preferred_to_active();
+> +		guard(cpus_read_lock)();
+> +
+^
+Stray new line here and you remove it with patch 3.
 
-My initial reading was that this call was safe because the kerneldoc
-for disable_irq_nosync() says, "This function may be called from IRQ
-context." Looking at the implementation, however, it still invokes
-the irqchip's bus lock and sync-unlock callbacks. So that statement
-does not hold for irqchips whose callbacks can sleep, such as
-gpio-pca953x.
+> +		reset_preferred_cpumask();
+>   		return;
+>   	}
+>   
+> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
+>   static void __exit steal_governor_exit(void)
+>   {
+>   	disable_delayed_work_sync(&sg_ctx.work);
+> -	restore_preferred_to_active();
+> +	guard(cpus_read_lock)();
+> +	reset_preferred_cpumask();
+>   	pr_info("disabled\n");
+>   }
+>   
+> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
+> index bf89bb3f30f6..b13d099474bc 100644
+> --- a/include/linux/cpumask.h
+> +++ b/include/linux/cpumask.h
+> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
+>   #define set_cpu_preferred(cpu, preferred) do { } while (0)
+>   #endif
+>   
+> +/**
+> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
+> + *
+> + * Callers must serialize against CPU hotplug and other preferred cpumask
+> + * writers.
+> + */
+> +static inline void reset_preferred_cpumask(void)
+> +{
+> +#ifdef CONFIG_PREFERRED_CPU
+> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
+> +#endif
+> +}
+> +
+I agree with Shrikanth here, maybe it is better to keep it as
+a loop.
 
-The same issue appears to exist in the current runtime PM paths:=20
-rpm_suspend() and rpm_resume() already call the wake IRQ helpers
-with dev->power.lock held. In the above imx95-phyflex-libra-rdk.dts
-example , if the Root Port reaches the new cleanup with
-WAKE_IRQ_DEDICATED_ENABLED set by a prior rpm_suspend(), that
-suspend has already called enable_irq() under the same lock and gone
-through the same irqchip bus callbacks.
-The patch therefore adds another call site with this issue, but does not
-introduce the underlying slow-bus IRQ locking problem.=20
+Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
+tag, but it is not possible to directly pick it and have a compiling
+tree as patch 2 depends on patch 1. Just a thought for backports and
+such.
 
-I agree that simply dropping dev->power.lock around the new call
-would not be sufficient: the wake IRQ could be detached, or a
-runtime PM transition could start after disable_depth reaches zero.
-
-Could we address the issues related to "slow-bus IRQ locking in
-rpm_suspend()/rpm_resume()/pm_runtime_enable()" in a separate
-subsequent patch, and for now, focus specifically on the stale wake
-IRQs issue described in this patch? Or do you have a better suggestion?
-
-Best Regards
-Sherry
+Thanks!
+-Mete
