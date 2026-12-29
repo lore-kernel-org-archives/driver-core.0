@@ -1,123 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798548828;
-	b=DTZtY6DhhQD9nnUyIm6Pmz94iqiFM7lR+9rprJZG+FuokC3J4L3tWnvNRF6ZDnj5cLGI
-	 /wn0n8mrpxQdYqegtsN8bqGgkEtNHYotoOSTol9A+pXFYy1sUPyQr2IcdwFqS8BAwOUUT
-	 3YSN1Mwx2wzl63bma8wNqKUIqtGTKwXRHnc+nX38GmAfhBpvUNZv7tW8WWwIlOOdDijeg
-	 BELenIAYbUjqmp6AB3ihPC6i1EC4O89CzRJTlxR+JIEMOHRfLYsvYpFWsoqPSDQ2frtdP
-	 roJtnPTh0+tlx66Wqh0G0OEEbJuKbKwBBZFOiAdDUXtQxsnkH9dInwbf/peVnsUTA2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548828;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798549064;
+	b=GfdyO7YPEWBmrbHmGEYpCI8uE965crOsaBSNc15obEi5w8bc691nCLfPjJSaeUFVWChW
+	 VODtfc4Q5Dxf9OQoLNtwe5eHEteaAH3JY/YXej7f4TjD+DLwhCcXAio/G4MMAyUePdaWn
+	 ugqAkZpxwE5mi8BM2vfy1zzoU5fFfr5Umr6BT6TyblkQuxHfRETlkFoo4kyHML2hpW3G5
+	 zYrzBiwzoivsNHMcSG8w/qUodeuT14EjnZ6Cf34aCFxeYSd/W1XPlGD/pXJ8TIKzIY3el
+	 dlYapPQyM6PgxM5tEoBp0xrhA2vhq0eKl2FnW1PuQ3+dsz2Ivr0ovE9Cvwm6rOeqVVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549064;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=khnEnWKe+rxLTOR/91OkVhqIpReaFGlR+kgwDC0nPWI=;
-	b=ovFssNmQqupFxVGRiQbh5aqjjxevqiYKXhKt+xWvEII0E7DpwcoR5s6cdD+0uZkwWP+k
-	 V9J99e6X+isdV7eLkFQDvZCejj6qyaqPYeTCb4Qy6AHI5pQHWEAjEhwHBtgxKYfcG+V7o
-	 ljc1PhB6YJWo+h2gA36lT/Cll9ZkAd7dpfLDL81G4uaKISLwWMGkMiJgVYhHprB+4BtUY
-	 pMDhTyNWS16BB01mcaWBFdioa/CJ575OLyYEzygMlK8H4BUc1Qmg0gohugvKV036nPomp
-	 OL2vAQWMryMmWr3gxAE/11BUxbrSOqWnYD71VUGEEj66didy1q/3huST8YrSzavGl5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BL9/lGml";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UqOHXsYm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	bh=VjEK3G8cYng4YxghGCmB4EHEgR955Cb5gelFuQvO0cs=;
+	b=hJaA5tGR+vttVyJOCth3YAKV5/2d6jZt+wtHwOd5RRcWj5dsDM66UJc0OmhmUZsudjWK
+	 uy0plxS4mKI/v107clHieFtPyofJxOnWTxKcO39mURIPk6oR8azVVnwyk1sLG9Hc5hQJs
+	 T55PSH364Ap4y5Wocuc9Vq0QVSKIToLRgjyZwxUBRPHnYSAqvFf2nCoVfyArjE42JBrqx
+	 51obr7ZELNvMG9eKqCd8D7ohRjNeHd8l2OJZCuNpqRUe/+n41FMEOAcimUy6DFrcpGCaK
+	 lrEKfIn9bUF5nAOugCvDbKtRk6WXW3A7g08SldU99abXuWX/9dN/aMp6UCIYxPg9s/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pAQqym1W;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757D7606A69E
-	for <driver-core@lists.linux.dev>; Tue, 29 Dec 2026 12:53:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757D7606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB68F606A31F
+	for <driver-core@lists.linux.dev>; Tue, 29 Dec 2026 12:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB68F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BL9/lGml;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UqOHXsYm
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBknpI2697913
-	for <driver-core@lists.linux.dev>; Tue, 29 Dec 2026 12:53:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	khnEnWKe+rxLTOR/91OkVhqIpReaFGlR+kgwDC0nPWI=; b=BL9/lGml4/oWgZ+v
-	BCqsjtawE3Fdc5sA7brgstwyg0E1muz3PqpkMBr1VwB5OW8c0J2BeU6DzAPjvdKf
-	LLRc8dku+eObq09TmneXFTb6m9FD6ve9g/HtOLBq3V5s8ioiPYwozOcYD/R5GyB2
-	GsVz1qrgnLs0k8xbF814jT+NOf2KT49GBUr50r9W3VPiDaGEDxZDHgmIq5PMXO2e
-	YqDJrLhjYmRVIWV7viHQTuW2lP59wTrTI7D4mtjV2NeLH3jBhmX8TPmHO9ZzoLof
-	QS3tShhwLMryIQ99aZd4IKdgsOiHncmMzaEZzj3IJj0rp8OOvWu5nEZ3MPlyT0mv
-	xNBDDw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw3saqqf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <driver-core@lists.linux.dev>; Tue, 29 Dec 2026 12:53:47 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f2b36c3b16so1454145b3a.1
-        for <driver-core@lists.linux.dev>; Tue, 29 Dec 2026 04:53:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798548826; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q0cx6x6kkb34aVl9DYH7uGDaxYfcj9kgedCOqEJdULdiZMxrNe3wL6oComYnDE1Npb
-         OcNuM4jLACDy4uxnToVZNBaegBe5eJAlpHpERqHQ4w42HFkf26r3n9bZgMqhMRpLo3vj
-         02MKoLzrhyXMPENoFVeC4oR60lWiBMRT0HUAyDeOqkMf2bTbNofnXfzvuOhSVHKX4jf6
-         rJ7iUFiQbD/wEdXzr2DUdSbUrYWBgBpzVjJxMCpiVnEe0NQiF3msHltcRZ1ufXbJ9kP4
-         YRSkbZYmbQiZDkDmtc+6Qrzou2qiax4gjn+rSxD4fFW5vtftuLYHd1F+pLpW3jBl8cdK
-         fwkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=khnEnWKe+rxLTOR/91OkVhqIpReaFGlR+kgwDC0nPWI=;
-        fh=dGNnO4VBMlbieJIJaGf8ijvr3hLOKytl3onVCuPb2Uk=;
-        b=n0izzzygzExOVUX4O7NfjYSyOWbw9MeOzfRXyyHsspgzthd1yAZ8lcLVtja0119Z10
-         ybfaPJ9RgAiABjjfBjnDtInIAnvgD6Ei9wWoyqdNme4nH5TLCsCO2/JFewAinMbNHnca
-         8h7vceuEm7JFicLJXl9fsAh91j7I4F4NdQ6NqaYQcPSDBmOdHbiMC+z7vNJ4bCbJe6Jw
-         H2512DhzFuwACojxpujkr/tgUsiSA+iITnjbo737tT2zSRjwqM7xHdL68w8k1HgdiFuL
-         +yTMx1rdDulv901s2xdlE9yTwKBocuyk2IesVZVv9meUpQ3nR0ddx0jwAtycvtNdkO8c
-         J//Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798548826; x=1799153626; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=khnEnWKe+rxLTOR/91OkVhqIpReaFGlR+kgwDC0nPWI=;
-        b=UqOHXsYmDEGnkYBcctiMFUIYzCp4lfpobrNfs9Mi61vKRGRwSFJZ2GVLkSG4WzjpJb
-         NvHX/2zcdHCG4vLdLN8CsfeauvmMT088XE15R04MlHk6+2QPk5QCLgyHJdC4y/FKx5B2
-         nA0AEGc8tXr/v/R7cF98muLqZEU5KjRbmSyPK8m2UTvlMWJs5ZkpfPhoSRy57jNNoOwS
-         GuIe6dkFtYiItWM249JEcW+J9/8PuoxdLPoDZwx8WdHC1ryYvSZ0bgwqZzm4UgX/mrJS
-         c6KGo+zQFQv2b/Hx6yUYqivNr5lYowDa8ky5CUM8gFomcqQYMUVBolPz6frDNpK1Qns9
-         Bpfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548826; x=1799153626;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=khnEnWKe+rxLTOR/91OkVhqIpReaFGlR+kgwDC0nPWI=;
-        b=grY4lonW7Jg5McOMVved7F1p2y+e8YBihCY2xjW/dsXmHc/StrM04Rxrr/XxQvAI/d
-         G2kfIB7GURpfXcPYukZ4LWz8/PILsPXZoB4UvPpu8owDQSX8GKr1Jud/P+6R7niLArGG
-         TLOY4B1DTmVTjkQIEBIQmhF5awTGlPq1Gfs2eBocQFL8w4EiN9Q/537qKLBgqHsEdz+0
-         9uT29VlN9NdvSBkchXpl21s7p1CJWh9B94zeit3Q0z5GkeweJwhwqq+VLevMVZ2n6nev
-         B0lxkiyXUDNEjoX6Y+Q/j/oe79sQqTzwf1w0H2eX97+g3nYYhYewoAEsElVepSfoqZCj
-         OCkg==
-X-Forwarded-Encrypted: i=1; AL+hErEALVhREVJn+9Ql2oj5nJ5DEuudyq/iSCliZQj0bIjmq/wzb0p/Uogde6oa5VBSwXLIdYM7TVFMbLuxMQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFlzw2DEgh3sDULCm7EPtqQXARbn5q5XQ0FjxjGQMg15Vi+fxVT
-	GMtTdDHae3ktKM0ykdwsF9RHxQJlSh/H7btvYTZLz2u9p/+eYOBn6SeDA49adVDP8KBmNGyM9yk
-	Kp0FjgYdaalvNtWx1u3atu87Qca1EzPPJ1ptQom611H3udX4w1PCxl4TbDCdk5rU5Nl30CUezZ6
-	KU4KJ5TX8n0Lv9hEJPBa4IoLfIcE0kcNGOewAkTqBg
-X-Gm-Gg: AZFdTZetXQw5cwa30AV2e3jpwvXkmVrh+ag9htITFRXGFMLYvw5vf56honK8GHS3sZB
-	xyzJAe/1BJJSLuuvkcsiPS6YKWaGn9UfQLOtYUaLLsSRU/fg7z0JHA0PFp0zBuhaU0dfyehRGKg
-	XgTXSTGYSdWlf8SdGWcYCDLnBGJqiOw1hYwxDB1Vutlhcv0QpP6RD3oT64UGmtabaJqgYL
-X-Received: by 2002:a17:90b:1a8b:b0:3b9:ba01:b91d with SMTP id 98e67ed59e1d1-3bbbaed1824mr14867487a91.1.1798548826280;
-        Tue, 29 Dec 2026 04:53:46 -0800 (PST)
-X-Received: by 2002:a17:90b:1a8b:b0:3b9:ba01:b91d with SMTP id
- 98e67ed59e1d1-3bbbaed1824mr14867437a91.1.1798548825657; Tue, 29 Dec 2026
- 04:53:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pAQqym1W
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTC0NKL2028926;
+	Tue, 29 Dec 2026 12:57:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=VjEK3G
+	8cYng4YxghGCmB4EHEgR955Cb5gelFuQvO0cs=; b=pAQqym1WFurN3eGDAvffGU
+	f6eD2nbuIIjywD9quzpg2sjetIIcUFDrVrGREiIJUgLA/404lcogsQXyEBHj6Rh+
+	BXF/x2CXBAYxO/QMu2KOn3dxC0i9uYbNdvmRBq4Io6zFKvauPw1RYNulEXpotoDO
+	GHEXSQ8/kWBnBLrcDgx8jiRCEvxfejDD4bB6EcrTxE4kC0JW1yATeWTOsT/TFpGV
+	eFHfM6UWp1bNX0k0qfvtiqLZFYY576ES2fUbcHZroj3GzIStRZlLAK9R2zY8wxdB
+	nSPW98X34YSDm2A8BU3H3brdnkrXN+OQ0uytN2qKssmIinTfr1BCOcbrWz+IMtng
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58r28v8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 12:57:17 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBbMro2159036;
+	Tue, 29 Dec 2026 12:57:16 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w83vj-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 12:57:16 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BTCvFcJ19268220
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 29 Dec 2026 12:57:15 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C257258056;
+	Tue, 29 Dec 2026 12:57:14 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4CC6858065;
+	Tue, 29 Dec 2026 12:57:07 +0000 (GMT)
+Received: from [9.123.5.193] (unknown [9.123.5.193])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 29 Dec 2026 12:57:06 +0000 (GMT)
+Message-ID: <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
+Date: Tue, 29 Dec 2026 18:27:05 +0530
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -127,105 +86,368 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 13:53:34 +0100
-X-Gm-Features: Aa3M54q958zRL9DSI1W4-KgUD6lECfLxSati-5axsD65XxwXzNUXDGwOI4A7yyo
-Message-ID: <CAPx+jO_-TgrvuSm3E743ZiG+k5s-GyvMgtLOXJZ3bem2LtS9ig@mail.gmail.com>
-Subject: Re: [PATCH v4 2/9] pmdomain: core: export genpd_sync_state()
-To: Brian Masney <bmasney@redhat.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
-        Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Sylwester Nawrocki <s.nawrocki@samsung.com>,
-        =?UTF-8?B?QXJ0dXIgxZp3aWdvxYQ=?= <a.swigon@samsung.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Peter Griffin <peter.griffin@linaro.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Hans de Goede <johannes.goede@oss.qualcomm.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-        driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA1MSBTYWx0ZWRfXytF3NCUYGps8
- 8/ixrEPH36Hkgjxmm1fqYs6ANn258oRqxDDGp2pu809n64bxyTiPZDqnaJ30W2rB7rZu1fnRpM5
- 0U2qwi21CjoZPj25SGZfdsSUaHOwtRk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA1MSBTYWx0ZWRfXyzjePLc9f2QA
- de8Fy7A3+HQ86neK9lfSw+R6T0nvxuvTxgUKryIX83gfrvL3aKFOsjhyBFwY9joqJt5rpDYAedY
- 7levCMNiRnbFoaWKcz7m0S3SV9nkeW5sQgx2Q7nl848QhUDUN0jdD1Q40xSTqOURLnptzPl9a0U
- 2DyoGpO7sl3g1CC5iTFolgma2swduJeL8aZSMzvwhi6YFwbkyfXT8L8B+nTHvlpg6PugHpy1LTN
- iuMg+tlJ0rLZ66htzN8hU3bvEQ1b/cT229DKbzlAIj7IDj6LlFi6EQ424z5O0GZmNazBKA0t08v
- O3Cvu/NfXwYmH5wZzzfoLWeBwpX8nXh6l60qgDfQjUF8O6DVXhvb+7IZ4+sw5LUW/761BB9I7Xc
- L1i5bo2QfmbftO+anB/t1f6QJdp2IntrUyN5rbc4BND5AG1m9xC8OumnQ0M75L9buXAkF9muuXS
- IuenPm2H7Fj1VNA6hSA==
-X-Authority-Analysis: v=2.4 cv=NLVAaE6g c=1 sm=1 tr=0 ts=6b33ad5b cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=20KFwNOVAAAA:8 a=LhkHyE_8kmBUCWTFjpAA:9
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-GUID: 3fjerxu8XEQDLJk_uSj0MgEZveXNJcL-
-X-Proofpoint-ORIG-GUID: 3fjerxu8XEQDLJk_uSj0MgEZveXNJcL-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
+ cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>, maddy@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+        johan@kernel.org, driver-core@lists.linux.dev, mingo@kernel.org,
+        peterz@infradead.org, tglx@kernel.org, sudeep.holla@kernel.org
+Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
+        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
+        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
+        venkat88@linux.ibm.com
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+Content-Language: en-US
+From: samir <samir@linux.ibm.com>
+In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfXyRbftn2J5D1c
+ GHtqC/CH8fRy5ejnvcaMkjE97gIGiVcwEo0IBenM3TnwasEn1GQXsTWX+I389WoL6R198lFPm3e
+ cQKcNw4i4SKJueAPJ9rU9cZdVsDVlNm7MxsYpQq9Y9DbDxFuPoKjRWrJ1IaW2fQRR82EhyMKOz1
+ 7U5ORmdFHr1l1wiWvl+XYlkXPI3AGDkVVm9LL3H3Z5dcQSZEh5b3e1EBXuGGYjF+O5+SDRpbzFz
+ TN8CltZ0e1JttIPEUqBys1uJ6p5O/0zDg9nSY26TfMHejZCkFbSv9921VkxPIKDqtwMpHMZad9h
+ YxPZBH1E+JbrRveE9WhoNJGrnTSKPX+UtGMbhPUJxumzt6kHCuGlRF3wGeXcMRb3V2LvEmnG93G
+ fa8nd+5uNdK0sQ8UQpCdxgx9v3e9wf2eQj9yp03NwP2LwlJMxwM+moTlz3TqqVyDqRD8m+hS++l
+ rXXSsU1NPrtxKxKE5XQ==
+X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b33ae2e cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=7CQSdrXTAAAA:8 a=blLKvtneA-jVHx73EqQA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-GUID: OVrxKIr5HyCRdPlr3hmv9Uh5UEzto-ZF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4CHj+BQUDJ1q
+ 99evABbTUFn3OqPyrBY3TNxAhpKBGmPcMS2TYVCTu6pkDZHw4ziEEGfKHXFu1hRjrMMFQYWYj3D
+ rJjTAXDdJqTuMKUSpCQuiRvxYzRBJIg=
+X-Proofpoint-ORIG-GUID: sE2CwQNMNWda9WLs7lxZEoH-bLWKpNfy
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 impostorscore=0 bulkscore=0 adultscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612290051
+ clxscore=1011 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290049
 
-On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> wr=
-ote:
+Hi Shrikanth,
+On 14/12/26 4:13 pm, Shrikanth Hegde wrote:
+> tl;dr
 >
-> A single device node can be a provider for several kinds of resources
-> (clocks, power domains, interconnects, ...) at once, but the driver
-> core only allows a single sync_state callback per device. In preparation
-> for allowing a shared sync_state callback to be installed, export
-> genpd_sync_state().
+> llc_bytes is used by cache aware scheduling for llc aggregation
+> decision. It derives that using cacheinfo framework. Since powerpc
+> had custom sysfs implementation, it was filling llc_bytes as 0.
+> This effort is moving powerpc towards the generic cacheinfo.
 >
-> Signed-off-by: Brian Masney <bmasney@redhat.com>
-> ---
->  drivers/pmdomain/core.c   | 3 ++-
->  include/linux/pm_domain.h | 3 +++
->  2 files changed, 5 insertions(+), 1 deletion(-)
+> Sudeep, drivers/base/* maintainers,
+> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
+> should I split it up? (which may be confusing without context)
 >
-> diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-> index 964e44c2f78f..fb40827895df 100644
-> --- a/drivers/pmdomain/core.c
-> +++ b/drivers/pmdomain/core.c
-> @@ -2780,10 +2780,11 @@ static bool genpd_present(const struct generic_pm=
-_domain *genpd)
->         return ret;
->  }
+> Thomas, Peter,
+> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
+> setup the of_node referrence at the correct place. i.e part of PATCH 7
+> It is for powerpc only. can it go via powerpc tree?
 >
-> -static void genpd_sync_state(struct device *dev)
-> +void genpd_sync_state(struct device *dev)
->  {
->         return of_genpd_sync_state(dev->of_node);
->  }
-> +EXPORT_SYMBOL_GPL(genpd_sync_state);
+> Peter, Ingo,
+> There is removal of powerpc comment in sched/topology.c.
+> i.e PATCH 9. Can that change go via powerpc tree? or should I send it
+> out later separately?
+>
+>
+> I have identified three independent patches around during review or
+> while going through sashiko's finding. I will send out those patches
+> separately.
+> 1. sched_ext's deriving llc mask is wrong. It should use llc_mask
+>     instead as it is more accurate information.
+> 2. __store_smt_control file doesn't check cpu_hotplug_disabled. Based on
+>     what is expected from cpu_hotplug_disabled, it ideally should.
+> 3. powerpc method of finding present CPUs for DLPAR Add/Remove is inefficient.
+>     It has cost of O(num_present_cpus * nr_smt_threads), instead it could
+>     be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
+>     After finding the first cpu, it is always going to range of
+>     [first_cpu, first_cpu+nr_smt_threads-1]
+>
+>
+> Detailed cover-letter:
+> ======================
+>
+> Context:
+> ========
+>
+> This is another attempt to move PowerPC to the generic cacheinfo
+> framework and is a spiritual successor to the earlier work from Sudeep
+> Holla [1].
+>
+> The current motivation comes from enabling Cache Aware Scheduling on
+> PowerPC with the llc_override kernel parameter [2]. The scheduler obtains
+> the effective LLC capacity through get_effective_llc_bytes(), which uses
+> generic cacheinfo. Since PowerPC maintains a separate cacheinfo
+> implementation and does not populate struct cpu_cacheinfo, llc_bytes is
+> zero and the byte-capacity check effectively disables cache-aware
+> placement once a process has a visible memory footprint.
+>
+> Rather than adding an architecture-specific fallback for the physical
+> LLC size and sharing information, this series moves PowerPC to generic
+> cacheinfo. This also removes the separate PowerPC implementation of the
+> cache sysfs interface.
+>
+> The series has been tested on dedicated and shared Power11 LPARs and
+> PowerNV (Power9). The existing cache sysfs hierarchy and values are
+> preserved on the tested systems.
+>
+> Challenges:
+> ===========
+>
+> 1. A PowerPC firmware cache node does not always identify one physical
+>     cache instance. On Power11, one firmware CPU node can represent eight
+>     threads, while ibm,thread-groups divides those threads into two SMT4
+>     cache-sharing groups.
+>
+> 2. PowerPC device trees commonly describe unified caches using d-cache-*
+>     properties instead of the generic cache-* properties. Some older
+>     PowerPC device trees also describe unified caches using cache-size
+>     without an explicit cache-unified property.
+>
+> 3. Generic OF cacheinfo currently has limitations with split caches at
+>     L2 or higher levels.
+>
+> 4. Generic cacheinfo normally retains per-CPU cache leaves across CPU
+>     offline and online operations. This is suitable for ordinary hotplug,
+>     but not when pSeries LPM replaces the firmware cache topology or DLPAR
+>     detaches CPU and cache nodes.
+>
+> 5. Generic cacheinfo runs at CPUHP_AP_BASE_CACHEINFO_ONLINE, before the
+>     existing PowerPC dynamic CPUHP callback associates cpu_dev->of_node.
+>     For DLPAR-added CPUs, this causes generic cache discovery to fail
+>     because the CPU device's of_node is not yet populated.
+>
+> Solutions:
+> ==========
+>
+> 1. Allow architectures to provide cache IDs derived from physical
+>     cache-sharing topology. PowerPC uses the thread-group masks to
+>     distinguish hardware cache instances represented by the same
+>     firmware cache node.
+>
+> 2. Extend generic cacheinfo to read d-cache-* properties for unified
+>     caches while retaining CACHE_TYPE_UNIFIED. Also recognize the older
+>     cache-size convention when identifying unified cache leaves.
+>
+> 3. Add helpers to invalidate retained per-CPU cacheinfo and to tear
+>     down and rebuild the complete cacheinfo hierarchy when firmware
+>     topology changes.
+>
+>     During LPM, the existing CPU hotplug read lock is retained across
+>     cacheinfo teardown, device-tree update and rebuild. This prevents
+>     CPU online/offline operations which accesses the cacheinfo leaves.
+>
+>     During DLPAR removal, retained cacheinfo is invalidated after CPU
+>     hotplug teardown and before the corresponding firmware nodes are
+>     detached.
+>
+> 4. Add an explicit PowerPC CPUHP state immediately before
+>     CPUHP_AP_BASE_CACHEINFO_ONLINE. The resulting ordering is:
+>
+>         PowerPC associates cpu_dev->of_node
+>         Generic cacheinfo initializes the cache hierarchy
+>         PowerPC creates the remaining CPU sysfs attributes
+>
+>     CPU offline runs these callbacks in reverse order, ensuring that
+>     generic cacheinfo is removed before PowerPC releases the OF-node
+>     reference.
+>
+>
+> Testing:
+> ========
+>
+> The series was tested on dedicated and shared Power11 LPARs and
+> PowerNV (Power9). The existing cache sysfs hierarchy and values are
+> preserved. Generic cacheinfo additionally exposes id and uevent.
+>
+>    - Normal boot on dedicated LPARs                 - Success
+>    - Normal boot on shared LPARs                    - Success
+>    - Normal boot with lockdep on dedicated LPAR     - Success
+>    - CPU hotplug (dedicated and shared LPARs)       - Success
+>    - CPU hotplug with lockdep                       - Success
+>    - LPM cacheinfo teardown and rebuild             - Success *
+>    - DLPAR CPU remove and add                       - Success
+>    - DLPAR CPU remove and add with lockdep          - Success
+>    - DLPAR add of CPUs not present at boot          - Success
+>    - DLPAR reuse of CPU IDs from another NUMA node  - Success **
+>    - Normal boot on PowerNV                         - Success **
+>    - CPU hotplug on PowerNV                         - Success **
+>
+> ** verified in v2.
+> *  verified in v3.
+> (Given the code changes, I expect v4 to hold good in above cases)
+>
+> Validation script:
+> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
+>
+> The script compares:
+>    - Cache hierarchy and attribute values
+>    - Online, offline, possible and present CPU masks
+>    - lscpu topology, excluding the newly exposed cache ID
+>
+>
+> Limitations:
+> ============
+>
+> 1. sched_ext enablement is the only user which could access info_list of
+>     cacheleaves outside of hotplug handlers. It is unlikely that any
+>     admin will do that during LPM window, but it is very rare race.
+>     sched_ext should instead use existing llc_mask. patch will be sent
+>     out separately for it.
+>
+> 2. Generic cacheinfo can fail CPU online when cache hierarchy discovery
+>     fails. The previous PowerPC implementation did not propagate such
+>     failures, so this is a change in behavior.
+>
+> 3. Full cacheinfo teardown and rebuild reuse the per-CPU hotplug callbacks,
+>     which repeatedly update PCP state and scheduler LLC capacity.
+>     These intermediate updates are redundant and may increase LPM time
+>     on large systems. Batching them can be considered if needed.
+>
+> 4. PowerPC releases CPU device OF-node references during CPU
+>     hotplug without synchronizing against lockless dev->of_node readers.
+>     This is a pre-existing issue. The DLPAR cleanup added here follows
+>     the existing lifecycle. The broader reference-lifetime issue is
+>     left for a separate fix.
+>
+> Future scope:
+> =============
+>
+> 1. Moving PowerPC to generic cacheinfo provides the physical LLC size
+>     and sharing information required by get_effective_llc_bytes().
+>
+>     The llc_override series [2] will use this information to scale the
+>     physical cache capacity to MC or package scope. The information is
+>     also used by the page allocator.
+>
+> 2. Investigate remaining cacheinfo failure-recovery cases if they are
+>     observed in practice.
+>
+>
+> If the generic cacheinfo conversion is considered too intrusive due to
+> the required extensions, an architecture-specific LLC information hook
+> remains an alternative.
+>
+> Please test this series on other PowerPC platforms, particularly those
+> with different device-tree cache descriptions.
+>
+> Patches and changelogs were initially written by LLM under my guidance
+> and I have gone through all the changes and ensured it is correct as
+> per my understanding. I take the ownership for the patches.
+> I have kept the tag still. I know it isn't mandated anymore.
+>
+> References:
+> ===========
+>
+> [1] https://lore.kernel.org/all/1424715500-21725-1-git-send-email-sudeep.holla@arm.com/#t
+> [2] https://lore.kernel.org/all/20261123124730.1466978-1-sshegde@linux.ibm.com/#t
+>
+>
+> v3->v4:
+> - fallback to using cpus_read_lock across LPM. This simplifies
+>    the locking order and race cases there.
+> - Query the index once to avoid repeating device tree qeury (PATCH 3)
+>    (new)
+> - Add support for higher level split cache. (PATCH 4) (new) (Given the
+>    severity of the report, I added it before any users of powermac could
+>    report and also change seemed straighforward)
+> - Keep rebuild best effort instead of any rollback.
+> - Remove any stale of_node reference of an offline CPU (PATCH 6) (new)
+> - Simplify register_cpu_of_node logic now that stale reference concern
+>    is addressed already.
+>
+> v2->v3:
+> - Don't take the write lock across device tree update since it
+>    can run potentially for a long time.
+> - Also use cache-size for calculating unified leaves (sashiko)
+> - stale dev->of_node for CPU never onlined and potentially DLPAR
+>    removed/added with different FW node.
+>    Check and update the of_node reference on before online (sashiko)
+> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
+>    new hotplug state always sets it before cache_info hotplug handler.
+>
+> v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm.com/
+> v3: https://lore.kernel.org/all/20261209141544.388107-1-sshegde@linux.ibm.com/
+>
+>
+> Shrikanth Hegde (9):
+>    cacheinfo: Allow architectures to provide custom cache IDs
+>    cacheinfo: Support unified caches described by d-cache properties
+>    cacheinfo: Get index once while setting the cache properties
+>    cacheinfo: Support higher level split caches
+>    cacheinfo: Add firmware topology replacement helpers
+>    powerpc/dlpar: Clear any firmware node info of an offline CPU
+>    powerpc: Set CPU device OF node before generic cacheinfo setup
+>    powerpc/cacheinfo: Move to generic cacheinfo
+>    sched/topology: Remove stale comment around llc_bytes on powerpc
+>
+>   arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
+>   arch/powerpc/kernel/cacheinfo.h              |  13 -
+>   arch/powerpc/kernel/sysfs.c                  |  46 +-
+>   arch/powerpc/platforms/pseries/hotplug-cpu.c |  50 +
+>   arch/powerpc/platforms/pseries/mobility.c    |  10 +-
+>   drivers/base/cacheinfo.c                     | 189 +++-
+>   include/linux/cacheinfo.h                    |   4 +
+>   include/linux/cpuhotplug.h                   |   1 +
+>   kernel/sched/topology.c                      |  11 +-
+>   9 files changed, 353 insertions(+), 964 deletions(-)
+>   delete mode 100644 arch/powerpc/kernel/cacheinfo.h
+I have tested this patch on a Power11 PowerVM system in both dedicated 
+and shared processor modes. All the tests passed, and no issues were 
+observed.
 
-For now, I suggest we keep using of_genpd_sync_state() as it's already
-exported and does the job. We can discuss if we want to change that
-later on.
+Below are the system configurations and test results.
 
-[...]
+System Configuration
+====================
+Dedicated LPAR:
 
-Kind regards
-Uffe
+  * Processor mode: Dedicated
+  * Number of cores: 20
+  * Kernel version: Latest upstream kernel (7.4.0+)
+
+Shared LPAR:
+
+  * Processor mode: Shared
+  * Entitled capacity (EC): 10
+  * Virtual processors (VP): 20
+  * Kernel version: Latest upstream kernel (7.4.0+)
+
+
+Testing
+=======
+The following tests were performed on the Power11 LPARs in both 
+dedicated and shared processor modes:
+
+  * Normal boot on dedicated LPAR - PASS
+  * Normal boot on shared LPAR - PASS
+  * Shrikanth’s validation script - PASS
+  * Cache ID and shared CPU list consistency validation - PASS
+  * Cache sysfs values against device tree validation - PASS
+  * CPU hotplug (offline/online of all hotpluggable CPUs) - PASS
+  * Boot with maxcpus=N, followed by onlining the remaining CPUs - PASS
+  * SMT mode transitions (1/2/4/8 and back) - PASS
+  * DLPAR CPU remove and add operations - PASS
+  * DLPAR addition of CPUs not present at boot - PASS
+  * DLPAR reuse of CPU IDs from another NUMA node - PASS
+  * Stress testing with concurrent cache sysfs readers and CPU hotplug
+    operations (10 runs) - PASS
+
+Validation script reference:
+https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
+
+
+All the above test scenarios completed successfully in both dedicated 
+and shared processor modes. No issues were observed during the validation.
+
+
+Regards,
+Samir
