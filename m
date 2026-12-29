@@ -1,45 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564500;
-	b=bYp+xCWubC12ZTvx6/zV7YFC3+F6snjk0Ho+vKRv9XTZjxSWTRq1FCpm/X0GN293XKHZ
-	 4uBaoOq4KICANLiOYnvnu8uUxKrNxuuK4Q53jBG+SAgAn0aWn8ouR2XiGkhO/L/t6jbF1
-	 YXiYY0U9GvrkIprvoXupGK4kXKAopyfSBbwSpF0TDklGUPVIiP1msVgJ4FfkiNWNGFUJn
-	 WA4jPkH4MJJl90li/9meLLvUehRoxyqE0qUQA4xc4GHXDIXFqrsKepC7cdMSNceupMGKk
-	 M35y2wn/bUMm+6rbhyR1N4P1acJJJThk2BmN/7SHHqxalMXbHOuGg0WMnoi3ckDp/ig==
+	t=1798566008;
+	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
+	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
+	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
+	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
+	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564500;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=eiQJ2T1ZtIWO683RY1dw42KdyCaAjKhz8NLvm/ou74w=;
-	b=wYaakKhE0arBc2++HDp5EHBFHHFujvtWaBRyARgDhTSVw1bAFUOEVttvl37kB4TFl2rV
-	 sQz2Z4PumXzCEhOx5AJgJrUc07cq4XEnLMMURoHyniX9KHh0f1gbpVNgwyezxhEo1k139
-	 bsBemNFNfckzA5vLhuzePFJ9D387hSBDC9EPky1WvoBM/cZHXUu6XDemNHYaOS1YpFVSh
-	 yfu8s+lRbsZYZunyMsJufWdY4pnUt+BViOr6KLXSf6Zrx+Xo8Sx0zWn02+GIyifuen1Ew
-	 FBK56+z9fE9/v1E1vL0mRPeTvtsp52AymIB41K9riOe8sWMTnN/ppK2fOIgN5s6oPVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
+	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
+	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
+	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
+	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/9y2krH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EBF6606A31F;
-	Tue, 29 Dec 2026 17:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
+	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/9y2krH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042A31F000D9;
-	Tue, 29 Dec 2026 17:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
+	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564499;
-	bh=eiQJ2T1ZtIWO683RY1dw42KdyCaAjKhz8NLvm/ou74w=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=C/9y2krHllHfR/Bu+7NLfTLJjDm5xs21vSz3oEdnPZj/GpThcz5pySsvw97HyCdQW
-	 bq6s/mX96e2FlaU0vFYnK6K/SKlTzuslLotSo3PB8TklGs/pSbKd3rhuopZbTRdtRN
-	 Hm9bS4lMqc+Ff1GFeKawKEvUKPboUFS1GiwVqn0Qaaz6R4pPhMdu3tVSjXc3G2MuaK
-	 JDokfdLP8tUajLVKnxE1ey3yDPNywouBKs2GQyV+GJux/3RJ7jloXD19Xm2MkFOIz4
-	 rXEILKS+RnBg05hawSbwJr6mGTH4BGK8vJ3eCPjHFmJ0I8xI5EBxaCjoM5DnO3ERK+
-	 0GJqYeR8v/Ijg==
+	s=k20260515; t=1798566008;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
+	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
+	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
+	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
+	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
+	 tBlBrdf6YPl1Q==
+Date: Tue, 29 Dec 2026 17:39:43 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
+ from its specifier
+Message-ID: <20261229173943.22561bce@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -49,54 +90,75 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-From: Daniel Almeida <daniel.almeida@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
- Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev
-In-Reply-To: <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-References: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
- <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-Date: Tue, 29 Dec 2026 14:14:33 -0300
-Message-Id: <179856447327.556170.10091851342283086419.b4-review@b4>
-X-Mailer: b4 0.15.2
 
-On Tue, 15 Dec 2026 11:57:27 +0000, Alice Ryhl <aliceryhl@google.com> wrote:
-> diff --git a/rust/kernel/workqueue/scoped.rs b/rust/kernel/workqueue/scoped.rs
-> new file mode 100644
-> index 000000000000..7f2b54cde28b
-> --- /dev/null
-> +++ b/rust/kernel/workqueue/scoped.rs
-> @@ -0,0 +1,429 @@
-> [ ... skip 215 lines ... ]
-> +    /// # Safety
-> +    ///
-> +    /// The caller must ensure that the destructor of the initialized `ScopedWork<T>` runs
-> +    /// before the memory it lives in is reused and before any lifetime in `T` expires.
-> +    /// In particular, when `T` is not `'static`, the value must not be leaked (e.g. via
-> +    /// [`core::mem::forget`] or by leaking the allocation that contains it).
+On Tue, 29 Dec 2026 18:17:16 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-Dropping this from within its own run() will always deadlock, since
-cancel_work_sync() waits for run() to return. We should probably document
-that.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> Consumers can get a channel only from their io-channels property. Some of
+> them refer to the channels in another way: a thermal monitor of a PMIC
+> ADC can be described by the node of the ADC, with each monitored channel
+> being one of its channel subnodes. Such a consumer has the node of the
+> provider and the channel number, but no io-channels property to look
+> them up in.
 
-Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
+I think I follow what is going on here. Given folk who look at this
+may not be looking at the rest of the series, perhaps an illustrative snippet
+of dt in this description. e.g.
 
--- 
-Best,
-Daniel
+            pm8150_adc: adc {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                #io-channel-cells = <1>;
+                #thermal-sensor-cells = <1>;
+
+
+                channel@4f {
+                    reg = <ADC5_AMUX_THM3_100K_PU>;
+                    qcom,ratiometric;
+                    qcom,hw-settle-time = <200>;
+                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
+                    label = "board_therm";
+                };
+            };
+
+> 
+> Split the lookup of the provider and the translation of the specifier out
+> of __fwnode_iio_channel_get() and export it, along with a resource managed
+> variant, to get the channel described by a specifier.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+One trivial thing below.  Otherwise looks fine to me.
+Given this code isn't exactly a low churn area, I'd probably want this one patch
+on an immutable branch (either that I create or someone else does).
+
+> +
+> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
+> +{
+> +	int err;
+> +
+> +	struct iio_channel *channel __free(kfree) =
+> +		kzalloc_obj(*channel);
+
+	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
+
+It's under 80 chars on one line. I wouldn't have minded if it was a bit over
+for that matter.
+
+> +	if (!channel)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	return_ptr(channel);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
+
+> 
 
