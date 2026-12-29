@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561182;
-	b=ahJBjf3w6HEfGtyjt2QqzWQ0VKnJ3c8eRashCqKHRSatS0qYLBicPQTZ5D5S5Pdv3V2u
-	 rjbLnEfZZipYhsBydxjxx8u0V+sic+AwxHL73yPzWLUpJqHQB/4p7DDoF29YYr9g6G8bC
-	 KsHM2H+zxsYZHKK/EKj8OUP18i+3fkWodaDR0thU0PG4w1sPKZLeRw4MKaIa8KpJ1yWxe
-	 4XrxWiCmbYaXIvIW7Xc1en7j0ThkdJkxfqyQzUhQKeEK5/dxQLd1dzrSZh21Y3wzvC9PD
-	 rubRse9Y5A/0xEi0ZBeUEzP5kcVFIXavTw7GsxS8bdJontyxZ/ugowhmBNF8CNBGA7g==
+	t=1798561183;
+	b=kn095YOaSb/xh3qYPfeuJ7ohzqqIPf4XuatDPH4G/IXTtak2UiI2kNNFRLm/uJJrUNmw
+	 ZaMa07Mzqo70ZKAssC5QyqdKrZ2TkHvvNus9KCKH4PgIcd4nrMzDh3Ffimzs1K0F4SecG
+	 WmLruRcqK/H/EMCBZhH9Jwjtw3fbeCLiBDnfpFFn+fLavxLjN5etdOnyUN9KniVfv1ZFN
+	 G49CNe5AB12FMpSluPtdiCvi/e0zJtNcVDawzPmE/ObYoWBDHrne7h/T+NN8pkHFmFnR1
+	 1gJJH5MTmDx+YAzYCnqK3B+JGnb1r6A44b3AAxpOGXb35THZC/vIJSoH++HdUftxNjg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561183;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d1yAnLxIjoxeqdqCDyn5e3DNC+ZJIlz16SzGc4gn1EU=;
-	b=Cw2pHHD7IsWchpP9FIInuh4oWmm6ydox6A9FqNdb8z/eSqZ3FiNumxRdYWm6H5hquxgg
-	 0yrC7aDTohfmE20HHStVRW451cRbRRZjYdbkqal++gKTSJohF8dQQZc1QQ0QxQyKGJX3K
-	 hMAgHa+MDsEkYxQQjs4VQECw5xqN/w/ndxu/8TaMUyKnRgeqy+ndXzTdKN6vANVl3bC4n
-	 nm8sxSTwTz4RqsSyA4D5bGpkcQE41DaUcvOJda5/THIGA3AfZP7i3Q0V+7s6OYef2du4b
-	 9f8m/UbKo093pt9OdjC4KDSfZg0Xq/iE09ydRIWIv0r0Fv/So6Lnr6wsJ7i87FzAGgA==
+	bh=hiAnvbYcKCjxt+/LrsxUAM4Lrh8JP82tuWVmUaqjMKk=;
+	b=hQlOgh8Rj/rpZLyW+tFv3wR1mMOrhOKTSi/qTDoXNBmN9ANlkcKBRikR9VB9XkcrUjHX
+	 zjA4QOZlARokEBhXGtjilXko5XlDJObNnzAd18GRCwavh5psuVZ0A/tHmfNALivja+OVn
+	 Qeg7NTN1371vKTt5ZrpvwADDMwFTILHhUubrUoCx7JBy0vbInHFcmlH+oWyzymm62FGNa
+	 8keATwlf0Cf/bH8//YPvsXdPGROZ1Jw1GHXaC1/9Y7HsdOiGOFK4JtQVri//bXs5TCwc5
+	 gz/tC8qBTBLDLIrX+YJvSKpL/aCrL5oWkM7KM2J4GxPdoQj3jGxwbJcVbimcB9+br9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arl6Z067;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ik2YtcVg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9226A606FC8C;
-	Tue, 29 Dec 2026 16:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BFD606FCB2;
+	Tue, 29 Dec 2026 16:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arl6Z067
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ik2YtcVg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561182;
-	b=soZp+qKlGtMGvuF32iirMxdsFZDF+n2xX3eDlOak5mlfhXYUAaZUT3vVXWeOVBkuDwSu
-	 X0hyYNizYlolSBClYkY5GQ6BCl+//Wxg/ZFJwxaKP0p6WNfK6XdQmFaTh4gbw+Eb89N+Y
-	 xl4QIJ9VjCyW8cOjfHjoloUolVCpixror+Drnae4N8fLE5kQtxrXVzZx0xCG4klQ65xcj
-	 dVngdQuUVB9tulecjody+9+2Y4BjJriyr39LhwOfhuN/PWGq34vIH9Lo0+N8GqTtWnYQ/
-	 h1XMeTJr1W+rCnJCMn+rWjsKuHQPDveiYa0FpnWbQQSEBGykUrRva7iyUsXZUTADCAg==
+	t=1798561183;
+	b=FzGgIfc/zYdZwLBRrAeklaFXprkYZWQOPdS/TYV157q8sKovC1XnRMwz+0ekxmwCJGxf
+	 iK1JD8BwkMyNSnQ27Mv1TTk4QE4sPrSpyj12i33RHRroEvA8ZYn6f1CuqH8bumaI0F8l8
+	 WhwuXD5yXB+1fCdu7nTYwRVmau8iGe7F8oj5GuwP9/eibmbrCsJkGW5wJ6yX/L7lQLVeh
+	 uR4Y+kjfmFGGON3qHhZuGdAvyFqezwxWlZYrQyJEl5dessxfpY3EE0odpYKXizI7FtrcY
+	 T7WcX1ZsNHzRvnk3dRqOalpcsOgho6wFzsxYMDxJXXSJFmlMF6nD5DebfdAPUvWExYA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561182;
+	c=relaxed/relaxed; t=1798561183;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d1yAnLxIjoxeqdqCDyn5e3DNC+ZJIlz16SzGc4gn1EU=;
-	b=zn/Czs82oqiTajJ2myJWMVvxqBVLiW9RXVNwba97qLLg12d4CHxCVImgvI5smLeluBpy
-	 MKQ3aUYteWASXF6iyvhxMo8MNfcQd15Gx6ScDZOcSCLTC3f5cS+7D0g1oiC3pls7xhBgE
-	 QoagWtHTHzvJlOMeyqxYEeHzEMqCchQpnwQHAPLv5KYpQ2IEnmzhX0XxoJa0Uzrc7+C6V
-	 7kG4hCQeF/lNM1U+6lJbIbfIMFyUoTDQb/OGcTlcnNaFxDHUxbU3PDcf9f2V315szjDgq
-	 EOwNeeJYMqxNB/dWst3Ijf5nJi2puETohnocXdbrcH5PEuk2LIM91wr2AiG6ci4HEpA==
+	bh=hiAnvbYcKCjxt+/LrsxUAM4Lrh8JP82tuWVmUaqjMKk=;
+	b=ibI2sSj6S1cSb0j0rFeCixyOs51JeMzPouzheFoOfJ7Vu4J+TQkJbTswHuc5rfkBSwNb
+	 ai8m1l59oai9yLF4lebvi9t2Uzrv9bXV3aSB+WpWHPqd/MFn1Apw0mYOUyo3L+py8h/fu
+	 in8Rqy4tt1qyiNyiLD3oZIJY0d0sQsNe8Z3Y3TvdNBOFJr50jay8D2EInWaKUsDCuOKjh
+	 PQ80/7BxbNcBjpMEZgZZkao/j8DZj4KAmy+6XnH14/UbpZ++g4LpyKKGNjJH4JDQcPPop
+	 OP5MQHefgFT74gefS6Gaox3tXFuJ0SHRuqztyfllZPk17gRzFyz/XvG+BExFeIMRXcA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 59E641F00936;
-	Tue, 29 Dec 2026 16:19:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F22F01F00AED;
+	Tue, 29 Dec 2026 16:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561182;
-	bh=d1yAnLxIjoxeqdqCDyn5e3DNC+ZJIlz16SzGc4gn1EU=;
+	s=k20260515; t=1798561183;
+	bh=hiAnvbYcKCjxt+/LrsxUAM4Lrh8JP82tuWVmUaqjMKk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=arl6Z067L8aN4EezWRJq7jaMSAQzkjEoON/4YX/T7qotB1QgQdDuT9tPC7ttsAj8f
-	 POYHZYbPjh6J8IkmnKWvS4b3t7x9fP4pxmkfDUFC4I3qbkdlKtbe+quIb2evjDPgoc
-	 io2zpptS9DLTFbVXn0dyFTrXhy7f/T31Sorn9xoEEsaHs5rBjHMJdAmrX1AUDqKoxC
-	 ms6d8NtDUQ1igI315JzoWvKUuvJMGf/XtDB1YRxgXZqzZk2BqXAo6jyVcbzt+MOkrU
-	 xSLac8/Ggkz/CeoBy4xauM+nLyI9oju9jGte5iFFohCo8eiA2JnOm86EeasMYx1iby
-	 8kgD1pz/SC0hg==
+	b=ik2YtcVgdhWj9vF5jeyeznHGvRSz8mJw2e2hfc/i/Fi1Wa4z8r0w3lVePg3yYj1+w
+	 5elG5DhS0ysIwiI/q4uu9sSt3y83f0Z0dtWZEhpquEOoHzTfAcNmbwn9wM8eT8Il+/
+	 rJUsvmLBQJFWE7DI6zVdkd0UCEdT3b29ar2UBImyQApk1TB8fv4ge0M+HBxUIKCYam
+	 EQ51DdIblYF/8inp3SMV90hKmmow0r++PEY0sK1W/vTmodaF96Tvp7D2rQ/ByXiSWv
+	 tS1JJG1YpBa83HDwNZbkYGeZfXBBvekggqLxXCuiaFf+gbwdTVBcnEwEOKf1oFHvwy
+	 TKT2V7w6uMsxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D19F587C1;
-	Tue, 29 Dec 2026 16:19:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0AE49587D7;
+	Tue, 29 Dec 2026 16:19:22 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:25 +0200
-Subject: [PATCH RFC v2 29/55] Input: pm8941-pwrkey - support devices
+Date: Tue, 29 Dec 2026 18:17:31 +0200
+Subject: [PATCH RFC v2 35/55] usb: typec: qcom-pmic-typec: Support devices
  created by the PMIC driver
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-29-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-35-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3579;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2720;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=BMQg94Rj/5zqi/SOii9U7qqRhOYZg07+NuPMW5cTlaA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91I5PcAZy/DR687+5wKYd8ku37Giyo503hz8
- e+6fDBfOiKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdSAAKCRCLPIo+Aiko
- 1VGHCACiG0Rl+gVOA/qU5+80ikzyhnbWH/G0hvXt4eux7mN7RG+wJbqpaAgCSBhrHXapivz6wkV
- Uj2jhotjO107cIVoO/pfI61UJrA72uJb7B+yGME6hvrh9DFynm3sWMZs2ns30yn8Ve0OVLRiyFk
- fLqYqJi8nZKovT1Yia07COenTmEy30FFQ4cvjpI0b5bptR/1XAh4FnCefcCdTMVPyOuaIAA7ySS
- J5j1j8BCg1ZCHXILfs1Cwzs2P5xXxJ4Xyh8gBEWAxdtwfmq3OmBRrqyoGWlwuIKJg7RwH6Ezdqx
- cqx+KhCnyYfgchfbarWOHRCanq+ZTopdpHUO0af/K4/1tL9f
+ bh=RMXOedHKDOtwnMNlcRcxlEN3JVh4e53ae5oeYoU2w3Y=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91SmVzOBH6F2zh8fg7kf+eZI7+x7cEsLOaDM
+ cib62Gr+yuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdUgAKCRCLPIo+Aiko
+ 1cG+B/4xCWTzirEQ/s5ctEtE4FeiPHAH2LCPhP3qlfyldt10CC1BYuthi5X0U5TuXIW9xSf7ZDD
+ rtyYS95dJyM6OIJG2L0vREnKs3gGN7pMPDsyn7E4MU3NBXJPk1oJuYxuSq3REcTGkO36+1rRN7a
+ kuccRePfDWVPPBDGdyFz+vukfoMUxWRMBW+ESuo+oHVemZn0tY3NXBMhFHpibYCgzM+5qop442o
+ EwACrdAZL78yar7ZYE5+IsCc6Y3u1P5Q88ufRzY25kQPk7uyf3lVQ1oh+gf+opT02c6b1MfRexE
+ xdXgdetkgb5mzx2OMBqkQdMl5++7QX8r+ZDR2gHwLfeQGP0z
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -147,97 +147,78 @@ base and the match data. This prevents it from being used if the
 function is instantiated by the PMIC driver, as such a function has no
 reg or compatible properties.
 
-Get the base addresses from the platform device resources if there are
-any, use the helper which gets the match data in both cases and add a
-platform device ID table, so that the driver can be matched and loaded
-for such devices.
+Use the helpers which support both cases and add a platform device ID
+table, so that the driver can be matched and loaded for such devices.
 
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/input/misc/pm8941-pwrkey.c | 47 ++++++++++++++++++++++++++++----------
- 1 file changed, 35 insertions(+), 12 deletions(-)
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/input/misc/pm8941-pwrkey.c b/drivers/input/misc/pm8941-pwrkey.c
-index 034db0ccc9b3..cb9ed63b19d0 100644
---- a/drivers/input/misc/pm8941-pwrkey.c
-+++ b/drivers/input/misc/pm8941-pwrkey.c
-@@ -252,6 +252,7 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
- 	bool pull_up, wakeup;
- 	struct device *parent;
- 	struct device_node *regmap_node;
-+	struct resource *res;
- 	const __be32 *addr;
- 	u32 req_delay, mask, delay_shift;
- 	int error;
-@@ -271,7 +272,7 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
- 		return -ENOMEM;
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+index 58d1e6aae637..7ca2d5fecaf2 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+@@ -14,6 +14,8 @@
  
- 	pwrkey->dev = &pdev->dev;
--	pwrkey->data = of_device_get_match_data(&pdev->dev);
-+	pwrkey->data = platform_get_match_data(pdev);
+ #include <drm/bridge/aux-bridge.h>
  
- 	parent = pdev->dev.parent;
- 	regmap_node = pdev->dev.of_node;
-@@ -290,18 +291,30 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	addr = of_get_address(regmap_node, 0, NULL, NULL);
--	if (!addr) {
--		dev_err(&pdev->dev, "reg property missing\n");
--		return -EINVAL;
--	}
--	pwrkey->baseaddr = be32_to_cpup(addr);
-+	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
-+	if (res) {
-+		pwrkey->baseaddr = res->start;
++#include <soc/qcom/qcom-spmi-pmic.h>
 +
-+		if (pwrkey->data->has_pon_pbs) {
-+			/* PON_PBS base address is optional */
-+			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
-+			if (res)
-+				pwrkey->pon_pbs_baseaddr = res->start;
-+		}
-+	} else {
-+		addr = of_get_address(regmap_node, 0, NULL, NULL);
-+		if (!addr) {
-+			dev_err(&pdev->dev, "reg property missing\n");
-+			return -EINVAL;
-+		}
-+		pwrkey->baseaddr = be32_to_cpup(addr);
+ #include "qcom_pmic_typec.h"
+ #include "qcom_pmic_typec_pdphy.h"
+ #include "qcom_pmic_typec_port.h"
+@@ -32,14 +34,13 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
+ {
+ 	struct pmic_typec *tcpm;
+ 	struct device *dev = &pdev->dev;
+-	struct device_node *np = dev->of_node;
+ 	const struct pmic_typec_resources *res;
+ 	struct regmap *regmap;
+ 	struct auxiliary_device *bridge_dev;
+ 	u32 base;
+ 	int ret;
  
--	if (pwrkey->data->has_pon_pbs) {
--		/* PON_PBS base address is optional */
--		addr = of_get_address(regmap_node, 1, NULL, NULL);
--		if (addr)
--			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-+		if (pwrkey->data->has_pon_pbs) {
-+			/* PON_PBS base address is optional */
-+			addr = of_get_address(regmap_node, 1, NULL, NULL);
-+			if (addr)
-+				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-+		}
+-	res = of_device_get_match_data(dev);
++	res = platform_get_match_data(pdev);
+ 	if (!res)
+ 		return -ENODEV;
+ 
+@@ -56,7 +57,7 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
+ 		return -ENODEV;
  	}
  
- 	pwrkey->irq = platform_get_irq(pdev, 0);
-@@ -474,7 +487,17 @@ static const struct of_device_id pm8941_pwr_key_id_table[] = {
- };
- MODULE_DEVICE_TABLE(of, pm8941_pwr_key_id_table);
+-	ret = of_property_read_u32_index(np, "reg", 0, &base);
++	ret = qcom_pmic_get_base(pdev, 0, &base);
+ 	if (ret)
+ 		return ret;
  
-+static const struct platform_device_id pm8941_pwrkey_platform_id_table[] = {
-+	{ .name = "pm8941-pwrkey", .driver_data = (kernel_ulong_t)&pwrkey_data },
-+	{ .name = "pm8941-resin", .driver_data = (kernel_ulong_t)&resin_data },
-+	{ .name = "pmk8350-pwrkey", .driver_data = (kernel_ulong_t)&pon_gen3_pwrkey_data },
-+	{ .name = "pmk8350-resin", .driver_data = (kernel_ulong_t)&pon_gen3_resin_data },
+@@ -66,7 +67,7 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	if (res->pdphy_res) {
+-		ret = of_property_read_u32_index(np, "reg", 1, &base);
++		ret = qcom_pmic_get_base(pdev, 1, &base);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -151,7 +152,15 @@ static const struct of_device_id qcom_pmic_typec_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, qcom_pmic_typec_table);
+ 
++static const struct platform_device_id qcom_pmic_typec_id_table[] = {
++	{ .name = "pm8150b-typec", .driver_data = (kernel_ulong_t)&pm8150b_typec_res },
++	{ .name = "pmi632-typec", .driver_data = (kernel_ulong_t)&pmi632_typec_res },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(platform, pm8941_pwrkey_platform_id_table);
++MODULE_DEVICE_TABLE(platform, qcom_pmic_typec_id_table);
 +
- static struct platform_driver pm8941_pwrkey_driver = {
-+	.id_table = pm8941_pwrkey_platform_id_table,
- 	.probe = pm8941_pwrkey_probe,
- 	.remove = pm8941_pwrkey_remove,
+ static struct platform_driver qcom_pmic_typec_driver = {
++	.id_table = qcom_pmic_typec_id_table,
  	.driver = {
+ 		.name = "qcom,pmic-typec",
+ 		.of_match_table = qcom_pmic_typec_table,
 
 -- 
 2.47.3
