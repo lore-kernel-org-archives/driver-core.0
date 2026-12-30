@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635586;
-	b=teuRDJh753eTKC/7q812khVVcAn0Qz6Tg2X6SXf3ZVhUfhBmPeRuKquOkvEWpl9zHfSc
-	 lHGrj/KDXoP7rPLR1ubJhKpL75qOqwbW5jSaSjzfevtWaLLpwez0T6Mb9HOvIchGeaWeE
-	 T4VK4/yTfkRqutTUprtU28MR88zBGCRFi/dBnqJ4Dl5c9NwKWEJNyXAwN5+ZUkaJlASRv
-	 o2pvGmu8401k2p0gTG2SEDC5k44/Bv3dyeJByBzgqmgIkGjYZ+30M7XucLKOQkF9WmR8f
-	 dn5SJMusIcWw92AyEMIW9Jl+p1npu3htjJSq8CQZedwoT43Uw7IKZWJdKCdplaUNdIg==
+	t=1798635590;
+	b=nX14+/HyWq8fl+APXh9ZBxefEEkPuQ5y2zOZIJFXVPJi62t3OUXzg2GIxDc1zzyB3qX6
+	 Q8Yu68fO37sv206u4G3QhAjgrJMHxdugkGJ4FKGc657JZu67JSC7Vq/9lUvLSwRgorRrz
+	 y1D2yntCrMxcDNjrqaPZwC6heh6O3bco6CsSI4lBIVb6iXGklyDHnpmyEVgObOtFkus6Y
+	 FbCX5QxQq1XTmaRKiWpSBnwlDB3e8sUF0OVy31oUF2elVF8bbiJG+xfm8zldElapJcqfe
+	 9YZsb6Y/HlU3W4HlDzNa2E/483Ljps/DTUNo+HvAZXlX7mIBU4YoFu/yzT7zHJZ0EfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635590;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=tllywFSQzEcRUZtwvihukwFqpJrXzJRt2SEQoTPPFrc=;
-	b=eI5FkkTLRqRIpl+7ycCSAPqWp7A37o8TwRqlC5uuVhqICYpCBZfBtID1/WmqpTNfAIkh
-	 pBEUnl9bf0zB9FUJHCdzi6y0elyMXmF9N2sawVcV+tZn9q0WBwt3QO0TDPQ4UEvxeBjwh
-	 WfeIsgLVPy15VRvU3/lue3ORnwuI7XAnNDc388gMqAnOnFPphtfESb6qylgH01y8JFwNu
-	 x/DRXgNFa0STFzyahIryHfdVF5AxraGw1pVCLj3AX+NiGNEK1oITAPzm+1Yu//Pzly0xN
-	 Ud8tQrh13PJIsvXJ99jFxbHqLV2sXgp3ChZ6SngFI5PBwC9jaLwcng6X149BcEtGHug==
+	bh=fvPhYD3teNH4hpc83WkSbE4CtyVpk16Wxz8B//JE2eU=;
+	b=CaJUshyJHsb8EXYzt9lKWXvJYhB2g6OHpuH2bQjvZL6XQxv0t/nuHMXvZUBpx18GQqRI
+	 MZUpmUt4UfBkwZtJz9vRH5fuGgWAp80EqlSznQa6DuaCFqfm7CZylcNd2zMdTy7njy9Au
+	 8pxXvZ5qg1K/gC+4LqFs0FGlTrabxLchDBhqJKArGyA+GP8bwQpovEyqb7fDlEpmLpCv7
+	 MpT4nDIPIa4XiWYzisgruPJvi45L0rJnMLZV1gJM3hBxUh2vtZSkhOtw14GISqg5j1Udq
+	 2zPAim6NMBW7v//uWGRMDOOVZcevHJH1f53q044fgPRqZuTS+hxQU1pnTtw8aL4NEtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LbZsYhiN;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X6tRM+wI;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5017606A31F
-	for <driver-core@lists.linux.dev>; Wed, 30 Dec 2026 12:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5017606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23652606A31F
+	for <driver-core@lists.linux.dev>; Wed, 30 Dec 2026 12:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23652606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LbZsYhiN
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X6tRM+wI
 Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72c0588f0;
-	Wed, 30 Dec 2026 20:59:29 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72c0594ac;
+	Wed, 30 Dec 2026 20:59:37 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 To: james.morse@arm.com,
 	ben.horgan@arm.com,
@@ -54,9 +54,9 @@ Cc: johan@kernel.org,
 	linux-kernel@vger.kernel.org,
 	dinghao.liu@sdu.edu.cn,
 	guoshanqing@sdu.edu.cn
-Subject: [PATCH v3 1/2] Revert "devres: Remove unused devm_free_percpu()"
-Date: Wed, 30 Dec 2026 20:59:18 +0800
-Message-ID: <20261230125919.1743252-2-liguangshuo@mail.sdu.edu.cn>
+Subject: [PATCH v3 2/2] arm_mpam: Fix per-CPU memory leak on probe failure and disable
+Date: Wed, 30 Dec 2026 20:59:19 +0800
+Message-ID: <20261230125919.1743252-3-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
 References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
@@ -70,99 +70,67 @@ List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c708c23903a1kunm76f7e5ec9e795
+X-HM-Tid: 0aa2c708dee903a1kunm76f7e5ec9e7af
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkJLVk4ZGRhDGUwZSkIdTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGEwaVh8eGUJDGUlLThpIHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTk
 	xOVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=LbZsYhiNLF8tNqptL5iJ/Ez1RbQZckoMIQANHLkbEV5k11Iem98rZ/WXzBRpKUGOYPjLkh/lOP7CwZBTX2KWypQk5ek4PMHQtj71toWRZc4EtDm5yfR23fyBWr9uZnQPRqmk/0rnLDAAu6S+Lb7FA6DZS90IR1fn0DnPZgARFBQ=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=tllywFSQzEcRUZtwvihukwFqpJrXzJRt2SEQoTPPFrc=;
+	b=X6tRM+wIOdkAi/HWdqDd9fkJZJ0N80De5g8IEK+UBDIDK+M9ZDQgSzfpJTNArh32q1gbbbn3iYPte9H5NnP1TxAad9uDMraASdHhfhYHgpq4qhheiAqiUTMOqvwsOv6Tst/nLCdJR4ZNXiDUQQ8zNpphYYTiCcdFjLS04nxCygA=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=fvPhYD3teNH4hpc83WkSbE4CtyVpk16Wxz8B//JE2eU=;
 	h=date:mime-version:subject:message-id:from;
 
-This reverts commit 4d24145a7833c14a6521dfab57c5f10076a0110f, placing
-the declaration in include/linux/device/devres.h alongside
-__devm_alloc_percpu().
+__setup_ppi() allocates msc->error_dev_id with alloc_percpu(), but
+neither probe failure nor mpam_msc_destroy() frees it. If probe fails
+after mpam_msc_setup_error_irq(), or if MPAM hits a runtime error and
+mpam_disable() tears down all MSCs while keeping the platform driver
+bound, the per-CPU allocation is leaked.
 
-The arm_mpam driver needs to allocate its per-CPU error IRQ dev_id with
-devm_alloc_percpu() so early probe failures clean it up automatically,
-while also freeing that allocation explicitly when MPAM disables itself
-at runtime without unbinding the platform driver (matching its existing
-devm_free_irq() and devm_kfree() teardown). Restore devm_free_percpu()
-for this user.
+Allocate msc->error_dev_id with devm_alloc_percpu() so early probe
+failures release it automatically, and call devm_free_percpu() in
+mpam_msc_destroy() after mpam_unregister_irqs() has released any
+per-CPU error interrupt so runtime disable frees the memory immediately
+as well.
 
+Fixes: 49aa621c4dca ("arm_mpam: Register and enable IRQs")
 Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 ---
- .../driver-api/driver-model/devres.rst        |  1 +
- drivers/base/devres.c                         | 25 +++++++++++++++++++
- include/linux/device/devres.h                 |  1 +
- 3 files changed, 27 insertions(+)
+Changes in v3:
+  - Call devm_free_percpu() in mpam_msc_destroy() to cover
+    mpam_disable() as well (Ben Horgan).
+  - Drop Cc: stable and move tool note out of the commit description
+    (Ben Horgan).
+  - Drop v1/v2 Reviewed-by tags due to the added mpam_msc_destroy()
+    cleanup.
 
-diff --git a/Documentation/driver-api/driver-model/devres.rst b/Documentation/driver-api/driver-model/devres.rst
-index 4f0b90e7e138..2249965af6de 100644
---- a/Documentation/driver-api/driver-model/devres.rst
-+++ b/Documentation/driver-api/driver-model/devres.rst
-@@ -384,6 +384,7 @@ NET
+ drivers/resctrl/mpam_devices.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 02ae535be692..75b14fa8a866 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -2356,7 +2356,7 @@ static int __setup_ppi(struct mpam_msc *msc)
+ {
+ 	int cpu;
  
- PER-CPU MEM
-   devm_alloc_percpu()
-+  devm_free_percpu()
+-	msc->error_dev_id = alloc_percpu(struct mpam_msc *);
++	msc->error_dev_id = devm_alloc_percpu(&msc->pdev->dev, struct mpam_msc *);
+ 	if (!msc->error_dev_id)
+ 		return -ENOMEM;
  
- PCI
-   devm_pci_alloc_host_bridge()  : managed PCI host bridge allocation
-diff --git a/drivers/base/devres.c b/drivers/base/devres.c
-index 9d9842fc5a19..18f334a36502 100644
---- a/drivers/base/devres.c
-+++ b/drivers/base/devres.c
-@@ -1311,6 +1311,13 @@ static void devm_percpu_release(struct device *dev, void *pdata)
- 	free_percpu(p);
- }
+@@ -2426,6 +2426,10 @@ static void mpam_msc_destroy(struct mpam_msc *msc)
+ 	list_del_rcu(&msc->all_msc_list);
+ 	synchronize_srcu(&mpam_srcu);
+ 	mpam_pcc_chan_put(msc->pcc_chan);
++	if (msc->error_dev_id) {
++		devm_free_percpu(&pdev->dev, msc->error_dev_id);
++		msc->error_dev_id = NULL;
++	}
+ 	platform_set_drvdata(pdev, NULL);
  
-+static int devm_percpu_match(struct device *dev, void *data, void *p)
-+{
-+	struct devres *devr = container_of(data, struct devres, data);
-+
-+	return *(void **)devr->data == p;
-+}
-+
- /**
-  * __devm_alloc_percpu - Resource-managed alloc_percpu
-  * @dev: Device to allocate per-cpu memory for
-@@ -1346,3 +1353,21 @@ void __percpu *__devm_alloc_percpu(struct device *dev, size_t size,
- 	return pcpu;
- }
- EXPORT_SYMBOL_GPL(__devm_alloc_percpu);
-+
-+/**
-+ * devm_free_percpu - Resource-managed free_percpu
-+ * @dev: Device this memory belongs to
-+ * @pdata: Per-cpu memory to free
-+ *
-+ * Free memory allocated with devm_alloc_percpu().
-+ */
-+void devm_free_percpu(struct device *dev, void __percpu *pdata)
-+{
-+	/*
-+	 * Use devres_release() to prevent memory leakage as
-+	 * devm_free_pages() does.
-+	 */
-+	WARN_ON(devres_release(dev, devm_percpu_release, devm_percpu_match,
-+			       (void *)(__force unsigned long)pdata));
-+}
-+EXPORT_SYMBOL_GPL(devm_free_percpu);
-diff --git a/include/linux/device/devres.h b/include/linux/device/devres.h
-index a17077e07590..c5cf705f7528 100644
---- a/include/linux/device/devres.h
-+++ b/include/linux/device/devres.h
-@@ -210,6 +210,7 @@ devm_kasprintf(struct device *dev, gfp_t gfp, const char *fmt, ...);
- 	((typeof(type) __percpu *)__devm_alloc_percpu((dev), sizeof(type), __alignof__(type)))
- 
- void __percpu *__devm_alloc_percpu(struct device *dev, size_t size, size_t align);
-+void devm_free_percpu(struct device *dev, void __percpu *pdata);
- 
- unsigned long devm_get_free_pages(struct device *dev, gfp_t gfp_mask, unsigned int order);
- void devm_free_pages(struct device *dev, unsigned long addr);
+ 	add_to_garbage(msc);
 -- 
 2.43.0
 
