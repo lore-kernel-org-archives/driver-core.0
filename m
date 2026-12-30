@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659674;
-	b=y1mbkeITd0zSTOMC3XImCEmofCjRAiLsyYWTwac2QRxL0zGCgtBWPSxBbDZ+noJh0FHH
-	 OoGPYVZ2leJ0l0Vk1EFGNCbZWRW84iSXmErzmsDUR03z1Q0WhR7sYjL0L6sWqrDNjbR9L
-	 j74r79wq8BZ/XDeuRPMhDeOYpAAIHkgBAmIDud2kH25gB2vx3rKw1GkYquZNy/FCL6jGI
-	 sbbBUOhCiKiLNV5W9tmiEMPMK17v2aqRk+2Jck6uIx8r/IrBLotbtvfvtN+S21FC95y93
-	 +AbEaj3ziQ6tjC/EL8w0zpWawJtcLeWwc53mBRFfuNqR0u9wBc08AEb/M5pRl7OWQ3g==
+	t=1798660989;
+	b=ivYnxfmckHptZKgNpjTUyfTNm0GWGE7yiM1PaPEuIGoij3YlnCptixaVmwrI2uA8ZfTT
+	 LqrBofjEmtHGbFJ9w+gKZ5yWh7UJXjBDQXvJA3eOXMYg6cnT//fo9diLqWA7avBQRlfCB
+	 ggG+WQhPlgOHH3/vd+KBT1/d327+FftgKhxzg/DqHbUUhdco8IYbuWyRo1DP6hanAwVIi
+	 Nd5tFzYIhMvNI/iPvx2Mv3w0rDK0ntpaywqWUqqvJY4O/RV8hPLa1V6w6lQgO13qMiSBP
+	 q6KC7N9ReSjn669a+LBb/ywPRhhZZUNisdZ5eTYx6k0sFkGi2+p+1J64vw3ZBTRj84g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659674;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	b=D4vawsRgEANVXX5c+aWud9DG1LmoyZMeioLRmbSNdD7366js9SOTtY88ce7sM1LDzfZl
-	 v00vgIL3O2x+y48di/cTSzTm5DO2iBJiYW6Jp8cqvc3uFhBsN9V9nk14G5e2mibkDzdYm
-	 QQLnv2m1lktGYrHYMdMzIhYxYQYC4G/3QzorQJdRPpDLMj3DriIbYAtUINpb8RsPa+HlL
-	 JciVTKM1no8noLGVZTLqus5OJaHSdbkO5xHHRMUFb0v9SM7HuLXm7ZQHcAcmwWNUurvJD
-	 0+IrVCNcKEh9fuFbVsrGQHb6Xn9rdZTKmi/YFYa0Z9yyxyuUrZFKeLlNudadQ2KNJUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660989;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=;
+	b=rAOJ/F+rLfcf+X+HsNiVhFwFkROuD3eim+JUBnRUUl3Q0DXfZeTiR41UX/Au2BRifd8J
+	 ItRlOigGJC9rPWApfeY32O4FvI8kr2AKzW9lrSX+R61V/YVbObsjY5ZkZ6ujgkAWlAQvL
+	 5FECnMAnmLKS9k2SULk4BNJCNe7ctegahNVJHHQKKK226Cy9WcbYuWQV95+WELLAaaEmJ
+	 dT9gRfu24ZzFZm0DEAKLVYDN+2bECrQOpO6v+lvgNUyCIlCVIcnQBLSJXcDQE2Agh9OzB
+	 4IycmQH/4Fze1s4f6Gh7+3J267FpWz9lYR1iPSNn32ePPMdRHUB8yNSqDcAiTg6Gv1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nlo5nhYJ;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEC4606A683
-	for <driver-core@lists.linux.dev>; Wed, 30 Dec 2026 19:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB57606A31F
+	for <driver-core@lists.linux.dev>; Wed, 30 Dec 2026 20:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB57606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336F01F000DA;
-	Wed, 30 Dec 2026 19:41:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659674;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=a3mdifAj9Q/EmJM03EEB6seEkIZzi/R8WcsKmiR1Kl0vdEQULQi13yOK7wLpweP3B
-	 iTKLk/j+eRkWezLsl8L9xf0DeVw4u95J/fW9NGDQhV3420eeMacSK5PyFsQR8dPaH6
-	 /AuAqBetXF6MwwYMDLUnxvNdr3dUD3Gzz5NJM63qZQSXoWoPizofVXT6p1evYFBpv/
-	 CzgjZDSi6Wyv0iOgLGqBMwfOe0FIKSRoSpPgpDMwoC/MImHY/3AsY/Hxr05u+I14j1
-	 +xCRn2jv+wbXSwJrqs48NRKIepf9bAk2MA0ZeCaHA+art/MJiynSqq88Yhg8QmyqBk
-	 586a/QZHpJ/RA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id BDCBC198003A;
-	Wed, 30 Dec 2026 14:41:10 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 14:41:10 -0500
-X-ME-Sender: <xms:Vl41axWFSdXLr8FQuW-HZM0LJS2W2PRG0KSJ0UO3qonTY8bPBCeqNg>
-    <xme:Vl41a9IxctEKNqzmkaWPU6ufH2yIHdfCIw7uKtKQP02BXt5xaAlLlZcl7p_hAeify
-    DztniNLUjnZJj_VoJUohr_8m-E-a_Bmlxxpql-V733q6EwVh_ucGfVp>
-X-ME-Received: <xmr:Vl41a0osyQQtHRFEfDpSuVFY78dgiGcqXcyWJBci2RuqEIDTanXcmk6dO4ICackG0uw>
-X-ME-Proxy-Cause: dmFkZTEo+FDubNu8a9+HvIERA1wLU0ZMqpO/pV4xpvcLqNAj7r4fHpRCuJmkIzrGKvIpMK
-    HEl9FicqrpgtT5bot8bQDslVxiy9bYiSnwf9fA+3G81ImT5sS0aZqcwCTrkguJ0Pjwyx+3
-    Kr2DqTmUkKVYlUmDaSqrrGi0T/q7bQ33GW5wNcBfb4s1wyd/Ww3vFTSVw8g5FHW/e6iUek
-    uLeiRWhpiUEquCJAMJJd/oWKPr9YhlF72MunLwNbTlEuc6TCPXVxOy5c7N+7scWlGORNzM
-    NF2HIpnzet4isQIy9MHfjyd54ScVryr6iVOOtZ97vlomuqEHPUf5RemPaQqqJAm7K4axRb
-    Zs9tD6sQ03sJPAZ967E8BgLyST0QNeNoiQo5OSfB6987/K9rthDn83qb8FlkYU7D5Z6PUU
-    U+01RVjfxn5vNvlXorxxWwdmy1vUx1QcCcFui3a+3yU7//DsRT0r8EDNqlWfLOSCQUxT+J
-    AyJS74MU06NLR8MuSOXjEd/mx9njyGfvDURt3R4Tma2zzfi3t5NJYUdJEq+bH9tq1sN8T0
-    ysKWm2rjVxUFF1RwDmSfGfeTx7GO5JFCj5gMuVHyhf60aT1MfsEtBbuE+hKb+6Rr8cCLsN
-    S4ynWwOcEZfW4j1y2nn0mV4Sumymbz6Vbxd6Y6pmgyHgmy+1BGzGfU1OSNoA
-X-ME-Proxy: <xmx:Vl41a8uafheKiZC8zS4YmUNvQOh92xzlifbPzoOIgsBw1lHkYVi3qA>
-    <xmx:Vl41a3VQ8_UtDN2FCbg5PuxfjziBA2gWFuk4-4aL3VTp9Mw3MLtqow>
-    <xmx:Vl41aw3Uk6AbR69X6YDohBJO9_DFzexjJ7SEPg2BRuFAJ-mgw_ZxgA>
-    <xmx:Vl41awdVg4zO8iZeecM1R-Qo2QECnx9sQvneE_IZVuHF9U3UHVQKvA>
-    <xmx:Vl41a1WA5xmbqVwyDtLhEto_LJ9ZYO71EPG22iMVcu7ZXGstx_Njr6dK>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 14:41:04 -0500 (EST)
-Message-ID: <859eeef0-7818-4ff2-aa54-27940858897a@kernel.org>
-Date: Wed, 30 Dec 2026 20:41:03 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Nlo5nhYJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798660988; x=1830196988;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6l6HdgzdEtQMxVnl9SmhNbe28RmAvg2jfNg9f+llNfM=;
+  b=Nlo5nhYJ5H6hIotxPjuKNbKCFpWSYnQFWYvd6t7H/Lt/ei2mJb1HONfH
+   s+N8m6yCo5oSlQHwZ/LA2lr8UF5neS45dkelrFrsrIZIGygVYjzxnzdua
+   9OBoh10EfYYTgEpYCMRoQsT0I/i3ifaT7FWd0eVehE5KST/yRT9T6cSTv
+   vJwLOHiTkb3qwX2rF8Jx6zRFMfDtez2a+3cL6k1LWDOFKU6oPsb0/TUBq
+   uKYj3A8WvwltPj72I7tt5nb2/uEW4BEzxiJnbd+EZY9IRCjezvb+LXj1V
+   Afgt/CXXczixKVOxj2xAQD+twdnr+cpHaIiLFAe5C+5DpempILOozb4/E
+   Q==;
+X-CSE-ConnectionGUID: JbWXsa9rRiGs8P7z4n9jgw==
+X-CSE-MsgGUID: VuCj6jNdTz2JtfeCoWEfrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7478245"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7478245"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:07 -0800
+X-CSE-ConnectionGUID: cB+Jm829SaWwPX1bh+EOqw==
+X-CSE-MsgGUID: Us+RGVCqRCaEwKtjCRODBQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20417992"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 12:03:04 -0800
+Date: Wed, 30 Dec 2026 22:03:01 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: james.morse@arm.com, ben.horgan@arm.com, reinette.chatre@intel.com,
+	fenghuay@nvidia.com, gregkh@linuxfoundation.org, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, corbet@lwn.net,
+	ruanjinjie@huawei.com, driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
+ failure and disable
+Message-ID: <azVjdRdFjqLpoUVm@ashevche-desk.local>
+References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -79,43 +84,30 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
- brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
- alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
- jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
- jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
- baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
- robin.murphy@arm.com, driver-core@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org,
- nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, xen-devel@lists.xenproject.org, iommu@lists.linux.dev
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org> <azGentFhSLAJfC2u@monoceros>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <azGentFhSLAJfC2u@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/28/26 12:28 AM, Uwe Kleine-König wrote:
-> I didn't review the individual drivers in detail, but on a quick glance
-> they all seem reasonable. I wonder how you found those.
+On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
+> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
+> the per-CPU allocation both when probe fails after
+> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
+> runtime while the platform driver remains bound.
+> 
+> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
+> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
+> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
 
-Thanks for taking a look!
+Can somebody explain why do we need this revert? Wouldn't be better to follow
+the used pattern and add respective cleanup calls?
 
-I found the SPI one while preparing the PR summary. When I wrote "preserve
-overrides for spidev", I remembered SPI's new_device() sysfs interface, got
-curious, looked it up and found the issue.
+Using devm_*() and cleaning it explicitly should be well justified. Is the
+driver already using other devm_*() calls?
 
-For the others, I mostly dug through the git history and documentation (e.g.
-Documentation/ABI/testing/sysfs-bus-vdpa is very explicit about how
-driver_override is used for this bus) and then asked my clanker to look for
-similar cases.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+
