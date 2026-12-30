@@ -1,59 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658870;
-	b=DstzUryP6oh63ZWarp4ejNifqTx2NZ0W0xlGJCqr75DmSeivWw2vpHzEnOt2pdHqJyLi
-	 vJqt9MLGiiEfRzfT7I2/thQKVhLcIi/3gxjfJpsLsuK8KsLwnG3ISCy3vWEbEIEmCuoXa
-	 exxfOOjrboJ1lNEK3OBDfT93Y3O2bU696/WNFCZBZrkhzteR3+92OOPgI7N9bXQn0L+hp
-	 47sEXHxKK/MgNiw1MlQzaj+OjPxD+adoFGn+x9SdLH9ReNgg6pT8Nw/ne9qR/h2+pUtsM
-	 ksCaIai59WygmEzvlM1ixYn383fPhCK+T9LFxBwfbP0fdl2Q6DeYnXzKiWfG737PaVg==
+	t=1798659674;
+	b=y1mbkeITd0zSTOMC3XImCEmofCjRAiLsyYWTwac2QRxL0zGCgtBWPSxBbDZ+noJh0FHH
+	 OoGPYVZ2leJ0l0Vk1EFGNCbZWRW84iSXmErzmsDUR03z1Q0WhR7sYjL0L6sWqrDNjbR9L
+	 j74r79wq8BZ/XDeuRPMhDeOYpAAIHkgBAmIDud2kH25gB2vx3rKw1GkYquZNy/FCL6jGI
+	 sbbBUOhCiKiLNV5W9tmiEMPMK17v2aqRk+2Jck6uIx8r/IrBLotbtvfvtN+S21FC95y93
+	 +AbEaj3ziQ6tjC/EL8w0zpWawJtcLeWwc53mBRFfuNqR0u9wBc08AEb/M5pRl7OWQ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SN0DDwA+fPIF7WIp0ktNUkN7FNOyU49ymx64Q8xp0CM=;
-	b=aSAl/4dyOqG7TrZZLDYjRdeDPsO1GxJ3NjUWp7ss43KJLjyak70Klz37FrCy1u/I+Qma
-	 F4bDtdgU+eqpLbnQMVsxDaA1rPwOKnSmiJI2B4A8AZsTzYjkSFWz9yZ7/wF3MlWhI/xmH
-	 wDwr4Mw8wadZcqabH5+dF0JyrhqBQRDM6PiD1c7Pl65SukRphHo8XYcBijLpiAumi28LO
-	 n2PVkkCO0N2dDnst2X5HcIVfxXTsTSZvlSaG76soZYeAbNbgqXoCafJB+xKXKjtQoaU0R
-	 9qucny8tjBXsb+87tKPasmFPM1KPmRoJ+Tl3HL6pMfdu8HyqhnenKCoddEMaIWduCEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659674;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
+	b=D4vawsRgEANVXX5c+aWud9DG1LmoyZMeioLRmbSNdD7366js9SOTtY88ce7sM1LDzfZl
+	 v00vgIL3O2x+y48di/cTSzTm5DO2iBJiYW6Jp8cqvc3uFhBsN9V9nk14G5e2mibkDzdYm
+	 QQLnv2m1lktGYrHYMdMzIhYxYQYC4G/3QzorQJdRPpDLMj3DriIbYAtUINpb8RsPa+HlL
+	 JciVTKM1no8noLGVZTLqus5OJaHSdbkO5xHHRMUFb0v9SM7HuLXm7ZQHcAcmwWNUurvJD
+	 0+IrVCNcKEh9fuFbVsrGQHb6Xn9rdZTKmi/YFYa0Z9yyxyuUrZFKeLlNudadQ2KNJUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1zE5kKq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE5E606A31F;
-	Wed, 30 Dec 2026 19:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEC4606A683
+	for <driver-core@lists.linux.dev>; Wed, 30 Dec 2026 19:41:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1zE5kKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492001F000DA;
-	Wed, 30 Dec 2026 19:27:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336F01F000DA;
+	Wed, 30 Dec 2026 19:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658869;
-	bh=SN0DDwA+fPIF7WIp0ktNUkN7FNOyU49ymx64Q8xp0CM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F1zE5kKqHdpw7C0lYc3ekUVsNzsor1sleWCkmovU9twDYSXV9pDfMWkbTyTy+m9Ls
-	 AzkDRsp1AoWm4NeSUT+nOkV5nZrmFqq/lbVJdl2auP0hLI1c4kacFLE5eDRf9bakrT
-	 BvlWdoBArDEEYwo3U8tJ484ObEN5p2KOrB8e2WF2ThBavnN/vMQ3azEplAe/VbeNF2
-	 2L/CbnVWm4C9nJkMOfIa+4OiYjmpbAZYy7MePKKojJCc3h5RvhSXIS/Kjbrv5NHXEz
-	 WntdyV/+opipJ+Nihd52KaiaDIUv/TmP+Il0jkYEZPK9Zobdm1Whxey+T0i61Y0Uej
-	 IxPPr5fJ9VQgA==
-Date: Wed, 30 Dec 2026 13:27:48 -0600
-From: Rob Herring <robh@kernel.org>
-To: Pengfei Zhang <zhangfeionline@gmail.com>
-Cc: Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	devicetree@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
-Message-ID: <20261230192748.GD249558-robh@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com>
- <20261227145312.71222-3-zhangfeionline@gmail.com>
- <20261229225313.GA3522784-robh@kernel.org>
- <20261230151201.75107-1-zhangfeionline@gmail.com>
+	s=k20260515; t=1798659674;
+	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=a3mdifAj9Q/EmJM03EEB6seEkIZzi/R8WcsKmiR1Kl0vdEQULQi13yOK7wLpweP3B
+	 iTKLk/j+eRkWezLsl8L9xf0DeVw4u95J/fW9NGDQhV3420eeMacSK5PyFsQR8dPaH6
+	 /AuAqBetXF6MwwYMDLUnxvNdr3dUD3Gzz5NJM63qZQSXoWoPizofVXT6p1evYFBpv/
+	 CzgjZDSi6Wyv0iOgLGqBMwfOe0FIKSRoSpPgpDMwoC/MImHY/3AsY/Hxr05u+I14j1
+	 +xCRn2jv+wbXSwJrqs48NRKIepf9bAk2MA0ZeCaHA+art/MJiynSqq88Yhg8QmyqBk
+	 586a/QZHpJ/RA==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id BDCBC198003A;
+	Wed, 30 Dec 2026 14:41:10 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 14:41:10 -0500
+X-ME-Sender: <xms:Vl41axWFSdXLr8FQuW-HZM0LJS2W2PRG0KSJ0UO3qonTY8bPBCeqNg>
+    <xme:Vl41a9IxctEKNqzmkaWPU6ufH2yIHdfCIw7uKtKQP02BXt5xaAlLlZcl7p_hAeify
+    DztniNLUjnZJj_VoJUohr_8m-E-a_Bmlxxpql-V733q6EwVh_ucGfVp>
+X-ME-Received: <xmr:Vl41a0osyQQtHRFEfDpSuVFY78dgiGcqXcyWJBci2RuqEIDTanXcmk6dO4ICackG0uw>
+X-ME-Proxy-Cause: dmFkZTEo+FDubNu8a9+HvIERA1wLU0ZMqpO/pV4xpvcLqNAj7r4fHpRCuJmkIzrGKvIpMK
+    HEl9FicqrpgtT5bot8bQDslVxiy9bYiSnwf9fA+3G81ImT5sS0aZqcwCTrkguJ0Pjwyx+3
+    Kr2DqTmUkKVYlUmDaSqrrGi0T/q7bQ33GW5wNcBfb4s1wyd/Ww3vFTSVw8g5FHW/e6iUek
+    uLeiRWhpiUEquCJAMJJd/oWKPr9YhlF72MunLwNbTlEuc6TCPXVxOy5c7N+7scWlGORNzM
+    NF2HIpnzet4isQIy9MHfjyd54ScVryr6iVOOtZ97vlomuqEHPUf5RemPaQqqJAm7K4axRb
+    Zs9tD6sQ03sJPAZ967E8BgLyST0QNeNoiQo5OSfB6987/K9rthDn83qb8FlkYU7D5Z6PUU
+    U+01RVjfxn5vNvlXorxxWwdmy1vUx1QcCcFui3a+3yU7//DsRT0r8EDNqlWfLOSCQUxT+J
+    AyJS74MU06NLR8MuSOXjEd/mx9njyGfvDURt3R4Tma2zzfi3t5NJYUdJEq+bH9tq1sN8T0
+    ysKWm2rjVxUFF1RwDmSfGfeTx7GO5JFCj5gMuVHyhf60aT1MfsEtBbuE+hKb+6Rr8cCLsN
+    S4ynWwOcEZfW4j1y2nn0mV4Sumymbz6Vbxd6Y6pmgyHgmy+1BGzGfU1OSNoA
+X-ME-Proxy: <xmx:Vl41a8uafheKiZC8zS4YmUNvQOh92xzlifbPzoOIgsBw1lHkYVi3qA>
+    <xmx:Vl41a3VQ8_UtDN2FCbg5PuxfjziBA2gWFuk4-4aL3VTp9Mw3MLtqow>
+    <xmx:Vl41aw3Uk6AbR69X6YDohBJO9_DFzexjJ7SEPg2BRuFAJ-mgw_ZxgA>
+    <xmx:Vl41awdVg4zO8iZeecM1R-Qo2QECnx9sQvneE_IZVuHF9U3UHVQKvA>
+    <xmx:Vl41a1WA5xmbqVwyDtLhEto_LJ9ZYO71EPG22iMVcu7ZXGstx_Njr6dK>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 14:41:04 -0500 (EST)
+Message-ID: <859eeef0-7818-4ff2-aa54-27940858897a@kernel.org>
+Date: Wed, 30 Dec 2026 20:41:03 +0100
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -63,42 +79,43 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230151201.75107-1-zhangfeionline@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
+ brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
+ alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
+ baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
+ robin.murphy@arm.com, driver-core@lists.linux.dev,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, xen-devel@lists.xenproject.org, iommu@lists.linux.dev
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org> <azGentFhSLAJfC2u@monoceros>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <azGentFhSLAJfC2u@monoceros>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 10:12:01AM -0500, Pengfei Zhang wrote:
-> Thanks for the review. I am sending a v2 right after this mail.
-> 
-> On Tue, Dec 29, 2026 at 04:53:13PM -0600, Rob Herring wrote:
-> > I'd like to get rid of all users of 'name' and make them store it
-> > themselves if they need it [...]
-> > We also store 'name' as a property. We could probably just get rid
-> > of that
-> 
-> That would save a good deal more. It touches many users, so I would
-> keep it out of this series, but I can look at it afterwards.
-> 
-> > It has never been clear to me when we would ever need more than one
-> > try...
-> 
-> The loop over the names is gone in v2. I left safe_name() itself as it
-> is for the nodes.
-> 
-> > And we should probably modify the node names rather than modifying
-> > property names.
-> 
-> Agreed. v2 has a new first patch that creates the files with the names
-> of the properties, and only nodes are renamed.
-> 
-> One case is left: a property is added at run time to a node that
-> already has a child node of that name. Renaming the child then would
-> change a path that may be in use, so I print a warning and create no
-> file for the property. I compiled the 4369 devicetree sources in
-> mainline and found no property with the name of a child node, except
-> for the one that the unittest has on purpose. Is that fine with you?
+On 12/28/26 12:28 AM, Uwe Kleine-König wrote:
+> I didn't review the individual drivers in detail, but on a quick glance
+> they all seem reasonable. I wonder how you found those.
 
-Yes, we've long discouraged having node and property names matching. The 
-schemas don't support it, so anything modern won't do that.
+Thanks for taking a look!
 
-Rob
+I found the SPI one while preparing the PR summary. When I wrote "preserve
+overrides for spidev", I remembered SPI's new_device() sysfs interface, got
+curious, looked it up and found the issue.
+
+For the others, I mostly dug through the git history and documentation (e.g.
+Documentation/ABI/testing/sysfs-bus-vdpa is very explicit about how
+driver_override is used for this bus) and then asked my clanker to look for
+similar cases.
+
+> Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
