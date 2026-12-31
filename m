@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781923;
-	b=fXadwXUoygREBjh/JYknbIkQ5MBRPRhN2GhQAFnofhU5xr2ar2ngfS+4aUCRyPVIYoNR
-	 YAyJUEOBgVEVN/eLE9evBvfqoXxLPN+hOW4LolaZLon7SozF4gX6RuSllqe3EZSPLbNqP
-	 eg0GVFeta3EB+m50JUq/3JokpVRBX46jEWL4MfUDJ41QcZ0rxO9OO6CSWoZZs8UzTR3yz
-	 aqz7eJbWneZJ3EG1OnbQRt9oGGrR17lMlJspx75RZj1+hyGAOYa1KKZm6uEXAuuFxPcTR
-	 ZwxmKB+BTdvlafuzLs/ii+b6izc+iGpfEsMttN7XXX7p8ZB61LC/JimTeZVl5NckOlw==
+	t=1798786595;
+	b=IRnyb3FbqG8kX3tJMQB4F8Xa+iv2anDQlfeLD1XtzmYRXT5U2TFchLBv5QYubj+Gw7me
+	 0/Ur6KHIvrIBs82MzxDtnzCasrNgR2NBLC4hWLAbOHc25CUcFPFQjf+pxOgrsUz3+wA5k
+	 HgVDtF4hE2JyyP8ZjE8njzZ1cbwYnkpvKgBV0gPad7ORaxSZ2YACItzOoL1xsduV4Iw8x
+	 Lh0VCQTS8xMvvzeIFgqC6jJyt4esutuxU/+9E4kLBOumdCsykUMFBvp+zHFC4VBNLlOmt
+	 +CttWZpm7Kx4KVnS9Wt839i0RKgfMKz8c/GA3pUKnFAZr/8+r+oWgIx5ZJj1mREQCnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NwrSVqommuncJY4PQCdjfSvwpVhNtqiNw1R5UR9qSGA=;
-	b=MfVfeodj0jxn+FpJPEojIEU0yVSmARTMtOTAAOFQXl7nxOFoG4yOz9VM7mKSCb1Zjoj7
-	 zz1JjUSrHhDSxOa/oBWRc9OU9jbnEihv7bKRTgzoEPRQyl/7tBDm/Q6g+HX51LhWZRhzq
-	 2UyQiH+VsT0jpaLh51lYWWMKqBNcIOw/BwYnS3bMz4deJItxSWD/dcz5hvmVvFPJr5We+
-	 9zglrFtATISOFshRVTxhSA+TwLTwXictBXZuepQ80GcP1488ED3fwFEXtCrIHZ8JhMKsv
-	 iVcDrQReN/dsx6YRA42PDe8L+Dnr2PLyZoQRGkNV+hO4lbWpQGeGyJ8dLo844A0WlJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kHoMpW9JJdJE7qqcBF5lLjeQQ527U0VUFJ/e0ykk6N8=;
+	b=Gm4CgSl4It4X+ub3ARHDEr7ULFPayD20K3AunvW+0DOpiTwuJthD58cCeuGqbe8T9Ib1
+	 vKLRkrNeuGa+RWz/uTOXj3czeCeEeT4xdSkCzqN0PEXOsVuJHMIChcvB04lmoZccRMxj5
+	 p8Me11ym55scC/B2K/9nbJATl3DI/BT5ZtIPjPP52q3RakvxmhcpAXIkd7XylSsStkWV7
+	 japTlQ5PcSIPBLuK4Dx83ZYqDuKd5lWcJ3iSZXdj4aCGA+HPCG12aw0NLNx02Y1MDn4Dd
+	 6pdQsCKH8nQgfoM8ifWGEiiT1RXXWrnc8yWCqEkiJxWX4pgrclzV6rvRwl7EbW3ix3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=modtQqI3;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npqhocQl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF79606A31F
-	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 05:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF79606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23186606A31F
+	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 06:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=modtQqI3
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38aa1aaadeaso2073970eec.1
-        for <driver-core@lists.linux.dev>; Thu, 31 Dec 2026 21:38:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798781921; x=1799386721; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NwrSVqommuncJY4PQCdjfSvwpVhNtqiNw1R5UR9qSGA=;
-        b=modtQqI3tciwkqYsyApeh34bPscP7J+3uNmlESEyG/MHGp754yI05pEH9fw6uu3qAt
-         /UOmCeMeHIf3PV9vx17ol+CtbW1UwBkx8rqoubSNaAus+33WoPRaYioK3ImSaCZulcV4
-         hHVYSWiwBRf6/u1PtVBFnP4Y+iLIq9h8yjJhKghRUUs6WZnfKMi7lHihorSIDrkY+I8I
-         OTivO9oLZeJZDi5sB+wNZC7phsdW4rhX7YFnQuTj0rZEFSmckQQJ7uNbVAXa/wBGromW
-         aFOEtv60C09W1QJ/z5Rj5c8rDYoVFXE2EB0fjwEiDh3AUmH+XH213vFDudeEvF/LI0dD
-         Ojdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798781921; x=1799386721;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NwrSVqommuncJY4PQCdjfSvwpVhNtqiNw1R5UR9qSGA=;
-        b=L/9rXgMnN0ALV25FW6pPUEcBCz66P0AyR0yAN0b0ESIlhPjm7Ihk004e+0oivIP8yo
-         zs9otefa+lfbP1zKq3+hIca1gHvkxoglmSb9pNYMXFZMZ+dJ47CIhiKpLJwBDIQgoWU2
-         77VUbOeJyotcdff38zLRPfVJxwQ5MYdm8DXfQpcpRWwnnN8r2KUSTxNBElq/1MN7Ph/B
-         PaI0ZSgaIOO8Wtv/IjMuKAByg5oEFp+UbV4qwTl+DI10myxaAcv495mlRHe5T4lDSdGQ
-         N2XmyxG5jFSu1P+Yjw1w0TjWs/ti5sz+ZXuq/CInZkE920N025/gBn0kqgjjVij9LrCm
-         Awag==
-X-Forwarded-Encrypted: i=1; AL+hErGp0J98dQrzxoW5Ef1EGNRdVO3uQkkpwIqiVPtVjIVZt4CZ/GtHLWNeNEdWiEFVx+3u6v9mNEgFKF/WVA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHAUjJ73jc2EZViYioEVF18pFbeqGJ/9+fgLn0hE2f4h3314VYT
-	lptX3us+Cs1VgbJzE3t7mt07DLZRWcStnDJgv7x1nzcWjSmbRS/mZUqf
-X-Gm-Gg: AZFdTZeKz+Hf7IkDGMw0eAL4mVgE5L9c2Gj+4jro7JtdSOxMFXbEVy/zv/zmvH3ft+b
-	7WzXUaUtB/3Urem6UUjbiFNBt88pU9SWweo8ReXJ787diGEWvxZVE4SOHKVnomxUI4wjF3+11G8
-	BUfOMEABFzHFxTV4wuyHy0xL5cxn+GB1R0GfCLSzQY1HUasuIdoJjoheYNfW7pb1gtUJOQaIMfN
-	0ZJNJccQPi6HUJYCShmaiHqHBCO+fFN9CDlSfb3/CYNKEqBSwzEtai8Bkb7PLPwX13mzPssQD3z
-	/SUBvzdgaD/c94Nrs7m2JC4wjk3UML6l5BuM4kVBYo6NpKFhlzVcd68cP08kNYtBUOZDZKKyQ/+
-	VkPEvxhXvE7MZMTnK8qGnOtdph7pmSqlTN0OGkOema1wJ6EsTFbmKSYi1ul92sPyeGzoH1AvSYc
-	NoFYVgfjsGkiL1Qa6OnLvo44EppINw9APVMP0jl3F3Bouh5doccs2cP44pq52IXACWKEjdcdMPe
-	9ikAh/LS54xSwILypD1NfcQhmHUmZ6U7u2JAGnOl6CsMHUUIb3U2W/EOVe6E9WU78dIniN5fsdX
-	p2dRA2pKpzMbJh6Iuf5Bt8Y7RQHO7ySRMgSqY5pHOaCwg057kXc+15QarA==
-X-Received: by 2002:a05:7022:b186:10b0:1a4:4194:fc04 with SMTP id a92af1059eb24-1c9b96c9116mr29276920c88.28.1798781921033;
-        Thu, 31 Dec 2026 21:38:41 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm109161772c88.3.2026.12.31.21.38.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:38:40 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npqhocQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685041F000C4;
+	Fri,  1 Jan 2027 06:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798786594;
+	bh=kHoMpW9JJdJE7qqcBF5lLjeQQ527U0VUFJ/e0ykk6N8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=npqhocQlh2qvewYM1xHETkAwUAbc6xGqnC3v+0q7omKcmvMmJGiCrXJE4g7QURKeN
+	 K4as1DRWwGpIFR4tUZE/0KKtCKyb9zJjijKtMqICoWSOGYLsUL70zs/Qr32BOSpKIV
+	 dJmU5KEoNbX7PcAn3MZV0yQxADtURtP6QIxqNIDY=
+Date: Thu, 31 Dec 2026 14:16:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 Cc: Luis Chamberlain <mcgrof@kernel.org>,
 	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	zhoumin <teczm@foxmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Arjan van de Ven <arjan@linux.intel.com>,
-	Ming Lei <ming.lei@canonical.com>,
+	Johan Hovold <johan@kernel.org>, Ming Lei <ming.lei@canonical.com>,
 	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] firmware_loader: Fix recursive lock in dev_cache_fw_image()
-Date: Fri,  1 Jan 2027 11:08:22 +0530
-Message-ID: <20270101053824.156781-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101051837.150966-1-ankitkhushwaha.linux@gmail.com>
-References: 
+	syzbot+e13826b05132a2315fc4@syzkaller.appspotmail.com
+Subject: Re: [PATCH 2/2] firmware_loader: Fix recursive lock in
+ dev_cache_fw_image()
+Message-ID: <2026123148-copy-musky-4d8e@gregkh>
+References: <2026123100-unfazed-wired-8397@gregkh>
+ <20261231131152.84794-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -106,28 +59,36 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231131152.84794-1-ankitkhushwaha.linux@gmail.com>
 
-Oops!
-i forgot to add changelog
-
-changes in v2:
-- let dev_cache_fw_image() to fail firmware caching, if system is hosed. (as suggested by greg) 
-Link to v1: https://lore.kernel.org/driver-core/20261231084423.35096-1-ankitkhushwaha.linux@gmail.com
-
-On Fri,  1 Jan 2027 10:48:35 +0530 Ankit Khushwaha <ankitkhushwaha.linux@gmail.com> wrote:
-
+On Thu, Dec 31, 2026 at 06:41:51PM +0530, Ankit Khushwaha wrote:
+> Hi Greg,
 > 
-> Ankit Khushwaha (2):
->   async: Introduce async_schedule_domain_nocall()
->   firmware_loader: Fix recursive lock in dev_cache_fw_image()
+> On Thu, 31 Dec 2026 13:04:02 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 > 
->  drivers/base/firmware_loader/main.c | 12 ++++++++----
->  include/linux/async.h               |  2 ++
->  kernel/async.c                      | 28 ++++++++++++++++++++++++++++
->  3 files changed, 38 insertions(+), 4 deletions(-)
+> > Why not unwind differently if the memory allocation fails and just abort
+> > everything as obviously the system is hosed.
+> > 
 > 
+> what about this apporach
+> void dev_collect_fw_cache_entries(list_head)
+> {
+> 	devres_for_each_res(dev, fw_name_devm_release, devm_name_match,
+> 		    &fw_cache, dev_create_fw_entry, &list_head);
+> }
+> 
+> cache_fw_image_for_each_dev(){
+> dpm_for_each_dev(&list_head, dev_collect_fw_cache_entries)
+> 
+> /* dpm_list_mtx mutex released */
+> schedule_fw_cache_entries(&list_head)
+> }
+> 
+> it first iterates for dpm_list collect firmware cache entry name,
+> then schedules to create firmware cache entry,
+> now it doesn't matter whether memory allocation inside 
+> async_schedule_node_domain() fails or not :)
 
-Thanks
-- ankit
-
+Test it and see!
