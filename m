@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795628;
-	b=y+CkZ0cWUMBFmtjAEDZ8TqwP+nB8jO9cWEhkhkMJ4TfJvjXpMaWk0qGFeyBHSrhf4ZG5
-	 ItCrx1lsZSxmAhrka+tzXPlkz4gYiUIX9N5UWQhTyPNWg4aUjPW6ko6CCyBaUV8jXx+3O
-	 1R6qAv0j7a0k1k+wpS8tza0GYISqUpUieiEU7Gsj7d478C24m6jLVuFVnUwDvGTOX9tn6
-	 W7tnxdxWaZQ6DaEPySM2vosG1ZefZpN5axc/NprMh0p21BSR2yYy/YLJD/llJusEfk220
-	 MUDOGn4vWbMXunkO8FF3H7qiTFdqd+DoMa7U4sIyU3JYVAxkPc5Oa/b/32jCXjFBO/A==
+	t=1798823544;
+	b=KQF7jDNetWfdhPs4KCyJ7mLN6tHdU1RliXRtfJXk/2xpDvWEs9rQtqdD4BZQa6oNOduS
+	 khzhzd5XapGNb3paYJKcVfeY1PeGQ08o+jPiJGgGeB7Glu6aROyJEDNuLXEx0H1h2jPpw
+	 i8X335Eru6asgG0jlskb7d9ggNqTEMuU5mwEfAwBiX8KFxtyA1SYnmxuJ82xbyRHme+Eo
+	 zdVNoMv/oR42H0+Wkdp48ydb2u5uKaLuzQ94NY+RGJ2r5cpoja8VIogLG9OLU+pxWMx6Y
+	 qp5rNxYr1BKLkmVAY8KU48Vbgzws5Uvnn/7Q/5aXJsd9V3PlDAMsDwgYrgCQ+ciC/JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795628;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=S9281MOUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=;
-	b=OLA0PrQF/AOypjYRbNYl/6VHbR3MT2RCthVkgjQhH8yyG5lwk+C2iUNulsP60cJ1xs/M
-	 1QLFqSbSj3yn7w5f9eTfP3hK19XSg/8QJpDB1zdtk4gnkyGusDj8sWRVAT9xd4+k/2qzo
-	 rNluMJivhNOaPJAL9btXVnor4MX1jtt64nyu5KWON7BE99kVG/5iTV3dcTOdae0ZKbToT
-	 IHT/zfI7gAuO8OuAfWIBuIa8dMcjt4JVEJJnuwhaNeT47L35aTOpdyD2PLLxwzfnkKiLS
-	 zKfCMpgqQS3W1tj0untY8VTRJKFuWZm4PvcCxP2OxzU4VA6xFN2FR7Pr8sm94P8WpIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4mx5p3D9/TMwYTRLzNNhQX4nYRHmrSBz5soA03ldfeY=;
+	b=cWtS42Tm1mCfmI9w6AX0hO131DqD/qrnBrPjBhWr0y+Kl4E1W+AalUVBfwH+9mFLEWpk
+	 zM8WCTP+88XdAf6Bi+2fnXARDCG/1EJ+SMP5EDHkcgXv2WpVT0K1cucqCSlWY4voh5IGl
+	 G0C84K7eMDIfythrNSeiolZDQJ9Vcg0Bo/YMer5G7gr196FjKleZJbKRBJDGnmJn2HAY1
+	 dkvkskX7x9jCo7ptO6skAoHwFRIHkknkevKzYcdRJlTdIq80OmPAZ9Z9VyuUTFrPJ7Lb8
+	 jtLMziqyTLzubAMJ+OYzkNUZhEOOxxTbFqcvJhsgiN5K0L56qVbHSXa50avfzYAYbnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="k/SQdEby";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6vwaYNi;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20F7606A31F
-	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 09:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F20F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6BC606A31F
+	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 17:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=k/SQdEby
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70170HiG1913071;
-	Fri, 1 Jan 2027 09:26:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=S9281M
-	OUFl7Kh+Q3EAXMjUil09KMQ+3oAcuBbnU2hHo=; b=k/SQdEbyB+v5MlXmNIKyDH
-	BdIw1R6u3tNsKmMp/ZQKzqQbWZgkUd6DJO7EmmM6KfDI5vafUpuwsTF9oxsbvMh4
-	ouphoAg/vfuh2a8+5z6lypEbPT9epcWoXH6iln6ICat2sZWT4ALiI2ndS4g4iX1i
-	QD0rAm5BqiP5PikWLoiiF58r6SmibRxHd5fZpYg10h8QAPl8GGZ/bqalY1p4w8Yg
-	UK6gHfVIN11pLnYhM6hPeZ3oRx1eYT8ayBc2CirJF33Z4WiB47ubYBvhOEnm3MGO
-	4bLs5J+pw59rKhgBSkp+wmwYyVAd1I1rS6K2FrSsDduSc4IOzW1l3Gu54RYUXc2g
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt40ecg6y-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 09:26:38 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 7016nNQ2295849;
-	Fri, 1 Jan 2027 09:26:37 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jx4yr8q0b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 01 Jan 2027 09:26:37 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 7019QXD948365928
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 1 Jan 2027 09:26:33 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2E84B20043;
-	Fri,  1 Jan 2027 09:26:33 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BCF8920040;
-	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
-Received: from [9.39.27.106] (unknown [9.39.27.106])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  1 Jan 2027 09:26:17 +0000 (GMT)
-Message-ID: <2320221a-6a45-406f-a932-9553ec573fb7@linux.ibm.com>
-Date: Fri, 1 Jan 2027 14:56:16 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d6vwaYNi
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4785967b3a.0
+        for <driver-core@lists.linux.dev>; Fri, 01 Jan 2027 09:12:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798823543; x=1799428343; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4mx5p3D9/TMwYTRLzNNhQX4nYRHmrSBz5soA03ldfeY=;
+        b=d6vwaYNiDNttnA+OzlyuVi/4YhyBFqZFMzDR0DNwgSSf9OdUTi3/yAB/kFtNYPHnUh
+         A8Ggec9+ChVOjvJ+OZGuvHApbx+8N/UPJB05HBl/9VssynzDWeBw5twJhYWBwhGXMIb9
+         bsFxNmv2LKKvdSgI54ZO4VeFF3SHYnP3in10CAO1UdiNOLCMe+P1+eqJsCl/cdolhUcX
+         0k/cigVo6Hy/1YiV/jE/8uu6gvPJKBifTdze8PYN43BOgQR/VGjYM8rOjdjH/gP2hEEC
+         1UK1AVrHbEEXTAHZi6APuudxTl+cy4W+T4h2mu8/HcsQu56SiQWmKb8Xgy1+4cpQaSjN
+         +jUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798823543; x=1799428343;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4mx5p3D9/TMwYTRLzNNhQX4nYRHmrSBz5soA03ldfeY=;
+        b=kXyVHQ6kT5DMjPLxEPO8t/liUkcAa5gtUpfB5xi3z4x/X4mdTXyGAW8qfbfyTdP26L
+         SJDb/v0sEGex8fKGhgNJYaA05FUC1fkQbtTkZEvzUmDGlagzfK2/JDOL7sDyJB64XBCS
+         Zao2kYMwDk3+z7xs/UXLlGeWspNllXZgZ5akxhYfk1ObxAeEf96uWNC6sX2what7RuTw
+         cgN7iHp2zKV+fgwJoMGM8uiHOTw+SNGpmS3kGQwSozywaUOZIJfZJ6JhCW+LPUXIkLk0
+         MWLx3z7tFdB2WudxPs64pnhTiV2khR2zPryVUSeX956MfTTFgiSxv7eOOL4RGzQ0s03z
+         NRvA==
+X-Forwarded-Encrypted: i=1; AL+hErE+USSMO+5Y7xxPYBt6pZ/MrMEXfk59EHLHdsopKz0X0UezVTUFL8irhuLG2iCzlUvRzMotjHCXzysmcQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFVxDmK87TaSe2zIxYQzuPZltAE3Nd0rPwe0BUG10wfqI+IMecs
+	9zM1w8FCBwSLfZv+1NYaF/z7oGGW2LfCp2yI7sA5v8Bwrgpl9DK8FmGEOAhSbqDN
+X-Gm-Gg: AZFdTZcAnPieO/g3+6mQ2zxAPjM/qTs1K8Jx77rLLEOyhedX71YQX4z8kwA/L1VbWL0
+	lmyRtis0XvaUfnFXlU996iebpqUsneOR7eQ5ApGgtIupOHiQqm/prsvi5R6aTFbo/2GQURA/sv7
+	Xt/D6cQjjYJk9Mmf3f7Cx8t6P7k7QN6P/wBrbCD1ZdPeGSgcUR2Wl/eua4NZYuwCePuxHBdN+r7
+	rrNuNyaGWHKRlquzru+s0AZdKTJahFqlXdILnFYFjxJ2Y4dKeOH7k1QZsNjEoUwW12YrTa39p8c
+	uBsKX5xXtgNNACIUgYNwQ/g7qfrfeTynLhITFu03Zb3ECV7dUpY0l+QnrwAmzzqymNj6+XAI25Z
+	AcUWt5OM/shZmaxyCPtRaSJaM0ROsW4ZK8kAPOOuf6vKr00BREbcQ+pVM4W11hz6ACUbZWW6eXR
+	0vLW5oZEYl9bjLK6urDEIwW9FckyBGOyNxMxd5wYdC2hGT5+hVajUQGsi1jbAqKRrgAFpquK2wN
+	jl010YJKGtXKcNqzTwWxcV2oBXim89udtjf3XQSI/S3JFvqhFhHkXugQOrhc0WQE0Hrq97MoJPP
+	jIkd5ThZWum+Q5XoQZv3yQMYiQDBB4K3ob3QPCtEJs2T+klG6XaB3lFuwfIJ
+X-Received: by 2002:a05:6a00:2d14:b0:8f2:3b33:59e7 with SMTP id d2e1a72fcca58-8f274e1df60mr20118689b3a.25.1798823543128;
+        Fri, 01 Jan 2027 09:12:23 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm28705190b3a.12.2027.01.01.09.12.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 09:12:22 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: Vineet Thakran <vineet789thakran@gmail.com>,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	sst@poczta.fm,
+	driver-core@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Subject: [PATCH v4 0/2] driver core: bind an already claimed device with drivers_autoprobe 0
+Date: Fri,  1 Jan 2027 17:12:05 +0000
+Message-ID: <20270101171207.1082417-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -85,106 +100,49 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: samir <samir@linux.ibm.com>
-Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
-        venkat88@linux.ibm.com, maddy@linux.ibm.com,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-        johan@kernel.org, driver-core@lists.linux.dev, mingo@kernel.org,
-        peterz@infradead.org, tglx@kernel.org, sudeep.holla@kernel.org
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
- <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfX1mKbBIYh7JrR
- /S+z3nRANFSCjYzoNnnMEbUAtREltIzMm0vDAd7g3KmyhSD0NrWhvBbDYx6PFSXwNNFsy8WLGEi
- EVuXcXAz2i8WxZgnGlK1ZU9TGhGX8d4=
-X-Proofpoint-ORIG-GUID: UfgvsVkRnauTVVYjSE4VldiqSLqQrsUX
-X-Proofpoint-GUID: VYTs0ErOY02Y_3GcoNeokaoPjoLdlBUg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAzNSBTYWx0ZWRfXzamhFtOazE5B
- qG1VcZlEQgAV2xCLs0AIsvim5JxTh3Yd58GYL8DOfpTxTqo7tOJi+yi/CoowsKFOH/zC39qEB0M
- m7gesVnhfwUtLD3E2pqt8YpzbJI5QkyPFd+Qj2osaHHFmEgeFiDMgHQ97NvlGG6ByBM9uzPtlNw
- UVz5l3Y4u/Ikvr0k3hozrtbakvOb5q+zXa1TtL3t0uH8UoIeowtttK9m6558PwbjampeAGFhmGH
- S6F6QWUi0+fyJ9PI5JnjJLJcZTkrB3HoRHGit2MblMMd2AxyBeNWdOJrmA+FyIed/hwrskOsg8E
- zsRdQAFNMlvD9TvyqD5IDwSDV2fmZVKGPppwN0/R35vdr8PiUp4zVwMpQGiNM2GMkID3GbDRp0j
- SxDmz7qjar1eqB6Onh5H0chypZxcro+50Rha9TIYrPM6Fz0rDRckMToSU0CaOAYMk0z63hqBPaN
- lPShq6TJ2YT6//xleFA==
-X-Authority-Analysis: v=2.4 cv=bufZl0ai c=1 sm=1 tr=0 ts=6b37714e cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=tqzrcHbF_LedwTUyNW0A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 adultscore=0
- bulkscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010035
 
-Hi Samir,
+When drivers_autoprobe of a bus is 0, an interface claimed before it was
+registered is never bound, and disconnecting it dereferences a NULL
+pointer. syzbot hit this with cdc_ncm and an emulated device.
 
-> I have tested this patch on a Power11 PowerVM system in both dedicated and shared processor modes. All the tests passed, and no issues were observed.
-> 
-> Below are the system configurations and test results.
-> 
-> System Configuration
-> ====================
-> Dedicated LPAR:
-> 
->   * Processor mode: Dedicated
->   * Number of cores: 20
->   * Kernel version: Latest upstream kernel (7.4.0+)
-> 
-> Shared LPAR:
-> 
->   * Processor mode: Shared
->   * Entitled capacity (EC): 10
->   * Virtual processors (VP): 20
->   * Kernel version: Latest upstream kernel (7.4.0+)
-> 
-> 
-> Testing
-> =======
-> The following tests were performed on the Power11 LPARs in both dedicated and shared processor modes:
-> 
->   * Normal boot on dedicated LPAR - PASS
->   * Normal boot on shared LPAR - PASS
->   * Shrikanth’s validation script - PASS
->   * Cache ID and shared CPU list consistency validation - PASS
->   * Cache sysfs values against device tree validation - PASS
->   * CPU hotplug (offline/online of all hotpluggable CPUs) - PASS
->   * Boot with maxcpus=N, followed by onlining the remaining CPUs - PASS
->   * SMT mode transitions (1/2/4/8 and back) - PASS
->   * DLPAR CPU remove and add operations - PASS
->   * DLPAR addition of CPUs not present at boot - PASS
->   * DLPAR reuse of CPU IDs from another NUMA node - PASS
->   * Stress testing with concurrent cache sysfs readers and CPU hotplug
->     operations (10 runs) - PASS
-> 
-> Validation script reference:
-> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
-> 
-> 
+Patch 1 turns the bool argument of __device_attach() into flags, with no
+functional change. Patch 2 fixes the bug.
 
-Thanks a lot for testing.
+Changes in v4 (Greg KH):
+ - Split the flags conversion from the fix.
+ - The flags argument is u32.
 
-> All the above test scenarios completed successfully in both dedicated and shared processor modes. No issues were observed during the validation.
-> 
+v3: https://lore.kernel.org/r/20261220083029.57763-1-vineet789thakran@gmail.com
+v2: https://lore.kernel.org/r/20261219174243.288845-1-vineet789thakran@gmail.com
+v1: https://lore.kernel.org/r/20261219171711.234455-1-vineet789thakran@gmail.com
 
-One observation: You didn't provide your "Tested-by" tag. I see similarly
-in few more threads. (You have done the testing, but no tag)
+Testing, QEMU arm64, KASAN, lockdep, next-20261211, dummy_hcd with a
+software emulated MBIM device, no real hardware:
+ - syzbot case, base: null-ptr-deref in klist_put() on disconnect, 3 of 3
+   runs.
+ - syzbot case, patch 1 only: same crash, as expected.
+ - syzbot case, both patches: both interfaces bound, clean disconnect,
+   3 of 3 runs.
+ - both patches, drivers_autoprobe left at 1: both interfaces bound, clean.
+ - both patches, drivers_autoprobe 0 before the device is connected:
+   nothing bound, clean.
+ - manual bind racing with device_initial_probe() on a platform device
+   with drivers_autoprobe 0 (window widened by a test-only delay): one
+   probe call with both patches (3 of 3) and on base.
 
-If you want maintainers/authors pick it, you need to explicitly provide it.
+Not covered: KCSAN, buses other than USB and platform, real hardware.
+
+Vineet Thakran (2):
+  driver core: pass flags to __device_attach() instead of a bool
+  driver core: bind an already claimed device even if drivers_autoprobe
+    is 0
+
+ drivers/base/dd.c | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.43.0
+
