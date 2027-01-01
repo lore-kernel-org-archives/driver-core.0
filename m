@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798780734;
-	b=m2aAUjRIrvp99awnNbxiF5lWwjun6SCzzqf0tNoH0hkaJ+bTPBkYzFeVl5ervUL5Z6nw
-	 HQZOM0axr89vThkHwmWIuJPmIREC9GUiLv4HyH5OguuBGxOBCc7vAV8LIjUAfzWQBU/3c
-	 pSrl9gpH0hc2oE6Ldsy0VvjyTrCqC0KhR2dCXeuRdAAUDvn9tQxjKPddWnAF61J3YZKK9
-	 ehOxRd+bOawC9alvyg3SEnMAisLG1k4XdQeHVkd79vKz0glwvPREukubKpEYJdHQxFtlr
-	 uUaz7UbwuYeNYtLAU9aEbmPPQ2a5kFa0N4AAMd1TyhXmEe+Hd3Etv8VnRn1xUvgfweQ==
+	t=1798780739;
+	b=U0gBcrmoYEttm40J87E+PHJkfWjNTY2xVGVSAfbY/Spjiyg+a3JCMioUdU6R2A/jCmXl
+	 0mfZrQXObhM+8OTV7uy1vHh4zvH6er3lPnf9z92L6cG0/gWBXmG+eelsctAuAx8pSjjJF
+	 502HxzpYLtj6X/DSUygptTB3pBJnLqK1OViN2ehJsvJ93KUm6z7DOuzUx1dT8GZQliSVj
+	 NelR83p6VRsSW6XaCif6tlhDz/62kjkh8yegY23dK1o8ipyoA8y2Zyop6RPB7rz72lCcl
+	 zFQ3dczEL4AGVK7kayojfjk+1LTFzXEhNCcG8WWwJX4o+UkW+OWsCwP0UG/tFZUun/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798780734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798780739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
-	b=U/OrNdvT5l8clkvua5n6MQFLD73qy2wdfS9mJei/9Fzd4NZYrkv1qKevNrsvSiLxPPDF
-	 DSTrNYtOH29tJ/eTJP9hxcxB+TGdyOKiUU5wp5G2EdEPYW7gcdcvpuZKnS2YspKTnQQce
-	 WwLHP4oX5OqXmNs9tjgPJUYHBJE8rvTdW35/Hd1JqYl0YASCF0Wu6jyyQ0/ANh6evrBn+
-	 wbrJ0lGxaIRrGpyUCFy2jQRdkwDmslI2CE7uefbZR4AbsxG654LQsHQtBxWOfU4CWPwSm
-	 3yLJ7DajidbqqtZZ3LsgWUEEyt1X4pVtdinn1KdLOhBqsN9p7Kh3cD8/+r+nSVBYN9g==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZMnXMU2yOGvEX1QLTQ4PukrXbyis5bAArq34JT0dmvM=;
+	b=B2UWFjoQsfdvWW9hsI+puibVzmUSTkzlrStbWJFDAi1iJDc0mMwxa5JhvE99ooIIdsM0
+	 P/XrqmBMvPm8gZb1zE3/s1gWk9a9syf+dRfqcZ0UDfdMmrSm/ZhikEr9LObfb+q9Y0m1g
+	 wxy1lsrzRZJGMNBF6mBXPcAYCLGcCK+QMqEpX3gxwfloy8y7xn21swB9paWP+cafI3xao
+	 Oya6LEvPcvH09tjHmz1+acvt7ZrEY7zq38klp4EU7T+q5zFxehWFmKj2enmW9kAbCdXRg
+	 l1VGwuiYfvoZHBFR2C5/dFnDXl2rZ46Alsl8AVX5lrWC2wWcDTRJogOgBfFyl7dTsUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBc+TktG;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIi6WFjx;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD07606A31F
-	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 05:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD07606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA03D606A683
+	for <driver-core@lists.linux.dev>; Fri,  1 Jan 2027 05:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA03D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBc+TktG
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38b7ca71453so3951326eec.0
-        for <driver-core@lists.linux.dev>; Thu, 31 Dec 2026 21:18:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIi6WFjx
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso2791394eec.1
+        for <driver-core@lists.linux.dev>; Thu, 31 Dec 2026 21:18:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798780733; x=1799385533; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
-        b=nBc+TktGRRgFDHer51N6MBJjjvEef4MbJrCoMbvt1jMlVfuFG5CQYTT9Im4UpW5vqs
-         6GumAWE9K4D6nxDsD2sO0xKVnK86XfuWLYsqIOG/Ar/h/AKu34yQjiXwOHtdIY2SkiZb
-         TnLFU+l8DKktCEHvmLfXP3am/ceMM9uXlNKTkDsabOI+p7nty2ZCZSc66+n/x29Zmh5E
-         wOVVq8Q0tUAEFfuXH0VNjWzlJH3F6zJljs4yNtnUyOT5pfHlscfhJ3X+y2X6NHkgsX9N
-         HPnx1pN0FHZSsjjlCKKP9NVBEEUy5Q3HZbizl+aWwVzTCKu6Lur6DPT3it7/+JbaMT+O
-         e/LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798780733; x=1799385533;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798780738; x=1799385538; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vXA7vQmw5HsxknSRgTF388Q9BMj6yt8F17+bdLTtysE=;
-        b=RLDM18zFmVJjisnxheJtSrXDgL9SuaStOeoiztAOt7K7yiPmHDTFAe1JKxqSKPJb8V
-         ysLSSFjMqJx8BFon+nO0e9RodM3ijx3LZeufLOmXfXU0KGSp0nG/kWWtpHBAWeFDL/X6
-         lANL2myZFEVk1AexF6r/xBideTy+anuN0IN3ouDJaTIq4JJUG792rvCOBrC/4iMZbKkj
-         fzx1SsNkvTGO9+6nTutdRs7o6qf3MTnxHqe1zRBvVViNpX7HAWTF6hoTFKitX6NOvRsl
-         7N0La9Xnf4HWcCqcsXNwQ0salOebv5uECFgIou82OS7ZXVIDykf5CqUdAYmEa9ge//No
-         aw5g==
-X-Gm-Message-State: AB4q+uHbkyp8WvAKlh3c/aQhGHvOBMz2OOYJAk9qBmIj4Y3JxY1vfyz0
-	+VGJ/W6LAGOnvLDbfxSzv8mlz6A3yTLbuTz0BUyFAx1+O5O+pJSQ8eaR
-X-Gm-Gg: AZFdTZe4/E5ULyKEOXg49RPrNvs30vJ7IDNm91IvHlVCPeIkuYEpJ6cfxkGrj54mIGJ
-	5KOi5fxDBTMllmI6fRJPsGvZX6P4m73WF1jmCgd5/pVaxxjbSXPyJr1fN0HbFaZ+zb3aRj2ecwS
-	7tV6wyAlkR69wQ0NooiEp/VecZsoOai6B3U9KHN1tdigomy12NXkg5RF1vnS2zpNIz7IxdRSDQO
-	8GmoYJZVnwSFbDCsb/yP6lrobZiOUU1UfNwN0iHm910O4nFarMTUrZxs8eRYeBhEslQTmBeodQU
-	alPBVBmcO+8VmZgeakqoX7lD2xYzPWuJdq6XkQvKioM9ZK4BlOcfpt9bIE/vM2PeVmpGBlBOOWZ
-	8EbVBorDb8XvshSPT5elHqDogWxUlKa2GNqZ2CTJyyZaVfxISmQ+CiXt8g7ALFbvHvdWSo/ogVy
-	f+KLbeNazVyOj69HRJmoonyaSCs6LmfJXyzvSZhon0j9NS8hBylxw5U60l3f8USgNPkR0cTGSUt
-	rTdxp0OJ3Dki729hdUfzC1ENAHqZCuxEefYKX29Z/vIcAondObyF9s5VT5CuaxCNcDjUJBQCG7K
-	CRq736UxCwPg4yAQSSJMS3mmTN84A+QSa3LjcWYWJrNCIIppQNhYqEH/ZpkqOPG8B5AQRuCZSAT
-	05yE=
-X-Received: by 2002:a05:7300:3084:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-38b27906c26mr47212622eec.26.1798780732616;
-        Thu, 31 Dec 2026 21:18:52 -0800 (PST)
+        bh=ZMnXMU2yOGvEX1QLTQ4PukrXbyis5bAArq34JT0dmvM=;
+        b=UIi6WFjxlzySDz/4WhnOOFuAe/FLkmGphuDY6RRWk7x6xUE7+aq1/BU77H4a3DIJZf
+         7f84cVAYtJDax7D3h3VF5XLQ30u1HaF2ZuYCdO0CjYPVFrAnyCe4/R5/0ZhN3RRiXFkk
+         vrqX2/BFVX6QNz0tJ/c3spmtbjteHtwTdo2y9QneFZC+GdbpTLPMJ3/geNnr6HQLzODf
+         C6xB1bK4jRCVQciXQVpKipfUFFnI9VGznYrpeZPCIYXoucYjsq+iA9mM+aP8vUXF3QTM
+         yu1Wdrmls392HkScc1DuTrhIXh0HhByViUKbQ5aK4JVSvOQpwia75n7NBhJGn3Sdh11R
+         mB1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798780738; x=1799385538;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZMnXMU2yOGvEX1QLTQ4PukrXbyis5bAArq34JT0dmvM=;
+        b=Eoc6MJuA1zZMmmlO70gF5yhCkmujqvckLMRGLKGFyimkHzGSMw2/dDYXeg97+WzhPn
+         HBxjolj3JDfFsFxO/XkEyxOBSZzJR5Ifa56c68NldhcBqHjn/ecqFJz5XMNfc+hflWQJ
+         ThKQgEGSfXPQSH4mALOCd6UXSB7OT61wRGAKh2aIxKlBo6mn7F0YAku2lLizbcc+vg2W
+         pS54MUW6Q7BqCicAVN8uH+mMj4nAl82KwNHVPb9t5kSp/ibP09YbZ+XIx7nyG5E+lLHl
+         Gyc5gFHDJnOSays5XYw9DkmOGGheduT7RdMKAr9g8km2CNq4GyfjnjdwyKitw1bmFCHx
+         h+Tw==
+X-Gm-Message-State: AB4q+uG3t3wCOViZtvl/8yoE4s4INpfiB7MLmbpsYySyGZkwlzuVT33b
+	Ewmn4wzSUruUHfCaaYs3S1aF/m5SGgrj3gEIKCJwD50R+3WuPRjGr4gq
+X-Gm-Gg: AZFdTZfZQEff6L2/VsSyWP39Tgm92NRJPobGP+zWp9SFl2od7aQmF1z1z31TbGIP86c
+	XEZkzWgIGA3+Ub1qYf0irK1e6WgOqQfZxV7v9jpF+ArYjBiNvibaU5CNfnBttZUqApEiDcGcu5E
+	GNcPpaRQc6kzA63Vuesa19B6/iB27csVsUnoBKid/SE5lz6N7aRd0V+7qnD+oKfG1CUqwL4XEME
+	5GjcrgrMTxfnK7U1e+rqgPcCxhTWwhHmPt4OdogtvJG7cZ5imjoZOQCSiZDe5kISjPqD/QJze4h
+	2cmq3W+pkcnVJzZYYToLOJwJgftZ8nDrtnOo6575lzZTRxElSQEvw1qUXUR+ar/uHwi1SRt0VPu
+	5DGKGnOXR6GSdi/FGIU9rZL2AcqMCNlOz90EPwEhoiCSFpMPapvY4g1P55wFNN++dP2ohF7y4as
+	s24i/R90/7jOSpeYngkreOQ3C9xdtanuJM9q1ZrCJiSo74yx/R6yZ3vYMA5hxKvdqvGSHoMBSxs
+	wTSqRzzYeGpz8nzLSIEewieL/b8gZt5z2KZha+K/88pJ0JuJKEbZA2lkU0c+c+aRCBmarhMPHPJ
+	iMZW8l6s8Sz7z94iFSR2wxkhAHpbjfAb3dOS3UouLXlgq8iRKGG3xk+Rdg==
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr41628856eec.7.1798780737586;
+        Thu, 31 Dec 2026 21:18:57 -0800 (PST)
 Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm83451201eec.29.2026.12.31.21.18.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm83451201eec.29.2026.12.31.21.18.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:18:52 -0800 (PST)
+        Thu, 31 Dec 2026 21:18:57 -0800 (PST)
 From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 To: Luis Chamberlain <mcgrof@kernel.org>,
 	Danilo Krummrich <dakr@kernel.org>,
@@ -89,10 +90,12 @@ To: Luis Chamberlain <mcgrof@kernel.org>,
 Cc: driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Subject: [PATCH v2 0/2] firmware_loader: Fix recursive lock in dev_cache_fw_image()
-Date: Fri,  1 Jan 2027 10:48:35 +0530
-Message-ID: <20270101051837.150966-1-ankitkhushwaha.linux@gmail.com>
+Subject: [PATCH v2 1/2] async: Introduce async_schedule_domain_nocall()
+Date: Fri,  1 Jan 2027 10:48:36 +0530
+Message-ID: <20270101051837.150966-2-ankitkhushwaha.linux@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20270101051837.150966-1-ankitkhushwaha.linux@gmail.com>
+References: <20270101051837.150966-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -104,47 +107,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-device_cache_fw_images() iterates over dpm_list by
-dpm_for_each_dev(), and its callback dev_cache_fw_image() schedules
-__async_dev_cache_fw_image() using async_schedule_domain() ->
-async_schedule_node_domain().
+In preparation for subsequent changes, introduce a specialized variant
+of async_schedule_domain() that will not invoke the argument function
+synchronously when it cannot be scheduled for asynchronous execution.
 
-However async_schedule_node_domain() falls back to executing
-the callback synchronously when its GFP_ATOMIC async_entry
-allocation fails or pending entries exceed MAX_WORK (32768).
+The new function, async_schedule_dev_nocall(), will be used for fixing
+possible deadlocks in the system-wide power management core code.
 
-callback trace -
-	device_cache_fw_images()
-	dpm_for_each_dev() -> locks dpm_list_mtx
-	dev_cache_fw_image()
-	__async_dev_cache_fw_image()
-	cache_firmware()
-	request_firmware()
-	_request_firmware()
-	firmware_fallback_sysfs()
-	fw_load_from_user_helper() -> acquires umhelper_sem
-	fw_load_sysfs_fallback()
-	device_add()
-	device_pm_add() -> again tries to lock dpm_list_mtx
+Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+---
+ include/linux/async.h |  2 ++
+ kernel/async.c        | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
 
-Since the current thread already holds dpm_list_mtx, this results
-in a recursive locking deadlock.
+diff --git a/include/linux/async.h b/include/linux/async.h
+index 19b778d08600..f5b3a537b3c9 100644
+--- a/include/linux/async.h
++++ b/include/linux/async.h
+@@ -91,6 +91,8 @@ async_schedule_dev(async_func_t func, struct device *dev)
+ }
 
-Fix this by introducing and using async_schedule_domain_nocall(), which
-fails to invoke the argument function synchronously, when it cannot
-be scheduled for asynchronous execution.
+ bool async_schedule_dev_nocall(async_func_t func, struct device *dev);
++bool async_schedule_domain_nocall(async_func_t func, void *data,
++				  struct async_domain *domain);
 
-Ankit Khushwaha (2):
-  async: Introduce async_schedule_domain_nocall()
-  firmware_loader: Fix recursive lock in dev_cache_fw_image()
+ /**
+  * async_schedule_dev_domain - A device specific version of async_schedule_domain
+diff --git a/kernel/async.c b/kernel/async.c
+index e8862c39344b..6abfe6d977fa 100644
+--- a/kernel/async.c
++++ b/kernel/async.c
+@@ -268,6 +268,34 @@ bool async_schedule_dev_nocall(async_func_t func, struct device *dev)
+ 	return true;
+ }
 
- drivers/base/firmware_loader/main.c | 12 ++++++++----
- include/linux/async.h               |  2 ++
- kernel/async.c                      | 28 ++++++++++++++++++++++++++++
- 3 files changed, 38 insertions(+), 4 deletions(-)
-
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
++/**
++ * async_schedule_domain_nocall - A simplified variant of async_schedule_domain
++ * @func: function to execute asynchronously
++ * @data: data pointer to pass to the function
++ * @domain: the domain
++ *
++ * If the asynchronous execution of @func is scheduled successfully, return
++ * true. Otherwise, do nothing and return false, unlike async_schedule_domain()
++ * that will run the function synchronously then.
++ */
++bool async_schedule_domain_nocall(async_func_t func, void *data,
++				  struct async_domain *domain)
++{
++	struct async_entry *entry;
++
++	entry = kzalloc_obj(struct async_entry, GFP_ATOMIC);
++
++	/* Give up if there is no memory or too much work. */
++	if (!entry || atomic_read(&entry_count) > MAX_WORK) {
++		kfree(entry);
++		return false;
++	}
++
++	__async_schedule_node_domain(func, data, NUMA_NO_NODE, domain, entry);
++	return true;
++}
++EXPORT_SYMBOL_GPL(async_schedule_domain_nocall);
++
+ /**
+  * async_synchronize_full - synchronize all asynchronous function calls
+  *
 --
 2.56.1
 
