@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798914262;
-	b=t+jO01KUsiAuk3Wc7nfAWzcGSYZHK+LgxXAfff8nBkR2PlHxBdM55zUEUnZ7oEalSY75
-	 8b9HamDMbZR7DVktu4q4OR14qNGRHrwA57FGzznnEZSzsrtaV9LzDK/5i/9A+mfu9fIEr
-	 kcRgTJJq3YeVcxhHyWPYHLquvBSaDvMXtlbQz2Nd+oC3He3qgRksvq1LlCywuLHUsWZNR
-	 POJWPm+n3UsvsWpOf7ZS29u7aHgzFrEEvFC2qnF1UPS2AbQxRExE8kkBhkt0n9ZeQwnqh
-	 4eAofl8bZrqipyFB4PQc3kzCGvzrEljfyrdKFM59+qqLCAIL2tek9QHoqiR+25dg+Bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798914262;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798915003;
+	b=EfMiM8Kf8nU7udB77n9xIrrp/3aViV+cqa657wbs5/RwhOctZ9lpq4XuTG6ZEPseHysr
+	 ukQpndh258H8GuTWNGc9R1c5oBUwg1AZj7paQHbWfvLF5pQCu3ujMeQEdQWIuPd5/bjHq
+	 FyiGEHuJmpGkA0r+ecTtmuP8eUjLNTfAnuNTzZAyq6oiim+5woBTV6xXZGtMoeiy9jIFx
+	 q8PlJAIK0ErMjckTh2TudEI8g2vYgTOJ48kN6x1q7KlU504zD12hHyy0MVj1LFhP5y9/u
+	 7fdlOni7QC28XIMVcIvTKcBgoB6IoepZmWvgmBxYF7iGqhyZVLX+R3RtW86ZePwfYDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798915003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fR5T4cRm1aMRUtCCk2vuutVO7E+JH8gaQ/SsIAC58Us=;
-	b=42T8j3K91diKX03/TCWj2brHkNyqLgj+npgFbGf5O07LhfjxJ3IcNSjnTD6t7AWChUSj
-	 Thp16LBy4TuX9JrL1ljBCSW/Gybt6rbSBYW1yBPwiQaPpZz8mQYpejHxV6sANp3usC3WV
-	 FlAsUwnSM6wo2Qvjs3wRo4c2mK6WGU6sjNZH0c/7H3kYwMZ2JXamO7CKfKwx8+QmWi859
-	 baVessowVwG/9LHDsDhdibmlhHC2+kviywmcNbcsq2JYykjQldQgtkkhPdqa0CQ7kdm1q
-	 Q8Kg1c9zSkSAHJH73o+PLJhRKOBaDbNyjwz+/2gR2OPxVqOV+aoqXNIPhp12LyFEl7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+	b=5mJPSw2XIEl58RJt7g2JjArkxrmE8/ItcPFHNacEXwx66HeqFHO+ljM+bjBHfiYK7ibp
+	 KHlQejHk1XlJkox97fn40dXiQ0QFMvFG68gfufjPMQJWCe4IC5RJqP8FUf8eAh8uyys1j
+	 taQ6O3JJ8+DG0pV+L9IW6PvSeuHbWYvY1geBNVt6q6Ts/zbLou9JhMVAuW2vcxFgR3zww
+	 +2j2Qn6MnDDrptdive+ry1ayOMppsfc95M/zCw5ZYBjacMpPZZOWl8/5W7F4bSwTnL76r
+	 l1ovwyuyjHkCD9B2WyYI638s5uGi7m9C070JAA6EAS+WolbMNtrtuoHIIffr/pna+zA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7wygaLX;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZyBGAnT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BA9606A31F
-	for <driver-core@lists.linux.dev>; Sat,  2 Jan 2027 18:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BA9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A42606A684
+	for <driver-core@lists.linux.dev>; Sat,  2 Jan 2027 18:36:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A42606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7wygaLX
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d75e27ae4so1516129eec.1
-        for <driver-core@lists.linux.dev>; Sat, 02 Jan 2027 10:24:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZyBGAnT
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b8ef564b45so76502637b3.3
+        for <driver-core@lists.linux.dev>; Sat, 02 Jan 2027 10:36:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798915002; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jSTxcHxZBulKDQ9UnX8BwjucxHhQ2kUkAM5k+Nn8J/HGiw8OOOq3fHoZlitBwFnBUh
+         CZyKIS3/jCRZSHN6bmZcYqTBOo+oOBFOpzy76IjhpyzH00SWpMRfrnIc2F6VPB08xi6t
+         b7dxNZpwvj+cX7dHYagsHtN9PGdKHZMEelr4aagEyj87ogMHtgqxnYyIkChUwDM1QtbZ
+         eLQbV98PVQmDA7XHLp7Cuy7C2f7GvNcZSpiKJ21kinEhT6lqofhriEWixcJJ5v8h4WIC
+         dLsEYLLSg+aV28l4Unk9fNiynMGve+L+Ib7Bh+qqhp6y2HmiHAjRTUw8zTaw27jYQNK5
+         afHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        fh=kW/TM5oEx1+zZc6BPdRSGwqO8VWughLn/arNOoPpR1E=;
+        b=EPxxWUQ6PsldhQQvDvcr9PbKoaL0p0NK4gQvP03waZr1bxWnyZL9eVuVuI0DHtftsP
+         HHjbZGzGDDsTFDMu1UVn106sqG6sde7rOkCG4Ao89GDGdfnwnC2L298bpTPXRxNefq6y
+         N1SudP2x+lGDN7UA2KjlIVXjGOSXhR7w5LH2ow4FaybGBuhHitqOy4YemxqRpN0DCLvD
+         75sSht/Aaecfn2kZDb5O6Cg9imu9WQziLMpcjJxsFwxASAWtI0tDapwr5G53zIOX+/9g
+         6SmrY4KX5yfOybhLQ32nB9MqnHnNHrvJBeFGRyCAxbj7UDUq0RXF/0FyN5BI9VQvRTWm
+         g+5Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798914261; x=1799519061; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fR5T4cRm1aMRUtCCk2vuutVO7E+JH8gaQ/SsIAC58Us=;
-        b=N7wygaLXGV9CC6AlkAEdVEPd6X4aJGZ3Ag9IUVUG2HcCSEmrXmcGVkPNUFhI7IgLJ/
-         dR/xMw0oqXpJQZ/w8Pj8JKRvu9mMXiRo9rrc63kBRRKTMhXbcMwagn8+xUCGSuwHsIpq
-         qnqttTDGXwofPOML8HOCbPehXeauZrQivsjgLr4pS8G/TPKlORKpedAt58Xg37X1o418
-         4Vduc9jexQY9fy0JwhvlXkUho5n3q8o61bvC/v3f23aCBP0wcsN+HfDa+dulFUJLlttE
-         oLNo8ZkfDyysVRLRvlXigklPjrCaHowsRduloqLxV7OP8JDdA5kkDPr4uBm9jAHI+4oV
-         RgRA==
+        d=gmail.com; s=20260707; t=1798915002; x=1799519802; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        b=cZyBGAnTCZqXs791SjpgTDM+WDNgvO7pJd56aK9BmFQdfjenplxHeIFe2EfOFUzVVB
+         35OkIGyiXpr7b+eFRIe3EJFKowMCu3L/nmTRM1kiBtEY9txadvkO6CciNtyHLKG8tywf
+         tCxjJqdyIOEJECEHPOwQuq13hs0+la3sYDhLvzvJ7Nx787yCxEM92ikaaNkgw8VJtaDC
+         ePn6x1ONt+J/qiflsyB69meh+plaMjAW+PrW7/H4/h2AWqnnZ8d9orpN/fiSE0DKz5fs
+         E7mqtO0KA1YOV6GQBrfB+8kHQ8Xq83GsImcplV0MLPS0TDDRTmtTw+KB4pCWDOuHHHQ7
+         fTsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798914261; x=1799519061;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fR5T4cRm1aMRUtCCk2vuutVO7E+JH8gaQ/SsIAC58Us=;
-        b=XR0yLHfDqQimsYp+ODD2h48qPcMfE/GH/xm8vqh/CuYLhPVw4obNICNzM8AEQFM+pI
-         U/p/zECNj+uxF1iEhyMiD0TQ7GqGVqH5EbMePTC85imqOfdOiq59cvwRshymRRcnVmY+
-         /AJhY1neqs+tPtOiffQL/3gThBfxeLjwETjVuNcpyhJudOlX+HsMbXjzHPDj7DFsKHQT
-         ZcYVtR4dozDXsrer1YL7/+vZL2jh2r0pKUQf7vdPsvTCf3kG4+x628+GjruFeWkKi9QN
-         mNqNllD/8qmFKjJZLCv1dg62OKRRMGaUjyZd50bxWIzUDYhyyx2Rl1R8kVZKfTe5d9bt
-         r9Tw==
-X-Forwarded-Encrypted: i=1; AL+hErF4HteuBuBU1QDlc1afdDtOuLo7e11QXDigebE0h6UwOtF00669Hfq4V7dw3unkYyn4Glhy+dEBPxEm4g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFLXAMGs2rkCnyavMT/LF6B3y/suVNWDW869lq3t6CSKHWibjGH
-	pywOLj9YJBOjzjr2vPdOAJRkLbU0HnmYjnJxGg0VNFo9lOpEY9fHSy6c
-X-Gm-Gg: AZFdTZe5kobHZq/NkOI9n06pe5VVW/6xg+OIAod1Vpbr1ZfWtfkEzq+vHRlfr0Y5f45
-	PeTcqTQZTI9EkrGEL3dnvWKic6RymY17zxuFqtGKE4bk685XfEcKaAgv8MiOrUV3OJf+RGc4A+d
-	Y41RJ/UKQLBYHIVrI8zR9mmlNgq5wdageSXIlmbmM46Xd181Ikk7I8iVjnhj0/2iQaJPIYPq3Qg
-	cKe2wpS9fy3iTBpIKO7ib9gqLhmcvAqom1DaYwx0Ada67v4zwcELbEGDcd4XrG1cQPhcb4fX7pQ
-	N8lUDNduRstmikg3jI+lTjXzo+hZ5mcMceahHm11fsKZHE0mS/Cy1ry8avaGCZWX0rUPWJdbMyP
-	42yG8khAnx+MhGXWgJr9qHgnrsQAGSES682nq4Kl1ldEqK8AbUCVlo2Of4Qfka7Baq0v6BaAkJb
-	/gRkGvmTahfSIeIlFpwGJFoG8rjJcmyNULyJdhx7Flyah8UpaDcJtIjos/KSBdrYBp16NdxwqhY
-	rYjqr2tVFOyCuJTTa/AszoVhnQ40/DPQXbWNuxDGolN9Si0PttQcwqfBil2umXWn3F5pXyEUf91
-	zkcd0hhgmnoEUwJzr+E3IUUlzYIcrAMV6hOF+J0bALVyHXmRUqpdLawEcQ==
-X-Received: by 2002:a05:7300:818d:b0:369:5583:bf4c with SMTP id 5a478bee46e88-38b278fca2fmr60783910eec.28.1798914260818;
-        Sat, 02 Jan 2027 10:24:20 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm79426170eec.21.2027.01.02.10.24.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 10:24:20 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Ming Lei <ming.lei@canonical.com>,
-	driver-core@lists.linux.dev,
-	syzbot+e13826b05132a2315fc4@syzkaller.appspotmail.com
-Subject: Re: [PATCH 2/2] firmware_loader: Fix recursive lock in dev_cache_fw_image()
-Date: Sat,  2 Jan 2027 23:54:03 +0530
-Message-ID: <20270102182404.184194-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026123148-copy-musky-4d8e@gregkh>
-References: 
+        d=1e100.net; s=20260707; t=1798915002; x=1799519802;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3Z+oBZdFS7aO/IVkAotiFuk7afJdOGwx+EbXvFTZORU=;
+        b=V4tkaQ+hyLSEjHZEOhAEXdv4MMKHeZgLyNG/lGOZk6IinJMjeyo6c12ls7X8UTkY70
+         EMCwFQ718VDjtVD7s3bsFOgnhJsQZd1ktBt6TlWoxdtcArPvjxlKvXURiIdbj74Aw+u8
+         ckS0BqDeEqRuIUyTr2eYNyR4nxWhN01FEVwG0CDfW7LQJ+LKYmzOIyAOyfIKDAl2tq24
+         VQWvOwmtE3qpTEfRPCocjUPBF1T0mK00aRUZSctjZJT5wmqdjReS7usIU95v+/uIZfxa
+         gvtIwkqtmBeSWKStPfS/DIRnu4w6scVd1QewOrk2qYExFvgO4N7YjJzlk4+JiG4JE4A8
+         9Z+g==
+X-Forwarded-Encrypted: i=1; AL+hErGouBUmkhHwaL0W/6M7+AplBT1d2uMtprMRCFF4c8HMV8vJr7ndxJeVqGSnsgOQ46Lp6OMtxSWSBNHP4A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFJ0xgBqjvAjwotSMhsnRl2ER7p4ow/Emqpwp43lv1S3ZB59qrT
+	rx6xaKL0mtlyLrHdyE0iv4Wm2xabRePlKiUky5rONdkBXspbApGDLkLC2PbbfhOcn9zOTwxVpy5
+	sdqa9K80BCCvzXcenwn/UcwT1xlJXvEI=
+X-Gm-Gg: AZFdTZcFWGkD8Dxugm9oM0jhJZ+UJ7fAJ0zphPw0aGAIe4Npbn15iVzDm0VLPM9McAE
+	ky1FH+H6LMNXLmCFXehH++s1Z5f/xkTzn28OIIteFT4OrKiVEY8YugsJCDiqSaLXvkz9FUrjV6F
+	trOCq9NMEZmLPdNDzKfueYFyWSopewPWH4QjZRvo7PuetOjaGgYQZniPRE//cLYc9bFfUC73QgZ
+	jka/wddU3pvcvU0MgHD+yk2N7odWeDSbIZSVWvsrHUAz/mMXf9xjNQHOd4hnsFkFjPM+vJnG0XT
+	0Hq7VZHub3/4PFfjUkzc73yvqwDPG0ohF/C9zbLuj+0V2BS84r+p31M/FiVKrqCx9mM3Hn3sc58
+	h+B2waXchu74bk9Ivw/3l9E1J8lSX5vMtzcwK2Vln/LJGbztQTOMMk5o=
+X-Received: by 2002:a05:690e:11cb:b0:67c:cd5:f5aa with SMTP id
+ 956f58d0204a3-6820eb8fe56mr9590981d50.122.1798915001898; Sat, 02 Jan 2027
+ 10:36:41 -0800 (PST)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
 List-Post: <mailto:driver-core@lists.linux.dev>
@@ -103,36 +103,93 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+ <20261221172358.4635-4-muchamadcoirulanwar@gmail.com> <20261231183309.7008d6ab@jic23-hlaptop>
+In-Reply-To: <20261231183309.7008d6ab@jic23-hlaptop>
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Date: Sun, 3 Jan 2027 01:36:30 +0700
+X-Gm-Features: Aa3M54oJeVgp_DoEg0H2IHqEep0MnqoaHrs92k8N54H2KnYJdff1r5GD0FGsVw8
+Message-ID: <CAO26r3TNz3XL1MUvn=FNUSKRaFXrk8n-mL=hLig0uUzHCYs84A@mail.gmail.com>
+Subject: Re: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
+	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Markus Probst <markus.probst@posteo.de>, 
+	Bruce Robertson <brucer42@gmail.com>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Greg,
-On Thu, 31 Dec 2026 14:16:54 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+On Fri, 1 Jan 2027 at 01:33, Jonathan Cameron <jic23@kernel.org> wrote:
+> Anyhow can't see that changing soon so I'll be relying on some tags from
+> the Rust community before I merge this.
 
-> On Thu, Dec 31, 2026 at 06:41:51PM +0530, Ankit Khushwaha wrote:
-> > Hi Greg,
-> > 
-> > what about this apporach
-> > void dev_collect_fw_cache_entries(list_head)
-> > {
-> > 	devres_for_each_res(dev, fw_name_devm_release, devm_name_match,
-> > 		    &fw_cache, dev_create_fw_entry, &list_head);
-> > }
-> > 
-> > cache_fw_image_for_each_dev(){
-> > dpm_for_each_dev(&list_head, dev_collect_fw_cache_entries)
-> > 
-> > /* dpm_list_mtx mutex released */
-> > schedule_fw_cache_entries(&list_head)
-> > }
-> > 
-> 
-> Test it and see!
-> 
-I have tested the changes. I think it fixes the bug.
-I have send a v2 patch[1] also, considering your earlier suggestions.
+Understood
 
-[1] - https://lore.kernel.org/driver-core/20270101051837.150966-1-ankitkhushwaha.linux@gmail.com/
+> My main comment is I'd like to merge the c header change independently
+> as it seems like a good bit of docs improvement.
+>
+> The other one is an esoteric bit of IIO that I'm not sure matter to
+> rust drivers and definitely doesn't matter to I2C ones that aren't
+> opting in to DMA safe buffers.
+>
+> >  IIO CORE KUNIT TESTS
+> > diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
+> > index 9b63785d5aec..e2ffb2b35126 100644
+> > --- a/include/linux/iio/iio.h
+> > +++ b/include/linux/iio/iio.h
+> > @@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
+> >   * @read_raw:                function to request a value from the device.
+> >   *                   mask specifies which value. Note 0 means a reading of
+> >   *                   the channel in question.  Return value will specify the
+> > - *                   type of value returned by the device. val and val2 will
+> > - *                   contain the elements making up the returned value.
+> > + *                   type of value returned by the device. val and val2
+> > + *                   point to writable integer storage valid for the
+> > + *                   duration of the callback. The return value determines
+> > + *                   which outputs contain meaningful data.
+>
+> If you end up doing a v10, please pull this out as a separate patch. It is a good
+> clarification of what is going on.
 
-thanks,
+Ack, I'll send the iio.h change as a separate patch so you can
+merge it independently, as I'll likely need some time to update the
+remaining patches for v10.
 
-- ankit
+
+> > +        // SAFETY: `indio_dev` is non-null and was allocated by
+> > +        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
+> > +        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
+> > +        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
+> > +        if !priv_ptr.is_aligned() {
+> > +            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
+> > +            // has not been initialized, so no destructor needs to run.
+> > +            unsafe { iio_device_free(indio_dev) };
+> > +            return Err(EINVAL);
+> > +        }
+> > +
+> > +        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
+>
+> Perhaps say how it is aligned. Key is it's aligned to ARCH_DMA_MINALIGN.
+> Maybe that doesn't matter for how the rust use of buses will occur but it is how
+> we deal with embedding DMA safe buffers in there.  I'm going to guess that might
+> never be relevant for rust divers but maybe it is?
+
+I'm not sure yet how future Rust IIO drivers will handle
+DMA buffers, so noting `IIO_DMA_MINALIGN` here makes sense. I'll update
+the SAFETY comment in v10 to:
+
+        // SAFETY: `iio_device_alloc()` aligns `iio_priv()` to
+        // `IIO_DMA_MINALIGN` (`MAX(ARCH_DMA_MINALIGN, sizeof(s64))`), and
+        // `priv_ptr.is_aligned()` above verifies that it satisfies
+        // `align_of::<T>()`. `priv_ptr` points to valid, writable,
+        // exclusively owned storage for `T` that remains at a fixed
+        // address in the separate IIO allocation until `T` is dropped in
+        // place. On initialization failure, the error path only frees the
+        // allocation.
+
+Thanks,
+Coirul
