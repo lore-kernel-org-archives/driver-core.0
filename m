@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.36
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798891256;
-	b=xcwbbdOgoST3cVvlnSp9JVujI5oA548XJr2gl+p+T8ZhlGYbZShdXKbMPAQpkiFaDZ7f
-	 2Tx1s0OV2BMrYBkjDrH15XcKayR9gq585CC96Qq2UxY8Jrps8vINcFX3PW7qiKLXSCH8x
-	 N5dokjKVMXo5hlyXMzDlazCbnsCzxqGsKfLwcmmSlSxlL7XwEembIqgFwUD9BbTkzPm5/
-	 AtTUxSm+WPwL4UjSnYVr0jV1Wj3RhxV6HaLUmx7xgptdhUT4eaRVNt/8K/zSMRO1lU5dF
-	 6NPtRU84CiOdk3z1A1SG4s+Yit8z6TOfD0AMuRshVrgobd/h2KLn0y66wU7NWxugWHQ==
+	t=1798891262;
+	b=xF6fsMFeA4MhkzT9hLsmiUMuPXGIw0P2WrGP964xiFz1GFFmjuVYkn2l9oUY4E4uIA0P
+	 sl8nElIrBCCETpOSuqevQardBQZqhBSgCp84SVbM433umHZC7pCLXlXbxF8FV3BUIJN30
+	 nfWAFH1bV8YKyEM/upLJByMcASbuKY/UFv9wmv8fwXZX0Lu5zVO0flsLc/fFbhTWuTYzm
+	 AETUiHRUxTjb6nrCYghBu8qHjGheLNiYPPqE5KyOFwY2e3GcQycanc9GYEE1f1lSDx3bF
+	 2QVaKSUi+AsphZSe2Y/UALqA3pfrOohf/Y14Xb3GYIZNTCOH4C+m7deAlvFfJS+iJNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891262;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,66 +25,67 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cAlKpKXbEEG1wUA3AZkUW6m8C+kEDkR2WikH/dJEZXM=;
-	b=rcOgEW4ajDXjXtMPyx4WDpJkzI6HDkGs0+7K99OW6hPmyqlp+e0tL+lDJ1v0SiJEOPJY
-	 Jv28T+hB/ZInTWd9y+zIdQ1l9xtzhPJghs3kqVWCdS1lKxyJ4qiN1sqp/KalV7MGorvdy
-	 ZocojxL7+3XgjxOTr8pnLV01zLa/Szj6X6B51S316r1RZaXHg3naPr5PpXZJ85ov3puXo
-	 X4MSILVb9my9p0gYtY7lmqsN72rYMUD2KW14iFWvqKUpTZ1a2dOrAc8vBqMnlA5FR61S7
-	 A3sjXoFBmaCRYO0Gx0nLu6E/vKZ5E5Cu822S/8xu+Bm9G8O4xL6dJwYaf0XVBCKASQw==
+	bh=z72Z5emMZH/NzUcwnQiUmmnToeBBvgEdjFgdiclGzYg=;
+	b=Zblz43KMDzusf0Cofu2Xb7aNltxF11C8OuiYPZvud+Wj7SNEyCHBYypb5MKAiJYzjVHm
+	 Ij+MWbBFT5zu8xyKdyRGzI7Pj/WdaRujXu5OjhYuxJinHlLhkJKn4guxhvsSMFRsdZ/h2
+	 NrWJGPd8uYgD4j8ktGGzoOGuDSb3gEDUZKyutc925VmDMk8A0H/H86MFfxuleP1UneLBs
+	 6JEbAWDZLKGEf4FrurHBCO9cpygczPSyhGbn/wj25eKw+Wh2gb1URQAgEIdCX+mCAr5i/
+	 7BxiuRcHfXrQDMRbW6ClVCCmqDTD8UzQhrV9kMS4PPK4Jq2aEBnuoxy2ztqb2iof7jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BMlLqLmU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.36
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010036.outbound.protection.outlook.com [52.101.84.36])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XevFfNEq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.1
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013001.outbound.protection.outlook.com [40.107.159.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F16606A684
-	for <driver-core@lists.linux.dev>; Sat,  2 Jan 2027 12:00:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F16606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700FE606A68A
+	for <driver-core@lists.linux.dev>; Sat,  2 Jan 2027 12:01:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700FE606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BMlLqLmU
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=XevFfNEq
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qj4n+yqcZ7+8fogUotkW5/PwI7cQx4CpvBRogL3DMq8NEM2mF4wjkC+eHfQFS3GOijyKYlIQHcn0dEqCf/X5BE6cTu/kQ0H2ILnT0RLM/ZlVb9LcaTMpWiL1LN1fgUJX+aCAtfvkOLVXP7NMobLfrg41fYSc0kGbuyLpFZAvfsJ7XQsPcIuKDGC+JkB7OaTIgaXfDdjbU7N77stNft+vaIFLnNzpiZy4JNDpT7VEji0K+aLA+VDbPIHp5qQaDGDX/itfJXDJFl+lSOPG0xXa8Wkef79cJhQLBuubw28SnRks2phnDJMl1ApwuvY3TdeT6Ah2czAXiVlMt+2htnkadQ==
+ b=qbJd3upvleVcaia9kfhuRqfVb0QjGY35vfasMT8d5xEzEQSHMMGRmvaxiWjxdA/rM2OYoWWvjcLxJt1tn3HWwyQuTLHZtFNqxt6YpvQktKjYYbeHhiQmsbMHI7McgP3W34AurP49XvVSb3E5ObCKgfW4KqqtGttmeGgNKxAu6V5/ohyyj77mv/Kv5spt157e8Qeh816kU73at1oWplg/czskv1E814gUIgNK7rfdRXE871PcmCXoq2WgUgUsw89fY03B7g/chbamG9e/FnM8j769l1oHYd6p6Wnh1CbjYcxUZOMkrV4fVX5BIZTd4rAtfb8YTk2124NMyAp+G8ongA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cAlKpKXbEEG1wUA3AZkUW6m8C+kEDkR2WikH/dJEZXM=;
- b=eCFm3g7H+eM1rtfU5kjPXcE9RLme+E3BAz9smvHkqwl+QCyVolB3Qmcb5sFHcvmWfpZ/nboqBPi0XigtvslTb4mXBimFKPGJ7IccetDuw1lXwPl8c2HF/TF2nTif3U/Rcrz7N98m3mLI3kB19ySmY3ZjpwlImLVQPT8WKCFyhG0WKrpwMibio2ngb7CIPw8Rt8l0s/n2XhcplLw/pUziM/9+4NW5DLuUPtFd0a4xNFsF44ea9BFUOjrbGc7nLKLJGE38BVCJnBH8nMgWE/V3F45Z7V0JLrPZRxU50IzrKZFn7acZGC5Crl5Xa5VMWSZt4Sg+myXORQS3wX4VyER0BA==
+ bh=z72Z5emMZH/NzUcwnQiUmmnToeBBvgEdjFgdiclGzYg=;
+ b=sQom6g2lt3P0isIoD4laALD/663ALvKNGj0R39E7k9qbUDsuVZ4rUisdfBXIrLMlsIDMDCVraKpIRyrrewmlympDnWnIG0BHfbmlfMdl51+fVAQ2c77XGW29WR0lHMtdbh5v1HWNA6VF39I7DpMfAicw8MxSkvoXqveJuSvyewSCMWYuJX4CrlkjoionKcyf0wnenGRhnA6EwdvmJHeM41m01xgNQBFrW/0PYjdoD42AGbDo7XIDGrlLCYHUK86f2KezO0/6etqeCT/DtVA+VTxw5sHWSKsthCbuctfwZRYMkolUpGju6V/lNW5XcjnmQDomDNBbHacEnh+YF1PLlg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cAlKpKXbEEG1wUA3AZkUW6m8C+kEDkR2WikH/dJEZXM=;
- b=BMlLqLmUmdK8Yk6YpR2vHEkwQtRtTPmk86EpD/XolcduaDL9ienG9YF8ARuiWeo5heWa0ZWixHVz3+FIgG1BvpL/ylhtw3RCCe7L/OmrHvzKYqNi7NpdVbulJarWJUQS/Ugys8JD/cy70v/wEHCPe0Z8wgm12AXjO/6maqGpkbWdLgwZvWXAfB6HMCBI2mqUuNEsircOdBBUIaaArF5cNgAvJ7EOFlcR6bUWO6jdZyZdAygmZ2a4WD2aw6L1zj6b7LsANjEl0+w7CsFgqOyCLhl+aHQOpOCNrRXEBgJJrYaTiRJtVt+MoMu0Z4HDAFrcmQPUYJCHtsH4cti7p2ShvA==
+ bh=z72Z5emMZH/NzUcwnQiUmmnToeBBvgEdjFgdiclGzYg=;
+ b=XevFfNEqiv5ZsTVHc9K22NDW3qWJZAUwwv8ah79+lChPukvy6BgyqPs6KHUt7/DSE+mf51Uopek1tHwygJphUKlSq7609oo3n6X3xW1zQnJ4dOp7ayu079EfBwDYhqcQr8DF4CX3F2W+GRwRi0P98Sq+E/YTi/Fdf7IRxnR1bu3FzpdivEI7wtpMTsmt9RbV1Ny1a72jy2rdVLLABtuVmc1Pw0ksJT8d6yrBisBfoGLqUUj2Cogf0PksiWGD8/x5tOAMY7z5r1yYroT4BiipQiphjz3mBIRsvK4ZUWkagZPjrkGoEHlg/lYHDXdYPqyQe2tkSPc+lAO+ZG3Ugr+lWg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by GV1PR04MB9102.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 2 Jan 2027
- 12:00:51 +0000
+ by BR0PR04MB695743.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 2 Jan
+ 2027 12:00:57 +0000
 Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
  ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
  ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0779.012; Sat, 2 Jan 2027
- 12:00:51 +0000
+ 12:00:57 +0000
 From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Date: Sat, 02 Jan 2027 19:55:52 +0800
-Subject: [PATCH v3 2/4] regmap: spmi: drop unnecessary goto
+Date: Sat, 02 Jan 2027 19:55:53 +0800
+Subject: [PATCH v3 3/4] regmap: irq: use cleanup API to simplify error
+ handling
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-regmap-misc-v3-2-4fcd07bf7cb6@nxp.com>
+Message-Id: <20270102-regmap-misc-v3-3-4fcd07bf7cb6@nxp.com>
 References: <20270102-regmap-misc-v3-0-4fcd07bf7cb6@nxp.com>
 In-Reply-To: <20270102-regmap-misc-v3-0-4fcd07bf7cb6@nxp.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
  Peng Fan <peng.fan@nxp.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: SI2PR01CA0019.apcprd01.prod.exchangelabs.com
- (2603:1096:4:192::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
+X-ClientProxiedBy: SG2PR06CA0244.apcprd06.prod.outlook.com
+ (2603:1096:4:c8::15) To AM8PR04MB7874.eurprd04.prod.outlook.com
  (2603:10a6:20b:24d::9)
 X-Mailing-List: driver-core@lists.linux.dev
 List-Id: <driver-core.lists.linux.dev>
@@ -95,198 +96,419 @@ List-Unsubscribe: <mailto:driver-core+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:driver-core+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|GV1PR04MB9102:EE_
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|BR0PR04MB695743:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a41d9fc2-af67-422c-8dac-2d405d888984
-request-id: b1d73b31-a275-4ba9-fc5a-08df68c80baa
-X-MS-Office365-Filtering-Correlation-Id: b1d73b31-a275-4ba9-fc5a-08df68c80baa
+client-request-id: 36a7488e-1501-4c4d-b969-c38710ba518e
+request-id: 815e1ccf-8d25-42ee-13ae-08df68c80f6d
+X-MS-Office365-Filtering-Correlation-Id: 815e1ccf-8d25-42ee-13ae-08df68c80f6d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|19092799006|261223233116899003|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|261102124527099003|261102123227099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|1800799024|376014|19092799006|23010399003|366016|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026130827099003|261026135527099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261021135927099003|261021130227099003|261022075727099003|261021123027099003|261022115727099003|261021133027099003|261021121427099003|261102123227099003|261102130727099003|261009223027099003|56012099006|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	bBavargSEt5wXLmKLRCFHbKK1aPWZh+WC4ufONMzUfPSfn9VUKjuJSE4DwDVIFzo87ZZuzpT7s392Xqejh5Nw1uudaqrOo//dzc3ZrZxBviZmuxyu4ofuQ4l9p29SbREUWfquaZywRDCdJOlpBcxbDEK/wMoui3ZE64xJ0efnYYH2MTA+mNUWJ4nGIh+bXn3DcUplFkWDvp5gTLMscw+kOMVbuus5dCzaAjo8fqnbsZm1+3aR5yBc6I0sV6z00sKe/DbLtj4kG/f8fOZy48kzhGrM4Ps0laK7Pz9PJUvwvOHiKAMswB07tWE+ZNBmgvQtGVdOShJdOUa2qsp7lMM9wNO4p9zXnkpkEqFCmr8an890JTC0tZ33WrIyNJoTi4zSxR9i0NdGn+EitwyscGQ/SzKMSfRDcrcWJG9M88dqyB6wYO4zbVbhkWli06cYtQrLMgK9CMUyQpL6iBhalIZnG2O4g45USwNcRVCtVwKyP1OhsIjSSp1dxSdALkeX1ftcfk65SlEsZ8K1REM0myylNYmoEDqYEQ/C3zjK6FEgKB/8wwaarhnpAs+GWeimfm3F3JdnRtNFFhB6moLZGUCOOH1JrDBhkDKrlDfD/rM8gejglSycxl5n894/M5+qYkPxMXc04wqIuywjDIV2B8jSeA52/R9kYjSkC3dYY+UM+g=
+	1Hk5q1YEy0X8Avs0LXMA8rzIWk5pNDzNhoYkWWr4ec1ysMyzPvEWICIvshV7+s//dDVtYT7sTlJOPgjHgs4ZtnaVyFiunPiQU4p0MqfpZ09TYFYPChSm0LcGPc+CaJ4xjZ+OBnQ+4bQ+c7Ps3eiTOaSpGqteEO3vPAjRjGj5AAmo/exLx9rhcJQqDqsBJ+g9n8AQsulkF8Ud9g4W5Ax0k4Z2AAisiEFLMZlMYWnmkJJawvCyA22LyNzcLTBO3O6DtfABBapJHTWHciehVxICD3IphlNyDmXA9R9oUD3DrSjLA0n2G798/FIKe3g8W6fhFNJjwYUFfhMUvSy0oVgF17nWwDdsr5T66qqu6QEwihYsVHDPfJ86rkbeFpvryy4mCBRP0VNjHCLGU98Wp9lC3G6+mMKrDtePw1dJBx9h0N8PL7ZI4wHsCB6lismWWhNl9zmOqn5/wnZ84oi0LpodH/tWXkszTJoaYqQrL8WukJbX/gVM0da5uWIXOgfRL3G5VLNDIUELeMqWtmOxGkUGbs620/jUexcoGoBTC6+oAeWh0YkuhV450MwMo1ev1hRZHoR03ApleDftyIERdxqFXJcTJbjpdQIHGHGCl/YN1z4LToc/v6Yu8cgZ9ZeAdJs22O5EQ3XiNSsl/b53OhCct8NOMwLtLJ+qEaOZej06gPM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(19092799006)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(261102124527099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(19092799006)(23010399003)(366016)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026130827099003)(261026135527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021135927099003)(261021130227099003)(261022075727099003)(261021123027099003)(261022115727099003)(261021133027099003)(261021121427099003)(261102123227099003)(261102130727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZlF1RTNSaitpNEMzM2pzcUJKWkFEWFlPOFBFZ2ZPS2ZZY2wwM09UZHUxZnFu?=
- =?utf-8?B?T3ladGs0UTh0QXB1c2RzaHFXMlh1QWNiaE9UQXFaY3gzR21wdFpPWWNwYUxT?=
- =?utf-8?B?dk1lNGlLNE5acmpnTjRRVExkdXQxR2JCMVYzei8za0swMkd6R3ZVNWlnUFp0?=
- =?utf-8?B?MXpmNEltZG5ZbEdLRjNSVTF0MEVrTlVHZTBoNnkvdXQ2MnlmRFBKc2dWTFcr?=
- =?utf-8?B?dW80MXFNUldGcmJuOUJ0K1JWMExSalJlOTRucjhEb3gwank3L0Vvbks3NEEy?=
- =?utf-8?B?MFFIc1AzRDFoNlVGS0xiY0JWTUdqcG9VZ2ZJaFJHdE1GdzloKzljWm91ZXhC?=
- =?utf-8?B?Zy9YQXVPNzkwK3dkK1FwSHExSXI4Y0hTWnRhbHNpdHZSSmF0cFR4WElCU0Jy?=
- =?utf-8?B?ckxjNzZ3a215Nlc1TGJVeG1rbGpoMEVPZ203eGxwblhjM3YwT3RTTFhhdkxV?=
- =?utf-8?B?bVp3NDNTTEdzaDdRRTlaR0dNc2JjREpDaW90bExaZDZaQi8wcmN0QW9YUkky?=
- =?utf-8?B?RHVNeHhqOU5oOU95UzdydHZaaW9GT1ZpRnltMGpGeXlET2xWTUpOSk9GOXdC?=
- =?utf-8?B?QzlhRXVGQ3M1WlRsWktsS2RQcVR3b3ZOWk1HNDJRQVdvNVFocko5KzFyRDhP?=
- =?utf-8?B?WGtjT1RLY09kNzRSTTdYdS9ZellzS296WHUrMEVUUDBLRldUcmtQQnBNeGJo?=
- =?utf-8?B?K0Y5YnpFQkpGSVppSXNvNFpHV0J1V0tyZHFFNlFDRG1ZT2Iza3JXKzIwM0da?=
- =?utf-8?B?bmFCWWhVbUJCWndjK1NaUVVOUjNjNE9PbXl1dVUrbHRlbVBWYjlPemZhejVP?=
- =?utf-8?B?aXRMZnl2WmwwQUlZVGc1OTg0Wms5aW8wdGFBMHhXclpjSitjb1VSSWVWRGp2?=
- =?utf-8?B?UGtmOUQyV1oyTUFPV0t2ZzJDdGJGOWJDd2hSZUhSQ3IzdkFvcndZUlpkZzBZ?=
- =?utf-8?B?MFhZYWJOT0FwaTRyalVua2pkWlZKSjFGM1FhcnM5eVYxTFpieGtRZnJhWTl0?=
- =?utf-8?B?eXU0M0tySnFZUWlVRmQ1cXlDQWg4M2pIeER6cU9HZ3hqVFBhazN5ZytmNVNE?=
- =?utf-8?B?dS9IT1RHQXd6OUN4NlJEb0hRVlBabU1XNDdJeWxCL3NjQTFwV2VzZmEvOVkv?=
- =?utf-8?B?dDFaYWVyZUw3MmdEZ2xzSTlWVjBvenU4eG9BUUFrV1NYMUMxZXp2ZXZlMy94?=
- =?utf-8?B?enJzT3JCd2ZtSHRKbUZRNGZzOGFBQ3o0ZjNzalNNamVsNHdtcFN6OFFKU3Fp?=
- =?utf-8?B?NDVTMi9YN2lnNG9KMHFiSCtnK2xyWU9GdGF4TExmNzR2TDZUWXVhSmlUUjVB?=
- =?utf-8?B?TDMxUytEbjgrdXJ2UzllOVN0aTBqRTB5VkVXQnVBYTJYM3JvT2JNWHplbVpj?=
- =?utf-8?B?ODkzdWZoS29rOEJ5SWZDSEloREVaNkFFWkRPb2RoSkJkc1RYS01JVkNRem1w?=
- =?utf-8?B?QXBuTHA0QnFDbTVGWERhSW1UMnZNeFZTTEN4WXhwS1lYZHlXY01zZFVwVlRN?=
- =?utf-8?B?MnpyNWNKYVRURmpnZ2R5YlMxekxoc1ExcWJMN1pZbkgzYi9hZUFEbXlUNWd0?=
- =?utf-8?B?U1BhMnh6eGpqanZIOEhiNzhnNWFsVjRJV01sK2I5bjBVVFowTkdhYWZDMUNZ?=
- =?utf-8?B?MjNiRUNxNlFhVUtUNjdERWp2NjVwSDJVdVVSY2wwSXZoRlEyNkVqY3k4Q1RG?=
- =?utf-8?B?UjJVSDcwNGlBWkd6dzF4Z3VscHVNRjBpdC8xWXIyK2txNkw4dDFzaVFWTVMz?=
- =?utf-8?B?bmlpeW41d1lVUm5HY1YrazBCS0h6aWxteTlONG4rN0hNa2tMcCtyVHMzN2xC?=
- =?utf-8?B?cnBIa2x5WGxJZWo3TjdMcTcra2IrYkovQXJLbEpYRkhpZ3NhOG9wYnpFV1Zu?=
- =?utf-8?B?ZmpXWjYza1ZaOExCNThTV2dwaXRxb0l3MjIya1JDUlhOLy80V0V4czhSS2VZ?=
- =?utf-8?B?OWNkOGhaVmR2MGcrNlBXRS91WEVPSWdweC9sYXhmdUhOdllGaTRoSlVYVzls?=
- =?utf-8?B?TmhXM2U3WENBZDFoWkNjVmxlTHVrck1wWG1KWTRDaWhzYjhLaHJqdnBtdEll?=
- =?utf-8?B?U1pzUGwxcVZvTmFaYlMxZEc3VXl5azVUMmlWNVByeUN3L0pqS2VnL2NPV1Rr?=
- =?utf-8?B?L3B2ekp6cC9kMVNwZU1CcVZtZHVkT3BZUTdHTkt4dXlwMDJmMUFpRGdBdHQz?=
- =?utf-8?B?Qyt0Tk02dFkzOFZqT2N4QnQ5Qm8yMTFQN202MXRCcldranRTZytHaGhYUUlw?=
- =?utf-8?B?YjB5a1dDUVVVVjM2RTEwY3ZaQzRVVk55TFY2R0RvY2QvQkQ5QTZNZ3hFaVh2?=
- =?utf-8?B?VXJhL0lFWDJxdHQ1eVd4S29FUUVoZnEyeWE2eFU3Vm1pVGtYK0JJRHAxOXdE?=
- =?utf-8?Q?yq5URWRxDNKrw93yuUK4jwncemznmnd979OXI?=
+	=?utf-8?B?aWJya2xEL0VRWjBlRXJDc204emxQZU1ES3MwSVNYb2FhV051RUs0ZXpoODBa?=
+ =?utf-8?B?ZVU0Ymt6QWE0bjNCYjdvWTZNcU5taXE4NmJydXlHNlpzTERTMm5aTUFKRy9E?=
+ =?utf-8?B?MmtHR0JyaEdEM1Bla2FDYU5YL2diRHEyN0xmb2w2S2w4SzJOUVh4TGlUaE5O?=
+ =?utf-8?B?cEx1QmJta2NJWDR0c3pYZXplUi81bGQweVNVZlZGSGI3aGpMRmlwYlVoYWdW?=
+ =?utf-8?B?SDVjUzI2SFRuVzlFL3hhK2FObkFjeThaQ3poNktMQlArNWM1aEVreGJOanoy?=
+ =?utf-8?B?R1llKzlKY2NTNzJDbnNkUlgwa1VHckdNVlUvRmZEYTYrWWFnZk5TUUpWWndw?=
+ =?utf-8?B?NXR4QnNTdFlEWld3R2ZId3RLZzlBS2IxcFZzL1pneDhKSG5ydXpHNjdzbFdo?=
+ =?utf-8?B?V1ZQVW1NbHVDNU5rd0xMNnB2NDF0Y3hYRysvVXp4WWVaRGw4Q0U2WS9FbmhJ?=
+ =?utf-8?B?aVk5MEtsNWl2QXpLbmFYUFV1RDhRVmxCRUZzd2FRWWhCZjJhOHoremtnV0k2?=
+ =?utf-8?B?T3hzZHBnTk9ZWmlxWFczUWRaazhONENnQThheHlEMEZXV1hhYVhTTFhGbnhu?=
+ =?utf-8?B?cTNVTkYvcWVvYVZJTnptWlNWVGc5bDlESmNqcFphYmVIOHI0KzhMZGtjQVVq?=
+ =?utf-8?B?UE4vYk02YkU4bExyWVB3bU5JUmNNYjk1WWFsT1pKVGRJQzRIMkZrYnlWNWli?=
+ =?utf-8?B?Sk9KdzhLVWVoZWh0UC9YUldrWklXQVhuOVgwVVlXRVdKWm5scm0vWWZKelhJ?=
+ =?utf-8?B?RDY2aS9OSzdxWVJXNld2Tjl5WmFXZVd5L3ZrVzNxV3ZHTGxWK2pjUU95YWlK?=
+ =?utf-8?B?WU00emFuRi9ZOW1FdjJPTDhZckZIa1ZyUXB6VytRV2NTM0xxeHlvUUVDZGY1?=
+ =?utf-8?B?dERVcittcXJSS0UzL2F0RytrWkQ0MVVzTTRkd2NrMjh1cm8zOEVTWm05NWZD?=
+ =?utf-8?B?a2FMNDQycUJmWW1VbmN2am11MGFwTS9Dd1lYKzJ1aFdsSE1TREN0OGZHeC81?=
+ =?utf-8?B?L1NhM2lWUmNGVVIvMGw0a3A3ZlpSRmpsMlJ6VFdCd042cnpIS2E4ZDNBTWZx?=
+ =?utf-8?B?dFYyU3lyMWsyNWNQOVhjYWV5M1FCOE5lS0t0SU5IVDhHNzh6cVA5UnhPb1g5?=
+ =?utf-8?B?am5FUUxNYmJEYU1FYlpHSW90OTJXTkp4V2Vsdnh1eHRHbkpQa1p5QURrRmtG?=
+ =?utf-8?B?SmZhNHdpYkV1UkMxbVBQUWNLenIzajF4SjJGdkRyeVhyMU5NYjMzSHBacUdS?=
+ =?utf-8?B?MUEyYXdFbTU4cnlEZVJtSzJSOVl6RVBhOStFdlhaTFFELzRqT0ZFZTZqMXFr?=
+ =?utf-8?B?d2xkYmJHaUkwV1hpeFV3MVNFUGt5aGVkZHUyci9rZG9nYU5WK0dYM2Y3djA4?=
+ =?utf-8?B?R3czWkVjTVFybzdDQ3NsMThJYnF3aWthZCsvT2lvRi9hd3BHd3hWdnQxM2Ri?=
+ =?utf-8?B?OXdxelFaaHJsU1NvbTNXc1ZUUEI0RDl1Y0dSMnk1NHNnbjNGVVlxWEZpMENG?=
+ =?utf-8?B?WGVaekh1OFY0N1JHRmpURjg4a0tEWFp0WWJ1NWNIdy9qL1BTem1nUVlCSzM1?=
+ =?utf-8?B?cTJuQUpiYnA4VmxXdHorK0o2T2t5WEgvSjAweHpTb0dEbk9penQ2cnNvUEhB?=
+ =?utf-8?B?Q2NmQkJFSXd5U1JyYTcvZjlrTm5GK0NDalhuV3FCV0JHSDE4cXp5K01Fb05T?=
+ =?utf-8?B?SGRyclVENFJtZTlGclJiS21tVlZYY1l6aGJhb3lzck5hV056cWRHV3dWbUFO?=
+ =?utf-8?B?Q2xGVjVkb05WcEduaWtMVG9JUEVtdDJVKzN1a3VEM2FXWDg4ZWtNQUZZczZ1?=
+ =?utf-8?B?ZzNocFNtTWlPQXZHMkNTSGQrMHFyZnZoMURhSnV6NkQ0RUpwaFNtV3VsbWh2?=
+ =?utf-8?B?QkFzQ0RPNllwaVM1MWdlTTRPZlQyaHlNMjl1a2wwczhPbUhadkJVRWh2cTd6?=
+ =?utf-8?B?a0lQUmJ4aWNWS3hJT1JMM1dwUWVHc0hQcG1XdTVGT1hpUEpDNm14UE8xRkxs?=
+ =?utf-8?B?MGJKU2lqekdWRjVha29VeVN1Nit2S3ZZbmNGM0kxdjFRNUZ1TVJTVDhkdDM1?=
+ =?utf-8?B?UVFJWURFV0FLT0c5WEQ1aEVHa3MwTDRDajJ5SmtvYytqK2U5YzhQNmZLWG1P?=
+ =?utf-8?B?b3dNc3MyN1BQblZmbXNqK2IxOWYyQTZTSzZYdjlPaGhnN1VTeVYrTkNWWS85?=
+ =?utf-8?B?MXNVNFJlRHVFdU5DaGZIdXppTU0rQkxIL3RRWHJERlFkZlo3UWRuRUtWN0or?=
+ =?utf-8?B?SXhzeWZuWXI5SlFnVFQyZXlyN3VCaWlTTDVMQWdLV3NGRFplQ0ZrYm5yREdZ?=
+ =?utf-8?B?VkZ0ZC9EVWtsR1BheDREek40WkZZNW5NTXZWN2FnUHlUUEhwQ21QSGVzcDhy?=
+ =?utf-8?Q?QV5spzVZQu4JRuc7RndRR0PCoHgG6EMgVP6p8?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b1d73b31-a275-4ba9-fc5a-08df68c80baa
+X-MS-Exchange-CrossTenant-Network-Message-Id: 815e1ccf-8d25-42ee-13ae-08df68c80f6d
 X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 12:00:50.9627
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Jan 2027 12:00:57.3979
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S2AJfRTgwo0J2Bn0ZnwnTn1kDIYezXDW0TTi++muZAkfXvr/QwHYEFAERBEvgYuFRb1+L6j3N4VBUfAl1OV8ZOVkQjBdzEc7LNC5lg2RGctG3zxkgPWLs+MeJM80HPpo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9102
+X-MS-Exchange-CrossTenant-UserPrincipalName: Mr+ZJbhJSe628tfePSyzNse40lSoyZkH+/aFvkQCkmyuJX60ws0KuyprJR5nQj6Af8796sMqhpmIph4uAK2kaxah3EAYcmufFNL5trE+bqafF5JdN68hPK+jbgFwM2RW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB695743
 
 From: Peng Fan <peng.fan@nxp.com>
 
-The err_out labels in the SPMI register access helpers only return
-the saved error value. Return directly from the error checks and return
-0 from the end of each function instead, which removes the labels and
-the now redundant initialisation of the error variable.
+Convert the error unwinding in regmap_add_irq_chip_fwnode() to the
+scope-based cleanup API. A dedicated release helper unwinds a partially
+initialised regmap_irq_chip_data and is shared with regmap_del_irq_chip(),
+which also drops the duplicated free logic and all of the err_* labels.
+
+The lock and its lockdep key are initialised right after the data
+structure is allocated so the helper can always tear them down, and
+regmap_irq_create_domain() only stores the domain on success so cleanup
+never sees an ERR_PTR.
 
 No functional change.
 
 Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- drivers/base/regmap/regmap-spmi.c | 27 ++++++++++++---------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ drivers/base/regmap/regmap-irq.c | 149 +++++++++++++++++++--------------------
+ 1 file changed, 71 insertions(+), 78 deletions(-)
 
-diff --git a/drivers/base/regmap/regmap-spmi.c b/drivers/base/regmap/regmap-spmi.c
-index 347bfe9544ce..08efd2477ac0 100644
---- a/drivers/base/regmap/regmap-spmi.c
-+++ b/drivers/base/regmap/regmap-spmi.c
-@@ -34,7 +34,7 @@ static int regmap_spmi_base_gather_write(void *context,
- {
- 	const u8 *data = val;
- 	u8 addr = *(u8 *)reg;
--	int err = 0;
-+	int err;
+diff --git a/drivers/base/regmap/regmap-irq.c b/drivers/base/regmap/regmap-irq.c
+index c8fbcdf8f168..29ab682753fb 100644
+--- a/drivers/base/regmap/regmap-irq.c
++++ b/drivers/base/regmap/regmap-irq.c
+@@ -663,16 +663,48 @@ static int regmap_irq_create_domain(struct fwnode_handle *fwnode, int irq_base,
+ 		.host_data = d,
+ 		.name_suffix = chip->domain_suffix,
+ 	};
++	struct irq_domain *domain;
  
- 	BUG_ON(reg_size != 1);
- 
-@@ -45,7 +45,7 @@ static int regmap_spmi_base_gather_write(void *context,
- 	if (addr == 0 && val_size) {
- 		err = spmi_register_zero_write(context, *data);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		data++;
- 		addr++;
-@@ -55,15 +55,14 @@ static int regmap_spmi_base_gather_write(void *context,
- 	while (val_size) {
- 		err = spmi_register_write(context, addr, *data);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		data++;
- 		addr++;
- 		val_size--;
+-	d->domain = irq_domain_instantiate(&info);
+-	if (IS_ERR(d->domain)) {
++	domain = irq_domain_instantiate(&info);
++	if (IS_ERR(domain)) {
+ 		dev_err(d->map->dev, "Failed to create IRQ domain\n");
+-		return PTR_ERR(d->domain);
++		return PTR_ERR(domain);
  	}
  
--err_out:
--	return err;
-+	return 0;
++	d->domain = domain;
++
+ 	return 0;
  }
  
- static int regmap_spmi_base_write(void *context, const void *data,
-@@ -106,7 +105,7 @@ static int regmap_spmi_ext_read(void *context,
- 				const void *reg, size_t reg_size,
- 				void *val, size_t val_size)
++static void regmap_irq_chip_data_release(struct regmap_irq_chip_data *d)
++{
++	int i;
++
++	if (d->domain)
++		irq_domain_remove(d->domain);
++
++	kfree(d->type_buf);
++	kfree(d->type_buf_def);
++	kfree(d->wake_buf);
++	kfree(d->mask_buf_def);
++	kfree(d->mask_buf);
++	kfree(d->main_status_buf);
++	kfree(d->status_buf);
++	kfree(d->prev_status_buf);
++	kfree(d->status_reg_buf);
++	if (d->config_buf) {
++		for (i = 0; i < d->chip->num_config_bases; i++)
++			kfree(d->config_buf[i]);
++		kfree(d->config_buf);
++	}
++	mutex_destroy(&d->lock);
++	lockdep_unregister_key(&d->lock_key);
++	kfree(d);
++}
++
++DEFINE_FREE(regmap_irq_chip_data_release, struct regmap_irq_chip_data *,
++	if (_T)
++		regmap_irq_chip_data_release(_T))
+ 
+ /**
+  * regmap_add_irq_chip_fwnode() - Use standard regmap IRQ controller handling
+@@ -697,9 +729,8 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			       const struct regmap_irq_chip *chip,
+ 			       struct regmap_irq_chip_data **data)
  {
--	int err = 0;
-+	int err;
- 	size_t len;
- 	u16 addr;
+-	struct regmap_irq_chip_data *d;
+ 	int i;
+-	int ret = -ENOMEM;
++	int ret;
+ 	u32 reg;
  
-@@ -123,7 +122,7 @@ static int regmap_spmi_ext_read(void *context,
- 
- 		err = spmi_ext_register_read(context, addr, val, len);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		addr += len;
- 		val += len;
-@@ -135,22 +134,21 @@ static int regmap_spmi_ext_read(void *context,
- 
- 		err = spmi_ext_register_readl(context, addr, val, len);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		addr += len;
- 		val += len;
- 		val_size -= len;
+ 	if (chip->num_regs <= 0)
+@@ -728,51 +759,62 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 		}
  	}
  
--err_out:
--	return err;
-+	return 0;
- }
+-	d = kzalloc_obj(*d);
++	struct regmap_irq_chip_data *d __free(regmap_irq_chip_data_release) =
++		kzalloc_obj(*d);
+ 	if (!d)
+ 		return -ENOMEM;
  
- static int regmap_spmi_ext_gather_write(void *context,
- 					const void *reg, size_t reg_size,
- 					const void *val, size_t val_size)
- {
--	int err = 0;
-+	int err;
- 	size_t len;
- 	u16 addr;
++	d->chip = chip;
++
++	/*
++	 * If one regmap-irq is the parent of another then we'll try
++	 * to lock the child with the parent locked, use an explicit
++	 * lock_key so lockdep can figure out what's going on.
++	 */
++	lockdep_register_key(&d->lock_key);
++	mutex_init_with_key(&d->lock, &d->lock_key);
++
+ 	if (chip->num_main_regs) {
+ 		d->main_status_buf = kzalloc_objs(*d->main_status_buf,
+ 						  chip->num_main_regs);
  
-@@ -163,7 +161,7 @@ static int regmap_spmi_ext_gather_write(void *context,
- 
- 		err = spmi_ext_register_write(context, addr, val, len);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		addr += len;
- 		val += len;
-@@ -175,15 +173,14 @@ static int regmap_spmi_ext_gather_write(void *context,
- 
- 		err = spmi_ext_register_writel(context, addr, val, len);
- 		if (err)
--			goto err_out;
-+			return err;
- 
- 		addr += len;
- 		val += len;
- 		val_size -= len;
+ 		if (!d->main_status_buf)
+-			goto err_alloc;
++			return -ENOMEM;
  	}
  
--err_out:
--	return err;
-+	return 0;
- }
+ 	d->status_buf = kzalloc_objs(*d->status_buf, chip->num_regs);
+ 	if (!d->status_buf)
+-		goto err_alloc;
++		return -ENOMEM;
  
- static int regmap_spmi_ext_write(void *context, const void *data,
+ 	if (chip->status_is_level) {
+ 		d->prev_status_buf = kzalloc_objs(*d->prev_status_buf,
+ 						  chip->num_regs);
+ 		if (!d->prev_status_buf)
+-			goto err_alloc;
++			return -ENOMEM;
+ 	}
+ 
+ 	d->mask_buf = kzalloc_objs(*d->mask_buf, chip->num_regs);
+ 	if (!d->mask_buf)
+-		goto err_alloc;
++		return -ENOMEM;
+ 
+ 	d->mask_buf_def = kzalloc_objs(*d->mask_buf_def, chip->num_regs);
+ 	if (!d->mask_buf_def)
+-		goto err_alloc;
++		return -ENOMEM;
+ 
+ 	if (chip->wake_base) {
+ 		d->wake_buf = kzalloc_objs(*d->wake_buf, chip->num_regs);
+ 		if (!d->wake_buf)
+-			goto err_alloc;
++			return -ENOMEM;
+ 	}
+ 
+ 	if (chip->type_in_mask) {
+ 		d->type_buf_def = kzalloc_objs(*d->type_buf_def, chip->num_regs);
+ 		if (!d->type_buf_def)
+-			goto err_alloc;
++			return -ENOMEM;
+ 
+ 		d->type_buf = kzalloc_objs(*d->type_buf, chip->num_regs);
+ 		if (!d->type_buf)
+-			goto err_alloc;
++			return -ENOMEM;
+ 	}
+ 
+ 	if (chip->num_config_bases && chip->num_config_regs) {
+@@ -782,13 +824,13 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 		d->config_buf = kzalloc_objs(*d->config_buf,
+ 					     chip->num_config_bases);
+ 		if (!d->config_buf)
+-			goto err_alloc;
++			return -ENOMEM;
+ 
+ 		for (i = 0; i < chip->num_config_bases; i++) {
+ 			d->config_buf[i] = kzalloc_objs(**d->config_buf,
+ 							chip->num_config_regs);
+ 			if (!d->config_buf[i])
+-				goto err_alloc;
++				return -ENOMEM;
+ 		}
+ 	}
+ 
+@@ -796,7 +838,6 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 	d->irq_chip.name = chip->name;
+ 	d->irq = irq;
+ 	d->map = map;
+-	d->chip = chip;
+ 	d->irq_base = irq_base;
+ 
+ 	if (chip->irq_reg_stride)
+@@ -814,17 +855,9 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 						  map->format.val_bytes,
+ 						  GFP_KERNEL);
+ 		if (!d->status_reg_buf)
+-			goto err_alloc;
++			return -ENOMEM;
+ 	}
+ 
+-	/*
+-	 * If one regmap-irq is the parent of another then we'll try
+-	 * to lock the child with the parent locked, use an explicit
+-	 * lock_key so lockdep can figure out what's going on.
+-	 */
+-	lockdep_register_key(&d->lock_key);
+-	mutex_init_with_key(&d->lock, &d->lock_key);
+-
+ 	for (i = 0; i < chip->num_irqs; i++)
+ 		d->mask_buf_def[chip->irqs[i].reg_offset / map->reg_stride]
+ 			|= chip->irqs[i].mask;
+@@ -838,7 +871,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 						     d->mask_buf[i],
+ 						     chip->irq_drv_data);
+ 			if (ret)
+-				goto err_mutex;
++				return ret;
+ 		}
+ 
+ 		if (chip->mask_base && !chip->handle_mask_sync) {
+@@ -849,7 +882,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			if (ret) {
+ 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
+ 					reg, ret);
+-				goto err_mutex;
++				return ret;
+ 			}
+ 		}
+ 
+@@ -860,7 +893,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			if (ret) {
+ 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
+ 					reg, ret);
+-				goto err_mutex;
++				return ret;
+ 			}
+ 		}
+ 
+@@ -877,7 +910,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			if (ret != 0) {
+ 				dev_err(map->dev, "Failed to read IRQ status: %d\n",
+ 					ret);
+-				goto err_mutex;
++				return ret;
+ 			}
+ 		}
+ 
+@@ -901,7 +934,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			if (ret != 0) {
+ 				dev_err(map->dev, "Failed to ack 0x%x: %d\n",
+ 					reg, ret);
+-				goto err_mutex;
++				return ret;
+ 			}
+ 		}
+ 	}
+@@ -923,7 +956,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 			if (ret != 0) {
+ 				dev_err(map->dev, "Failed to set masks in 0x%x: %d\n",
+ 					reg, ret);
+-				goto err_mutex;
++				return ret;
+ 			}
+ 		}
+ 	}
+@@ -932,7 +965,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 	if (chip->status_is_level) {
+ 		ret = read_irq_data(d);
+ 		if (ret < 0)
+-			goto err_mutex;
++			return ret;
+ 
+ 		memcpy(d->prev_status_buf, d->status_buf,
+ 		       array_size(d->chip->num_regs, sizeof(d->prev_status_buf[0])));
+@@ -940,7 +973,7 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 
+ 	ret = regmap_irq_create_domain(fwnode, irq_base, chip, d);
+ 	if (ret)
+-		goto err_mutex;
++		return ret;
+ 
+ 	ret = request_threaded_irq(irq, NULL, regmap_irq_thread,
+ 				   irq_flags | IRQF_ONESHOT,
+@@ -948,35 +981,12 @@ int regmap_add_irq_chip_fwnode(struct fwnode_handle *fwnode,
+ 	if (ret != 0) {
+ 		dev_err(map->dev, "Failed to request IRQ %d for %s: %d\n",
+ 			irq, chip->name, ret);
+-		goto err_domain;
++		return ret;
+ 	}
+ 
+-	*data = d;
++	*data = no_free_ptr(d);
+ 
+ 	return 0;
+-
+-err_domain:
+-	irq_domain_remove(d->domain);
+-err_mutex:
+-	mutex_destroy(&d->lock);
+-	lockdep_unregister_key(&d->lock_key);
+-err_alloc:
+-	kfree(d->type_buf);
+-	kfree(d->type_buf_def);
+-	kfree(d->wake_buf);
+-	kfree(d->mask_buf_def);
+-	kfree(d->mask_buf);
+-	kfree(d->main_status_buf);
+-	kfree(d->status_buf);
+-	kfree(d->prev_status_buf);
+-	kfree(d->status_reg_buf);
+-	if (d->config_buf) {
+-		for (i = 0; i < chip->num_config_bases; i++)
+-			kfree(d->config_buf[i]);
+-		kfree(d->config_buf);
+-	}
+-	kfree(d);
+-	return ret;
+ }
+ EXPORT_SYMBOL_GPL(regmap_add_irq_chip_fwnode);
+ 
+@@ -1015,7 +1025,7 @@ EXPORT_SYMBOL_GPL(regmap_add_irq_chip);
+ void regmap_del_irq_chip(int irq, struct regmap_irq_chip_data *d)
+ {
+ 	unsigned int virq;
+-	int i, hwirq;
++	int hwirq;
+ 
+ 	if (!d)
+ 		return;
+@@ -1037,24 +1047,7 @@ void regmap_del_irq_chip(int irq, struct regmap_irq_chip_data *d)
+ 			irq_dispose_mapping(virq);
+ 	}
+ 
+-	irq_domain_remove(d->domain);
+-	kfree(d->type_buf);
+-	kfree(d->type_buf_def);
+-	kfree(d->wake_buf);
+-	kfree(d->mask_buf_def);
+-	kfree(d->mask_buf);
+-	kfree(d->main_status_buf);
+-	kfree(d->status_reg_buf);
+-	kfree(d->status_buf);
+-	kfree(d->prev_status_buf);
+-	if (d->config_buf) {
+-		for (i = 0; i < d->chip->num_config_bases; i++)
+-			kfree(d->config_buf[i]);
+-		kfree(d->config_buf);
+-	}
+-	mutex_destroy(&d->lock);
+-	lockdep_unregister_key(&d->lock_key);
+-	kfree(d);
++	regmap_irq_chip_data_release(d);
+ }
+ EXPORT_SYMBOL_GPL(regmap_del_irq_chip);
+ 
 
 -- 
 2.51.0
